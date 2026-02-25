@@ -189,11 +189,27 @@ describe('Workout endpoints', () => {
     })
 
     it('should include exercise userNote when available', async () => {
-      await PATCH(`/exercises/${testExerciseId}/note`, { note: 'Don\'t bounce the reps' })
+      await POST(`/exercises/${testExerciseId}/note`, { note: 'Don\'t bounce the reps' })
       const result = await GET(`/workouts/${workoutIdForGet}`)
       expect(result.status).to.equal(200)
       expect(result.data.sets[0].planExercise.exercise.userNote).to.equal('Don\'t bounce the reps')
-      await PATCH(`/exercises/${testExerciseId}/note`, { note: '' })
+    })
+
+    it('should return consistent userNoteCreatedAt after latest note update', async () => {
+      const created = await POST(`/exercises/${testExerciseId}/note`, { note: 'Keep core tight' })
+      expect(created.status).to.equal(201)
+      expect(created.data.latestNoteCreatedAt).to.exist
+
+      const updated = await PATCH(`/exercises/${testExerciseId}/note/${created.data.note.id}`, {
+        note: 'Keep core very tight'
+      })
+      expect(updated.status).to.equal(200)
+      expect(updated.data.latestNoteCreatedAt).to.exist
+
+      const workoutResult = await GET(`/workouts/${workoutIdForGet}`)
+      expect(workoutResult.status).to.equal(200)
+      expect(workoutResult.data.sets[0].planExercise.exercise.userNote).to.equal('Keep core very tight')
+      expect(new Date(workoutResult.data.sets[0].planExercise.exercise.userNoteCreatedAt).getTime()).to.equal(new Date(updated.data.latestNoteCreatedAt).getTime())
     })
 
     it('should return 404 for non-existent workout', async () => {

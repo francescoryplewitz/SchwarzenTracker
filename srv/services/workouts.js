@@ -12,8 +12,9 @@ const applyExerciseTranslations = (exercise) => {
   }
   delete exercise.translations
 
-  const note = exercise.exerciseNotes[0]?.note
-  exercise.userNote = note || null
+  const latestNote = exercise.exerciseNotes[0]
+  exercise.userNote = latestNote?.note || null
+  exercise.userNoteCreatedAt = latestNote?.updatedAt || null
   delete exercise.exerciseNotes
 }
 
@@ -265,7 +266,7 @@ const getActiveWorkout = async (req, res) => {
                     },
                     exerciseNotes: {
                       where: { userId },
-                      select: { note: true }
+                      select: { note: true, updatedAt: true }
                     }
                   }
                 }
@@ -373,7 +374,7 @@ const getWorkout = async (req, res) => {
                     },
                     exerciseNotes: {
                       where: { userId },
-                      select: { note: true }
+                      select: { note: true, updatedAt: true }
                     }
                   }
                 }
@@ -544,7 +545,7 @@ const createWorkout = async (req, res) => {
                     },
                     exerciseNotes: {
                       where: { userId },
-                      select: { note: true }
+                      select: { note: true, updatedAt: true }
                     }
                   }
                 }
@@ -688,7 +689,7 @@ const updateWorkoutStatus = async (req, res) => {
                         },
                         exerciseNotes: {
                           where: { userId },
-                          select: { note: true }
+                          select: { note: true, updatedAt: true }
                         }
                       }
                     }
@@ -765,7 +766,7 @@ const updateWorkoutStatus = async (req, res) => {
                       },
                       exerciseNotes: {
                         where: { userId },
-                        select: { note: true }
+                        select: { note: true, updatedAt: true }
                       }
                     }
                   }
@@ -828,7 +829,7 @@ const updateSet = async (req, res) => {
                 },
                 exerciseNotes: {
                   where: { userId },
-                  select: { note: true }
+                  select: { note: true, updatedAt: true }
                 }
               }
             }
@@ -893,7 +894,7 @@ const completeSet = async (req, res) => {
                 },
                 exerciseNotes: {
                   where: { userId },
-                  select: { note: true }
+                  select: { note: true, updatedAt: true }
                 }
               }
             }

@@ -147,38 +147,60 @@ describe('Exercise endpoints', () => {
     })
   })
 
-  describe('PATCH /exercises/:id/note', () => {
-    it('should set a note for an exercise', async () => {
-      const result = await PATCH(`/exercises/${createdExerciseId}/note`, {
+  describe('Exercise note history', () => {
+    let createdNoteId
+
+    it('should create a note history entry', async () => {
+      const result = await POST(`/exercises/${createdExerciseId}/note`, {
         note: 'Keep elbows tucked'
       })
-      expect(result.status).to.equal(200)
+      expect(result.status).to.equal(201)
       expect(result.data.exerciseId).to.equal(createdExerciseId)
-      expect(result.data.note).to.equal('Keep elbows tucked')
+      expect(result.data.latestNote).to.equal('Keep elbows tucked')
+      expect(result.data.latestNoteCreatedAt).to.exist
+      expect(result.data.note).to.have.property('id')
+      createdNoteId = result.data.note.id
     })
 
-    it('should overwrite an existing note', async () => {
-      await PATCH(`/exercises/${createdExerciseId}/note`, {
+    it('should create an additional history entry', async () => {
+      const first = await POST(`/exercises/${createdExerciseId}/note`, {
         note: 'Initial note'
       })
+      expect(first.status).to.equal(201)
 
-      const result = await PATCH(`/exercises/${createdExerciseId}/note`, {
+      const result = await POST(`/exercises/${createdExerciseId}/note`, {
         note: 'Updated note'
       })
-      expect(result.status).to.equal(200)
-      expect(result.data.note).to.equal('Updated note')
+      expect(result.status).to.equal(201)
+      expect(result.data.latestNote).to.equal('Updated note')
     })
 
-    it('should delete the note when empty', async () => {
-      await PATCH(`/exercises/${createdExerciseId}/note`, {
-        note: 'Some note'
+    it('should load note history in descending order', async () => {
+      await POST(`/exercises/${createdExerciseId}/note`, {
+        note: 'First history note'
       })
 
-      const result = await PATCH(`/exercises/${createdExerciseId}/note`, {
-        note: '   '
+      await POST(`/exercises/${createdExerciseId}/note`, {
+        note: 'Second history note'
       })
+
+      const result = await GET(`/exercises/${createdExerciseId}/note-history`)
       expect(result.status).to.equal(200)
-      expect(result.data.note).to.equal(null)
+      expect(result.data.exerciseId).to.equal(createdExerciseId)
+      expect(result.data.notes).to.be.an('array')
+      expect(result.data.notes.length).to.be.greaterThan(1)
+      expect(new Date(result.data.notes[0].createdAt).getTime()).to.be.at.least(new Date(result.data.notes[1].createdAt).getTime())
+    })
+
+    it('should update an existing history entry', async () => {
+      const result = await PATCH(`/exercises/${createdExerciseId}/note/${createdNoteId}`, {
+        note: 'Refined technique note'
+      })
+
+      expect(result.status).to.equal(200)
+      expect(result.data.note.id).to.equal(createdNoteId)
+      expect(result.data.note.note).to.equal('Refined technique note')
+      expect(result.data.latestNoteCreatedAt).to.exist
     })
   })
 

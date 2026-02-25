@@ -239,8 +239,104 @@ const deleteExercise = async (req, res) => {
   }
 }
 
-const updateExerciseNote = async (req, res) => {
+const getExerciseNoteHistory = async (req, res) => {
   const { id } = req.params
+  const userId = req.session.user.id
+
+  try {
+    const exercise = await prisma.exercise.findUnique({
+      where: { id },
+      select: { id: true }
+    })
+
+    if (!exercise) {
+      LOG.info(`Exercise ${id} not found for note history`)
+      return res.status(404).send()
+    }
+
+    const notes = await prisma.exerciseNoteHistory.findMany({
+      where: { userId, exerciseId: id },
+      orderBy: { createdAt: 'desc' },
+      select: {
+        id: true,
+        note: true,
+        createdAt: true,
+        updatedAt: true
+      }
+    })
+
+    LOG.info(`Loaded ${notes.length} note history entries for exercise ${id} by user ${userId}`)
+    return res.status(200).send({
+      exerciseId: id,
+      notes
+    })
+  } catch (e) {
+    LOG.error(`Could not load note history for exercise ${id}: ${e}`)
+    return res.status(400).send()
+  }
+}
+
+const createExerciseNote = async (req, res) => {
+  const { id } = req.params
+  const userId = req.session.user.id
+  const { note } = req.body
+
+  try {
+    const exercise = await prisma.exercise.findUnique({
+      where: { id },
+      select: { id: true }
+    })
+
+    if (!exercise) {
+      LOG.info(`Exercise ${id} not found for note creation`)
+      return res.status(404).send()
+    }
+
+    const trimmedNote = note.trim()
+
+    if (!trimmedNote) {
+      return res.status(400).send({ error: 'Notiz darf nicht leer sein' })
+    }
+
+    const createdNote = await prisma.$transaction(async (tx) => {
+      const historyEntry = await tx.exerciseNoteHistory.create({
+        data: {
+          userId,
+          exerciseId: id,
+          note: trimmedNote
+        }
+      })
+
+      const latestNote = await tx.exerciseNote.upsert({
+        where: { userId_exerciseId: { userId, exerciseId: id } },
+        update: { note: trimmedNote },
+        create: { userId, exerciseId: id, note: trimmedNote },
+        select: {
+          updatedAt: true
+        }
+      })
+
+      return {
+        historyEntry,
+        latestNoteCreatedAt: latestNote.updatedAt
+      }
+    })
+
+    LOG.info(`Created note history entry ${createdNote.historyEntry.id} for exercise ${id} by user ${userId}`)
+    return res.status(201).send({
+      exerciseId: id,
+      latestNote: createdNote.historyEntry.note,
+      latestNoteCreatedAt: createdNote.latestNoteCreatedAt,
+      note: createdNote.historyEntry
+    })
+  } catch (e) {
+    LOG.error(`Could not create note for exercise ${id}: ${e}`)
+    return res.status(400).send()
+  }
+}
+
+const updateExerciseNote = async (req, res) => {
+  const { id, noteId } = req.params
   const userId = req.session.user.id
   const { note } = req.body
 
@@ -255,24 +351,67 @@ const updateExerciseNote = async (req, res) => {
       return res.status(404).send()
     }
 
-    const trimmedNote = note.trim()
-
-    if (!trimmedNote) {
-      await prisma.exerciseNote.deleteMany({
-        where: { userId, exerciseId: id }
-      })
-      LOG.info(`Deleted note for exercise ${id} by user ${userId}`)
-      return res.status(200).send({ exerciseId: id, note: null })
-    }
-
-    const saved = await prisma.exerciseNote.upsert({
-      where: { userId_exerciseId: { userId, exerciseId: id } },
-      update: { note: trimmedNote },
-      create: { userId, exerciseId: id, note: trimmedNote }
+    const existingNote = await prisma.exerciseNoteHistory.findFirst({
+      where: {
+        id: noteId,
+        userId,
+        exerciseId: id
+      },
+      select: { id: true }
     })
 
-    LOG.info(`Updated note for exercise ${id} by user ${userId}`)
-    return res.status(200).send({ exerciseId: id, note: saved.note })
+    if (!existingNote) {
+      LOG.info(`Note ${noteId} not found for exercise ${id} by user ${userId}`)
+      return res.status(404).send()
+    }
+
+    const trimmedNote = note.trim()
+    if (!trimmedNote) {
+      return res.status(400).send({ error: 'Notiz darf nicht leer sein' })
+    }
+
+    const updateResult = await prisma.$transaction(async (tx) => {
+      const updatedNote = await tx.exerciseNoteHistory.update({
+        where: { id: noteId },
+        data: { note: trimmedNote },
+        select: {
+          id: true,
+          note: true,
+          createdAt: true,
+          updatedAt: true
+        }
+      })
+
+      const latestNote = await tx.exerciseNoteHistory.findFirst({
+        where: { userId, exerciseId: id },
+        orderBy: { createdAt: 'desc' },
+        select: { id: true }
+      })
+
+      const isLatest = latestNote.id === noteId
+      let latestNoteCreatedAt = null
+      if (isLatest) {
+        const latestNote = await tx.exerciseNote.upsert({
+          where: { userId_exerciseId: { userId, exerciseId: id } },
+          update: { note: trimmedNote },
+          create: { userId, exerciseId: id, note: trimmedNote },
+          select: {
+            updatedAt: true
+          }
+        })
+        latestNoteCreatedAt = latestNote.updatedAt
+      }
+
+      return { updatedNote, isLatest, latestNoteCreatedAt }
+    })
+
+    LOG.info(`Updated note ${noteId} for exercise ${id} by user ${userId}`)
+    return res.status(200).send({
+      exerciseId: id,
+      latestNote: updateResult.isLatest ? updateResult.updatedNote.note : null,
+      latestNoteCreatedAt: updateResult.latestNoteCreatedAt,
+      note: updateResult.updatedNote
+    })
   } catch (e) {
     LOG.error(`Could not update note for exercise ${id}: ${e}`)
     return res.status(400).send()
@@ -416,6 +555,8 @@ module.exports = {
   getExercise,
   createExercise,
   updateExercise,
+  getExerciseNoteHistory,
+  createExerciseNote,
   updateExerciseNote,
   deleteExercise,
   forkExercise,
