@@ -76,7 +76,8 @@
               <workout-exercise-note
                 :exercise-id="group.exerciseId"
                 :note="group.userNote"
-                @saved="note => onNoteSaved(group.exerciseId, note)"
+                :note-created-at="group.userNoteCreatedAt"
+                @saved="noteData => onNoteSaved(group.exerciseId, noteData)"
               />
             </div>
           </div>
@@ -194,6 +195,7 @@ export default defineComponent({
             exerciseId,
             exerciseName: set.planExercise.exercise.name,
             userNote: set.planExercise.exercise.userNote,
+            userNoteCreatedAt: set.planExercise.exercise.userNoteCreatedAt,
             sets: [],
             completedCount: 0
           }
@@ -296,10 +298,11 @@ export default defineComponent({
       }
     }
 
-    const onNoteSaved = (exerciseId, note) => {
+    const onNoteSaved = (exerciseId, noteData) => {
       for (const set of workout.value.sets) {
         if (set.planExercise.exercise.id !== exerciseId) continue
-        set.planExercise.exercise.userNote = note
+        set.planExercise.exercise.userNote = noteData.note
+        set.planExercise.exercise.userNoteCreatedAt = noteData.createdAt
       }
     }
 

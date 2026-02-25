@@ -377,12 +377,20 @@ export default {
       label: 'Notiz',
       add: 'Notiz hinzufügen',
       edit: 'Notiz bearbeiten',
+      history: 'Historie',
       title: 'Übungsnotiz',
+      addTitle: 'Neue Notiz',
+      historyTitle: 'Notiz-Historie',
       placeholder: 'Schreib hier Deine Notiz...',
       saving: 'Speichere...',
       saved: 'Gespeichert',
       error: 'Konnte Notiz nicht speichern',
-      done: 'Fertig'
+      done: 'Fertig',
+      save: 'Speichern',
+      cancel: 'Abbrechen',
+      daysAgo: 'vor {days} Tagen',
+      older: 'Älter',
+      newer: 'Neuer'
     }
   },
   errors: {

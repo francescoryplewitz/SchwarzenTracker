@@ -26,6 +26,7 @@ model User {
   createdExercises  Exercise[]
   exerciseFavorites UserExerciseFavorite[]
   exerciseNotes     ExerciseNote[]
+  exerciseNoteHistories ExerciseNoteHistory[]
 
   // Plan relations
   createdPlans   TrainingPlan[]
@@ -78,6 +79,7 @@ model Exercise {
   // Relations
   userFavorites UserExerciseFavorite[]
   exerciseNotes ExerciseNote[]
+  exerciseNoteHistories ExerciseNoteHistory[]
   planExercises PlanExercise[]
 }
 
@@ -92,6 +94,19 @@ model ExerciseNote {
   updatedAt  DateTime @updatedAt
 
   @@unique([userId, exerciseId])
+}
+
+model ExerciseNoteHistory {
+  id         String   @id @default(cuid())
+  userId     Int
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  exerciseId String
+  exercise   Exercise @relation(fields: [exerciseId], references: [id], onDelete: Cascade)
+  note       String   @db.Text
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([userId, exerciseId, createdAt])
 }
 
 model ExerciseVariant {
