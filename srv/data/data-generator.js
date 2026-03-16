@@ -41,6 +41,7 @@ const resetEntities = async () => {
       prisma.trainingPlan.deleteMany(),
       // Exercises
       prisma.userExerciseFavorite.deleteMany(),
+      prisma.userExerciseExecutionFeedback.deleteMany(),
       prisma.exerciseNote.deleteMany(),
       prisma.exerciseNoteHistory.deleteMany(),
       prisma.exerciseImage.deleteMany(),

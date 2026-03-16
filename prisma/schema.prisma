@@ -25,6 +25,7 @@ model User {
   // Exercise relations
   createdExercises  Exercise[]
   exerciseFavorites UserExerciseFavorite[]
+  exerciseExecutionFeedbacks UserExerciseExecutionFeedback[]
   exerciseNotes     ExerciseNote[]
   exerciseNoteHistories ExerciseNoteHistory[]
 
@@ -78,6 +79,7 @@ model Exercise {
 
   // Relations
   userFavorites UserExerciseFavorite[]
+  userExecutionFeedbacks UserExerciseExecutionFeedback[]
   exerciseNotes ExerciseNote[]
   exerciseNoteHistories ExerciseNoteHistory[]
   planExercises PlanExercise[]
@@ -166,6 +168,19 @@ model UserExerciseFavorite {
   @@id([userId, exerciseId])
 }
 
+model UserExerciseExecutionFeedback {
+  id         String                    @id @default(cuid())
+  userId     Int
+  user       User                      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  exerciseId String
+  exercise   Exercise                  @relation(fields: [exerciseId], references: [id], onDelete: Cascade)
+  feedback   ExerciseExecutionFeedback
+  createdAt  DateTime                  @default(now())
+  updatedAt  DateTime                  @updatedAt
+
+  @@unique([userId, exerciseId])
+}
+
 // Enums
 enum MuscleGroup {
   CHEST
@@ -198,6 +213,11 @@ enum Equipment {
   KETTLEBELL
   BAND
   OTHER
+}
+
+enum ExerciseExecutionFeedback {
+  POSITIVE
+  NEGATIVE
 }
 
 // ============================================

@@ -373,6 +373,12 @@ export default {
       lastDayType: 'Zuletzt: Tag {dayType} am {date}',
       noLastDayType: 'Bisher kein abgeschlossenes Workout für diesen Plan'
     },
+    executionFeedback: {
+      title: 'Ausführung bewerten',
+      text: 'Wie war Deine Ausführung bei "{exerciseName}"?',
+      positive: 'Sauber',
+      negative: 'Problematisch'
+    },
     notes: {
       label: 'Notiz',
       add: 'Notiz hinzufügen',

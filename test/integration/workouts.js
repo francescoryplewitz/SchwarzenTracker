@@ -389,6 +389,80 @@ describe('Workout endpoints', () => {
     })
   })
 
+  describe('PATCH /workouts/:id/exercises/:exerciseId/execution-feedback', () => {
+    let feedbackWorkoutId
+
+    before(async () => {
+      const result = await POST('/workouts', { planId: testPlanId })
+      feedbackWorkoutId = result.data.id
+    })
+
+    it('should save positive execution feedback for an exercise', async () => {
+      const result = await PATCH(`/workouts/${feedbackWorkoutId}/exercises/${testExerciseId}/execution-feedback`, {
+        feedback: 'POSITIVE'
+      })
+      expect(result.status).to.equal(200)
+      expect(result.data.exerciseId).to.equal(testExerciseId)
+      expect(result.data.feedback).to.equal('POSITIVE')
+    })
+
+    it('should update execution feedback for the same exercise', async () => {
+      const result = await PATCH(`/workouts/${feedbackWorkoutId}/exercises/${testExerciseId}/execution-feedback`, {
+        feedback: 'NEGATIVE'
+      })
+      expect(result.status).to.equal(200)
+      expect(result.data.feedback).to.equal('NEGATIVE')
+    })
+
+    it('should expose latest feedback on workout exercise data', async () => {
+      const result = await GET(`/workouts/${feedbackWorkoutId}`)
+      expect(result.status).to.equal(200)
+      expect(result.data.sets[0].planExercise.exercise.lastExecutionFeedback).to.equal('NEGATIVE')
+    })
+
+    it('should return 400 for invalid feedback value', async () => {
+      const result = await PATCH(`/workouts/${feedbackWorkoutId}/exercises/${testExerciseId}/execution-feedback`, {
+        feedback: 'INVALID'
+      })
+      expect(result.status).to.equal(400)
+    })
+
+    it('should return 404 for non-existent workout', async () => {
+      const result = await PATCH(`/workouts/non-existent-id/exercises/${testExerciseId}/execution-feedback`, {
+        feedback: 'POSITIVE'
+      })
+      expect(result.status).to.equal(404)
+    })
+
+    it('should return 404 when exercise is not in workout', async () => {
+      const newExercise = await POST('/exercises', {
+        name: 'Workout Unused Exercise',
+        description: 'Test',
+        category: 'COMPOUND',
+        muscleGroups: ['BACK']
+      })
+      const result = await PATCH(`/workouts/${feedbackWorkoutId}/exercises/${newExercise.data.id}/execution-feedback`, {
+        feedback: 'POSITIVE'
+      })
+      expect(result.status).to.equal(404)
+    })
+
+    it('should return 403 for workout owned by another user', async () => {
+      await server.setAuth('standard')
+      const result = await PATCH(`/workouts/${feedbackWorkoutId}/exercises/${testExerciseId}/execution-feedback`, {
+        feedback: 'POSITIVE'
+      })
+      expect(result.status).to.equal(403)
+      await server.setAuth('admin')
+    })
+
+    after(async () => {
+      if (feedbackWorkoutId) {
+        await PATCH(`/workouts/${feedbackWorkoutId}`, { action: 'complete', forceComplete: true })
+      }
+    })
+  })
+
   describe('POST /workouts/:id/sets/:setId/complete', () => {
     let completeWorkoutId
     let completeSetId

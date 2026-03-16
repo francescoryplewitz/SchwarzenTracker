@@ -57,7 +57,25 @@
           <div class="exercises-list">
             <div v-for="group in groupedSets" :key="group.exerciseId" class="exercise-group glass-card">
               <div class="exercise-header">
-                <span class="exercise-name">{{ group.exerciseName }}</span>
+                <div class="exercise-title">
+                  <span class="exercise-name">{{ group.exerciseName }}</span>
+                  <q-icon
+                    v-if="group.lastExecutionFeedback === 'POSITIVE'"
+                    name="mdi-thumb-up"
+                    size="18px"
+                    class="execution-feedback positive"
+                  >
+                    <q-tooltip>{{ $t('workouts.executionFeedback.positive') }}</q-tooltip>
+                  </q-icon>
+                  <q-icon
+                    v-if="group.lastExecutionFeedback === 'NEGATIVE'"
+                    name="mdi-thumb-down"
+                    size="18px"
+                    class="execution-feedback negative"
+                  >
+                    <q-tooltip>{{ $t('workouts.executionFeedback.negative') }}</q-tooltip>
+                  </q-icon>
+                </div>
                 <span class="sets-progress">{{ group.completedCount }}/{{ group.sets.length }}</span>
               </div>
 
@@ -129,6 +147,31 @@
         </div>
       </div>
     </q-dialog>
+
+    <q-dialog v-model="showExecutionFeedbackDialog" class="execution-feedback-dialog" persistent>
+      <div class="dialog-card glass-card execution-feedback-card">
+        <h3 class="dialog-title">{{ $t('workouts.executionFeedback.title') }}</h3>
+        <p class="dialog-text">{{ $t('workouts.executionFeedback.text', { exerciseName: pendingFeedbackExerciseName }) }}</p>
+        <div class="execution-feedback-actions">
+          <button
+            class="execution-feedback-btn negative"
+            :disabled="savingExecutionFeedback"
+            @click="saveExecutionFeedback('NEGATIVE')"
+          >
+            <q-icon name="mdi-thumb-down" size="34px" />
+            <span>{{ $t('workouts.executionFeedback.negative') }}</span>
+          </button>
+          <button
+            class="execution-feedback-btn positive"
+            :disabled="savingExecutionFeedback"
+            @click="saveExecutionFeedback('POSITIVE')"
+          >
+            <q-icon name="mdi-thumb-up" size="34px" />
+            <span>{{ $t('workouts.executionFeedback.positive') }}</span>
+          </button>
+        </div>
+      </div>
+    </q-dialog>
   </div>
 </template>
 
@@ -157,8 +200,12 @@ export default defineComponent({
     const loading = ref(true)
     const showAbandonDialog = ref(false)
     const showCompleteDialog = ref(false)
+    const showExecutionFeedbackDialog = ref(false)
     const restTimerActive = ref(false)
     const restSeconds = ref(0)
+    const pendingFeedbackExerciseId = ref(null)
+    const pendingFeedbackExerciseName = ref('')
+    const savingExecutionFeedback = ref(false)
     const timerInterval = ref(null)
     const now = ref(Date.now())
 
@@ -194,6 +241,7 @@ export default defineComponent({
           groups[exerciseId] = {
             exerciseId,
             exerciseName: set.planExercise.exercise.name,
+            lastExecutionFeedback: set.planExercise.exercise.lastExecutionFeedback,
             userNote: set.planExercise.exercise.userNote,
             userNoteCreatedAt: set.planExercise.exercise.userNoteCreatedAt,
             sets: [],
@@ -275,6 +323,15 @@ export default defineComponent({
         workout.value.sets[setIndex] = result.set
       }
 
+      const exerciseId = result.set.planExercise.exercise.id
+      const exerciseSets = workout.value.sets.filter(set => set.planExercise.exercise.id === exerciseId)
+      const allSetsCompleted = exerciseSets.every(set => Boolean(set.completedAt))
+      if (allSetsCompleted) {
+        pendingFeedbackExerciseId.value = exerciseId
+        pendingFeedbackExerciseName.value = result.set.planExercise.exercise.name
+        showExecutionFeedbackDialog.value = true
+      }
+
       const nextSet = workout.value.sets[setIndex + 1]
       const shouldShowRestTimer = Boolean(
         nextSet &&
@@ -287,6 +344,27 @@ export default defineComponent({
         restTimerActive.value = true
       } else {
         restTimerActive.value = false
+      }
+    }
+
+    const saveExecutionFeedback = async (feedback) => {
+      savingExecutionFeedback.value = true
+      try {
+        await api.patch(
+          `/api/workouts/${workout.value.id}/exercises/${pendingFeedbackExerciseId.value}/execution-feedback`,
+          { feedback }
+        )
+
+        for (const set of workout.value.sets) {
+          if (set.planExercise.exercise.id !== pendingFeedbackExerciseId.value) continue
+          set.planExercise.exercise.lastExecutionFeedback = feedback
+        }
+
+        showExecutionFeedbackDialog.value = false
+        pendingFeedbackExerciseId.value = null
+        pendingFeedbackExerciseName.value = ''
+      } finally {
+        savingExecutionFeedback.value = false
       }
     }
 
@@ -341,8 +419,11 @@ export default defineComponent({
       loading,
       showAbandonDialog,
       showCompleteDialog,
+      showExecutionFeedbackDialog,
       restTimerActive,
       restSeconds,
+      pendingFeedbackExerciseName,
+      savingExecutionFeedback,
       formattedDuration,
       groupedSets,
       missingSetGroups,
@@ -352,6 +433,7 @@ export default defineComponent({
       confirmComplete,
       completeWorkout,
       onSetComplete,
+      saveExecutionFeedback,
       onSetUpdate,
       onNoteSaved,
       skipRest,
@@ -520,10 +602,31 @@ export default defineComponent({
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 
+.exercise-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .exercise-name {
   font-size: 16px;
   font-weight: 600;
   color: white;
+}
+
+.execution-feedback {
+  border-radius: 999px;
+  padding: 4px;
+}
+
+.execution-feedback.positive {
+  color: #00ffc2;
+  background: rgba(0, 255, 194, 0.12);
+}
+
+.execution-feedback.negative {
+  color: #ff6b6b;
+  background: rgba(255, 82, 82, 0.18);
 }
 
 .sets-progress {
@@ -663,6 +766,55 @@ export default defineComponent({
 
 .confirm-btn:hover {
   background: rgba(255, 82, 82, 0.3);
+}
+
+.execution-feedback-card {
+  max-width: 420px;
+}
+
+.execution-feedback-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.execution-feedback-btn {
+  flex: 1;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.execution-feedback-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.execution-feedback-btn.positive {
+  color: #00ffc2;
+  border-color: rgba(0, 255, 194, 0.3);
+  background: rgba(0, 255, 194, 0.12);
+}
+
+.execution-feedback-btn.positive:hover {
+  background: rgba(0, 255, 194, 0.2);
+}
+
+.execution-feedback-btn.negative {
+  color: #ff6b6b;
+  border-color: rgba(255, 82, 82, 0.3);
+  background: rgba(255, 82, 82, 0.15);
+}
+
+.execution-feedback-btn.negative:hover {
+  background: rgba(255, 82, 82, 0.24);
 }
 
 @media (max-width: 480px) {

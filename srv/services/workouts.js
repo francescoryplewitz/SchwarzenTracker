@@ -3,8 +3,20 @@ const LOG = new Logger('WORKOUTS')
 const { getRequestLocale } = require('../common/locale')
 const PLAN_DAY_TYPES = ['BOTH', 'A', 'B']
 const WORKOUT_DAY_TYPES = ['A', 'B']
+const EXERCISE_EXECUTION_FEEDBACKS = ['POSITIVE', 'NEGATIVE']
 
-const applyExerciseTranslations = (exercise) => {
+const buildExerciseInclude = (locale, userId) => ({
+  translations: {
+    where: { locale },
+    select: { name: true, description: true }
+  },
+  exerciseNotes: {
+    where: { userId },
+    select: { note: true, updatedAt: true }
+  }
+})
+
+const applyExerciseTranslations = (exercise, feedbackMap) => {
   const translation = exercise.translations[0]
   if (exercise.isSystem && translation) {
     exercise.name = translation.name
@@ -15,12 +27,13 @@ const applyExerciseTranslations = (exercise) => {
   const latestNote = exercise.exerciseNotes[0]
   exercise.userNote = latestNote?.note || null
   exercise.userNoteCreatedAt = latestNote?.updatedAt || null
+  exercise.lastExecutionFeedback = feedbackMap[exercise.id] || null
   delete exercise.exerciseNotes
 }
 
-const applyWorkoutTranslations = (workout) => {
+const applyWorkoutTranslations = (workout, feedbackMap) => {
   for (const set of workout.sets) {
-    applyExerciseTranslations(set.planExercise.exercise)
+    applyExerciseTranslations(set.planExercise.exercise, feedbackMap)
   }
 }
 
@@ -144,6 +157,44 @@ const getPersonalRecords = async (db, workout) => {
   return buildPersonalRecords(workout.sets, previousSets)
 }
 
+const collectWorkoutExerciseIds = (workout) => {
+  const exerciseIds = []
+  const seenExerciseIds = new Set()
+
+  for (const set of workout.sets) {
+    const exerciseId = set.planExercise.exercise.id
+    if (seenExerciseIds.has(exerciseId)) continue
+    seenExerciseIds.add(exerciseId)
+    exerciseIds.push(exerciseId)
+  }
+
+  return exerciseIds
+}
+
+const getExerciseExecutionFeedbackMap = async (userId, exerciseIds) => {
+  if (exerciseIds.length === 0) {
+    return {}
+  }
+
+  const feedbackEntries = await prisma.userExerciseExecutionFeedback.findMany({
+    where: {
+      userId,
+      exerciseId: { in: exerciseIds }
+    },
+    select: {
+      exerciseId: true,
+      feedback: true
+    }
+  })
+
+  const feedbackMap = {}
+  for (const entry of feedbackEntries) {
+    feedbackMap[entry.exerciseId] = entry.feedback
+  }
+
+  return feedbackMap
+}
+
 const buildWorkoutWhere = (req) => {
   const { status } = req.query
   const userId = req.session.user.id
@@ -259,16 +310,7 @@ const getActiveWorkout = async (req, res) => {
             planExercise: {
               include: {
                 exercise: {
-                  include: {
-                    translations: {
-                      where: { locale },
-                      select: { name: true, description: true }
-                    },
-                    exerciseNotes: {
-                      where: { userId },
-                      select: { note: true, updatedAt: true }
-                    }
-                  }
+                  include: buildExerciseInclude(locale, userId)
                 }
               }
             }
@@ -282,7 +324,8 @@ const getActiveWorkout = async (req, res) => {
       return res.status(200).send(null)
     }
 
-    applyWorkoutTranslations(workout)
+    const feedbackMap = await getExerciseExecutionFeedbackMap(userId, collectWorkoutExerciseIds(workout))
+    applyWorkoutTranslations(workout, feedbackMap)
     LOG.info(`Found active workout ${workout.id}`)
     return res.status(200).send(workout)
   } catch (e) {
@@ -367,16 +410,7 @@ const getWorkout = async (req, res) => {
             planExercise: {
               include: {
                 exercise: {
-                  include: {
-                    translations: {
-                      where: { locale },
-                      select: { name: true, description: true }
-                    },
-                    exerciseNotes: {
-                      where: { userId },
-                      select: { note: true, updatedAt: true }
-                    }
-                  }
+                  include: buildExerciseInclude(locale, userId)
                 }
               }
             }
@@ -395,7 +429,8 @@ const getWorkout = async (req, res) => {
       return res.status(403).send({ error: 'Du kannst nur eigene Workouts sehen' })
     }
 
-    applyWorkoutTranslations(workout)
+    const feedbackMap = await getExerciseExecutionFeedbackMap(userId, collectWorkoutExerciseIds(workout))
+    applyWorkoutTranslations(workout, feedbackMap)
     workout.personalRecords = await getPersonalRecords(prisma, workout)
     LOG.info(`Fetched workout ${id}`)
     return res.status(200).send(workout)
@@ -538,16 +573,7 @@ const createWorkout = async (req, res) => {
             planExercise: {
               include: {
                 exercise: {
-                  include: {
-                    translations: {
-                      where: { locale },
-                      select: { name: true, description: true }
-                    },
-                    exerciseNotes: {
-                      where: { userId },
-                      select: { note: true, updatedAt: true }
-                    }
-                  }
+                  include: buildExerciseInclude(locale, userId)
                 }
               }
             }
@@ -556,7 +582,8 @@ const createWorkout = async (req, res) => {
       }
     })
 
-    applyWorkoutTranslations(workout)
+    const feedbackMap = await getExerciseExecutionFeedbackMap(userId, collectWorkoutExerciseIds(workout))
+    applyWorkoutTranslations(workout, feedbackMap)
     LOG.info(`Created workout ${workout.id} for user ${userId} from plan ${planId}`)
     return res.status(201).send(workout)
   } catch (e) {
@@ -682,16 +709,7 @@ const updateWorkoutStatus = async (req, res) => {
                 planExercise: {
                   include: {
                     exercise: {
-                      include: {
-                        translations: {
-                          where: { locale },
-                          select: { name: true, description: true }
-                        },
-                        exerciseNotes: {
-                          where: { userId },
-                          select: { note: true, updatedAt: true }
-                        }
-                      }
+                      include: buildExerciseInclude(locale, userId)
                     }
                   }
                 }
@@ -759,16 +777,7 @@ const updateWorkoutStatus = async (req, res) => {
               planExercise: {
                 include: {
                   exercise: {
-                    include: {
-                      translations: {
-                        where: { locale },
-                        select: { name: true, description: true }
-                      },
-                      exerciseNotes: {
-                        where: { userId },
-                        select: { note: true, updatedAt: true }
-                      }
-                    }
+                    include: buildExerciseInclude(locale, userId)
                   }
                 }
               }
@@ -777,7 +786,8 @@ const updateWorkoutStatus = async (req, res) => {
         }
       })
 
-    applyWorkoutTranslations(updated)
+    const feedbackMap = await getExerciseExecutionFeedbackMap(userId, collectWorkoutExerciseIds(updated))
+    applyWorkoutTranslations(updated, feedbackMap)
     updated.personalRecords = await getPersonalRecords(prisma, updated)
     LOG.info(`Updated workout ${id} status to ${updated.status}`)
     return res.status(200).send(updated)
@@ -822,23 +832,15 @@ const updateSet = async (req, res) => {
         planExercise: {
           include: {
             exercise: {
-              include: {
-                translations: {
-                  where: { locale },
-                  select: { name: true, description: true }
-                },
-                exerciseNotes: {
-                  where: { userId },
-                  select: { note: true, updatedAt: true }
-                }
-              }
+              include: buildExerciseInclude(locale, userId)
             }
           }
         }
       }
     })
 
-    applyExerciseTranslations(updated.planExercise.exercise)
+    const feedbackMap = await getExerciseExecutionFeedbackMap(userId, [updated.planExercise.exercise.id])
+    applyExerciseTranslations(updated.planExercise.exercise, feedbackMap)
     LOG.info(`Updated set ${setId} in workout ${id}`)
     return res.status(200).send(updated)
   } catch (e) {
@@ -887,23 +889,15 @@ const completeSet = async (req, res) => {
         planExercise: {
           include: {
             exercise: {
-              include: {
-                translations: {
-                  where: { locale },
-                  select: { name: true, description: true }
-                },
-                exerciseNotes: {
-                  where: { userId },
-                  select: { note: true, updatedAt: true }
-                }
-              }
+              include: buildExerciseInclude(locale, userId)
             }
           }
         }
       }
     })
 
-    applyExerciseTranslations(updated.planExercise.exercise)
+    const feedbackMap = await getExerciseExecutionFeedbackMap(userId, [updated.planExercise.exercise.id])
+    applyExerciseTranslations(updated.planExercise.exercise, feedbackMap)
 
     // Find next set
     const nextSet = workout.sets[setIndex + 1] || null
@@ -916,6 +910,67 @@ const completeSet = async (req, res) => {
     })
   } catch (e) {
     LOG.error(`Could not complete set ${setId}: ${e}`)
+    return res.status(400).send()
+  }
+}
+
+const updateExerciseExecutionFeedback = async (req, res) => {
+  const { id, exerciseId } = req.params
+  const userId = req.session.user.id
+  const { feedback } = req.body
+
+  if (!EXERCISE_EXECUTION_FEEDBACKS.includes(feedback)) {
+    return res.status(400).send({ error: 'Ungültiges Ausführungs-Feedback' })
+  }
+
+  try {
+    const workout = await prisma.workout.findUnique({ where: { id } })
+
+    if (!workout) {
+      LOG.info(`Workout ${id} not found`)
+      return res.status(404).send()
+    }
+
+    if (workout.userId !== userId) {
+      LOG.info(`User ${userId} not authorized to update workout ${id}`)
+      return res.status(403).send({ error: 'Du kannst nur eigene Workouts bearbeiten' })
+    }
+
+    const workoutSet = await prisma.workoutSet.findFirst({
+      where: {
+        workoutId: id,
+        planExercise: { exerciseId }
+      },
+      select: { id: true }
+    })
+
+    if (!workoutSet) {
+      LOG.info(`Exercise ${exerciseId} not found in workout ${id}`)
+      return res.status(404).send({ error: 'Übung wurde im Workout nicht gefunden' })
+    }
+
+    await prisma.userExerciseExecutionFeedback.upsert({
+      where: {
+        userId_exerciseId: {
+          userId,
+          exerciseId
+        }
+      },
+      update: { feedback },
+      create: {
+        userId,
+        exerciseId,
+        feedback
+      }
+    })
+
+    LOG.info(`Updated execution feedback for exercise ${exerciseId} in workout ${id}`)
+    return res.status(200).send({
+      exerciseId,
+      feedback
+    })
+  } catch (e) {
+    LOG.error(`Could not update execution feedback for exercise ${exerciseId}: ${e}`)
     return res.status(400).send()
   }
 }
@@ -955,6 +1010,7 @@ module.exports = {
   updateWorkoutStatus,
   updateSet,
   completeSet,
+  updateExerciseExecutionFeedback,
   deleteWorkout,
   buildWorkoutWhere,
   buildWorkoutQuery
