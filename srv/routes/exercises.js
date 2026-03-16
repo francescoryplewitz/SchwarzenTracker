@@ -36,7 +36,13 @@ module.exports = (app) => {
     recommendedRestSeconds: { type: 'NUMBER' }
   }), service.updateExercise)
 
-  app.patch('/api/exercises/:id/note', authorize(['user']), validate({
+  app.get('/api/exercises/:id/note-history', authorize(['user']), service.getExerciseNoteHistory)
+
+  app.post('/api/exercises/:id/note', authorize(['user']), validate({
+    note: { type: 'STRING', required: true }
+  }), service.createExerciseNote)
+
+  app.patch('/api/exercises/:id/note/:noteId', authorize(['user']), validate({
     note: { type: 'STRING', required: true }
   }), service.updateExerciseNote)
 

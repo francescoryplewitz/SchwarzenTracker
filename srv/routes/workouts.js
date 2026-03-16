@@ -34,5 +34,9 @@ module.exports = (app) => {
 
   app.post('/api/workouts/:id/sets/:setId/complete', authorize(['user']), service.completeSet)
 
+  app.patch('/api/workouts/:id/exercises/:exerciseId/execution-feedback', authorize(['user']), validate({
+    feedback: { type: 'STRING', required: true }
+  }), service.updateExerciseExecutionFeedback)
+
   app.delete('/api/workouts/:id', authorize(['user']), service.deleteWorkout)
 }

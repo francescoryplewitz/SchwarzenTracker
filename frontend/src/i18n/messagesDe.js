@@ -373,16 +373,30 @@ export default {
       lastDayType: 'Zuletzt: Tag {dayType} am {date}',
       noLastDayType: 'Bisher kein abgeschlossenes Workout für diesen Plan'
     },
+    executionFeedback: {
+      title: 'Ausführung bewerten',
+      text: 'Wie war Deine Ausführung bei "{exerciseName}"?',
+      positive: 'Sauber',
+      negative: 'Problematisch'
+    },
     notes: {
       label: 'Notiz',
       add: 'Notiz hinzufügen',
       edit: 'Notiz bearbeiten',
+      history: 'Historie',
       title: 'Übungsnotiz',
+      addTitle: 'Neue Notiz',
+      historyTitle: 'Notiz-Historie',
       placeholder: 'Schreib hier Deine Notiz...',
       saving: 'Speichere...',
       saved: 'Gespeichert',
       error: 'Konnte Notiz nicht speichern',
-      done: 'Fertig'
+      done: 'Fertig',
+      save: 'Speichern',
+      cancel: 'Abbrechen',
+      daysAgo: 'vor {days} Tagen',
+      older: 'Älter',
+      newer: 'Neuer'
     }
   },
   errors: {

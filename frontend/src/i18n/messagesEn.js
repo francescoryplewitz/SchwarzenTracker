@@ -373,16 +373,30 @@ export default {
       lastDayType: 'Last: Day {dayType} on {date}',
       noLastDayType: 'No completed workout for this plan yet'
     },
+    executionFeedback: {
+      title: 'Rate execution',
+      text: 'How was your execution for "{exerciseName}"?',
+      positive: 'Clean',
+      negative: 'Problematic'
+    },
     notes: {
       label: 'Note',
       add: 'Add note',
       edit: 'Edit note',
+      history: 'History',
       title: 'Exercise note',
+      addTitle: 'New note',
+      historyTitle: 'Note history',
       placeholder: 'Write your note...',
       saving: 'Saving...',
       saved: 'Saved',
       error: 'Could not save note',
-      done: 'Done'
+      done: 'Done',
+      save: 'Save',
+      cancel: 'Cancel',
+      daysAgo: '{days} days ago',
+      older: 'Older',
+      newer: 'Newer'
     }
   },
   errors: {

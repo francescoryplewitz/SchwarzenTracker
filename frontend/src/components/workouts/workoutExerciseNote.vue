@@ -1,44 +1,119 @@
 <template>
-  <div class="exercise-note">
-    <div v-if="note" class="note-preview" data-test="exercise-note-preview">
-      <div class="note-label">{{ $t('workouts.notes.label') }}</div>
-      <div class="note-text">{{ note }}</div>
+  <div class='exercise-note'>
+    <div v-if='note' class='note-preview' data-test='exercise-note-preview'>
+      <div class='note-label'>{{ $t('workouts.notes.label') }}</div>
+      <div v-if='noteCreatedAt' class='note-meta'>
+        {{ formatGermanDate(noteCreatedAt) }} • {{ formatDaysAgo(noteCreatedAt) }}
+      </div>
+      <div class='note-text'>{{ note }}</div>
     </div>
 
-    <button class="note-btn" data-test="exercise-note-btn" @click="open">
-      <q-icon name="mdi-note-text-outline" size="16px" />
-      <span>{{ note ? $t('workouts.notes.edit') : $t('workouts.notes.add') }}</span>
-    </button>
+    <div class='actions-row'>
+      <button class='note-btn' data-test='exercise-note-btn' @click='openAddDialog'>
+        <q-icon name='mdi-note-plus-outline' size='16px' />
+        <span>{{ $t('workouts.notes.add') }}</span>
+      </button>
 
-    <q-dialog v-model="showDialog" class="note-dialog" @hide="onDialogHide">
-      <div class="dialog-card glass-card">
-        <div class="dialog-header">
-          <h3 class="dialog-title">{{ $t('workouts.notes.title') }}</h3>
-          <button class="close-btn" data-test="exercise-note-close" @click="close">
-            <q-icon name="mdi-close" size="18px" />
+      <button
+        v-if='showHistoryButton'
+        class='history-btn'
+        data-test='exercise-note-history-btn'
+        @click='openHistoryDialog'
+      >
+        <q-icon name='mdi-history' size='16px' />
+        <span>{{ $t('workouts.notes.history') }}</span>
+      </button>
+    </div>
+
+    <q-dialog v-model='showAddDialog' class='note-dialog' @hide='onAddDialogHide'>
+      <div class='dialog-card glass-card'>
+        <div class='dialog-header'>
+          <h3 class='dialog-title'>{{ $t('workouts.notes.addTitle') }}</h3>
+          <button class='close-btn' data-test='exercise-note-close' @click='closeAddDialog'>
+            <q-icon name='mdi-close' size='18px' />
           </button>
         </div>
 
         <q-input
-          v-model="text"
-          type="textarea"
+          v-model='newNoteText'
+          type='textarea'
           autogrow
           dense
-          outlined
-          class="note-input"
+          class='note-input'
           :placeholder="$t('workouts.notes.placeholder')"
-          data-test="exercise-note-input"
+          data-test='exercise-note-input'
         />
 
-        <div class="dialog-footer">
-          <div v-if="statusText" class="status-text" data-test="exercise-note-status">
-            {{ statusText }}
+        <div class='dialog-footer'>
+          <div v-if='addStatusText' class='status-text' data-test='exercise-note-status'>
+            {{ addStatusText }}
           </div>
-          <div v-else class="status-spacer" />
+          <div v-else class='status-spacer' />
 
-          <button class="done-btn" data-test="exercise-note-done" @click="close">
-            {{ $t('workouts.notes.done') }}
+          <button class='done-btn' data-test='exercise-note-save' @click='saveNewNote'>
+            {{ $t('workouts.notes.save') }}
           </button>
+        </div>
+      </div>
+    </q-dialog>
+
+    <q-dialog v-model='showHistoryDialog' class='history-dialog' @hide='onHistoryDialogHide'>
+      <div class='history-dialog-card glass-card'>
+        <div class='dialog-header'>
+          <h3 class='dialog-title'>{{ $t('workouts.notes.historyTitle') }}</h3>
+          <button class='close-btn' data-test='exercise-note-history-close' @click='closeHistoryDialog'>
+            <q-icon name='mdi-close' size='18px' />
+          </button>
+        </div>
+
+        <div class='history-list'>
+          <div v-for='item in history' :key='item.id' class='history-item'>
+            <button
+              v-if='editingNoteId !== item.id'
+              class='history-edit-icon'
+              data-test='exercise-note-history-edit'
+              @click='startEditingHistoryNote(item)'
+            >
+              <q-icon name='mdi-pencil-outline' size='14px' />
+            </button>
+
+            <div class='history-meta'>
+              {{ formatGermanDate(item.createdAt) }} • {{ formatDaysAgo(item.createdAt) }}
+            </div>
+
+            <div v-if='editingNoteId === item.id'>
+              <q-input
+                v-model='editNoteText'
+                type='textarea'
+                autogrow
+                dense
+                class='note-input'
+                :placeholder="$t('workouts.notes.placeholder')"
+                data-test='exercise-note-history-input'
+              />
+              <div class='history-edit-actions'>
+                <button class='subtle-btn' data-test='exercise-note-history-cancel' @click='cancelHistoryEdit'>
+                  {{ $t('workouts.notes.cancel') }}
+                </button>
+                <button class='done-btn' data-test='exercise-note-history-save' @click='saveHistoryNote'>
+                  {{ $t('workouts.notes.save') }}
+                </button>
+              </div>
+            </div>
+
+            <div v-else>
+              <div class='history-text' data-test='exercise-note-history-text'>
+                {{ item.note }}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class='dialog-footer'>
+          <div v-if='historyStatusText' class='status-text'>
+            {{ historyStatusText }}
+          </div>
+          <div v-else class='status-spacer' />
         </div>
       </div>
     </q-dialog>
@@ -46,122 +121,196 @@
 </template>
 
 <script>
-import { defineComponent, ref, computed, watch } from 'vue'
+import { defineComponent, ref, computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { api } from 'boot/axios'
+
+const germanDateFormatter = new Intl.DateTimeFormat('de-DE', {
+  day: '2-digit',
+  month: '2-digit',
+  year: 'numeric',
+  hour: '2-digit',
+  minute: '2-digit'
+})
 
 export default defineComponent({
   name: 'WorkoutExerciseNote',
 
   props: {
     exerciseId: { type: String, required: true },
-    note: { type: String, default: null }
+    note: { type: String, default: null },
+    noteCreatedAt: { type: String, default: null }
   },
 
   emits: ['saved'],
 
   setup(props, { emit }) {
     const { t } = useI18n({ useScope: 'global' })
-    const showDialog = ref(false)
-    const text = ref('')
-    const saving = ref(false)
-    const savedAt = ref(null)
-    const lastSaved = ref(props.note || '')
-    const saveError = ref(false)
 
-    let saveTimeout = null
-    let stopTextWatch = null
+    const history = ref([])
 
-    const statusText = computed(() => {
-      if (saveError.value) return t('workouts.notes.error')
-      if (saving.value) return t('workouts.notes.saving')
-      if (savedAt.value) return t('workouts.notes.saved')
+    const showAddDialog = ref(false)
+    const newNoteText = ref('')
+    const addSaving = ref(false)
+    const addSaveError = ref(false)
+
+    const showHistoryDialog = ref(false)
+    const historyLoaded = ref(false)
+    const editingNoteId = ref(null)
+    const editNoteText = ref('')
+    const historySaving = ref(false)
+    const historySaveError = ref(false)
+
+    const addStatusText = computed(() => {
+      if (addSaveError.value) return t('workouts.notes.error')
+      if (addSaving.value) return t('workouts.notes.saving')
       return ''
     })
 
-    const saveNote = async () => {
-      if (saving.value) return
+    const historyStatusText = computed(() => {
+      if (historySaveError.value) return t('workouts.notes.error')
+      if (historySaving.value) return t('workouts.notes.saving')
+      return ''
+    })
 
-      const trimmed = text.value.trim()
-      const normalized = trimmed || ''
+    const showHistoryButton = computed(() => Boolean(props.note || history.value.length))
 
-      if (normalized === lastSaved.value) return
+    const loadHistory = async () => {
+      const { data } = await api.get(`/api/exercises/${props.exerciseId}/note-history`)
+      history.value = data.notes
+    }
 
-      saving.value = true
-      saveError.value = false
+    const openAddDialog = () => {
+      newNoteText.value = ''
+      addSaveError.value = false
+      showAddDialog.value = true
+    }
+
+    const closeAddDialog = () => {
+      showAddDialog.value = false
+    }
+
+    const onAddDialogHide = () => {
+      newNoteText.value = ''
+      addSaveError.value = false
+      addSaving.value = false
+    }
+
+    const saveNewNote = async () => {
+      if (addSaving.value) return
+
+      addSaving.value = true
+      addSaveError.value = false
 
       try {
-        const { data } = await api.patch(`/api/exercises/${props.exerciseId}/note`, { note: text.value })
-        lastSaved.value = data.note || ''
-        savedAt.value = Date.now()
-        emit('saved', data.note)
+        const { data } = await api.post(`/api/exercises/${props.exerciseId}/note`, {
+          note: newNoteText.value
+        })
+
+        history.value.unshift(data.note)
+        historyLoaded.value = true
+        emit('saved', {
+          note: data.latestNote,
+          createdAt: data.latestNoteCreatedAt
+        })
+        showAddDialog.value = false
       } catch {
-        saveError.value = true
+        addSaveError.value = true
       } finally {
-        saving.value = false
+        addSaving.value = false
       }
     }
 
-    const scheduleSave = () => {
-      clearTimeout(saveTimeout)
-      saveTimeout = setTimeout(() => {
-        saveNote()
-      }, 500)
+    const openHistoryDialog = async () => {
+      if (!historyLoaded.value) {
+        await loadHistory()
+        historyLoaded.value = true
+      }
+      showHistoryDialog.value = true
     }
 
-    const startAutoSave = () => {
-      stopTextWatch = watch(text, () => {
-        savedAt.value = null
-        saveError.value = false
-        scheduleSave()
-      })
+    const closeHistoryDialog = () => {
+      showHistoryDialog.value = false
     }
 
-    const stopAutoSave = () => {
-      clearTimeout(saveTimeout)
-      saveTimeout = null
-      if (stopTextWatch) {
-        stopTextWatch()
-        stopTextWatch = null
+    const onHistoryDialogHide = () => {
+      editingNoteId.value = null
+      editNoteText.value = ''
+      historySaveError.value = false
+      historySaving.value = false
+    }
+
+    const startEditingHistoryNote = (noteItem) => {
+      editingNoteId.value = noteItem.id
+      editNoteText.value = noteItem.note
+      historySaveError.value = false
+    }
+
+    const cancelHistoryEdit = () => {
+      editingNoteId.value = null
+      editNoteText.value = ''
+      historySaveError.value = false
+    }
+
+    const saveHistoryNote = async () => {
+      if (historySaving.value) return
+
+      historySaving.value = true
+      historySaveError.value = false
+
+      try {
+        const { data } = await api.patch(`/api/exercises/${props.exerciseId}/note/${editingNoteId.value}`, {
+          note: editNoteText.value
+        })
+
+        const index = history.value.findIndex(noteItem => noteItem.id === editingNoteId.value)
+        history.value[index] = data.note
+        editingNoteId.value = null
+
+        if (data.latestNote) {
+          emit('saved', {
+            note: data.latestNote,
+            createdAt: data.latestNoteCreatedAt
+          })
+        }
+      } catch {
+        historySaveError.value = true
+      } finally {
+        historySaving.value = false
       }
     }
 
-    const open = () => {
-      showDialog.value = true
+    const getDaysAgo = (date) => {
+      const msPerDay = 24 * 60 * 60 * 1000
+      return Math.max(0, Math.floor((Date.now() - new Date(date).getTime()) / msPerDay))
     }
 
-    const close = () => {
-      showDialog.value = false
-    }
+    const formatGermanDate = (date) => germanDateFormatter.format(new Date(date))
 
-    const onDialogHide = async () => {
-      stopAutoSave()
-      await saveNote()
-    }
-
-    watch(() => props.note, (newNote) => {
-      if (showDialog.value) return
-      lastSaved.value = newNote || ''
-    })
-
-    watch(showDialog, (openState) => {
-      stopAutoSave()
-      if (!openState) return
-
-      text.value = props.note || ''
-      lastSaved.value = props.note || ''
-      savedAt.value = null
-      saveError.value = false
-      startAutoSave()
-    })
+    const formatDaysAgo = (date) => t('workouts.notes.daysAgo', { days: getDaysAgo(date) })
 
     return {
-      showDialog,
-      text,
-      statusText,
-      open,
-      close,
-      onDialogHide
+      history,
+      showHistoryButton,
+      showAddDialog,
+      newNoteText,
+      addStatusText,
+      openAddDialog,
+      closeAddDialog,
+      onAddDialogHide,
+      saveNewNote,
+      showHistoryDialog,
+      historyStatusText,
+      openHistoryDialog,
+      closeHistoryDialog,
+      onHistoryDialogHide,
+      editingNoteId,
+      editNoteText,
+      startEditingHistoryNote,
+      cancelHistoryEdit,
+      saveHistoryNote,
+      formatGermanDate,
+      formatDaysAgo
     }
   }
 })
@@ -190,6 +339,12 @@ export default defineComponent({
   margin-bottom: 6px;
 }
 
+.note-meta {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.45);
+  margin-bottom: 6px;
+}
+
 .note-text {
   color: rgba(255, 255, 255, 0.85);
   font-size: 13px;
@@ -201,7 +356,15 @@ export default defineComponent({
   overflow: hidden;
 }
 
-.note-btn {
+.actions-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.note-btn,
+.history-btn,
+.subtle-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -209,12 +372,15 @@ export default defineComponent({
   padding: 10px 12px;
   border-radius: 10px;
   cursor: pointer;
-  background: rgba(0, 255, 194, 0.08);
-  border: 1px solid rgba(0, 255, 194, 0.18);
-  color: #00ffc2;
   font-size: 13px;
   font-weight: 600;
   transition: all 0.2s ease;
+}
+
+.note-btn {
+  background: rgba(0, 255, 194, 0.08);
+  border: 1px solid rgba(0, 255, 194, 0.18);
+  color: #00ffc2;
 }
 
 .note-btn:hover {
@@ -222,9 +388,30 @@ export default defineComponent({
   border-color: rgba(0, 255, 194, 0.28);
 }
 
+.history-btn,
+.subtle-btn {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.history-btn:hover,
+.subtle-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
 .dialog-card {
   padding: 18px;
   width: min(92vw, 420px);
+}
+
+.history-dialog-card {
+  padding: 18px;
+  width: min(94vw, 640px);
+  max-height: 86vh;
+  display: flex;
+  flex-direction: column;
 }
 
 .dialog-header {
@@ -260,12 +447,75 @@ export default defineComponent({
   color: white;
 }
 
+.note-input {
+  margin-top: 4px;
+}
+
 .note-input :deep(textarea) {
   color: rgba(255, 255, 255, 0.9);
 }
 
 .note-input :deep(.q-field__control) {
   border-radius: 12px;
+}
+
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.history-item {
+  position: relative;
+  padding: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.history-edit-icon {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.72);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.history-edit-icon:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.24);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.history-meta {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.45);
+  margin-bottom: 6px;
+  padding-right: 28px;
+}
+
+.history-text {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 13px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+}
+
+.history-edit-actions {
+  margin-top: 10px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
 }
 
 .dialog-footer {
