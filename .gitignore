@@ -19,3 +19,6 @@ tmp-migrations
 backend-test-output.log
 provider-test-output.log
 frontend/frontend-test-output.log
+
+# UI kit playground build
+ui-kit/dist

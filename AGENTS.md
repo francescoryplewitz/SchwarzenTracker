@@ -3,9 +3,10 @@
 ## Scope
 
 - Never leave the project directory. Do not run commands outside this repository; it is never the appropriate approach to solve an issue.
-- Exception (owner approval 2026-12-05): read-only access to the two reference projects
+- Exception (owner approval 2026-12-05): read-only access to the reference projects
   - VELO: `/Users/rypl/Documents/VELO`
   - Svenja Mobile: `/Users/rypl/Documents/Sanierung-worktrees/mobile_app`
+  - Landing page (corporate design source): `/Users/rypl/Documents/landingpage`
 - In the reference projects: only read. Never write, never run scripts, never install anything there.
 - `docs/migration-roadmap.md` is the shared memory of the migration (stages, decisions, status). Read it before planning work and update status and new decisions at the end of a stage.
 - Always implement the smallest viable fix first. Prefer direct changes over new abstractions.
@@ -26,11 +27,13 @@
 - No nested try/catch blocks. Use a single try/catch block instead.
 - No defensive checks in internal code. Validate at system boundaries only (user input, API requests).
 - No cloning objects on the client. Mutate references directly.
-- Autosave uses commit events, not debounced `v-model` watching and not a deep watcher:
-  - text fields commit on blur or Enter
-  - selects, toggles and date pickers commit immediately
+- Autosave uses the commit events of the kit inputs and `useFieldPatch`, not debounced `v-model` watching and not a deep watcher:
+  - text and number fields commit on blur or Enter
+  - toggles, checkboxes and single selects commit immediately
+  - multi selects commit when their sheet closes
+  - date inputs and the number picker sheet commit on "done"
   - each commit sends a PATCH with only the committed field
-  - the concrete UI-kit components and the saving guide arrive with the UI Kit in Etappe 1
+  - details: `ui-kit/ai-instructions/saving.md`
 - Push/mutate arrays directly after API calls. Never reload the full list.
 
 ## Code Style
@@ -52,6 +55,8 @@
 - Never add `// eslint-disable` or `// eslint-disable-next-line`. If ESLint reports an error, fix the code pattern.
 - Never show server error messages to the user. Map the error `code` from the API to a fixed German text.
 - The old `frontend/` is reference material only until Etappe 7 and is no longer developed.
+- New UI is built only from the UI kit `ui-kit/` (`@schwarzentracker/ui-kit`). Entry point: `ui-kit/ai-instructions/index.md`.
+- Kit candidate rule: a missing or recurring UI building block is built in the kit first (component, spec, playground section), then used in the app. No local generic components or CSS.
 
 ## Backend Rules
 
@@ -86,8 +91,8 @@ Before writing any code, you MUST read the applicable guidance:
 - Creating CRUD endpoints? MUST read `.ai/detail-instructions/crud-operations.md`.
 - Writing frontend tests? MUST read `.ai/detail-instructions/frontend-tests-guidance.md`.
 - Writing backend tests? MUST read `.ai/detail-instructions/srv-tests-guidance.md`.
-- Using icons? MUST check `.ai/detail-instructions/icon-map.md`.
-- Using colors? MUST check `.ai/detail-instructions/color-schema.md`.
+- Using icons? MUST check `ui-kit/ai-instructions/icons.md`.
+- Using colors? MUST check `ui-kit/ai-instructions/design-tokens.md`.
 
 ## Script Usage
 
@@ -103,7 +108,8 @@ Before writing any code, you MUST read the applicable guidance:
 - Backend unit and integration tests: `npm run test:ci`.
 - Provider tests: `npm run test:provider`. Never run provider tests via `npm run test:ci`.
 - Frontend tests: `npm run test:frontend`; for a single spec: `npm run test:frontend -- <spec>`.
-- Lint: `npm run lint` (backend gate and frontend).
+- UI kit tests: `npm run test:ui-kit`.
+- Lint: `npm run lint` (backend gate, frontend and ui-kit).
 - For focused runs, temporarily mark the relevant test or describe block with `.only`, run the script, then remove all `.only` markers.
 - Run an unfocused full suite only when needed for final verification or when the owner asks.
 

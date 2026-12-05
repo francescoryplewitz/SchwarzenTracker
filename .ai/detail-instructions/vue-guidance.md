@@ -6,7 +6,7 @@
 
 ```
 ┌─────────────────────────────────────────────────────┐
-│  PAGE (e.g., CustomerPage.vue)                      │
+│  PAGE (e.g., ExercisesPage.vue)                     │
 │  - Thin wrapper, minimal template                   │
 │  - Holds reactive state (arrays, objects)           │
 │  - Fetches data on mount                            │
@@ -14,7 +14,7 @@
 ├─────────────────────────────────────────────────────┤
 │  ┌──────────────┐  ┌──────────────┐                 │
 │  │  Component A │  │  Component B │                 │
-│  │  (Header)    │  │  (Table)     │                 │
+│  │  (Header)    │  │  (List)      │                 │
 │  │              │  │              │                 │
 │  │  - Display   │  │  - Receives  │                 │
 │  │    only      │  │    list ref  │                 │
@@ -23,7 +23,7 @@
 │  └──────────────┘  └──────────────┘                 │
 │                    ┌──────────────┐                 │
 │                    │  Component C │                 │
-│                    │  (Dialog)    │                 │
+│                    │  (Sheet)     │                 │
 │                    │              │                 │
 │                    │  - Receives  │                 │
 │                    │    item ref  │                 │
@@ -45,41 +45,46 @@ Pages are **thin orchestration layers**. They:
 - Contain minimal template code - delegate UI to components
 
 ```vue
-<!-- src/pages/CustomerPage.vue -->
+<!-- src/pages/exercisesPage.vue -->
 <template>
-  <div class="q-pa-md">
-    <customer-header />
-    <customer-table :customers="customers" @create="openCreateDialog" />
-    <customer-dialog ref="dialogRef" :customers="customers" />
-  </div>
+  <ui-page-header :title="t('exercises.title')" />
+  <exercise-list :exercises="exercises" />
+  <ui-action-button
+    :label="t('exercises.create')"
+    :icon="icons.action.add"
+    @click="createOpen = true"
+  />
+  <exercise-create-sheet
+    v-model="createOpen"
+    :exercises="exercises"
+  />
 </template>
 
 <script>
-import { ref, onMounted } from 'vue'
-import { api } from 'src/boot/axios'
-import CustomerHeader from 'components/customer/customerHeader.vue'
-import CustomerTable from 'components/customer/customerTable.vue'
-import CustomerDialog from 'components/customer/customerDialog.vue'
+import { defineComponent, onMounted, ref } from 'vue'
+import { UiActionButton, UiPageHeader, icons } from '@schwarzentracker/ui-kit'
+import ExerciseList from 'components/exercise/exerciseList.vue'
+import ExerciseCreateSheet from 'components/exercise/exerciseCreateSheet.vue'
 
-export default {
-  name: 'CustomerPage',
-  components: { CustomerHeader, CustomerTable, CustomerDialog },
-  setup() {
-    const customers = ref([])
-    const dialogRef = ref(null)
+export default defineComponent({
+  name: 'ExercisesPage',
+  components: { UiActionButton, UiPageHeader, ExerciseList, ExerciseCreateSheet },
+  setup () {
+    const exercises = ref([])
+    const createOpen = ref(false)
 
     onMounted(async () => {
-      const { data } = await api.get('/customers')
-      customers.value = data
+      const { data } = await api.get('/api/exercises')
+      exercises.value = data
     })
 
-    const openCreateDialog = () => dialogRef.value.open()
-
-    return { customers, dialogRef, openCreateDialog }
+    return { icons, exercises, createOpen }
   }
-}
+})
 </script>
 ```
+
+`api` and `t` come from the app.
 
 ### Components
 
@@ -93,37 +98,50 @@ Components are **reusable UI building blocks**. They:
 - Are unaware of routing or global app state
 
 ```vue
-<!-- src/components/customer/customerTable.vue -->
+<!-- src/components/exercise/exerciseList.vue -->
 <template>
-  <q-table :rows="customers" :columns="columns">
-    <template #body-cell-actions="props">
-      <q-td>
-        <q-btn flat dense icon="edit" @click="edit(props.row)">
-          <q-tooltip>Edit</q-tooltip>
-        </q-btn>
-      </q-td>
+  <ui-data-table
+    :rows="items"
+    :columns="columns"
+    :empty-title="t('exercises.empty')"
+    :actions-label="t('common.actions')"
+    @row-click="edit"
+  >
+    <template #actions="{ row }">
+      <ui-data-table-actions
+        :row="row"
+        :label="t('common.actions')"
+        :actions="[{ key: 'delete', label: t('common.delete'), icon: icons.action.delete, tone: 'negative' }]"
+        @select="remove"
+      />
     </template>
-  </q-table>
+  </ui-data-table>
 </template>
 
 <script>
-import { defineComponent } from 'vue'
+import { defineComponent, toRef } from 'vue'
+import { UiDataTable, UiDataTableActions, defineColumns, icons } from '@schwarzentracker/ui-kit'
 
 export default defineComponent({
-  name: 'CustomerTable',
+  name: 'ExerciseList',
+  components: { UiDataTable, UiDataTableActions },
   props: {
-    customers: { type: Array, required: true }
+    exercises: { type: Array, required: true }
   },
-  emits: ['create'],
-  setup(props, { emit }) {
-    const columns = [/* ... */]
+  setup (props) {
+    const items = toRef(props, 'exercises')
+    const columns = defineColumns([{ name: 'name', label: t('exercises.name'), primary: true }])
 
-    const edit = (customer) => {
-      // customer IS the reference from parent's array
-      // mutations here update the parent automatically
+    const edit = (exercise) => {
+      // exercise IS the reference from the parent's array; open it in an edit sheet with useFieldPatch
     }
 
-    return { columns, edit }
+    const remove = async (key, exercise) => {
+      await api.delete(`/api/exercises/${exercise.id}`)
+      items.value.splice(items.value.indexOf(exercise), 1)
+    }
+
+    return { icons, items, columns, edit, remove }
   }
 })
 </script>
@@ -133,7 +151,7 @@ export default defineComponent({
 
 1. **Page owns the data** - only the page calls the initial GET
 2. **Components receive references** - never clone props
-3. **Mutations propagate automatically** - editing `props.customer.name` updates the parent
+3. **Mutations propagate automatically** - editing `props.exercise.name` updates the parent
 4. **POST results get pushed** - after creating, push the response directly into the array
 5. **No reload after changes** - never re-fetch lists after create/update/delete
 6. **No emit chains for data** - data flows by reference, not by events
@@ -142,7 +160,7 @@ export default defineComponent({
 
 Extract into a component when:
 - UI section is **reusable** across pages
-- Logic is **self-contained** (table, form, dialog)
+- Logic is **self-contained** (list, form, sheet)
 - Template exceeds ~50 lines
 - You need **testability** in isolation
 
@@ -155,142 +173,22 @@ Keep in page when:
 
 If not specified, ask the developer at which path the new page should be placed.
 
-### 2.1 Light Theme Pages (Quasar Standard)
+### 2.1 Theme (UI Kit)
 
-For admin/desktop pages using the standard Quasar light theme:
+Pages are composed from UI kit components (`ui-kit/ai-instructions/component-map.md`), starting with `UiPageHeader`. There is no page-local header, card or glass CSS.
 
-```vue
-<q-card class="bg-grey-1 q-mb-md">
-  <q-card-section class="q-mb-md">
-    <div class="row items-center q-gutter-sm">
-      <div class="q-mr-md">
-        <q-avatar square size="xl" class="bg-grey-2" style="border-radius: 10px;">
-          <q-icon name="$FITTING_ICON" />
-        </q-avatar>
-      </div>
-      <div class="text-h6">
-        $PAGE_TITLE
-      </div>
-      <q-space />
-      $ADDITIONAL_CONTENT
-    </div>
-  </q-card-section>
-</q-card>
-```
-
-The rest of the content should be placed in another `q-card`.
-
-### 2.2 Dark Theme Pages (Mobile App)
-
-For mobile app pages with glassmorphism design, use this pattern. **Copy the complete template and CSS exactly** - do not improvise spacing values.
-
-#### Global Theme Classes (from `theme-dark.scss`)
-
-- `.dark-page` - Dark background with gradient
-- `.glass-card` - Glassmorphism card with blur effect
-- `.accent-box` - Turquoise icon box with border (14px border-radius)
-
-#### Template Structure
-
-```vue
-<template>
-  <div class="PAGENAME-page dark-page">
-    <div class="content-container">
-      <header class="page-header">
-        <div class="header-icon accent-box">
-          <q-icon name="$ICON" size="24px" />
-        </div>
-        <div class="header-text">
-          <h1 class="page-title">$TITLE</h1>
-          <p class="page-subtitle">$SUBTITLE</p>
-        </div>
-        <!-- Optional: Action button -->
-        <button class="header-action-btn" @click="doAction">
-          <q-icon name="mdi-plus" size="20px" />
-          <q-tooltip>Tooltip text</q-tooltip>
-        </button>
-      </header>
-
-      <!-- Page content with .glass-card -->
-      <div class="content-card glass-card">
-        ...
-      </div>
-    </div>
-  </div>
-</template>
-```
-
-#### Required CSS (copy exactly!)
+- Dark is the default (Quasar `config: { dark: true }`). Light mode exists and is switched only through Quasar `Dark.set(false)`; never add a page-local theme class.
+- Colors only through `--ui-*` role tokens (`--ui-bg`, `--ui-surface`, `--ui-text`, `--ui-text-muted`, `--ui-accent`, ...), never hex values or Quasar color classes. Role tokens switch with the mode, so one style works in both.
+- Glass only on floating surfaces through kit components or `.ui-glass` / `.ui-glass--liquid`.
+- Rules and token list: `ui-kit/ai-instructions/design-tokens.md`.
 
 ```scss
-<style scoped>
-.content-container {
-  max-width: 720px;
-  margin: 0 auto;
-  padding: 0 16px 24px;
+.exercise-list__meta {
+  color: var(--ui-text-muted);
+  font-size: var(--ui-font-13);
+  padding: var(--ui-space-2) var(--ui-space-4);
 }
-
-.page-header {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 12px;
-}
-
-.header-icon {
-  width: 40px;
-  height: 40px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.header-text {
-  flex: 1;
-}
-
-.page-title {
-  font-size: 20px;
-  font-weight: 700;
-  color: white;
-  margin: 0;
-  margin-top: 16px;
-  line-height: 1.1;
-}
-
-.page-subtitle {
-  font-size: 12px;
-  color: rgba(255, 255, 255, 0.4);
-  margin: 2px 0 0 0;
-}
-
-.header-action-btn {
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
-  background: rgba(0, 255, 194, 0.1);
-  border: 1px solid rgba(0, 255, 194, 0.2);
-  color: #00ffc2;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.header-action-btn:hover {
-  background: rgba(0, 255, 194, 0.2);
-}
-</style>
 ```
-
-#### Important Notes
-
-- **Do not change spacing values** - they are carefully calibrated
-- **Always use `.dark-page`** as the root class
-- **Use `.glass-card`** for content sections (not `q-card`)
-- **Subtitle is optional** - remove `.header-text` wrapper if no subtitle needed
 
 
 ## 3. Creating Components
@@ -300,87 +198,71 @@ For mobile app pages with glassmorphism design, use this pattern. **Copy the com
 
 ### Loading Indicators
 
-Use the loading utilities from `frontend/src/components/common/loading.js`:
-
-```js
-showLoader('Loading customers...')
-hideLoader()
-```
+Use the kit states: `loading` on `UiActionButton` and `UiDataTable`, `pending` on inputs (from `fieldPatch.bind`). The old `frontend/` loader utilities are not used.
 
 ### Existing Helpers
 
 Before writing formatting functions (e.g., for currencies), check for existing helper methods and reuse them instead of duplicating functionality.
 
-### Tooltips
+### Icon Buttons
 
-Never use the `title` attribute for tooltips. Always use `q-tooltip` wrapped inside the element:
+Icon-only actions use `UiIconButton` with its required `label` (accessible name) and an icon from `icons`; no `title` attribute, no hover tooltips (mobile only):
 
 ```vue
-<q-btn flat dense icon="edit">
-  <q-tooltip>Edit entry</q-tooltip>
-</q-btn>
+<ui-icon-button
+  :label="t('exercises.edit')"
+  :icon="icons.action.edit"
+  @click="edit"
+/>
 ```
 
-### Long Text Fields
+### Rich Text Display
 
-For displaying text fields that might be long (e.g., description texts), use the `expandable-description` component.
+Stored rich text renders with `v-sanitized-html` from `@schwarzentracker/ui-kit/rich-text`, never with `v-html`.
 
-### Quasar First
+### Kit First
 
-Prefer Quasar utilities whenever possible. Only fall back to custom CSS if the desired result cannot be achieved with Quasar.
+Use UI kit components first, then Quasar utilities. Only fall back to custom CSS (with `--ui-*` tokens) if neither fits; recurring patterns go into the kit (kit candidate rule in `AGENTS.md`).
 
 
 ## 4. Forms & Validation
 
-### Create Pattern
+### Create and Edit
 
-Creation of entries is wrapped in a dialog containing a form and a save button.
-
-### Edit Patterns
-
-If not specified, ask the user how patch processes should be handled:
-
-- **dialog-patch**: Open the entire entry in a dialog for editing
-- **table-patch**: Add an edit mode for a specific table row
-  - Integrate a classic read-only mode for table rows
-  - Edit mode can be activated by right-clicking a row or clicking an edit button
-  - Edit buttons must be in the last column ("Actions" / "Aktionen")
+- Create: a `UiSheet` with the minimum fields and an explicit create action (POST), then push the result into the parent list. No field PATCH before a real `id` exists.
+- Edit: fields of an existing record autosave one by one through `useFieldPatch`; there is no separate edit mode and no save button.
+- Details: create flow and commit rules in `ui-kit/ai-instructions/saving.md`.
 
 ### Validation
 
-- Always use validation rules for input fields
-- Check `/common/input` to see which rules are available
-- Prevent saving data if validation rules are not met
-- Wrap inputs in a `q-form` and validate using `refVariable.value.validate()`
-
-```js
-const save = async () => {
-  const valid = await formRef.value.validate()
-  if (!valid) return
-  // proceed with save
-}
-```
+- Use `rules` from `@schwarzentracker/ui-kit/validation` and pass them through `useFieldPatch`; invalid fields send no PATCH.
+- Details and 422 `fieldErrors`: `ui-kit/ai-instructions/validation.md`.
 
 ### Autosave
 
-Autosave uses commit events (see `AGENTS.md`). Do not watch the `v-model` object with a debounce or a deep watcher.
-
-- Text fields commit on blur or Enter.
-- Selects, toggles and date pickers commit immediately on change.
-- Each commit sends a PATCH with only the committed field, not the whole object.
-
-```js
-const commitField = async (field) => {
-  await api.patch(`/items/${item.value.id}`, { [field]: item.value[field] })
-}
-```
+Autosave uses the commit events of the kit inputs and `useFieldPatch` (see `AGENTS.md`). Do not watch the `v-model` object with a debounce or a deep watcher. The PATCH sends only the committed field.
 
 ```vue
-<q-input v-model="item.name" @blur="commitField('name')" @keyup.enter="commitField('name')" />
-<q-toggle v-model="item.active" @update:model-value="commitField('active')" />
+<ui-text-input
+  v-bind="fieldPatch.bind('name')"
+  :label="t('exercise.name')"
+/>
+<ui-toggle-input
+  v-bind="fieldPatch.bind('favorite')"
+  :label="t('exercise.favorite')"
+/>
 ```
 
-The concrete UI-kit input components and the saving guide arrive with the UI Kit in Etappe 1 and replace this manual wiring.
+```js
+const fieldPatch = useFieldPatch({
+  model: props.exercise,
+  patch: payload => api.patch(`/api/exercises/${props.exercise.id}`, payload),
+  rules: { name: [rules.required(t('validation.required'))] },
+  errorText: code => t(`apiError.${code}`)
+})
+```
+
+Commit rules, `useDirtyGuard` and the full example: `ui-kit/ai-instructions/saving.md`.
 
 
 ## 5. Client State Management
@@ -419,9 +301,9 @@ items.value.push(newEntry)          // Parent sees this change
 
 ### Object References Across Boundaries
 
-When opening dialogs or child components for creating or editing entries, always pass object references instead of cloning.
+When opening sheets or child components for creating or editing entries, always pass object references instead of cloning.
 
-For edit operations, the dialog receives a direct reference to the item inside the parent list. Mutations performed inside the dialog update the same referenced instance.
+For edit operations, the sheet receives a direct reference to the item inside the parent list. Mutations performed inside the sheet update the same referenced instance.
 
 Do not create detached copies unless explicitly required (e.g., for rollback scenarios).
 
@@ -431,9 +313,9 @@ Use the object returned by the server response and push it directly into the arr
 
 ```js
 const create = async (newItem) => {
-  const { data } = await api.post('/items', newItem)
+  const { data } = await api.post('/api/items', newItem)
   props.items.push(data)
-  dialog.value = false
+  sheetOpen.value = false
 }
 ```
 
@@ -441,14 +323,7 @@ const create = async (newItem) => {
 
 Do not re-fetch the updated object. The edited object is already a reference to the item inside the array - it's already up to date.
 
-Only merge the response if the server returns computed fields:
-
-```js
-const update = async () => {
-  const { data } = await api.patch(`/items/${item.id}`, item)
-  Object.assign(item, data) // merge computed fields
-}
-```
+Updates go through `useFieldPatch`: each PATCH sends only the committed field and the response is not merged into the model (`ui-kit/ai-instructions/saving.md`).
 
 ### After DELETE
 
@@ -505,9 +380,9 @@ The "props are read-only" rule is intentionally ignored when:
 
 ## 7. Style
 
-- **Never** use outlined or filled input fields
-- Buttons should always have a tooltip and be `dense` and `flat`
-- Prefer Quasar utilities over custom CSS
+- Inputs and buttons come from the UI kit (`UiTextInput`, `UiActionButton`, `UiIconButton`, ...); do not style raw `q-input` or `q-btn`
+- Icon-only buttons use `UiIconButton` with its required `label` (ARIA)
+- Prefer kit components and Quasar utilities over custom CSS
 
 
 ## 8. Asset Imports

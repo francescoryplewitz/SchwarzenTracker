@@ -22,7 +22,7 @@ Beide werden nur gelesen, nie verändert.
 | VELO | `/Users/rypl/Documents/VELO` | UI-Kit-Methodik (`business-ui/`), Repo- und Backend-Struktur, `custom-prisma-handler/`, Teststrategie, PR-Pipeline, Agenten-Doku |
 | Svenja Mobile | `/Users/rypl/Documents/Sanierung-worktrees/mobile_app` | Capacitor-Aufbau (`frontend/mobile/`, `frontend/capacitor.config.js`), App-Frame, Offline-Kern (`frontend/mobile/src/offline/`), Liquid-Glass-Tokens (`frontend/src/css/components/_uiKit.scss`), Mobile-Bausteine (`frontend/src/components/common/ui/`), Vertrags-Header, CI-Jobs für Native-Builds |
 
-Nicht übernehmen: BRALE-Schriften und -Farben, App-ID und Development-Team aus Svenja, die offene CORS-Konfiguration, die eingecheckte `.secrets.json`, VELOs Datentabelle, Rich-Text und Tiptap, alle fachlichen Module beider Projekte.
+Nicht übernehmen: BRALE-Schriften und -Farben, App-ID und Development-Team aus Svenja, die offene CORS-Konfiguration, die eingecheckte `.secrets.json`, alle fachlichen Module beider Projekte. VELOs Datentabelle und Rich-Text (Tiptap) kommen laut Owner (2026-12-05) doch ins Kit, damit sie für spätere Features bereitstehen.
 
 ## Entscheidungen
 
@@ -30,7 +30,7 @@ Nicht übernehmen: BRALE-Schriften und -Farben, App-ID und Development-Team aus 
 |---|---|
 | Plattform | Mobile only, Smartphone zuerst |
 | Kit-Quelle | VELO (aktuellster Stand), nicht das Sanierung-Template |
-| Kit-Design | Liquid Glass nach Svenja. Vor der Umsetzung bekommt der Owner alle geplanten Elemente als visuelle Übersicht und gibt das Design frei |
+| Kit-Design | Liquid Glass nach Svenja im Corporate Design des Owners (Quelle `/Users/rypl/Documents/landingpage/brand/`): Navy, Slate und Mint, Schrift Jost, dunkel als Standard und hell unterstützt. Die visuelle Übersicht wurde am 2026-12-05 freigegeben (Version 1, Mockups in `.ai/features/etappe-1-ui-kit/mockups/`) |
 | Offline | Die gesamte App ist offline nutzbar: Übungen, Trainingspläne, Workouts, Statistiken |
 | Sprache | Deutsch und Englisch bleiben |
 | Navigation | Untere Leiste als Glas-Pille |
@@ -43,10 +43,12 @@ Nicht übernehmen: BRALE-Schriften und -Farben, App-ID und Development-Team aus 
 | Prisma | Version 7 mit `@prisma/adapter-pg` und `prisma.config.js`. Override für `effect` nötig, bis Prisma eine sichere Version mitbringt |
 | Lizenzen | EPL-2.0 ist erlaubt (Owner 2026-12-05) |
 | CI | GitHub Actions `pull-request-qa.yaml`. Der Frontend-Job ist bis Etappe 2 nicht blockierend |
+| UI Kit | Eigenes Paket `ui-kit/` (`@schwarzentracker/ui-kit`) ohne Build-Schritt, die App kompiliert die Quellen. Neue UI entsteht nur aus dem Kit; fehlende Bausteine kommen zuerst ins Kit. Einstieg für Agenten: `ui-kit/ai-instructions/index.md` |
+| Kit-Umfang | Neben den geplanten Bausteinen gehören Datentabelle, Rich Text (Tiptap), Seitenmenü und Dirty-Guard ins Kit (Owner 2026-12-05). Rich Text liegt im eigenen Einstieg `./rich-text`; Tiptap und DOMPurify sind optionale peerDeps |
+| Speichern | Kit-Eingaben senden Commit-Events, `useFieldPatch` patcht einzelne Felder über ein injiziertes `patch` und kennt weder API noch Store |
 
 Offen:
 
-- Standard-Erscheinungsbild (dunkel, hell oder beides) und Primärfarbe: wird in Etappe 1 anhand der visuellen Übersicht entschieden.
 - Login auf dem Gerät: wird zu Beginn von Etappe 2 entworfen. Es kommt ein anderer IDP als bisher (Owner 2026-12-05), Ausgangspunkt ist PKCE, Tokens im sicheren Gerätespeicher, zentrale 401-Behandlung im API-Client.
 - Konfliktregel für Offline-Schreibzugriffe: wird in Etappe 2 festgelegt.
 
@@ -55,7 +57,7 @@ Offen:
 | # | Etappe | Status |
 |---|---|---|
 | 0 | Fundament | in Review (Branch `etappe-0`) |
-| 1 | UI Kit | offen |
+| 1 | UI Kit | umgesetzt und reviewt, bereit für Commit/PR (Branch `etappe-1`, Plan `.ai/features/etappe-1-ui-kit.md`) |
 | 2 | App-Gerüst und Offline-Kern | offen |
 | 3 | Übungen | offen |
 | 4 | Trainingspläne | offen |
@@ -90,6 +92,8 @@ Ergebnis (2026-12-05): Plan und Findings in `.ai/features/etappe-0-fundament.md`
 - Bausteine: aus VELO die Eingaben, Aktionen, Badges, Hinweise, Leerzustand und Dialoge; nach Svenja-Vorbild Touch-Zeile, Listen-Gruppe, Karte, Panel und Bottom-Sheet, Tab-Pille, Suchleiste, Auswahl als Sheet; neu für den Tracker Zahlen- und Gewichtsauswahl, Timer-Anzeige, Diagramm.
 - Beschriftungen kommen immer über Props, damit beide Sprachen funktionieren.
 - Komponententests und Playground.
+
+Ergebnis (2026-12-05): Kit in `ui-kit/` mit Playground (`npm run start:ui-kit`), Tests (`npm run test:ui-kit`) und Agenten-Doku (`ui-kit/ai-instructions/`). Umsetzungsstand und offene Review-Punkte stehen im Plan unter „Umsetzungsstand“.
 
 ### 2 App-Gerüst und Offline-Kern
 

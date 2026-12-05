@@ -1,0 +1,144 @@
+<template>
+  <q-item
+    clickable
+    :to="to"
+    class="ui-list-row"
+    :class="[`ui-list-row--${tone}`, { 'ui-list-row--icon': icon, 'ui-list-row--selected': selected }]"
+    :aria-current="selected ? 'true' : undefined"
+    :data-test="testId"
+    @click="$emit('click', $event)"
+  >
+    <span
+      v-if="icon"
+      class="ui-list-row__icon"
+    >
+      <q-icon :name="icon" />
+    </span>
+    <span
+      class="ui-list-row__label"
+      :data-test="`${testId}-label`"
+    >{{ label }}</span>
+    <span
+      v-if="value !== undefined"
+      class="ui-list-row__value ui-num"
+      :data-test="`${testId}-value`"
+    >{{ value }}</span>
+    <slot name="end" />
+    <q-icon
+      v-if="chevron"
+      class="ui-list-row__chevron"
+      :name="icons.navigation.chevronRight"
+      :data-test="`${testId}-chevron`"
+    />
+  </q-item>
+</template>
+
+<script>
+import { defineComponent } from 'vue'
+import { icons } from '../../constants/icons.js'
+
+export default defineComponent({
+  name: 'UiListRow',
+
+  props: {
+    label: { type: String, required: true },
+    icon: { type: String, default: undefined },
+    value: { type: [String, Number], default: undefined },
+    chevron: { type: Boolean, default: false },
+    selected: { type: Boolean, default: false },
+    to: { type: [String, Object], default: undefined },
+    tone: {
+      type: String,
+      default: 'default',
+      validator: value => ['default', 'negative'].includes(value)
+    },
+    testId: { type: String, default: 'ui-list-row' }
+  },
+
+  emits: ['click'],
+
+  setup () {
+    return { icons }
+  }
+})
+</script>
+
+<style lang="scss">
+.q-item.ui-list-row {
+  position: relative;
+  align-items: center;
+  gap: var(--ui-space-3);
+  min-height: var(--ui-row-height);
+  padding: 0 var(--ui-space-4);
+  color: var(--ui-text);
+  font-family: var(--ui-font-family);
+  font-size: var(--ui-font-15);
+  font-weight: var(--ui-weight-regular);
+}
+
+.ui-list-row__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--ui-radius-button);
+  background: color-mix(in srgb, var(--ui-text-muted) 14%, transparent);
+  color: var(--ui-text-muted);
+  font-size: 18px;
+}
+
+.ui-list-row__label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ui-list-row__value {
+  flex: none;
+  max-width: 50%;
+  overflow: hidden;
+  color: var(--ui-text-muted);
+  font-size: var(--ui-font-14);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ui-list-row__chevron {
+  flex: none;
+  color: var(--ui-text-muted);
+  font-size: 20px;
+}
+
+.q-item.ui-list-row--selected {
+  background: var(--ui-accent-soft);
+  font-weight: var(--ui-weight-medium);
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 10px;
+    bottom: 10px;
+    left: 0;
+    width: 3px;
+    border-radius: 0 2px 2px 0;
+    background: var(--ui-accent);
+  }
+
+  .ui-list-row__icon,
+  .ui-list-row__chevron {
+    color: var(--ui-accent-text);
+  }
+}
+
+.q-item.ui-list-row--negative {
+  color: var(--ui-negative);
+
+  .ui-list-row__icon {
+    background: var(--ui-negative-soft);
+    color: var(--ui-negative);
+  }
+}
+</style>
