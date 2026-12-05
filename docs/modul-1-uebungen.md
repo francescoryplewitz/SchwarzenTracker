@@ -37,7 +37,7 @@ Technische Umsetzung des Uebungen-Moduls basierend auf der fachlichen Spezifikat
 - **Tooltips**: `q-tooltip` verwenden, NICHT `title` Attribut
 
 ### Backend Patterns (crud-operations.md)
-- **Input Validation**: `srv/server/input-validation-v2.js` Middleware
+- **Input Validation**: `srv/server/input-validation.js` Middleware
 - **Logging**: Meaningful logs mit IDs
 - **Try/Catch**: Nur fuer DB-Operationen mit User-Input
 - **Status Codes**:

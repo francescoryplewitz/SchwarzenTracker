@@ -1,23 +1,20 @@
 const prisma = require('../../data/prisma')
+const { USER_ROLES } = require('../../constants/user-roles')
 const LOG = new Logger('DEV-AUTH')
+
+const DEFAULT_DEV_USER = { userId: 1, roles: [USER_ROLES.USER] }
 
 const registerDevAuth = (app) => {
   LOG.info('Registering dev auth middleware')
 
   app.use(async (req, res, next) => {
     // Skip dev auth only for the dev config endpoints, not test endpoints
-    if (req.path === '/dev/users' || req.path === '/dev/config') {
+    if (req.path === '/api/dev/users' || req.path === '/api/dev/config') {
       return next()
     }
 
     // Get dev user config from session, default to user 1
-    const devConfig = req.session?.devUser || { userId: 1, roles: ['user'] }
-
-    // If no user configured and no session user, use default
-    if (!devConfig.userId) {
-      devConfig.userId = 1
-      devConfig.roles = ['user']
-    }
+    const devConfig = req.session?.devUser || DEFAULT_DEV_USER
 
     try {
       const dbUser = await prisma.user.findUnique({
@@ -50,3 +47,4 @@ const registerDevAuth = (app) => {
 }
 
 module.exports = registerDevAuth
+module.exports.DEFAULT_DEV_USER = DEFAULT_DEV_USER

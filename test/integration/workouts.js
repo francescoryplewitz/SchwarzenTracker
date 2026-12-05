@@ -53,7 +53,7 @@ describe('Workout endpoints', () => {
     it('should not allow creating second active workout', async () => {
       const result = await POST('/workouts', { planId: testPlanId })
       expect(result.status).to.equal(400)
-      expect(result.data.error).to.include('aktives Workout')
+      expect(result.data.code).to.equal('INVALID_REQUEST')
     })
 
     it('should return 404 for non-existent plan', async () => {
@@ -62,6 +62,7 @@ describe('Workout endpoints', () => {
 
       const result = await POST('/workouts', { planId: 'non-existent-plan-id' })
       expect(result.status).to.equal(404)
+      expect(result.data.code).to.equal('NOT_FOUND')
     })
 
     it('should allow creating workout from system plan', async () => {
@@ -89,6 +90,7 @@ describe('Workout endpoints', () => {
 
       const result = await POST('/workouts', { planId: adminPlanId })
       expect(result.status).to.equal(403)
+      expect(result.data.code).to.equal('FORBIDDEN')
 
       // Switch back to admin
       await server.setAuth('admin')
@@ -130,6 +132,13 @@ describe('Workout endpoints', () => {
       result.data.forEach(workout => {
         expect(workout.status).to.equal('COMPLETED')
       })
+    })
+
+    it('should reject an invalid status filter', async () => {
+      const result = await GET('/workouts?status=FOO')
+      expect(result.status).to.equal(422)
+      expect(result.data.code).to.equal('VALIDATION_FAILED')
+      expect(result.data.fieldErrors).to.deep.equal({ status: 'INVALID_OPTION' })
     })
 
     it('should return count when count=true', async () => {
@@ -215,6 +224,7 @@ describe('Workout endpoints', () => {
     it('should return 404 for non-existent workout', async () => {
       const result = await GET('/workouts/non-existent-id')
       expect(result.status).to.equal(404)
+      expect(result.data.code).to.equal('NOT_FOUND')
     })
 
     it('should return 403 for workout owned by another user', async () => {
@@ -223,6 +233,7 @@ describe('Workout endpoints', () => {
 
       const result = await GET(`/workouts/${workoutIdForGet}`)
       expect(result.status).to.equal(403)
+      expect(result.data.code).to.equal('FORBIDDEN')
 
       // Switch back to admin
       await server.setAuth('admin')
@@ -280,7 +291,7 @@ describe('Workout endpoints', () => {
     it('should require forceComplete when sets are missing', async () => {
       const result = await PATCH(`/workouts/${statusWorkoutId}`, { action: 'complete' })
       expect(result.status).to.equal(409)
-      expect(result.data.error).to.include('Nicht alle Sätze')
+      expect(result.data.code).to.equal('CONFLICT')
     })
 
     it('should abandon a workout', async () => {
@@ -294,16 +305,19 @@ describe('Workout endpoints', () => {
       await PATCH(`/workouts/${statusWorkoutId}`, { action: 'pause' })
       const result = await PATCH(`/workouts/${statusWorkoutId}`, { action: 'pause' })
       expect(result.status).to.equal(400)
+      expect(result.data.code).to.equal('INVALID_REQUEST')
     })
 
     it('should not resume an in-progress workout', async () => {
       const result = await PATCH(`/workouts/${statusWorkoutId}`, { action: 'resume' })
       expect(result.status).to.equal(400)
+      expect(result.data.code).to.equal('INVALID_REQUEST')
     })
 
     it('should return 404 for non-existent workout', async () => {
       const result = await PATCH('/workouts/non-existent-id', { action: 'complete', forceComplete: true })
       expect(result.status).to.equal(404)
+      expect(result.data.code).to.equal('NOT_FOUND')
     })
 
     it('should return 403 for workout owned by another user', async () => {
@@ -311,13 +325,16 @@ describe('Workout endpoints', () => {
 
       const result = await PATCH(`/workouts/${statusWorkoutId}`, { action: 'complete', forceComplete: true })
       expect(result.status).to.equal(403)
+      expect(result.data.code).to.equal('FORBIDDEN')
 
       await server.setAuth('admin')
     })
 
-    it('should return 400 for invalid action', async () => {
+    it('should return 422 for invalid action', async () => {
       const result = await PATCH(`/workouts/${statusWorkoutId}`, { action: 'invalid' })
-      expect(result.status).to.equal(400)
+      expect(result.status).to.equal(422)
+      expect(result.data.code).to.equal('VALIDATION_FAILED')
+      expect(result.data.fieldErrors.action).to.equal('INVALID_OPTION')
     })
   })
 
@@ -362,6 +379,7 @@ describe('Workout endpoints', () => {
         weight: 80
       })
       expect(result.status).to.equal(404)
+      expect(result.data.code).to.equal('NOT_FOUND')
     })
 
     it('should return 404 for non-existent set', async () => {
@@ -369,6 +387,7 @@ describe('Workout endpoints', () => {
         weight: 80
       })
       expect(result.status).to.equal(404)
+      expect(result.data.code).to.equal('NOT_FOUND')
     })
 
     it('should return 403 for workout owned by another user', async () => {
@@ -378,6 +397,7 @@ describe('Workout endpoints', () => {
         weight: 80
       })
       expect(result.status).to.equal(403)
+      expect(result.data.code).to.equal('FORBIDDEN')
 
       await server.setAuth('admin')
     })
@@ -420,11 +440,13 @@ describe('Workout endpoints', () => {
       expect(result.data.sets[0].planExercise.exercise.lastExecutionFeedback).to.equal('NEGATIVE')
     })
 
-    it('should return 400 for invalid feedback value', async () => {
+    it('should return 422 for invalid feedback value', async () => {
       const result = await PATCH(`/workouts/${feedbackWorkoutId}/exercises/${testExerciseId}/execution-feedback`, {
         feedback: 'INVALID'
       })
-      expect(result.status).to.equal(400)
+      expect(result.status).to.equal(422)
+      expect(result.data.code).to.equal('VALIDATION_FAILED')
+      expect(result.data.fieldErrors.feedback).to.equal('INVALID_OPTION')
     })
 
     it('should return 404 for non-existent workout', async () => {
@@ -432,6 +454,7 @@ describe('Workout endpoints', () => {
         feedback: 'POSITIVE'
       })
       expect(result.status).to.equal(404)
+      expect(result.data.code).to.equal('NOT_FOUND')
     })
 
     it('should return 404 when exercise is not in workout', async () => {
@@ -445,6 +468,7 @@ describe('Workout endpoints', () => {
         feedback: 'POSITIVE'
       })
       expect(result.status).to.equal(404)
+      expect(result.data.code).to.equal('NOT_FOUND')
     })
 
     it('should return 403 for workout owned by another user', async () => {
@@ -453,6 +477,7 @@ describe('Workout endpoints', () => {
         feedback: 'POSITIVE'
       })
       expect(result.status).to.equal(403)
+      expect(result.data.code).to.equal('FORBIDDEN')
       await server.setAuth('admin')
     })
 
@@ -487,7 +512,7 @@ describe('Workout endpoints', () => {
     it('should not complete an already completed set', async () => {
       const result = await POST(`/workouts/${completeWorkoutId}/sets/${completeSetId}/complete`)
       expect(result.status).to.equal(400)
-      expect(result.data.error).to.include('bereits abgeschlossen')
+      expect(result.data.code).to.equal('INVALID_REQUEST')
     })
 
     it('should return null nextSetId for last set', async () => {
@@ -506,11 +531,13 @@ describe('Workout endpoints', () => {
     it('should return 404 for non-existent workout', async () => {
       const result = await POST(`/workouts/non-existent-id/sets/${completeSetId}/complete`)
       expect(result.status).to.equal(404)
+      expect(result.data.code).to.equal('NOT_FOUND')
     })
 
     it('should return 404 for non-existent set', async () => {
       const result = await POST(`/workouts/${completeWorkoutId}/sets/non-existent-set/complete`)
       expect(result.status).to.equal(404)
+      expect(result.data.code).to.equal('NOT_FOUND')
     })
 
     it('should return 403 for workout owned by another user', async () => {
@@ -518,6 +545,7 @@ describe('Workout endpoints', () => {
 
       const result = await POST(`/workouts/${completeWorkoutId}/sets/${completeSetId}/complete`)
       expect(result.status).to.equal(403)
+      expect(result.data.code).to.equal('FORBIDDEN')
 
       await server.setAuth('admin')
     })
@@ -546,11 +574,13 @@ describe('Workout endpoints', () => {
       // Verify it's deleted
       const getResult = await GET(`/workouts/${deleteWorkoutId}`)
       expect(getResult.status).to.equal(404)
+      expect(getResult.data.code).to.equal('NOT_FOUND')
     })
 
     it('should return 404 for non-existent workout', async () => {
       const result = await DELETE('/workouts/non-existent-id')
       expect(result.status).to.equal(404)
+      expect(result.data.code).to.equal('NOT_FOUND')
     })
 
     it('should return 403 for workout owned by another user', async () => {
@@ -558,6 +588,7 @@ describe('Workout endpoints', () => {
 
       const result = await DELETE(`/workouts/${deleteWorkoutId}`)
       expect(result.status).to.equal(403)
+      expect(result.data.code).to.equal('FORBIDDEN')
 
       await server.setAuth('admin')
     })
@@ -599,6 +630,105 @@ describe('Workout endpoints', () => {
       if (durationWorkoutId) {
         await PATCH(`/workouts/${durationWorkoutId}`, { action: 'complete', forceComplete: true })
       }
+    })
+  })
+
+  describe('Split day plans', () => {
+    let splitPlanId
+
+    // Creates an exercise and adds it to the split plan for the given day type
+    const addSplitExercise = async (name, sets, dayType) => {
+      const exerciseResult = await POST('/exercises', {
+        name,
+        description: 'Test',
+        category: 'COMPOUND',
+        muscleGroups: ['CHEST']
+      })
+      await POST(`/plans/${splitPlanId}/exercises`, {
+        exerciseId: exerciseResult.data.id,
+        sets,
+        minReps: 8,
+        maxReps: 12,
+        dayType
+      })
+    }
+
+    before(async () => {
+      const planResult = await POST('/plans', { name: 'Split Test Plan' })
+      splitPlanId = planResult.data.id
+      await addSplitExercise('Split Day A Exercise', 2, 'A')
+      await addSplitExercise('Split Day B Exercise', 3, 'B')
+      await addSplitExercise('Split Both Days Exercise', 1, 'BOTH')
+    })
+
+    it('should suggest day A when no workout was completed yet', async () => {
+      const result = await GET(`/workouts/start-options?planId=${splitPlanId}`)
+      expect(result.status).to.equal(200)
+      expect(result.data).to.deep.equal({
+        splitDaysEnabled: true,
+        lastCompletedWorkout: null,
+        suggestedDayType: 'A'
+      })
+    })
+
+    it('should require a day type for split plans', async () => {
+      const result = await POST('/workouts', { planId: splitPlanId })
+      expect(result.status).to.equal(422)
+      expect(result.data.code).to.equal('VALIDATION_FAILED')
+      expect(result.data.fieldErrors).to.deep.equal({ dayType: 'REQUIRED' })
+    })
+
+    it('should build only sets of day A and both days', async () => {
+      const result = await POST('/workouts', { planId: splitPlanId, dayType: 'A' })
+      expect(result.status).to.equal(201)
+      expect(result.data.dayType).to.equal('A')
+      expect(result.data.sets).to.have.length(3)
+      const setDayTypes = result.data.sets.map(set => set.planExercise.dayType)
+      expect(setDayTypes).to.have.members(['A', 'A', 'BOTH'])
+
+      await PATCH(`/workouts/${result.data.id}`, { action: 'complete', forceComplete: true })
+    })
+
+    it('should suggest day B after a completed day A workout', async () => {
+      const result = await GET(`/workouts/start-options?planId=${splitPlanId}`)
+      expect(result.status).to.equal(200)
+      expect(result.data.splitDaysEnabled).to.equal(true)
+      expect(result.data.lastCompletedWorkout.dayType).to.equal('A')
+      expect(result.data.suggestedDayType).to.equal('B')
+    })
+  })
+
+  describe('Progress prefill after completion', () => {
+    let progressPlanId
+
+    before(async () => {
+      const planResult = await POST('/plans', { name: 'Progress Test Plan' })
+      progressPlanId = planResult.data.id
+      await POST(`/plans/${progressPlanId}/exercises`, {
+        exerciseId: testExerciseId,
+        sets: 1,
+        minReps: 8,
+        maxReps: 12
+      })
+    })
+
+    it('should prefill weight and reps from the previous completed workout', async () => {
+      const firstWorkout = await POST('/workouts', { planId: progressPlanId })
+      const firstSetId = firstWorkout.data.sets[0].id
+      expect(firstWorkout.data.sets[0].weight).to.equal(null)
+      expect(firstWorkout.data.sets[0].reps).to.equal(null)
+
+      await PATCH(`/workouts/${firstWorkout.data.id}/sets/${firstSetId}`, { weight: 52.5, reps: 10 })
+      await POST(`/workouts/${firstWorkout.data.id}/sets/${firstSetId}/complete`)
+      const completeResult = await PATCH(`/workouts/${firstWorkout.data.id}`, { action: 'complete' })
+      expect(completeResult.status).to.equal(200)
+
+      const secondWorkout = await POST('/workouts', { planId: progressPlanId })
+      expect(secondWorkout.status).to.equal(201)
+      expect(secondWorkout.data.sets[0].weight).to.equal(52.5)
+      expect(secondWorkout.data.sets[0].reps).to.equal(10)
+
+      await PATCH(`/workouts/${secondWorkout.data.id}`, { action: 'abandon' })
     })
   })
 })

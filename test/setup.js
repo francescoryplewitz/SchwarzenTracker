@@ -8,6 +8,7 @@ chai.use(chaiHttp)
 chai.use(chaiSubset)
 
 global.env = env
+global.Logger = require('../srv/server/logger')
 const server = require('./server')
 
 global.chai = chai

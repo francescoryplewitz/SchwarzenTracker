@@ -2,15 +2,34 @@
 
 ## General
 
-- Use a **meaningful path** for every new endpoint. Use **kebab-case** for the path (e.g. `/order-items`, `/project-settlement`).  
+- Use a **meaningful path** for every new endpoint. Use **kebab-case** for the path (e.g. `/api/order-items`, `/api/project-settlement`).  
   If you are unsure, suggest a path and ask the user to confirm or adjust it.
+- All JSON routes live under the `/api` prefix. Only the OIDC routes `/login`, `/callback` and `/logout` stay at the root.
+- Route modules in `srv/routes/` are registered automatically by `srv/routes/index.js`; the full path including `/api` is written in the route file.
+- Every non-public route uses `authorize` with role constants, e.g. `authorize([USER_ROLES.USER])` (`srv/constants/user-roles.js`).
 - Always create **meaningful integration tests** for every new endpoint.  
   Follow the server test instructions in `AGENTS.md`.
 - Use **meaningful logging**. Log what the endpoint is doing and include relevant identifiers (e.g. IDs) so issues can be traced easily.
 - Always wrap **database operations that depend on user input** (e.g. query parameters, route parameters) in a `try/catch` block.  
   Request bodies for `POST`, `PATCH`, `PUT` are handled by the input validation middleware.
+- Every handler takes `(req, res, next)`; its single `try/catch` ends with `return next(e)`. The final Express handler `handleUnexpectedError` (`srv/server/api-errors.js`) logs the error and answers `500 INTERNAL_ERROR`. Never answer unexpected errors with `400`.
 - Always use the **input validation middleware** to validate the request body:  
-  `srv/server/input-validation-v2.js`
+  `srv/server/input-validation.js`. Validation failures return `422 VALIDATION_FAILED` with `fieldErrors`.
+- Use `srv/server/api-errors.js` for all error responses. Never hand-roll `{ error: ... }` or plain-text error bodies.
+- Server error messages are English. The client maps error codes to German texts.
+- Reusable statuses, option arrays, allowed sort columns and domain codes belong in `srv/constants`.
+
+### Example route
+
+```js
+const { authorize } = require('../server/authentication/authorization')
+const { USER_ROLES } = require('../constants/user-roles')
+const { validate } = require('../server/input-validation')
+
+app.post('/api/articles', authorize([USER_ROLES.USER]), validate({
+  title: { type: 'STRING', required: true }
+}), service.createArticle)
+```
 
 ### Example validation
 
@@ -39,7 +58,7 @@ validate({
 ```js
 const { validate, validateQuery } = require('../server/input-validation')
 
-app.get('/items', validateQuery({
+app.get('/api/items', authorize([USER_ROLES.USER]), validateQuery({
   search: { type: 'STRING' },
   status: { type: 'STRING' },
   skip: { type: 'NUMBER' },
@@ -73,14 +92,14 @@ app.get('/items', validateQuery({
 ### List vs. single entry
 
 - Often you need:
-  - A **list endpoint** (e.g. `GET /articles`)
-  - A **single-item endpoint** (e.g. `GET /articles/:id`)
+  - A **list endpoint** (e.g. `GET /api/articles`)
+  - A **single-item endpoint** (e.g. `GET /api/articles/:id`)
 - If unsure, ask whether the user needs a list, a single GET, or both.
 
 ### Single entry GET
 
-- Detail GET routes must contain an **ID parameter** (e.g. `GET /articles/:id`).
-- If the entry does not exist, return **HTTP `404`**.
+- Detail GET routes must contain an **ID parameter** (e.g. `GET /api/articles/:id`).
+- If the entry does not exist, return **HTTP `404`** via `sendNotFoundError`.
 
 ### List GET
 
@@ -127,7 +146,7 @@ const buildArticleQuery = (req) => {
   }
 }
 
-const getArticles = async (req, res) => {
+const getArticles = async (req, res, next) => {
   const { count } = req.query
 
   try {
@@ -142,9 +161,7 @@ const getArticles = async (req, res) => {
 
     return res.status(200).send(articles)
   } catch (e) {
-    LOG.error('Could not get Articles')
-    LOG.error(`Error is: ${e}`)
-    return res.status(400).send()
+    return next(e)
   }
 }
 ```
@@ -155,13 +172,15 @@ const getArticles = async (req, res) => {
 
 - Always use **`PATCH`** to update entries.
 - On success, return the **updated entry** with HTTP **status `200`**.
-- PATCH routes must contain an **ID parameter** (e.g. `PATCH /articles/:id`).
+- PATCH routes must contain an **ID parameter** (e.g. `PATCH /api/articles/:id`).
+- Field autosave sends a PATCH with only the committed field. The endpoint must accept partial payloads.
 - Always **check if the entry exists** before updating.  
-  If not, return **HTTP `404`**.
+  If not, return **HTTP `404`** via `sendNotFoundError`.
 - When updating **foreign-key fields**, always validate the existence of the referenced entity.  
   Foreign keys may be corrupted → wrap checks in `try/catch`.
 - Keep the handler short.  
   Either use a dedicated `buildPayload` helper or rely on the validated `req.body`.
+- Domain validation returns `422` via `sendValidationError(res, { fieldName: FIELD_ERROR_CODES.X })`.
 
 ---
 
@@ -169,7 +188,27 @@ const getArticles = async (req, res) => {
 
 - Always use **`DELETE`** to delete entries.
 - On success, return **HTTP `204`** with an empty response body.
-- DELETE routes must contain an **ID parameter** (e.g. `DELETE /articles/:id`).
+- DELETE routes must contain an **ID parameter** (e.g. `DELETE /api/articles/:id`).
 - Always check if the entry exists.  
-  If not, return **HTTP `404`**.
+  If not, return **HTTP `404`** via `sendNotFoundError`.
 - Always wrap delete operations in a **`try/catch`** block.
+
+---
+
+## Error Contract
+
+Every error body has the shape `{ code, message, fieldErrors? }`. Helpers live in `srv/server/api-errors.js`, codes in `srv/constants/api-error-codes.js` (`API_ERROR_CODES`, `FIELD_ERROR_CODES`).
+
+| Case | Status | Helper | Code |
+| --- | --- | --- | --- |
+| Invalid request shape | `400` | `sendInvalidRequestError(res, message)` | `INVALID_REQUEST` |
+| Not logged in | `401` | `sendAuthenticationRequiredError(res)` | `AUTHENTICATION_REQUIRED` |
+| Missing role / not owner | `403` | `sendForbiddenError(res, message)` | `FORBIDDEN` |
+| Missing record | `404` | `sendNotFoundError(res, message)` | `NOT_FOUND` |
+| Conflict | `409` | `sendConflictError(res, message)` | `CONFLICT` |
+| Validation | `422` | `sendValidationError(res, fieldErrors)` | `VALIDATION_FAILED` |
+| Unexpected error | `500` | `return next(e)` → `handleUnexpectedError` | `INTERNAL_ERROR` |
+
+- Keep existing status codes; only input validation uses `422`.
+- Add a domain-specific code only when the client must handle the same status differently.
+- Tests assert status and `code`, never the `message` text.

@@ -1,0 +1,89 @@
+import { describe, expect, it, vi } from 'vitest'
+import { flushPromises } from '@vue/test-utils'
+import { UiConfirmDialog } from '../../../src/components/surfaces/index.js'
+import { icons } from '../../../src/constants/icons.js'
+import { mountWithQuasar } from '../../setup/mountWithQuasar.js'
+
+const query = selector => document.body.querySelector(selector)
+
+const mountDialog = async (props) => {
+  const { wrapper } = mountWithQuasar(UiConfirmDialog, {
+    attachTo: document.body,
+    props: {
+      modelValue: true,
+      title: 'Übung löschen?',
+      message: 'Deine bisherigen Sätze bleiben erhalten.',
+      confirmLabel: 'Löschen',
+      cancelLabel: 'Abbrechen',
+      icon: icons.action.delete,
+      ...props
+    }
+  })
+  await vi.waitFor(() => expect(query('.ui-confirm-dialog')).not.toBe(null))
+  return wrapper
+}
+
+describe('UiConfirmDialog', () => {
+  it('renders icon, title, message and both buttons in the negative tone by default', async () => {
+    await mountDialog()
+
+    expect(query('[data-test="ui-confirm-dialog"]').classList).toContain('ui-glass--liquid')
+    const icon = query('[data-test="ui-confirm-dialog-icon"]')
+    expect(icon.classList).toContain('ui-confirm-dialog__icon--negative')
+    expect(icon.querySelector('.q-icon').classList).toContain(icons.action.delete)
+    expect(query('[data-test="ui-confirm-dialog-title"]').textContent.trim()).toBe('Übung löschen?')
+    expect(query('[data-test="ui-confirm-dialog-message"]').textContent.trim()).toBe('Deine bisherigen Sätze bleiben erhalten.')
+    const cancel = query('[data-test="ui-confirm-dialog-cancel"]')
+    const confirm = query('[data-test="ui-confirm-dialog-confirm"]')
+    expect(cancel.textContent).toContain('Abbrechen')
+    expect(cancel.classList).toContain('ui-action-button--secondary')
+    expect(confirm.textContent).toContain('Löschen')
+    expect(confirm.classList).toContain('ui-action-button--negative')
+  })
+
+  it('uses the primary tone for icon and confirm button', async () => {
+    await mountDialog({ tone: 'primary', testId: 'finish' })
+
+    expect(query('[data-test="finish-icon"]').classList).toContain('ui-confirm-dialog__icon--primary')
+    expect(query('[data-test="finish-confirm"]').classList).toContain('ui-action-button--primary')
+  })
+
+  it('emits confirm and closes on confirm', async () => {
+    const wrapper = await mountDialog()
+
+    query('[data-test="ui-confirm-dialog-confirm"]').click()
+
+    expect(wrapper.emitted('confirm')).toHaveLength(1)
+    expect(wrapper.emitted('update:modelValue')).toEqual([[false]])
+  })
+
+  it('closes without confirm on cancel', async () => {
+    const wrapper = await mountDialog()
+
+    query('[data-test="ui-confirm-dialog-cancel"]').click()
+
+    expect(wrapper.emitted('confirm')).toBeUndefined()
+    expect(wrapper.emitted('update:modelValue')).toEqual([[false]])
+  })
+
+  it('stays open on escape and backdrop click because it is persistent', async () => {
+    const wrapper = await mountDialog()
+
+    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', keyCode: 27 }))
+    window.dispatchEvent(new KeyboardEvent('keyup', { key: 'Escape', keyCode: 27 }))
+    query('.ui-confirm-dialog-root .q-dialog__backdrop').click()
+    await flushPromises()
+
+    expect(wrapper.emitted('update:modelValue')).toBeUndefined()
+    expect(query('[data-test="ui-confirm-dialog"]')).not.toBe(null)
+  })
+
+  it('renders nothing while closed', () => {
+    mountWithQuasar(UiConfirmDialog, {
+      attachTo: document.body,
+      props: { title: 'T', message: 'M', confirmLabel: 'Ja', cancelLabel: 'Nein', icon: icons.action.delete }
+    })
+
+    expect(query('[data-test="ui-confirm-dialog"]')).toBe(null)
+  })
+})

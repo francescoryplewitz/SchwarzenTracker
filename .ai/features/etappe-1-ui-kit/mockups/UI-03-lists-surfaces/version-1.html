@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<title>UI-03 · Version 1 · Corporate Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@mdi/font@7.4.47/css/materialdesignicons.min.css" rel="stylesheet">
+<style>
+@font-face { font-family: 'JostBrand'; src: url('file:///Users/rypl/Documents/landingpage/brand/fonts/Jost%5Bwght%5D.ttf') format('truetype'); font-weight: 100 900 }
+* { box-sizing: border-box; margin: 0; padding: 0 }
+body { background: #E3E6E9; font-family: 'JostBrand', 'Jost', system-ui, sans-serif; color: #040D16; padding: 36px 40px 48px; -webkit-font-smoothing: antialiased; font-weight: 400 }
+.sheet-head h1 { font-size: 24px; font-weight: 300; letter-spacing: -.01em }
+.sheet-head p { font-size: 13px; color: #5B6B7D; margin-top: 4px }
+.grid { display: grid; grid-template-columns: 390px 390px 330px; column-gap: 40px; row-gap: 36px; margin-top: 28px; align-items: start }
+.row-label { grid-column: 1 / -1; font-size: 12px; font-weight: 400; letter-spacing: .18em; text-transform: uppercase; color: #5B6B7D; border-top: 1px solid #c9ced3; padding-top: 14px; margin-bottom: -18px }
+.cap { font-size: 12px; font-weight: 500; color: #0E1B2A; margin-bottom: 10px }
+.t-dark { 
+  --ui-bg: #040D16; --ui-surface: #0E1B2A; --ui-text: #FFFFFF; --ui-muted: #8FA0B3;
+  --ui-accent: #00FFC2; --ui-accent-text: #00FFC2; --ui-accent-rgb: 0,255,194; --ui-on-accent: #040D16;
+  --ui-accent-soft: rgba(0,255,194, .10);
+  --ui-hairline: rgba(143,160,179,.16); --ui-field: rgba(143,160,179,.12); --ui-tint: rgba(143,160,179,.12);
+  --ui-negative: #FF6369; --ui-negative-soft: rgba(255,99,105,.16);
+  --ui-glass-flat: rgba(14,27,42, 0.8);
+  --ui-glass-blur: blur(18px) saturate(1.2);
+  --ui-glass-liquid: linear-gradient(180deg, rgba(14,27,42,.78) 0%, rgba(14,27,42,.52) 50%, rgba(14,27,42,.62) 100%);
+  --ui-glass-highlight: inset 0 1px 0 rgba(255,255,255,.14), inset 0 0 0 1px rgba(255,255,255,.08); --ui-glass-shadow: 0 10px 30px rgba(4,13,22,.6), 0 2px 8px rgba(4,13,22,.4);
+  --ui-scrim: rgba(4,13,22,.62); --ui-home: #FFFFFF;
+ }
+.t-light { 
+  --ui-bg: #FFFFFF; --ui-surface: #F4F6F8; --ui-text: #040D16; --ui-muted: #5B6B7D;
+  --ui-accent: #00A884; --ui-accent-text: #007A62; --ui-accent-rgb: 0,168,132; --ui-on-accent: #040D16;
+  --ui-accent-soft: rgba(0,168,132, .10);
+  --ui-hairline: rgba(4,13,22,.10); --ui-field: rgba(4,13,22,.05); --ui-tint: rgba(91,107,125,.12);
+  --ui-negative: #D63A40; --ui-negative-soft: rgba(214,58,64,.10);
+  --ui-glass-flat: rgba(255,255,255, 0.72);
+  --ui-glass-blur: blur(18px) saturate(1.6);
+  --ui-glass-liquid: linear-gradient(180deg, rgba(255,255,255,.78) 0%, rgba(255,255,255,.52) 50%, rgba(255,255,255,.62) 100%);
+  --ui-glass-highlight: inset 0 1px 0 rgba(255,255,255,.95), inset 0 0 0 1px rgba(255,255,255,.55); --ui-glass-shadow: 0 10px 30px rgba(4,13,22,.12), 0 2px 8px rgba(4,13,22,.08), 0 0 0 1px rgba(4,13,22,.06);
+  --ui-scrim: rgba(4,13,22,.32); --ui-home: #040D16;
+ }
+
+.phone { width: 390px; height: 844px; border-radius: 54px; position: relative; overflow: hidden; background: var(--ui-bg); color: var(--ui-text); box-shadow: 0 0 0 10px #0E1B2A, 0 0 0 11px #3a4652, 0 24px 60px rgba(4,13,22,.28) }
+.island { position: absolute; top: 11px; left: 50%; transform: translateX(-50%); width: 122px; height: 35px; border-radius: 20px; background: #040D16; z-index: 50 }
+.status { position: absolute; top: 0; left: 0; right: 0; height: 54px; display: flex; justify-content: space-between; align-items: center; padding: 6px 30px 0 44px; font-size: 16px; font-weight: 500; z-index: 40 }
+.status .icons { display: flex; gap: 5px; font-size: 17px }
+.home { position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); width: 134px; height: 5px; border-radius: 3px; background: var(--ui-home); opacity: .85; z-index: 60 }
+
+.ui-glass--liquid { background: var(--ui-glass-liquid); backdrop-filter: var(--ui-glass-blur); -webkit-backdrop-filter: var(--ui-glass-blur); box-shadow: var(--ui-glass-highlight), var(--ui-glass-shadow) }
+
+.content { position: absolute; inset: 0; padding: 112px 16px 120px }
+.frame-btn { position: absolute; top: 56px; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-size: 22px; z-index: 30; color: var(--ui-text) }
+.frame-btn.left { left: 16px } .frame-btn.right { right: 16px }
+.title { font-size: 28px; line-height: 34px; letter-spacing: -.01em; font-weight: 300 }
+.subtitle { font-size: 13px; color: var(--ui-muted); margin-top: 2px }
+.search { margin-top: 16px; height: 48px; border-radius: 999px; display: flex; align-items: center; gap: 8px; padding: 0 6px 0 16px; color: var(--ui-muted); font-size: 15px }
+.search .mdi-magnify { font-size: 20px }
+.search .ph { flex: 1 }
+.filter-btn { position: relative; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-size: 20px; color: var(--ui-text) }
+.badge { position: absolute; top: -2px; right: -3px; min-width: 18px; height: 18px; border-radius: 9px; background: var(--ui-accent); color: var(--ui-on-accent); font-size: 11px; font-weight: 500; display: grid; place-items: center; padding: 0 5px }
+.tabs { margin-top: 12px; height: 44px; padding: 4px; border-radius: 999px; display: flex; gap: 4px }
+.tab { flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 14px; font-weight: 400; color: var(--ui-muted); border-radius: 999px }
+.tab .cnt { font-size: 12px; font-weight: 500 }
+.tab.active { background: var(--ui-bg); color: var(--ui-text); font-weight: 500; box-shadow: 0 1px 3px rgba(4,13,22,.14), 0 0 0 1px var(--ui-hairline) }
+.tab.active .cnt { color: var(--ui-accent-text) }
+.section { font-size: 11px; font-weight: 400; letter-spacing: .18em; text-transform: uppercase; color: var(--ui-muted); margin: 20px 4px 8px }
+
+.group { background: var(--ui-surface); border-radius: 14px; overflow: hidden }
+.row { height: 52px; display: flex; align-items: center; gap: 12px; padding: 0 14px; font-size: 15px; position: relative }
+.group .row + .row::before { content: ''; position: absolute; top: 0; left: 58px; right: 0; height: 1px; background: var(--ui-hairline) }
+.row .lbl { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.row .meta { font-size: 14px; color: var(--ui-muted) }
+.row .chev { font-size: 20px; color: var(--ui-muted) }
+.ico { width: 32px; height: 32px; border-radius: 8px; display: grid; place-items: center; font-size: 18px; flex: none; background: var(--ui-tint); color: var(--ui-muted) }
+.row.selected { background: var(--ui-accent-soft) }
+.row.selected::after { content: ''; position: absolute; left: 0; top: 10px; bottom: 10px; width: 3px; border-radius: 0 2px 2px 0; background: var(--ui-accent) }
+.row.selected .lbl { font-weight: 500 }
+.row.selected .ico { color: var(--ui-accent-text) }
+.row.selected .chev { color: var(--ui-accent-text) }
+
+.plan-card { position: relative; overflow: hidden; background: var(--ui-surface); border-radius: 14px; padding: 14px 16px 0 20px }
+.plan-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--ui-accent) }
+.plan-card h3 { font-size: 17.5px; font-weight: 400 }
+.plan-card .m { font-size: 13px; color: var(--ui-muted); display: flex; align-items: center; gap: 6px; margin-top: 4px }
+.plan-card .m .mdi { font-size: 15px }
+.chip { font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 999px; color: var(--ui-accent-text); box-shadow: inset 0 0 0 1px rgba(var(--ui-accent-rgb), .45) }
+.plan-card .foot { margin: 12px -16px 0 -20px; padding: 0 16px 0 20px; height: 44px; border-top: 1px solid var(--ui-hairline); display: flex; align-items: center; justify-content: space-between; font-size: 14px; font-weight: 500; color: var(--ui-accent-text) }
+.plan-card .foot span:first-child { color: var(--ui-muted); font-weight: 400; font-size: 13px }
+
+.nav { position: absolute; left: 16px; right: 16px; bottom: 30px; height: 64px; border-radius: 999px; display: flex; align-items: center; padding: 6px; z-index: 30 }
+.nav-item { flex: 1; height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-size: 11px; font-weight: 400; color: var(--ui-muted); border-radius: 999px }
+.nav-item .mdi { font-size: 22px; line-height: 24px }
+.nav-item.active { color: var(--ui-accent-text); background: var(--ui-accent-soft); font-weight: 500 }
+
+.scrim { position: absolute; inset: 0; background: var(--ui-scrim); z-index: 70 }
+.bsheet { position: absolute; left: 8px; right: 8px; bottom: 8px; border-radius: 24px 24px 44px 44px; z-index: 80; padding: 8px 16px 34px }
+.grab { width: 40px; height: 5px; border-radius: 3px; background: var(--ui-muted); opacity: .45; margin: 0 auto 10px }
+.bsheet-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; padding-left: 4px }
+.bsheet-head h2 { font-size: 20px; font-weight: 400 }
+.bsheet-head p { font-size: 13px; color: var(--ui-muted); margin-top: 1px }
+.close-btn { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-size: 20px; background: var(--ui-field); color: var(--ui-text) }
+.field { height: 44px; border-radius: 10px; background: var(--ui-field); display: flex; align-items: center; gap: 8px; padding: 0 14px; font-size: 15px; color: var(--ui-muted); margin-bottom: 12px }
+.field .mdi { font-size: 20px }
+.bsheet .group { background: var(--ui-surface) }
+.bsheet .group .row + .row::before { left: 14px }
+.bsheet .row.selected { background: transparent }
+.bsheet .row.selected::after { display: none }
+.bsheet .row.selected .lbl { color: var(--ui-accent-text) }
+.check { font-size: 22px; color: var(--ui-accent-text); width: 22px }
+.bsheet .row .meta { margin-right: 4px }
+
+.inset { width: 330px; height: 430px; border-radius: 32px; position: relative; overflow: hidden; background: var(--ui-bg); color: var(--ui-text); box-shadow: 0 0 0 1px rgba(4,13,22,.08), 0 18px 44px rgba(4,13,22,.2) }
+.inset .content { padding-top: 0; top: -200px; bottom: auto; height: 900px; width: 330px; left: 0 }
+.dialog { position: absolute; left: 20px; right: 20px; top: 50%; transform: translateY(-50%); z-index: 80; border-radius: 28px; padding: 24px 20px 20px; text-align: center }
+.dialog .dico { width: 52px; height: 52px; border-radius: 50%; margin: 0 auto 12px; display: grid; place-items: center; font-size: 26px; background: var(--ui-negative-soft); color: var(--ui-negative) }
+.dialog h2 { font-size: 20px; font-weight: 400 }
+.dialog p { font-size: 14px; line-height: 20px; color: var(--ui-muted); margin-top: 6px }
+.dialog .actions { display: flex; gap: 10px; margin-top: 20px }
+.btn { flex: 1; height: 48px; border-radius: 10px; display: grid; place-items: center; font-size: 16px; font-weight: 500 }
+.btn.neutral { background: var(--ui-field); color: var(--ui-text) }
+.btn.negative { background: var(--ui-negative); color: #FFFFFF }
+</style>
+</head><body>
+<div class="sheet-head"><h1>UI-03 · Version 1 · Corporate Design (Jost / Navy / Mint)</h1>
+<p>Inset-gruppierte Listen mit Haarlinien, Radius 14, Mint nur als Signal (aktiver Eintrag, Auswahlmarker, Zähler, Links). Glas nur auf schwebenden Flächen. Dunkel ist Standard.</p></div>
+<div class="grid">
+    <div class="row-label">Dunkel · Standard</div>
+    <div><div class="cap">A · Liste (Dunkel · Standard)</div><div class="phone t-dark">
+  <div class="island"></div>
+  <div class="status"><span>9:41</span><span class="icons"><i class="mdi mdi-signal-cellular-3"></i><i class="mdi mdi-wifi"></i><i class="mdi mdi-battery-80"></i></span></div><div class="content">
+    <div class="title">Übungen</div>
+    <div class="subtitle">128 Übungen · 2 Filter aktiv</div>
+    <div class="search ui-glass--liquid"><i class="mdi mdi-magnify"></i><span class="ph">Übung suchen</span><span class="filter-btn"><i class="mdi mdi-tune-variant"></i><span class="badge">2</span></span></div>
+    <div class="tabs ui-glass--liquid"><span class="tab active">Alle <span class="cnt">128</span></span><span class="tab">Favoriten <span class="cnt">12</span></span><span class="tab">Eigene <span class="cnt">7</span></span></div>
+    <div class="section">Zuletzt trainiert</div>
+    <div class="plan-card">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start"><h3>Push Day A</h3><span class="chip">Aktiv</span></div>
+    <div class="m"><i class="mdi mdi-format-list-bulleted"></i>4 Übungen · ca. 45 min</div>
+    <div class="m"><i class="mdi mdi-target"></i>Brust, Schultern, Trizeps</div>
+    <div class="foot"><span>Zuletzt: Mo, 30. Nov.</span><span>Plan öffnen <i class="mdi mdi-chevron-right"></i></span></div>
+  </div>
+    <div class="section">Brust &amp; Trizeps</div>
+    <div class="group"><div class="row selected"><span class="ico"><i class="mdi mdi-dumbbell"></i></span><span class="lbl">Bankdrücken</span><span class="meta">Brust</span><i class="mdi mdi-chevron-right chev"></i></div><div class="row"><span class="ico"><i class="mdi mdi-dumbbell"></i></span><span class="lbl">Schrägbankdrücken KH</span><span class="meta">Brust</span><i class="mdi mdi-chevron-right chev"></i></div><div class="row"><span class="ico"><i class="mdi mdi-arrow-collapse-horizontal"></i></span><span class="lbl">Kabelzug-Fliegende</span><span class="meta">Brust</span><i class="mdi mdi-chevron-right chev"></i></div><div class="row"><span class="ico"><i class="mdi mdi-arm-flex"></i></span><span class="lbl">Dips</span><span class="meta">Trizeps</span><i class="mdi mdi-chevron-right chev"></i></div></div>
+  </div><span class="frame-btn left ui-glass--liquid"><i class="mdi mdi-menu"></i></span>
+    <span class="frame-btn right ui-glass--liquid"><i class="mdi mdi-plus"></i></span><div class="nav ui-glass--liquid"><span class="nav-item"><i class="mdi mdi-play-circle-outline"></i>Training</span><span class="nav-item"><i class="mdi mdi-clipboard-text-outline"></i>Pläne</span><span class="nav-item active"><i class="mdi mdi-dumbbell"></i>Übungen</span><span class="nav-item"><i class="mdi mdi-chart-line"></i>Statistik</span></div><div class="home"></div></div></div>
+    <div><div class="cap">B · Sheet „Muskelgruppe wählen“ (Dunkel · Standard)</div><div class="phone t-dark">
+  <div class="island"></div>
+  <div class="status"><span>9:41</span><span class="icons"><i class="mdi mdi-signal-cellular-3"></i><i class="mdi mdi-wifi"></i><i class="mdi mdi-battery-80"></i></span></div><div class="content">
+    <div class="title">Übungen</div>
+    <div class="subtitle">128 Übungen · 2 Filter aktiv</div>
+    <div class="search ui-glass--liquid"><i class="mdi mdi-magnify"></i><span class="ph">Übung suchen</span><span class="filter-btn"><i class="mdi mdi-tune-variant"></i><span class="badge">2</span></span></div>
+    <div class="tabs ui-glass--liquid"><span class="tab active">Alle <span class="cnt">128</span></span><span class="tab">Favoriten <span class="cnt">12</span></span><span class="tab">Eigene <span class="cnt">7</span></span></div>
+    <div class="section">Zuletzt trainiert</div>
+    <div class="plan-card">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start"><h3>Push Day A</h3><span class="chip">Aktiv</span></div>
+    <div class="m"><i class="mdi mdi-format-list-bulleted"></i>4 Übungen · ca. 45 min</div>
+    <div class="m"><i class="mdi mdi-target"></i>Brust, Schultern, Trizeps</div>
+    <div class="foot"><span>Zuletzt: Mo, 30. Nov.</span><span>Plan öffnen <i class="mdi mdi-chevron-right"></i></span></div>
+  </div>
+    <div class="section">Brust &amp; Trizeps</div>
+    <div class="group"><div class="row selected"><span class="ico"><i class="mdi mdi-dumbbell"></i></span><span class="lbl">Bankdrücken</span><span class="meta">Brust</span><i class="mdi mdi-chevron-right chev"></i></div><div class="row"><span class="ico"><i class="mdi mdi-dumbbell"></i></span><span class="lbl">Schrägbankdrücken KH</span><span class="meta">Brust</span><i class="mdi mdi-chevron-right chev"></i></div><div class="row"><span class="ico"><i class="mdi mdi-arrow-collapse-horizontal"></i></span><span class="lbl">Kabelzug-Fliegende</span><span class="meta">Brust</span><i class="mdi mdi-chevron-right chev"></i></div><div class="row"><span class="ico"><i class="mdi mdi-arm-flex"></i></span><span class="lbl">Dips</span><span class="meta">Trizeps</span><i class="mdi mdi-chevron-right chev"></i></div></div>
+  </div><span class="frame-btn left ui-glass--liquid"><i class="mdi mdi-menu"></i></span>
+    <span class="frame-btn right ui-glass--liquid"><i class="mdi mdi-plus"></i></span><div class="nav ui-glass--liquid"><span class="nav-item"><i class="mdi mdi-play-circle-outline"></i>Training</span><span class="nav-item"><i class="mdi mdi-clipboard-text-outline"></i>Pläne</span><span class="nav-item active"><i class="mdi mdi-dumbbell"></i>Übungen</span><span class="nav-item"><i class="mdi mdi-chart-line"></i>Statistik</span></div>
+    <div class="scrim"></div>
+    <div class="bsheet ui-glass--liquid">
+      <div class="grab"></div>
+      <div class="bsheet-head"><div><h2>Muskelgruppe wählen</h2><p>Filtert die Übungsliste</p></div><span class="close-btn"><i class="mdi mdi-close"></i></span></div>
+      <div class="field"><i class="mdi mdi-magnify"></i>Muskelgruppe suchen</div>
+      <div class="group"><div class="row selected"><span class="lbl">Brust</span><span class="meta">24 Übungen</span><i class="mdi mdi-check check"></i></div><div class="row"><span class="lbl">Rücken</span><span class="meta">31 Übungen</span><i class="mdi mdi-check check" style="visibility:hidden"></i></div><div class="row"><span class="lbl">Schultern</span><span class="meta">18 Übungen</span><i class="mdi mdi-check check" style="visibility:hidden"></i></div><div class="row"><span class="lbl">Beine</span><span class="meta">27 Übungen</span><i class="mdi mdi-check check" style="visibility:hidden"></i></div><div class="row"><span class="lbl">Bizeps</span><span class="meta">11 Übungen</span><i class="mdi mdi-check check" style="visibility:hidden"></i></div><div class="row"><span class="lbl">Trizeps</span><span class="meta">12 Übungen</span><i class="mdi mdi-check check" style="visibility:hidden"></i></div></div>
+    </div>
+    <div class="home"></div></div></div>
+    <div><div class="cap">B · Bestätigungsdialog (Ausschnitt, Dunkel · Standard)</div><div class="inset t-dark"><div class="content">
+    <div class="title">Übungen</div>
+    <div class="subtitle">128 Übungen · 2 Filter aktiv</div>
+    <div class="search ui-glass--liquid"><i class="mdi mdi-magnify"></i><span class="ph">Übung suchen</span><span class="filter-btn"><i class="mdi mdi-tune-variant"></i><span class="badge">2</span></span></div>
+    <div class="tabs ui-glass--liquid"><span class="tab active">Alle <span class="cnt">128</span></span><span class="tab">Favoriten <span class="cnt">12</span></span><span class="tab">Eigene <span class="cnt">7</span></span></div>
+    <div class="section">Zuletzt trainiert</div>
+    <div class="plan-card">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start"><h3>Push Day A</h3><span class="chip">Aktiv</span></div>
+    <div class="m"><i class="mdi mdi-format-list-bulleted"></i>4 Übungen · ca. 45 min</div>
+    <div class="m"><i class="mdi mdi-target"></i>Brust, Schultern, Trizeps</div>
+    <div class="foot"><span>Zuletzt: Mo, 30. Nov.</span><span>Plan öffnen <i class="mdi mdi-chevron-right"></i></span></div>
+  </div>
+    <div class="section">Brust &amp; Trizeps</div>
+    <div class="group"><div class="row selected"><span class="ico"><i class="mdi mdi-dumbbell"></i></span><span class="lbl">Bankdrücken</span><span class="meta">Brust</span><i class="mdi mdi-chevron-right chev"></i></div><div class="row"><span class="ico"><i class="mdi mdi-dumbbell"></i></span><span class="lbl">Schrägbankdrücken KH</span><span class="meta">Brust</span><i class="mdi mdi-chevron-right chev"></i></div><div class="row"><span class="ico"><i class="mdi mdi-arrow-collapse-horizontal"></i></span><span class="lbl">Kabelzug-Fliegende</span><span class="meta">Brust</span><i class="mdi mdi-chevron-right chev"></i></div><div class="row"><span class="ico"><i class="mdi mdi-arm-flex"></i></span><span class="lbl">Dips</span><span class="meta">Trizeps</span><i class="mdi mdi-chevron-right chev"></i></div></div>
+  </div>
+    <div class="scrim"></div>
+    <div class="dialog ui-glass--liquid">
+      <div class="dico"><i class="mdi mdi-trash-can-outline"></i></div>
+      <h2>Übung löschen?</h2>
+      <p>„Bankdrücken eng“ wird aus 3 Plänen entfernt. Deine bisherigen Sätze bleiben erhalten.</p>
+      <div class="actions"><span class="btn neutral">Abbrechen</span><span class="btn negative">Löschen</span></div>
+    </div></div></div>
+    <div class="row-label">Hell</div>
+    <div><div class="cap">A · Liste (Hell)</div><div class="phone t-light">
+  <div class="island"></div>
+  <div class="status"><span>9:41</span><span class="icons"><i class="mdi mdi-signal-cellular-3"></i><i class="mdi mdi-wifi"></i><i class="mdi mdi-battery-80"></i></span></div><div class="content">
+    <div class="title">Übungen</div>
+    <div class="subtitle">128 Übungen · 2 Filter aktiv</div>
+    <div class="search ui-glass--liquid"><i class="mdi mdi-magnify"></i><span class="ph">Übung suchen</span><span class="filter-btn"><i class="mdi mdi-tune-variant"></i><span class="badge">2</span></span></div>
+    <div class="tabs ui-glass--liquid"><span class="tab active">Alle <span class="cnt">128</span></span><span class="tab">Favoriten <span class="cnt">12</span></span><span class="tab">Eigene <span class="cnt">7</span></span></div>
+    <div class="section">Zuletzt trainiert</div>
+    <div class="plan-card">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start"><h3>Push Day A</h3><span class="chip">Aktiv</span></div>
+    <div class="m"><i class="mdi mdi-format-list-bulleted"></i>4 Übungen · ca. 45 min</div>
+    <div class="m"><i class="mdi mdi-target"></i>Brust, Schultern, Trizeps</div>
+    <div class="foot"><span>Zuletzt: Mo, 30. Nov.</span><span>Plan öffnen <i class="mdi mdi-chevron-right"></i></span></div>
+  </div>
+    <div class="section">Brust &amp; Trizeps</div>
+    <div class="group"><div class="row selected"><span class="ico"><i class="mdi mdi-dumbbell"></i></span><span class="lbl">Bankdrücken</span><span class="meta">Brust</span><i class="mdi mdi-chevron-right chev"></i></div><div class="row"><span class="ico"><i class="mdi mdi-dumbbell"></i></span><span class="lbl">Schrägbankdrücken KH</span><span class="meta">Brust</span><i class="mdi mdi-chevron-right chev"></i></div><div class="row"><span class="ico"><i class="mdi mdi-arrow-collapse-horizontal"></i></span><span class="lbl">Kabelzug-Fliegende</span><span class="meta">Brust</span><i class="mdi mdi-chevron-right chev"></i></div><div class="row"><span class="ico"><i class="mdi mdi-arm-flex"></i></span><span class="lbl">Dips</span><span class="meta">Trizeps</span><i class="mdi mdi-chevron-right chev"></i></div></div>
+  </div><span class="frame-btn left ui-glass--liquid"><i class="mdi mdi-menu"></i></span>
+    <span class="frame-btn right ui-glass--liquid"><i class="mdi mdi-plus"></i></span><div class="nav ui-glass--liquid"><span class="nav-item"><i class="mdi mdi-play-circle-outline"></i>Training</span><span class="nav-item"><i class="mdi mdi-clipboard-text-outline"></i>Pläne</span><span class="nav-item active"><i class="mdi mdi-dumbbell"></i>Übungen</span><span class="nav-item"><i class="mdi mdi-chart-line"></i>Statistik</span></div><div class="home"></div></div></div>
+    <div><div class="cap">B · Sheet „Muskelgruppe wählen“ (Hell)</div><div class="phone t-light">
+  <div class="island"></div>
+  <div class="status"><span>9:41</span><span class="icons"><i class="mdi mdi-signal-cellular-3"></i><i class="mdi mdi-wifi"></i><i class="mdi mdi-battery-80"></i></span></div><div class="content">
+    <div class="title">Übungen</div>
+    <div class="subtitle">128 Übungen · 2 Filter aktiv</div>
+    <div class="search ui-glass--liquid"><i class="mdi mdi-magnify"></i><span class="ph">Übung suchen</span><span class="filter-btn"><i class="mdi mdi-tune-variant"></i><span class="badge">2</span></span></div>
+    <div class="tabs ui-glass--liquid"><span class="tab active">Alle <span class="cnt">128</span></span><span class="tab">Favoriten <span class="cnt">12</span></span><span class="tab">Eigene <span class="cnt">7</span></span></div>
+    <div class="section">Zuletzt trainiert</div>
+    <div class="plan-card">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start"><h3>Push Day A</h3><span class="chip">Aktiv</span></div>
+    <div class="m"><i class="mdi mdi-format-list-bulleted"></i>4 Übungen · ca. 45 min</div>
+    <div class="m"><i class="mdi mdi-target"></i>Brust, Schultern, Trizeps</div>
+    <div class="foot"><span>Zuletzt: Mo, 30. Nov.</span><span>Plan öffnen <i class="mdi mdi-chevron-right"></i></span></div>
+  </div>
+    <div class="section">Brust &amp; Trizeps</div>
+    <div class="group"><div class="row selected"><span class="ico"><i class="mdi mdi-dumbbell"></i></span><span class="lbl">Bankdrücken</span><span class="meta">Brust</span><i class="mdi mdi-chevron-right chev"></i></div><div class="row"><span class="ico"><i class="mdi mdi-dumbbell"></i></span><span class="lbl">Schrägbankdrücken KH</span><span class="meta">Brust</span><i class="mdi mdi-chevron-right chev"></i></div><div class="row"><span class="ico"><i class="mdi mdi-arrow-collapse-horizontal"></i></span><span class="lbl">Kabelzug-Fliegende</span><span class="meta">Brust</span><i class="mdi mdi-chevron-right chev"></i></div><div class="row"><span class="ico"><i class="mdi mdi-arm-flex"></i></span><span class="lbl">Dips</span><span class="meta">Trizeps</span><i class="mdi mdi-chevron-right chev"></i></div></div>
+  </div><span class="frame-btn left ui-glass--liquid"><i class="mdi mdi-menu"></i></span>
+    <span class="frame-btn right ui-glass--liquid"><i class="mdi mdi-plus"></i></span><div class="nav ui-glass--liquid"><span class="nav-item"><i class="mdi mdi-play-circle-outline"></i>Training</span><span class="nav-item"><i class="mdi mdi-clipboard-text-outline"></i>Pläne</span><span class="nav-item active"><i class="mdi mdi-dumbbell"></i>Übungen</span><span class="nav-item"><i class="mdi mdi-chart-line"></i>Statistik</span></div>
+    <div class="scrim"></div>
+    <div class="bsheet ui-glass--liquid">
+      <div class="grab"></div>
+      <div class="bsheet-head"><div><h2>Muskelgruppe wählen</h2><p>Filtert die Übungsliste</p></div><span class="close-btn"><i class="mdi mdi-close"></i></span></div>
+      <div class="field"><i class="mdi mdi-magnify"></i>Muskelgruppe suchen</div>
+      <div class="group"><div class="row selected"><span class="lbl">Brust</span><span class="meta">24 Übungen</span><i class="mdi mdi-check check"></i></div><div class="row"><span class="lbl">Rücken</span><span class="meta">31 Übungen</span><i class="mdi mdi-check check" style="visibility:hidden"></i></div><div class="row"><span class="lbl">Schultern</span><span class="meta">18 Übungen</span><i class="mdi mdi-check check" style="visibility:hidden"></i></div><div class="row"><span class="lbl">Beine</span><span class="meta">27 Übungen</span><i class="mdi mdi-check check" style="visibility:hidden"></i></div><div class="row"><span class="lbl">Bizeps</span><span class="meta">11 Übungen</span><i class="mdi mdi-check check" style="visibility:hidden"></i></div><div class="row"><span class="lbl">Trizeps</span><span class="meta">12 Übungen</span><i class="mdi mdi-check check" style="visibility:hidden"></i></div></div>
+    </div>
+    <div class="home"></div></div></div>
+    <div><div class="cap">B · Bestätigungsdialog (Ausschnitt, Hell)</div><div class="inset t-light"><div class="content">
+    <div class="title">Übungen</div>
+    <div class="subtitle">128 Übungen · 2 Filter aktiv</div>
+    <div class="search ui-glass--liquid"><i class="mdi mdi-magnify"></i><span class="ph">Übung suchen</span><span class="filter-btn"><i class="mdi mdi-tune-variant"></i><span class="badge">2</span></span></div>
+    <div class="tabs ui-glass--liquid"><span class="tab active">Alle <span class="cnt">128</span></span><span class="tab">Favoriten <span class="cnt">12</span></span><span class="tab">Eigene <span class="cnt">7</span></span></div>
+    <div class="section">Zuletzt trainiert</div>
+    <div class="plan-card">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start"><h3>Push Day A</h3><span class="chip">Aktiv</span></div>
+    <div class="m"><i class="mdi mdi-format-list-bulleted"></i>4 Übungen · ca. 45 min</div>
+    <div class="m"><i class="mdi mdi-target"></i>Brust, Schultern, Trizeps</div>
+    <div class="foot"><span>Zuletzt: Mo, 30. Nov.</span><span>Plan öffnen <i class="mdi mdi-chevron-right"></i></span></div>
+  </div>
+    <div class="section">Brust &amp; Trizeps</div>
+    <div class="group"><div class="row selected"><span class="ico"><i class="mdi mdi-dumbbell"></i></span><span class="lbl">Bankdrücken</span><span class="meta">Brust</span><i class="mdi mdi-chevron-right chev"></i></div><div class="row"><span class="ico"><i class="mdi mdi-dumbbell"></i></span><span class="lbl">Schrägbankdrücken KH</span><span class="meta">Brust</span><i class="mdi mdi-chevron-right chev"></i></div><div class="row"><span class="ico"><i class="mdi mdi-arrow-collapse-horizontal"></i></span><span class="lbl">Kabelzug-Fliegende</span><span class="meta">Brust</span><i class="mdi mdi-chevron-right chev"></i></div><div class="row"><span class="ico"><i class="mdi mdi-arm-flex"></i></span><span class="lbl">Dips</span><span class="meta">Trizeps</span><i class="mdi mdi-chevron-right chev"></i></div></div>
+  </div>
+    <div class="scrim"></div>
+    <div class="dialog ui-glass--liquid">
+      <div class="dico"><i class="mdi mdi-trash-can-outline"></i></div>
+      <h2>Übung löschen?</h2>
+      <p>„Bankdrücken eng“ wird aus 3 Plänen entfernt. Deine bisherigen Sätze bleiben erhalten.</p>
+      <div class="actions"><span class="btn neutral">Abbrechen</span><span class="btn negative">Löschen</span></div>
+    </div></div></div></div>
+</body></html>

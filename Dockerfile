@@ -1,21 +1,11 @@
 # ───────────────────────────────────────────────────────────────────────────────
 # 1) Builder: install deps, build frontend, generate prisma client, prune dev deps
 # ───────────────────────────────────────────────────────────────────────────────
-FROM node:20-bookworm-slim AS builder
+FROM node:22-bookworm-slim AS builder
 
 WORKDIR /base
 
-RUN apt-get update && apt-get install -y --no-install-recommends \
-  python3 \
-  make \
-  g++ \
-  pkg-config \
-  libcairo2-dev \
-  libpango1.0-dev \
-  libjpeg-dev \
-  libgif-dev \
-  librsvg2-dev \
-  libvips-dev \
+RUN apt-get update && apt-get install -y --no-install-recommends openssl \
   && rm -rf /var/lib/apt/lists/*
 
 COPY package.json package-lock.json ./
@@ -33,19 +23,13 @@ RUN npm prune --omit=dev
 # ───────────────────────────────────────────────────────────────────────────────
 # 2) Runtime: minimal deps + built assets only
 # ───────────────────────────────────────────────────────────────────────────────
-FROM node:20-bookworm-slim AS runtime
+FROM node:22-bookworm-slim AS runtime
 
 ENV NODE_ENV=production
 
 WORKDIR /base
 
-RUN apt-get update && apt-get install -y --no-install-recommends \
-  libcairo2 \
-  libpango-1.0-0 \
-  libjpeg62-turbo \
-  libgif7 \
-  librsvg2-2 \
-  libvips \
+RUN apt-get update && apt-get install -y --no-install-recommends openssl \
   && rm -rf /var/lib/apt/lists/*
 
 COPY --from=builder /base/node_modules ./node_modules

@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>UI-01 Grundlagen – Version 1 · Corporate Design (Jost / Navy / Mint)</title>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@200..600&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@mdi/font@7.4.47/css/materialdesignicons.min.css" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0 }
+body { background: #D5DAE0; font-family: 'Jost', system-ui, sans-serif; font-weight: 400; padding: 28px 0 40px; -webkit-font-smoothing: antialiased }
+.title { text-align: center; font-size: 16px; font-weight: 400; color: #0E1B2A; margin-bottom: 18px }
+.stage { display: flex; justify-content: center; gap: 56px; align-items: flex-start }
+.col { display: flex; flex-direction: column; align-items: center }
+.cap { font-size: 13px; font-weight: 500; color: #5B6B7D; margin-bottom: 10px; letter-spacing: .06em }
+.phone { width: 410px; padding: 10px; border-radius: 58px; background: #040D16; box-shadow: 0 30px 60px rgba(4,13,22,.25), 0 0 0 1.5px #0E1B2A; position: relative }
+.island { position: absolute; top: 21px; left: 50%; width: 120px; height: 34px; margin-left: -60px; background: #040D16; border-radius: 20px; z-index: 5; box-shadow: 0 0 0 1px rgba(143,160,179,.18) }
+.dark { 
+  --ui-accent: #00FFC2; --ui-accent-text: #00FFC2; --ui-accent-soft: rgba(0,255,194,.12);
+  --ui-bg: #040D16; --ui-surface: #0E1B2A; --ui-text: #FFFFFF; --ui-muted: #8FA0B3; --ui-line: rgba(143,160,179,.16); --ui-line-strong: rgba(143,160,179,.40);
+  --ui-btn-bg: #00FFC2; --ui-btn-text: #040D16; --ui-on-tone: #040D16;
+  --ui-glass-flat-rgb: 4,13,22; --ui-glass-flat: .82; --ui-glass-liquid-rgb: 14,27,42; --ui-glass-sat: 1.2;
+  --ui-glass-hl: rgba(255,255,255,.14); --ui-glass-edge: rgba(255,255,255,.08); --ui-glass-shadow-a: rgba(4,13,22,.45); --ui-glass-shadow-b: rgba(4,13,22,.25);
+  --ui-positive: #7CD992; --ui-positive-soft: rgba(124,217,146,.14); --ui-warning: #F5BD4F; --ui-warning-soft: rgba(245,189,79,.14);
+  --ui-negative: #FF6E7F; --ui-negative-soft: rgba(255,110,127,.14); --ui-info: #6AA8FF; --ui-info-soft: rgba(106,168,255,.14); }
+.light { 
+  --ui-accent: #00A884; --ui-accent-text: #007A62; --ui-accent-soft: rgba(0,168,132,.10);
+  --ui-bg: #FFFFFF; --ui-surface: #F4F6F8; --ui-text: #040D16; --ui-muted: #5B6B7D; --ui-line: rgba(4,13,22,.10); --ui-line-strong: rgba(91,107,125,.45);
+  --ui-btn-bg: #040D16; --ui-btn-text: #FFFFFF; --ui-on-tone: #FFFFFF;
+  --ui-glass-flat-rgb: 255,255,255; --ui-glass-flat: .72; --ui-glass-liquid-rgb: 255,255,255; --ui-glass-sat: 1.6;
+  --ui-glass-hl: rgba(255,255,255,.95); --ui-glass-edge: rgba(255,255,255,.55); --ui-glass-shadow-a: rgba(4,13,22,.16); --ui-glass-shadow-b: rgba(4,13,22,.06);
+  --ui-positive: #2F9447; --ui-positive-soft: #E4F3E7; --ui-warning: #B9780F; --ui-warning-soft: #FBF0DA;
+  --ui-negative: #D23A4E; --ui-negative-soft: #FBE6E9; --ui-info: #2F6CC9; --ui-info-soft: #E5EDF9; }
+.screen { width: 390px; min-height: 844px; border-radius: 48px; overflow: hidden; background: var(--ui-bg); color: var(--ui-text) }
+.status { height: 54px; display: flex; justify-content: space-between; align-items: center; padding: 6px 30px 0 44px; font-weight: 500; font-size: 15px }
+.st-i .mdi { font-size: 16px; margin-left: 4px }
+.pad { padding: 8px 16px 28px }
+.muted { color: var(--ui-muted) }
+.eyebrow { font-size: 11px; font-weight: 400; letter-spacing: .18em; text-transform: uppercase; color: var(--ui-muted) }
+.pad > .eyebrow:first-child { color: var(--ui-accent-text); margin-bottom: 2px }
+.eb-inline { letter-spacing: .18em }
+.t-lg { font-size: 28px; line-height: 34px; font-weight: 300; letter-spacing: -.01em }
+.t-title { font-size: 20px; line-height: 26px; font-weight: 300 }
+.t-heading { font-size: 17.5px; line-height: 23px; font-weight: 400 }
+.t-sm { font-size: 16px; line-height: 21px; font-weight: 400 }
+.t-row { font-size: 15px; line-height: 20px; font-weight: 400 }
+.t-body { font-size: 14px; line-height: 19px; font-weight: 400 }
+.t-meta { font-size: 13px; line-height: 17px }
+.t-small { font-size: 12px; line-height: 16px }
+.num { font-weight: 500; font-variant-numeric: tabular-nums }
+.lbl { font-size: 11px; color: var(--ui-muted); font-variant-numeric: tabular-nums; white-space: nowrap }
+.section { font-size: 11px; font-weight: 400; letter-spacing: .18em; text-transform: uppercase; color: var(--ui-muted); margin: 18px 4px 8px }
+.card { background: var(--ui-surface); border-radius: 14px; padding: 12px; border: 1px solid var(--ui-line) }
+.sw-row { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 8px }
+.sw-chip { height: 40px; border-radius: 10px; box-shadow: inset 0 0 0 1px var(--ui-line) }
+.sw-dim .sw-chip { height: 24px; margin-top: 16px }
+.sw-l { font-size: 12px; font-weight: 500; margin-top: 5px }
+.sw-h { font-size: 10.5px; color: var(--ui-muted); font-variant-numeric: tabular-nums }
+.note { display: flex; align-items: center; gap: 6px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--ui-line) }
+.note .mdi { font-size: 15px; color: var(--ui-accent-text) }
+.brand { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px }
+.nt-chip { height: 28px; border-radius: 8px; box-shadow: inset 0 0 0 1px var(--ui-line-strong) }
+.brand .sw-l { font-size: 10.5px; white-space: nowrap }
+.brand .sw-h { font-size: 9.5px }
+.roles { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--ui-line); font-size: 13px }
+.role { display: flex; align-items: center; gap: 7px }
+.role .sw-h { margin-left: auto }
+.role-dot { width: 14px; height: 14px; border-radius: 4px; box-shadow: inset 0 0 0 1px var(--ui-line-strong) }
+.tones { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px }
+.tone { border-radius: 10px; overflow: hidden }
+.tone-solid { height: 30px; display: flex; align-items: center; justify-content: center; color: var(--ui-on-tone); font-size: 17px }
+.tone-soft { height: 28px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 500 }
+.type { padding: 4px 12px }
+.ty { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--ui-line) }
+.ty:last-child { border-bottom: 0 }
+.ty > span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px }
+.grid2 > div { display: flex; flex-direction: column }
+.grid2 .card { flex: 1 }
+.radii { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px 6px; text-align: center }
+.rd-box { height: 32px; border: 1.5px solid var(--ui-line-strong) }
+.rd-box.on { border-color: var(--ui-accent) }
+.rd-wide { grid-column: span 3 }
+.rd .lbl { margin-top: 2px; font-size: 10px }
+.spacing { display: flex; flex-direction: column; justify-content: space-between }
+.sp { display: flex; align-items: center; gap: 8px }
+.sp-l { width: 16px; text-align: right }
+.sp-bar { height: 10px; border-radius: 3px; background: var(--ui-muted); opacity: .55 }
+.sp-bar.on { background: var(--ui-accent); opacity: 1 }
+.backdrop { position: relative; height: 190px; border-radius: 24px; overflow: hidden; background: var(--ui-surface); border: 1px solid var(--ui-line) }
+.bd-chart { position: absolute; inset: 36px 18px 0; display: flex; align-items: flex-end; gap: 10px }
+.bd-chart span { flex: 1; border-radius: 6px 6px 0 0 }
+.ui-glass { background: rgba(var(--ui-glass-flat-rgb), var(--ui-glass-flat)); backdrop-filter: blur(14px) saturate(var(--ui-glass-sat)); -webkit-backdrop-filter: blur(14px) saturate(var(--ui-glass-sat)); border-bottom: 1px solid var(--ui-line) }
+.ui-glass--liquid { background: linear-gradient(180deg, rgba(var(--ui-glass-liquid-rgb), .78) 0%, rgba(var(--ui-glass-liquid-rgb), .52) 50%, rgba(var(--ui-glass-liquid-rgb), .62) 100%);
+  backdrop-filter: blur(18px) saturate(var(--ui-glass-sat)); -webkit-backdrop-filter: blur(18px) saturate(var(--ui-glass-sat));
+  box-shadow: inset 0 1px 0 var(--ui-glass-hl), inset 0 0 0 1px var(--ui-glass-edge), 0 0 0 .5px var(--ui-line), 0 10px 30px var(--ui-glass-shadow-a), 0 2px 6px var(--ui-glass-shadow-b) }
+.glass-bar { position: absolute; top: 0; left: 0; right: 0; height: 44px; display: flex; align-items: center; gap: 6px; padding: 0 12px 0 8px; font-size: 15px; font-weight: 400 }
+.glass-bar .mdi { font-size: 24px; color: var(--ui-accent-text) }
+.gb-t { flex: 1 }
+.gb-tag { font-size: 11px; color: var(--ui-muted); letter-spacing: .12em; text-transform: uppercase }
+.glass-pill { position: absolute; left: 16px; bottom: 14px; height: 56px; border-radius: 999px; display: flex; align-items: center; gap: 2px; padding: 0 6px }
+.gp-i { width: 52px; height: 44px; border-radius: 999px; display: flex; align-items: center; justify-content: center; font-size: 23px; color: var(--ui-text) }
+.gp-i.on { background: var(--ui-accent-soft); color: var(--ui-accent-text) }
+.glass-fab { position: absolute; right: 16px; bottom: 14px; width: 56px; height: 56px; border-radius: 999px; display: flex; align-items: center; justify-content: center; font-size: 26px; color: var(--ui-accent-text) }
+.glass-legend { display: flex; flex-direction: column; gap: 2px; margin: 8px 4px 0 }
+.glass-legend b { color: var(--ui-text); font-weight: 500 }
+.btns { display: grid; gap: 10px }
+.btn { width: 100%; height: 52px; border: 0; border-radius: 10px; background: var(--ui-btn-bg); color: var(--ui-btn-text); font: 500 16px 'Jost', sans-serif; letter-spacing: .02em; display: flex; align-items: center; justify-content: center; gap: 8px }
+.btn.ghost { background: transparent; color: var(--ui-text); border: 1px solid var(--ui-line-strong); font-weight: 400 }
+.btn .mdi { font-size: 21px }
+.touch { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 10px }
+.touch .mdi { font-size: 15px }
+</style>
+</head>
+<body>
+<div class="title">UI-01 Grundlagen · Version 1 · Corporate Design (Jost / Navy / Mint)</div>
+<div class="stage">
+
+<div class="col">
+  <div class="cap">Dunkel · Standard</div>
+  <div class="phone dark">
+    <div class="island"></div>
+    <div class="screen">
+      <div class="status"><span>9:41</span><span class="st-i"><span class="mdi mdi-signal-cellular-3"></span><span class="mdi mdi-wifi"></span><span class="mdi mdi-battery-high"></span></span></div>
+      <div class="pad">
+        <div class="eyebrow">UI Kit · Grundlagen</div>
+        <div class="t-lg">Stilübersicht</div>
+        <div class="t-meta muted">Dunkles Design (Standard) · Jost / Navy / Mint</div>
+
+        <div class="section">Akzent</div>
+        <div class="card">
+          <div class="sw-row"><div class="sw"><div class="sw-chip" style="background:#00FFC2"></div><div class="sw-l">Signal Mint</div><div class="sw-h">#00FFC2 · Grafik, Text</div></div><div class="sw sw-dim"><div class="sw-chip" style="background:rgba(0,255,194,.12)"></div><div class="sw-l">Weich 12 %</div><div class="sw-h">Aktiv</div></div><div class="sw sw-dim"><div class="sw-chip" style="background:#040D16"></div><div class="sw-l">Auf Mint</div><div class="sw-h">#040D16 · Navy</div></div></div>
+          <div class="note t-small muted"><span class="mdi mdi-information-outline"></span>Mint ist Signal, keine Fläche: max. 5–10 % des Screens.</div>
+        </div>
+
+        <div class="section">Marke &amp; Rollen</div>
+        <div class="card">
+          <div class="brand"><div class="nt"><div class="nt-chip" style="background:#040D16"></div><div class="sw-l">Navy 900</div><div class="sw-h">#040D16</div></div><div class="nt"><div class="nt-chip" style="background:#0E1B2A"></div><div class="sw-l">Navy 800</div><div class="sw-h">#0E1B2A</div></div><div class="nt"><div class="nt-chip" style="background:#5B6B7D"></div><div class="sw-l">Slate 500</div><div class="sw-h">#5B6B7D</div></div><div class="nt"><div class="nt-chip" style="background:#8FA0B3"></div><div class="sw-l">Slate 300</div><div class="sw-h">#8FA0B3</div></div><div class="nt"><div class="nt-chip" style="background:#F4F6F8"></div><div class="sw-l">Paper</div><div class="sw-h">#F4F6F8</div></div><div class="nt"><div class="nt-chip" style="background:#FFFFFF"></div><div class="sw-l">White</div><div class="sw-h">#FFFFFF</div></div></div>
+          <div class="roles">
+            <div class="role"><span class="role-dot" style="background:var(--ui-bg)"></span><span>Hintergrund</span><span class="sw-h">#040D16</span></div><div class="role"><span class="role-dot" style="background:var(--ui-surface)"></span><span>Fläche</span><span class="sw-h">#0E1B2A</span></div><div class="role"><span class="role-dot" style="background:var(--ui-text)"></span><span>Text</span><span class="sw-h">#FFFFFF</span></div><div class="role"><span class="role-dot" style="background:var(--ui-muted)"></span><span>Gedämpft</span><span class="sw-h">#8FA0B3</span></div>
+          </div>
+          <div class="tones"><div class="tone"><div class="tone-solid" style="background:var(--ui-positive)"><span class="mdi mdi-check-circle"></span></div><div class="tone-soft" style="background:var(--ui-positive-soft);color:var(--ui-positive)">Positiv</div></div><div class="tone"><div class="tone-solid" style="background:var(--ui-warning)"><span class="mdi mdi-alert"></span></div><div class="tone-soft" style="background:var(--ui-warning-soft);color:var(--ui-warning)">Warnung</div></div><div class="tone"><div class="tone-solid" style="background:var(--ui-negative)"><span class="mdi mdi-close-circle"></span></div><div class="tone-soft" style="background:var(--ui-negative-soft);color:var(--ui-negative)">Fehler</div></div><div class="tone"><div class="tone-solid" style="background:var(--ui-info)"><span class="mdi mdi-information"></span></div><div class="tone-soft" style="background:var(--ui-info-soft);color:var(--ui-info)">Info</div></div></div>
+        </div>
+
+        <div class="section">Typografie · Jost</div>
+        <div class="card type">
+          <div class="ty"><span class="t-lg">Push Day</span><span class="lbl">28 · 300</span></div>
+          <div class="ty"><span class="t-title">Woche 12</span><span class="lbl">20 · 300</span></div>
+          <div class="ty"><span class="t-heading">Heutiges Training</span><span class="lbl">17,5 · 400</span></div>
+          <div class="ty"><span class="t-sm">Oberkörper A</span><span class="lbl">16 · 400</span></div>
+          <div class="ty"><span class="t-row">Bankdrücken</span><span class="lbl">15 · 400 · Zeile</span></div>
+          <div class="ty"><span class="t-body">Halte die Schulterblätter zusammen.</span><span class="lbl">14 · 400</span></div>
+          <div class="ty"><span class="t-meta"><b class="num">3×8 · 80 kg</b> <span class="muted">· 90 s Pause</span></span><span class="lbl">13 · 500 Zahl</span></div>
+          <div class="ty"><span class="t-small muted">Zuletzt: Mo, 1. Dez.</span><span class="lbl">12 · 400</span></div>
+          <div class="ty"><span class="eyebrow eb-inline">Satz 2 von 3</span><span class="lbl">11 · Eyebrow</span></div>
+        </div>
+
+        <div class="grid2">
+          <div>
+            <div class="section">Radien</div>
+            <div class="card radii">
+              <div class="rd"><div class="rd-box" style="border-radius:8px"></div><div class="lbl">8</div></div><div class="rd"><div class="rd-box" style="border-radius:10px"></div><div class="lbl">10 Button</div></div><div class="rd"><div class="rd-box on" style="border-radius:14px"></div><div class="lbl">14 Karte</div></div><div class="rd"><div class="rd-box" style="border-radius:18px"></div><div class="lbl">18 Menü</div></div><div class="rd"><div class="rd-box" style="border-radius:24px"></div><div class="lbl">24 Gruppe</div></div><div class="rd"><div class="rd-box" style="border-radius:28px"></div><div class="lbl">28 Panel</div></div>
+              <div class="rd rd-wide"><div class="rd-box" style="border-radius:999px"></div><div class="lbl">Pill</div></div>
+            </div>
+          </div>
+          <div>
+            <div class="section">Abstände</div>
+            <div class="card spacing">
+              <div class="sp"><span class="lbl sp-l">4</span><span class="sp-bar" style="width:9.6px"></span></div><div class="sp"><span class="lbl sp-l">8</span><span class="sp-bar" style="width:19.2px"></span></div><div class="sp"><span class="lbl sp-l">12</span><span class="sp-bar" style="width:28.799999999999997px"></span></div><div class="sp"><span class="lbl sp-l">16</span><span class="sp-bar on" style="width:38.4px"></span></div><div class="sp"><span class="lbl sp-l">20</span><span class="sp-bar" style="width:48px"></span></div><div class="sp"><span class="lbl sp-l">24</span><span class="sp-bar" style="width:57.599999999999994px"></span></div><div class="sp"><span class="lbl sp-l">32</span><span class="sp-bar" style="width:76.8px"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">Glas</div>
+        <div class="backdrop">
+          <div class="bd-chart"><span style="height:38%;background:var(--ui-accent)"></span><span style="height:62%;background:var(--ui-info)"></span><span style="height:48%;background:var(--ui-warning)"></span><span style="height:80%;background:var(--ui-negative)"></span><span style="height:66%;background:var(--ui-positive)"></span><span style="height:92%;background:var(--ui-accent)"></span><span style="height:74%;background:var(--ui-info)"></span><span style="height:100%;background:var(--ui-warning)"></span><span style="height:84%;background:var(--ui-negative)"></span></div>
+          <div class="ui-glass glass-bar"><span class="mdi mdi-chevron-left"></span><span class="gb-t">Kniebeuge · Verlauf</span><span class="gb-tag">Flach</span></div>
+          <div class="ui-glass--liquid glass-pill">
+            <span class="gp-i on"><span class="mdi mdi-dumbbell"></span></span>
+            <span class="gp-i"><span class="mdi mdi-chart-line"></span></span>
+            <span class="gp-i"><span class="mdi mdi-calendar-blank"></span></span>
+            <span class="gp-i"><span class="mdi mdi-account-circle"></span></span>
+          </div>
+          <div class="ui-glass--liquid glass-fab"><span class="mdi mdi-plus"></span></div>
+        </div>
+        <div class="glass-legend t-small muted"><span><b>Flach</b> · .ui-glass – Kopfzeilen, Leisten</span><span><b>Flüssig</b> · .ui-glass--liquid – Pills, Panels, Rahmen-Buttons</span></div>
+
+        <div class="section">Buttons</div>
+        <div class="btns">
+          <button class="btn"><span class="mdi mdi-play"></span>Training starten</button>
+          <button class="btn ghost"><span class="mdi mdi-pencil-outline"></span>Plan bearbeiten</button>
+        </div>
+        <div class="touch t-small muted"><span class="mdi mdi-gesture-tap"></span>Touch-Ziel ≥ 44 px · Zeilenhöhe 52 px</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="col">
+  <div class="cap">Hell</div>
+  <div class="phone light">
+    <div class="island"></div>
+    <div class="screen">
+      <div class="status"><span>9:41</span><span class="st-i"><span class="mdi mdi-signal-cellular-3"></span><span class="mdi mdi-wifi"></span><span class="mdi mdi-battery-high"></span></span></div>
+      <div class="pad">
+        <div class="eyebrow">UI Kit · Grundlagen</div>
+        <div class="t-lg">Stilübersicht</div>
+        <div class="t-meta muted">Helles Design · Jost / Navy / Mint</div>
+
+        <div class="section">Akzent</div>
+        <div class="card">
+          <div class="sw-row"><div class="sw"><div class="sw-chip" style="background:#00A884"></div><div class="sw-l">Mint 600</div><div class="sw-h">#00A884 · Grafik</div></div><div class="sw sw-dim"><div class="sw-chip" style="background:#007A62"></div><div class="sw-l">Deep Mint</div><div class="sw-h">#007A62 · Text</div></div><div class="sw sw-dim"><div class="sw-chip" style="background:rgba(0,168,132,.10)"></div><div class="sw-l">Weich 10 %</div><div class="sw-h">Aktiv</div></div></div>
+          <div class="note t-small muted"><span class="mdi mdi-information-outline"></span>Mint ist Signal, keine Fläche: max. 5–10 % des Screens.</div>
+        </div>
+
+        <div class="section">Marke &amp; Rollen</div>
+        <div class="card">
+          <div class="brand"><div class="nt"><div class="nt-chip" style="background:#040D16"></div><div class="sw-l">Navy 900</div><div class="sw-h">#040D16</div></div><div class="nt"><div class="nt-chip" style="background:#0E1B2A"></div><div class="sw-l">Navy 800</div><div class="sw-h">#0E1B2A</div></div><div class="nt"><div class="nt-chip" style="background:#5B6B7D"></div><div class="sw-l">Slate 500</div><div class="sw-h">#5B6B7D</div></div><div class="nt"><div class="nt-chip" style="background:#8FA0B3"></div><div class="sw-l">Slate 300</div><div class="sw-h">#8FA0B3</div></div><div class="nt"><div class="nt-chip" style="background:#F4F6F8"></div><div class="sw-l">Paper</div><div class="sw-h">#F4F6F8</div></div><div class="nt"><div class="nt-chip" style="background:#FFFFFF"></div><div class="sw-l">White</div><div class="sw-h">#FFFFFF</div></div></div>
+          <div class="roles">
+            <div class="role"><span class="role-dot" style="background:var(--ui-bg)"></span><span>Hintergrund</span><span class="sw-h">#FFFFFF</span></div><div class="role"><span class="role-dot" style="background:var(--ui-surface)"></span><span>Fläche</span><span class="sw-h">#F4F6F8</span></div><div class="role"><span class="role-dot" style="background:var(--ui-text)"></span><span>Text</span><span class="sw-h">#040D16</span></div><div class="role"><span class="role-dot" style="background:var(--ui-muted)"></span><span>Gedämpft</span><span class="sw-h">#5B6B7D</span></div>
+          </div>
+          <div class="tones"><div class="tone"><div class="tone-solid" style="background:var(--ui-positive)"><span class="mdi mdi-check-circle"></span></div><div class="tone-soft" style="background:var(--ui-positive-soft);color:var(--ui-positive)">Positiv</div></div><div class="tone"><div class="tone-solid" style="background:var(--ui-warning)"><span class="mdi mdi-alert"></span></div><div class="tone-soft" style="background:var(--ui-warning-soft);color:var(--ui-warning)">Warnung</div></div><div class="tone"><div class="tone-solid" style="background:var(--ui-negative)"><span class="mdi mdi-close-circle"></span></div><div class="tone-soft" style="background:var(--ui-negative-soft);color:var(--ui-negative)">Fehler</div></div><div class="tone"><div class="tone-solid" style="background:var(--ui-info)"><span class="mdi mdi-information"></span></div><div class="tone-soft" style="background:var(--ui-info-soft);color:var(--ui-info)">Info</div></div></div>
+        </div>
+
+        <div class="section">Typografie · Jost</div>
+        <div class="card type">
+          <div class="ty"><span class="t-lg">Push Day</span><span class="lbl">28 · 300</span></div>
+          <div class="ty"><span class="t-title">Woche 12</span><span class="lbl">20 · 300</span></div>
+          <div class="ty"><span class="t-heading">Heutiges Training</span><span class="lbl">17,5 · 400</span></div>
+          <div class="ty"><span class="t-sm">Oberkörper A</span><span class="lbl">16 · 400</span></div>
+          <div class="ty"><span class="t-row">Bankdrücken</span><span class="lbl">15 · 400 · Zeile</span></div>
+          <div class="ty"><span class="t-body">Halte die Schulterblätter zusammen.</span><span class="lbl">14 · 400</span></div>
+          <div class="ty"><span class="t-meta"><b class="num">3×8 · 80 kg</b> <span class="muted">· 90 s Pause</span></span><span class="lbl">13 · 500 Zahl</span></div>
+          <div class="ty"><span class="t-small muted">Zuletzt: Mo, 1. Dez.</span><span class="lbl">12 · 400</span></div>
+          <div class="ty"><span class="eyebrow eb-inline">Satz 2 von 3</span><span class="lbl">11 · Eyebrow</span></div>
+        </div>
+
+        <div class="grid2">
+          <div>
+            <div class="section">Radien</div>
+            <div class="card radii">
+              <div class="rd"><div class="rd-box" style="border-radius:8px"></div><div class="lbl">8</div></div><div class="rd"><div class="rd-box" style="border-radius:10px"></div><div class="lbl">10 Button</div></div><div class="rd"><div class="rd-box on" style="border-radius:14px"></div><div class="lbl">14 Karte</div></div><div class="rd"><div class="rd-box" style="border-radius:18px"></div><div class="lbl">18 Menü</div></div><div class="rd"><div class="rd-box" style="border-radius:24px"></div><div class="lbl">24 Gruppe</div></div><div class="rd"><div class="rd-box" style="border-radius:28px"></div><div class="lbl">28 Panel</div></div>
+              <div class="rd rd-wide"><div class="rd-box" style="border-radius:999px"></div><div class="lbl">Pill</div></div>
+            </div>
+          </div>
+          <div>
+            <div class="section">Abstände</div>
+            <div class="card spacing">
+              <div class="sp"><span class="lbl sp-l">4</span><span class="sp-bar" style="width:9.6px"></span></div><div class="sp"><span class="lbl sp-l">8</span><span class="sp-bar" style="width:19.2px"></span></div><div class="sp"><span class="lbl sp-l">12</span><span class="sp-bar" style="width:28.799999999999997px"></span></div><div class="sp"><span class="lbl sp-l">16</span><span class="sp-bar on" style="width:38.4px"></span></div><div class="sp"><span class="lbl sp-l">20</span><span class="sp-bar" style="width:48px"></span></div><div class="sp"><span class="lbl sp-l">24</span><span class="sp-bar" style="width:57.599999999999994px"></span></div><div class="sp"><span class="lbl sp-l">32</span><span class="sp-bar" style="width:76.8px"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">Glas</div>
+        <div class="backdrop">
+          <div class="bd-chart"><span style="height:38%;background:var(--ui-accent)"></span><span style="height:62%;background:var(--ui-info)"></span><span style="height:48%;background:var(--ui-warning)"></span><span style="height:80%;background:var(--ui-negative)"></span><span style="height:66%;background:var(--ui-positive)"></span><span style="height:92%;background:var(--ui-accent)"></span><span style="height:74%;background:var(--ui-info)"></span><span style="height:100%;background:var(--ui-warning)"></span><span style="height:84%;background:var(--ui-negative)"></span></div>
+          <div class="ui-glass glass-bar"><span class="mdi mdi-chevron-left"></span><span class="gb-t">Kniebeuge · Verlauf</span><span class="gb-tag">Flach</span></div>
+          <div class="ui-glass--liquid glass-pill">
+            <span class="gp-i on"><span class="mdi mdi-dumbbell"></span></span>
+            <span class="gp-i"><span class="mdi mdi-chart-line"></span></span>
+            <span class="gp-i"><span class="mdi mdi-calendar-blank"></span></span>
+            <span class="gp-i"><span class="mdi mdi-account-circle"></span></span>
+          </div>
+          <div class="ui-glass--liquid glass-fab"><span class="mdi mdi-plus"></span></div>
+        </div>
+        <div class="glass-legend t-small muted"><span><b>Flach</b> · .ui-glass – Kopfzeilen, Leisten</span><span><b>Flüssig</b> · .ui-glass--liquid – Pills, Panels, Rahmen-Buttons</span></div>
+
+        <div class="section">Buttons</div>
+        <div class="btns">
+          <button class="btn"><span class="mdi mdi-play"></span>Training starten</button>
+          <button class="btn ghost"><span class="mdi mdi-pencil-outline"></span>Plan bearbeiten</button>
+        </div>
+        <div class="touch t-small muted"><span class="mdi mdi-gesture-tap"></span>Touch-Ziel ≥ 44 px · Zeilenhöhe 52 px</div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,247 @@
+name: Pull Request QA
+
+on:
+  pull_request:
+
+concurrency:
+  group: pr-qa-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  backend-tests:
+    name: Backend tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --include=optional
+
+      - name: Start database
+        run: |
+          npm run db:start-local
+          until docker compose -f .local-development/compose.yml exec -T postgres pg_isready -U postgres -h localhost; do sleep 1; done
+
+      - name: Run backend tests
+        id: backend-tests
+        continue-on-error: true
+        run: npm run test:ci:github
+
+      - name: Write summary
+        if: always()
+        env:
+          SUMMARY_TITLE: Backend-Tests
+          COVERAGE_LCOV_PATH: coverage/lcov.info
+          TEST_RESULTS_PATH: backend-test-output.log
+          TEST_RESULTS_FORMAT: mocha-log
+        run: node scripts/ci/write-test-summary.js
+
+      - name: Upload backend artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-tests
+          path: |
+            backend-test-output.log
+            coverage/**
+          if-no-files-found: ignore
+
+      - name: Fail on backend test errors
+        if: steps.backend-tests.outcome == 'failure'
+        run: exit 1
+
+  provider-tests:
+    name: Provider tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --include=optional
+
+      - name: Start database
+        run: |
+          npm run db:start-local
+          until docker compose -f .local-development/compose.yml exec -T postgres pg_isready -U postgres -h localhost; do sleep 1; done
+
+      - name: Run provider tests
+        id: provider-tests
+        continue-on-error: true
+        run: npm run test:provider:github
+
+      - name: Write summary
+        if: always()
+        env:
+          SUMMARY_TITLE: Provider-Tests
+          COVERAGE_LCOV_PATH: coverage/lcov.info
+          TEST_RESULTS_PATH: provider-test-output.log
+          TEST_RESULTS_FORMAT: mocha-log
+        run: node scripts/ci/write-test-summary.js
+
+      - name: Upload provider artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: provider-tests
+          path: |
+            provider-test-output.log
+            coverage/**
+          if-no-files-found: ignore
+
+      - name: Fail on provider test errors
+        if: steps.provider-tests.outcome == 'failure'
+        run: exit 1
+
+  frontend-tests:
+    name: Frontend tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            frontend/package-lock.json
+            ui-kit/package-lock.json
+
+      - name: Install dependencies
+        run: npm run install:all
+
+      - name: Run frontend tests
+        id: frontend-tests
+        continue-on-error: true
+        run: npm run test:frontend:github
+
+      - name: Write summary
+        if: always()
+        env:
+          SUMMARY_TITLE: Frontend-Tests
+          COVERAGE_LCOV_PATH: frontend/coverage/lcov.info
+          TEST_RESULTS_PATH: frontend/frontend-test-output.log
+          TEST_RESULTS_FORMAT: vitest-log
+        run: node scripts/ci/write-test-summary.js
+
+      - name: Upload frontend artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend-tests
+          path: |
+            frontend/frontend-test-output.log
+            frontend/coverage/**
+          if-no-files-found: ignore
+
+      # Non-blocking until the new app frontend exists (Etappe 2): add a fail step here then
+
+  ui-kit-tests:
+    name: UI kit tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: ui-kit/package-lock.json
+
+      - name: Install dependencies
+        run: cd ui-kit && npm ci
+
+      - name: Run UI kit tests
+        run: npm run test:ui-kit
+
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            frontend/package-lock.json
+            ui-kit/package-lock.json
+
+      - name: Install dependencies
+        run: npm run install:all
+
+      - name: Run lint
+        run: npm run lint
+
+      - name: Fail on auto-fixed lint violations
+        run: git diff --exit-code
+
+  npm-audit:
+    name: NPM audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --include=optional
+
+      - name: Run audit
+        run: npm run audit
+
+  license-check:
+    name: License check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            frontend/package-lock.json
+            ui-kit/package-lock.json
+
+      - name: Install dependencies
+        run: npm run install:all
+
+      - name: Check backend licenses
+        run: npm run license:check
+
+      - name: Check frontend licenses
+        run: cd frontend && npm run license:check

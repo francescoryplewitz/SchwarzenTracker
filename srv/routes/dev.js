@@ -1,6 +1,7 @@
 const LOG = new Logger('DEV-ROUTES')
 const { getUsers, getConfig, setConfig } = require('../services/dev')
 const { authorize } = require('../server/authentication/authorization')
+const { USER_ROLES } = require('../constants/user-roles')
 
 module.exports = (app) => {
   if (!['development', 'test'].includes(process.env.NODE_ENV)) {
@@ -10,15 +11,15 @@ module.exports = (app) => {
 
   LOG.info('Registering dev routes')
 
-  app.get('/dev/users', getUsers)
-  app.get('/dev/config', getConfig)
-  app.post('/dev/config', setConfig)
+  app.get('/api/dev/users', getUsers)
+  app.get('/api/dev/config', getConfig)
+  app.post('/api/dev/config', setConfig)
 
-  app.get('/dev/test/admin-only', authorize(['admin']), (_req, res) => {
+  app.get('/api/dev/test/admin-only', authorize([USER_ROLES.ADMIN]), (_req, res) => {
     res.status(200).json({ access: 'admin' })
   })
 
-  app.get('/dev/test/user-only', authorize(['user']), (_req, res) => {
+  app.get('/api/dev/test/user-only', authorize([USER_ROLES.USER]), (_req, res) => {
     res.status(200).json({ access: 'user' })
   })
 }

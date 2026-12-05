@@ -60,7 +60,7 @@ describe('Input Validation', () => {
         validate(schema)(req, res, next)
 
         expect(wasNextCalled()).to.be.false
-        expect(res.statusCode).to.equal(400)
+        expect(res.statusCode).to.equal(422)
       })
 
       it('should validate string length constraint', () => {
@@ -79,7 +79,7 @@ describe('Input Validation', () => {
         validate(schema)(req, res, next)
 
         expect(wasNextCalled()).to.be.false
-        expect(res.statusCode).to.equal(400)
+        expect(res.statusCode).to.equal(422)
       })
 
       it('should validate minLength constraint', () => {
@@ -98,7 +98,7 @@ describe('Input Validation', () => {
         validate(schema)(req, res, next)
 
         expect(wasNextCalled()).to.be.false
-        expect(res.statusCode).to.equal(400)
+        expect(res.statusCode).to.equal(422)
       })
 
       it('should validate maxLength constraint', () => {
@@ -117,7 +117,7 @@ describe('Input Validation', () => {
         validate(schema)(req, res, next)
 
         expect(wasNextCalled()).to.be.false
-        expect(res.statusCode).to.equal(400)
+        expect(res.statusCode).to.equal(422)
       })
     })
 
@@ -156,7 +156,7 @@ describe('Input Validation', () => {
         validate(schema)(req, res, next)
 
         expect(wasNextCalled()).to.be.false
-        expect(res.statusCode).to.equal(400)
+        expect(res.statusCode).to.equal(422)
       })
 
       it('should fail string with pipe character', () => {
@@ -166,7 +166,7 @@ describe('Input Validation', () => {
         validate(schema)(req, res, next)
 
         expect(wasNextCalled()).to.be.false
-        expect(res.statusCode).to.equal(400)
+        expect(res.statusCode).to.equal(422)
       })
 
       it('should validate maxLength constraint for CLEANSTRING', () => {
@@ -185,7 +185,7 @@ describe('Input Validation', () => {
         validate(schema)(req, res, next)
 
         expect(wasNextCalled()).to.be.false
-        expect(res.statusCode).to.equal(400)
+        expect(res.statusCode).to.equal(422)
       })
     })
 
@@ -206,7 +206,7 @@ describe('Input Validation', () => {
         validate(schema)(req, res, next)
 
         expect(wasNextCalled()).to.be.false
-        expect(res.statusCode).to.equal(400)
+        expect(res.statusCode).to.equal(422)
       })
 
       it('should fail email that is not a string', () => {
@@ -216,7 +216,7 @@ describe('Input Validation', () => {
         validate(schema)(req, res, next)
 
         expect(wasNextCalled()).to.be.false
-        expect(res.statusCode).to.equal(400)
+        expect(res.statusCode).to.equal(422)
       })
 
       it('should validate minLength constraint for EMAIL', () => {
@@ -235,7 +235,7 @@ describe('Input Validation', () => {
         validate(schema)(req, res, next)
 
         expect(wasNextCalled()).to.be.false
-        expect(res.statusCode).to.equal(400)
+        expect(res.statusCode).to.equal(422)
       })
 
       it('should validate maxLength constraint for EMAIL', () => {
@@ -254,7 +254,7 @@ describe('Input Validation', () => {
         validate(schema)(req, res, next)
 
         expect(wasNextCalled()).to.be.false
-        expect(res.statusCode).to.equal(400)
+        expect(res.statusCode).to.equal(422)
       })
     })
 
@@ -284,7 +284,7 @@ describe('Input Validation', () => {
         validate(schema)(req, res, next)
 
         expect(wasNextCalled()).to.be.false
-        expect(res.statusCode).to.equal(400)
+        expect(res.statusCode).to.equal(422)
       })
 
       it('should fail number 1', () => {
@@ -294,7 +294,7 @@ describe('Input Validation', () => {
         validate(schema)(req, res, next)
 
         expect(wasNextCalled()).to.be.false
-        expect(res.statusCode).to.equal(400)
+        expect(res.statusCode).to.equal(422)
       })
     })
 
@@ -342,7 +342,7 @@ describe('Input Validation', () => {
         validate(schema)(req, res, next)
 
         expect(wasNextCalled()).to.be.false
-        expect(res.statusCode).to.equal(400)
+        expect(res.statusCode).to.equal(422)
       })
 
       it('should fail NaN', () => {
@@ -352,7 +352,7 @@ describe('Input Validation', () => {
         validate(schema)(req, res, next)
 
         expect(wasNextCalled()).to.be.false
-        expect(res.statusCode).to.equal(400)
+        expect(res.statusCode).to.equal(422)
       })
 
       it('should fail null', () => {
@@ -362,7 +362,7 @@ describe('Input Validation', () => {
         validate(schema)(req, res, next)
 
         expect(wasNextCalled()).to.be.false
-        expect(res.statusCode).to.equal(400)
+        expect(res.statusCode).to.equal(422)
       })
 
       it('should pass min constraint', () => {
@@ -381,7 +381,7 @@ describe('Input Validation', () => {
         validate(schema)(req, res, next)
 
         expect(wasNextCalled()).to.be.false
-        expect(res.statusCode).to.equal(400)
+        expect(res.statusCode).to.equal(422)
       })
 
       it('should pass max constraint', () => {
@@ -400,7 +400,7 @@ describe('Input Validation', () => {
         validate(schema)(req, res, next)
 
         expect(wasNextCalled()).to.be.false
-        expect(res.statusCode).to.equal(400)
+        expect(res.statusCode).to.equal(422)
       })
     })
 
@@ -421,7 +421,7 @@ describe('Input Validation', () => {
         validate(schema)(req, res, next)
 
         expect(wasNextCalled()).to.be.false
-        expect(res.statusCode).to.equal(400)
+        expect(res.statusCode).to.equal(422)
       })
 
       it('should fail string date', () => {
@@ -431,7 +431,7 @@ describe('Input Validation', () => {
         validate(schema)(req, res, next)
 
         expect(wasNextCalled()).to.be.false
-        expect(res.statusCode).to.equal(400)
+        expect(res.statusCode).to.equal(422)
       })
     })
 
@@ -470,7 +470,7 @@ describe('Input Validation', () => {
         validate(schema)(req, res, next)
 
         expect(wasNextCalled()).to.be.false
-        expect(res.statusCode).to.equal(400)
+        expect(res.statusCode).to.equal(422)
       })
 
       it('should fail non-string timestamp', () => {
@@ -480,7 +480,7 @@ describe('Input Validation', () => {
         validate(schema)(req, res, next)
 
         expect(wasNextCalled()).to.be.false
-        expect(res.statusCode).to.equal(400)
+        expect(res.statusCode).to.equal(422)
       })
     })
 
@@ -501,7 +501,7 @@ describe('Input Validation', () => {
         validate(schema)(req, res, next)
 
         expect(wasNextCalled()).to.be.false
-        expect(res.statusCode).to.equal(400)
+        expect(res.statusCode).to.equal(422)
       })
 
       it('should fail null as object', () => {
@@ -511,7 +511,7 @@ describe('Input Validation', () => {
         validate(schema)(req, res, next)
 
         expect(wasNextCalled()).to.be.false
-        expect(res.statusCode).to.equal(400)
+        expect(res.statusCode).to.equal(422)
       })
     })
 
@@ -532,7 +532,7 @@ describe('Input Validation', () => {
         validate(schema)(req, res, next)
 
         expect(wasNextCalled()).to.be.false
-        expect(res.statusCode).to.equal(400)
+        expect(res.statusCode).to.equal(422)
       })
     })
 
@@ -544,7 +544,7 @@ describe('Input Validation', () => {
         validate(schema)(req, res, next)
 
         expect(wasNextCalled()).to.be.false
-        expect(res.statusCode).to.equal(400)
+        expect(res.statusCode).to.equal(422)
       })
 
       it('should fail when required field is null', () => {
@@ -554,7 +554,7 @@ describe('Input Validation', () => {
         validate(schema)(req, res, next)
 
         expect(wasNextCalled()).to.be.false
-        expect(res.statusCode).to.equal(400)
+        expect(res.statusCode).to.equal(422)
       })
 
       it('should pass when optional field is missing', () => {
@@ -607,7 +607,7 @@ describe('Input Validation', () => {
         validate(schema)(req, res, next)
 
         expect(wasNextCalled()).to.be.false
-        expect(res.statusCode).to.equal(400)
+        expect(res.statusCode).to.equal(422)
       })
 
       it('should fail when nested object is not an object', () => {
@@ -623,7 +623,7 @@ describe('Input Validation', () => {
         validate(schema)(req, res, next)
 
         expect(wasNextCalled()).to.be.false
-        expect(res.statusCode).to.equal(400)
+        expect(res.statusCode).to.equal(422)
       })
     })
 
@@ -648,7 +648,7 @@ describe('Input Validation', () => {
         validate(schema)(req, res, next)
 
         expect(wasNextCalled()).to.be.false
-        expect(res.statusCode).to.equal(400)
+        expect(res.statusCode).to.equal(422)
       })
 
       it('should validate array of objects', () => {
@@ -676,7 +676,7 @@ describe('Input Validation', () => {
         validate(schema)(req, res, next)
 
         expect(wasNextCalled()).to.be.false
-        expect(res.statusCode).to.equal(400)
+        expect(res.statusCode).to.equal(422)
       })
 
       it('should fail oversized array', () => {
@@ -689,7 +689,7 @@ describe('Input Validation', () => {
         validate(schema)(req, res, next)
 
         expect(wasNextCalled()).to.be.false
-        expect(res.statusCode).to.equal(400)
+        expect(res.statusCode).to.equal(422)
       })
     })
 
@@ -791,7 +791,7 @@ describe('Input Validation', () => {
         validate(schema)(req, res, next)
 
         expect(wasNextCalled()).to.be.false
-        expect(res.statusCode).to.equal(400)
+        expect(res.statusCode).to.equal(422)
       })
     })
 
@@ -803,7 +803,7 @@ describe('Input Validation', () => {
         validate(schema)(req, res, next)
 
         expect(wasNextCalled()).to.be.false
-        expect(res.statusCode).to.equal(400)
+        expect(res.statusCode).to.equal(422)
       })
 
       it('should accept empty string when no constraints', () => {
@@ -822,7 +822,7 @@ describe('Input Validation', () => {
         validate(schema)(req, res, next)
 
         expect(wasNextCalled()).to.be.false
-        expect(res.statusCode).to.equal(400)
+        expect(res.statusCode).to.equal(422)
       })
 
       it('should reject empty EMAIL', () => {
@@ -832,7 +832,7 @@ describe('Input Validation', () => {
         validate(schema)(req, res, next)
 
         expect(wasNextCalled()).to.be.false
-        expect(res.statusCode).to.equal(400)
+        expect(res.statusCode).to.equal(422)
       })
     })
 
@@ -844,7 +844,7 @@ describe('Input Validation', () => {
         validate(schema)(req, res, next)
 
         expect(wasNextCalled()).to.be.false
-        expect(res.statusCode).to.equal(400)
+        expect(res.statusCode).to.equal(422)
       })
 
       it('should reject -Infinity in request body', () => {
@@ -854,7 +854,7 @@ describe('Input Validation', () => {
         validate(schema)(req, res, next)
 
         expect(wasNextCalled()).to.be.false
-        expect(res.statusCode).to.equal(400)
+        expect(res.statusCode).to.equal(422)
       })
 
       it('should pass finite numbers', () => {
@@ -884,7 +884,7 @@ describe('Input Validation', () => {
         validate(schema)(req, res, next)
 
         expect(wasNextCalled()).to.be.false
-        expect(res.statusCode).to.equal(400)
+        expect(res.statusCode).to.equal(422)
       })
 
       it('should accept null for optional NUMBER field', () => {
@@ -903,7 +903,7 @@ describe('Input Validation', () => {
         validate(schema)(req, res, next)
 
         expect(wasNextCalled()).to.be.false
-        expect(res.statusCode).to.equal(400)
+        expect(res.statusCode).to.equal(422)
       })
 
       it('should accept null for optional BOOLEAN field', () => {
@@ -922,7 +922,7 @@ describe('Input Validation', () => {
         validate(schema)(req, res, next)
 
         expect(wasNextCalled()).to.be.false
-        expect(res.statusCode).to.equal(400)
+        expect(res.statusCode).to.equal(422)
       })
 
       it('should accept null for optional EMAIL field', () => {
@@ -941,7 +941,7 @@ describe('Input Validation', () => {
         validate(schema)(req, res, next)
 
         expect(wasNextCalled()).to.be.false
-        expect(res.statusCode).to.equal(400)
+        expect(res.statusCode).to.equal(422)
       })
 
       it('should accept null for optional TIMESTAMP field', () => {
@@ -960,7 +960,7 @@ describe('Input Validation', () => {
         validate(schema)(req, res, next)
 
         expect(wasNextCalled()).to.be.false
-        expect(res.statusCode).to.equal(400)
+        expect(res.statusCode).to.equal(422)
       })
 
       it('should accept null for optional ARRAY field', () => {
@@ -979,7 +979,7 @@ describe('Input Validation', () => {
         validate(schema)(req, res, next)
 
         expect(wasNextCalled()).to.be.false
-        expect(res.statusCode).to.equal(400)
+        expect(res.statusCode).to.equal(422)
       })
 
       it('should accept null for optional OBJECT field', () => {
@@ -998,7 +998,7 @@ describe('Input Validation', () => {
         validate(schema)(req, res, next)
 
         expect(wasNextCalled()).to.be.false
-        expect(res.statusCode).to.equal(400)
+        expect(res.statusCode).to.equal(422)
       })
 
       it('should accept null for optional DATE field', () => {
@@ -1017,7 +1017,7 @@ describe('Input Validation', () => {
         validate(schema)(req, res, next)
 
         expect(wasNextCalled()).to.be.false
-        expect(res.statusCode).to.equal(400)
+        expect(res.statusCode).to.equal(422)
       })
 
       it('should accept null for optional CLEANSTRING field', () => {
@@ -1036,7 +1036,7 @@ describe('Input Validation', () => {
         validate(schema)(req, res, next)
 
         expect(wasNextCalled()).to.be.false
-        expect(res.statusCode).to.equal(400)
+        expect(res.statusCode).to.equal(422)
       })
     })
 
@@ -1048,7 +1048,7 @@ describe('Input Validation', () => {
         validate(schema)(req, res, next)
 
         expect(wasNextCalled()).to.be.false
-        expect(res.statusCode).to.equal(400)
+        expect(res.statusCode).to.equal(422)
       })
 
       it('should reject invalid day in timestamp', () => {
@@ -1058,7 +1058,7 @@ describe('Input Validation', () => {
         validate(schema)(req, res, next)
 
         expect(wasNextCalled()).to.be.false
-        expect(res.statusCode).to.equal(400)
+        expect(res.statusCode).to.equal(422)
       })
 
       it('should reject year 0000', () => {
@@ -1068,7 +1068,7 @@ describe('Input Validation', () => {
         validate(schema)(req, res, next)
 
         expect(wasNextCalled()).to.be.false
-        expect(res.statusCode).to.equal(400)
+        expect(res.statusCode).to.equal(422)
       })
 
       it('should reject year 0999', () => {
@@ -1078,7 +1078,7 @@ describe('Input Validation', () => {
         validate(schema)(req, res, next)
 
         expect(wasNextCalled()).to.be.false
-        expect(res.statusCode).to.equal(400)
+        expect(res.statusCode).to.equal(422)
       })
 
       it('should accept year 1000', () => {
@@ -1115,7 +1115,7 @@ describe('Input Validation', () => {
         validate(schema)(req, res, next)
 
         expect(wasNextCalled()).to.be.false
-        expect(res.statusCode).to.equal(400)
+        expect(res.statusCode).to.equal(422)
       })
 
       it('should reject February 30th', () => {
@@ -1125,7 +1125,7 @@ describe('Input Validation', () => {
         validate(schema)(req, res, next)
 
         expect(wasNextCalled()).to.be.false
-        expect(res.statusCode).to.equal(400)
+        expect(res.statusCode).to.equal(422)
       })
 
       it('should reject month 00', () => {
@@ -1135,7 +1135,7 @@ describe('Input Validation', () => {
         validate(schema)(req, res, next)
 
         expect(wasNextCalled()).to.be.false
-        expect(res.statusCode).to.equal(400)
+        expect(res.statusCode).to.equal(422)
       })
 
       it('should reject day 00', () => {
@@ -1145,7 +1145,7 @@ describe('Input Validation', () => {
         validate(schema)(req, res, next)
 
         expect(wasNextCalled()).to.be.false
-        expect(res.statusCode).to.equal(400)
+        expect(res.statusCode).to.equal(422)
       })
     })
 
@@ -1168,7 +1168,7 @@ describe('Input Validation', () => {
         validate(schema)(req, res, next)
 
         expect(wasNextCalled()).to.be.false
-        expect(res.statusCode).to.equal(400)
+        expect(res.statusCode).to.equal(422)
       })
 
       it('should pass array with 50 elements', () => {
@@ -1222,7 +1222,7 @@ describe('Input Validation', () => {
       validateQuery(schema)(req, res, next)
 
       expect(wasNextCalled()).to.be.false
-      expect(res.statusCode).to.equal(400)
+      expect(res.statusCode).to.equal(422)
     })
 
     it('should fail invalid number string', () => {
@@ -1232,7 +1232,7 @@ describe('Input Validation', () => {
       validateQuery(schema)(req, res, next)
 
       expect(wasNextCalled()).to.be.false
-      expect(res.statusCode).to.equal(400)
+      expect(res.statusCode).to.equal(422)
     })
 
     it('should fail required missing query param', () => {
@@ -1242,7 +1242,7 @@ describe('Input Validation', () => {
       validateQuery(schema)(req, res, next)
 
       expect(wasNextCalled()).to.be.false
-      expect(res.statusCode).to.equal(400)
+      expect(res.statusCode).to.equal(422)
     })
 
     it('should fail unknown query parameters', () => {
@@ -1252,7 +1252,7 @@ describe('Input Validation', () => {
       validateQuery(schema)(req, res, next)
 
       expect(wasNextCalled()).to.be.false
-      expect(res.statusCode).to.equal(400)
+      expect(res.statusCode).to.equal(422)
     })
 
     it('should validate TIMESTAMP in query', () => {
@@ -1289,7 +1289,7 @@ describe('Input Validation', () => {
       validateQuery(schema)(req, res, next)
 
       expect(wasNextCalled()).to.be.false
-      expect(res.statusCode).to.equal(400)
+      expect(res.statusCode).to.equal(422)
     })
 
     it('should validate NUMBER constraints in query', () => {
@@ -1309,7 +1309,7 @@ describe('Input Validation', () => {
       validateQuery(schema)(req, res, next)
 
       expect(wasNextCalled()).to.be.false
-      expect(res.statusCode).to.equal(400)
+      expect(res.statusCode).to.equal(422)
     })
 
     it('should block dangerous keys in query', () => {
@@ -1322,7 +1322,7 @@ describe('Input Validation', () => {
       validateQuery(schema)(req, res, next)
 
       expect(wasNextCalled()).to.be.false
-      expect(res.statusCode).to.equal(400)
+      expect(res.statusCode).to.equal(422)
     })
 
     it('should skip optional query parameter when not provided', () => {
@@ -1354,7 +1354,7 @@ describe('Input Validation', () => {
         validateQuery(schema)(req, res, next)
 
         expect(wasNextCalled()).to.be.false
-        expect(res.statusCode).to.equal(400)
+        expect(res.statusCode).to.equal(422)
       })
 
       it('should reject -Infinity from query string coercion', () => {
@@ -1364,7 +1364,7 @@ describe('Input Validation', () => {
         validateQuery(schema)(req, res, next)
 
         expect(wasNextCalled()).to.be.false
-        expect(res.statusCode).to.equal(400)
+        expect(res.statusCode).to.equal(422)
       })
 
       it('should reject Infinity string', () => {
@@ -1374,7 +1374,7 @@ describe('Input Validation', () => {
         validateQuery(schema)(req, res, next)
 
         expect(wasNextCalled()).to.be.false
-        expect(res.statusCode).to.equal(400)
+        expect(res.statusCode).to.equal(422)
       })
 
       it('should accept large but finite numbers', () => {
@@ -1407,7 +1407,7 @@ describe('Input Validation', () => {
       validateParams(schema)(req, res, next)
 
       expect(wasNextCalled()).to.be.false
-      expect(res.statusCode).to.equal(400)
+      expect(res.statusCode).to.equal(422)
     })
 
     it('should validate required URL parameter', () => {
@@ -1417,7 +1417,7 @@ describe('Input Validation', () => {
       validateParams(schema)(req, res, next)
 
       expect(wasNextCalled()).to.be.false
-      expect(res.statusCode).to.equal(400)
+      expect(res.statusCode).to.equal(422)
     })
 
     it('should validate STRING URL parameter', () => {
@@ -1437,7 +1437,7 @@ describe('Input Validation', () => {
       validateParams(schema)(req, res, next)
 
       expect(wasNextCalled()).to.be.false
-      expect(res.statusCode).to.equal(400)
+      expect(res.statusCode).to.equal(422)
     })
 
     it('should block dangerous keys in params', () => {
@@ -1447,7 +1447,123 @@ describe('Input Validation', () => {
       validateParams(schema)(req, res, next)
 
       expect(wasNextCalled()).to.be.false
-      expect(res.statusCode).to.equal(400)
+      expect(res.statusCode).to.equal(422)
+    })
+  })
+
+  describe('values constraint', () => {
+    const COLORS = ['RED', 'BLUE']
+
+    it('should pass a body value contained in the list', () => {
+      const { req, res, next, wasNextCalled } = createMockReqResNext({ color: 'RED' })
+
+      validate({ color: { type: 'STRING', values: COLORS } })(req, res, next)
+
+      expect(wasNextCalled()).to.be.true
+    })
+
+    it('should reject a body value not contained in the list', () => {
+      const { req, res, next, wasNextCalled } = createMockReqResNext({ color: 'GREEN' })
+
+      validate({ color: { type: 'STRING', values: COLORS } })(req, res, next)
+
+      expect(wasNextCalled()).to.be.false
+      expect(res.statusCode).to.equal(422)
+      expect(res.jsonData.fieldErrors).to.deep.equal({ color: 'INVALID_OPTION' })
+    })
+
+    it('should reject array items not contained in the list', () => {
+      const { req, res, next, wasNextCalled } = createMockReqResNext({ colors: ['RED', 'GREEN'] })
+
+      validate({ colors: [{ type: 'STRING', values: COLORS }] })(req, res, next)
+
+      expect(wasNextCalled()).to.be.false
+      expect(res.jsonData.fieldErrors).to.deep.equal({ 'colors[1]': 'INVALID_OPTION' })
+    })
+
+    it('should pass array items contained in the list', () => {
+      const { req, res, next, wasNextCalled } = createMockReqResNext({ colors: ['RED', 'BLUE'] })
+
+      validate({ colors: [{ type: 'STRING', values: COLORS }] })(req, res, next)
+
+      expect(wasNextCalled()).to.be.true
+    })
+
+    it('should reject a query value not contained in the list', () => {
+      const { req, res, next, wasNextCalled } = createMockReqResNext({}, { color: 'GREEN' })
+
+      validateQuery({ color: { type: 'STRING', values: COLORS } })(req, res, next)
+
+      expect(wasNextCalled()).to.be.false
+      expect({ ...res.jsonData.fieldErrors }).to.deep.equal({ color: 'INVALID_OPTION' })
+    })
+
+    it('should pass a param value contained in the list', () => {
+      const { req, res, next, wasNextCalled } = createMockReqResNext({}, {}, { color: 'BLUE' })
+
+      validateParams({ color: { type: 'STRING', values: COLORS } })(req, res, next)
+
+      expect(wasNextCalled()).to.be.true
+      expect(req.params.color).to.equal('BLUE')
+    })
+  })
+
+  describe('error contract', () => {
+    it('should respond with VALIDATION_FAILED and field error codes for the body', () => {
+      const schema = {
+        name: { type: 'STRING', required: true },
+        title: { type: 'STRING', maxLength: 3 },
+        code: { type: 'STRING', minLength: 3 },
+        age: { type: 'NUMBER', max: 10 },
+        active: 'BOOLEAN',
+        address: { street: { type: 'STRING', required: true } },
+        tags: ['STRING']
+      }
+      const { req, res, next } = createMockReqResNext({
+        title: 'long',
+        code: 'ab',
+        age: 11,
+        active: 'yes',
+        address: {},
+        tags: ['ok', 1]
+      })
+
+      validate(schema)(req, res, next)
+
+      expect(res.statusCode).to.equal(422)
+      expect(res.jsonData).to.deep.equal({
+        code: 'VALIDATION_FAILED',
+        message: 'Validation failed',
+        fieldErrors: {
+          name: 'REQUIRED',
+          title: 'TOO_LONG',
+          code: 'TOO_SHORT',
+          age: 'OUT_OF_RANGE',
+          active: 'INVALID_TYPE',
+          'address.street': 'REQUIRED',
+          'tags[1]': 'INVALID_TYPE'
+        }
+      })
+    })
+
+    it('should report too large arrays as TOO_LONG', () => {
+      const schema = { tags: ['STRING'] }
+      const { req, res, next } = createMockReqResNext({ tags: new Array(101).fill('a') })
+
+      validate(schema)(req, res, next)
+
+      expect(res.jsonData.fieldErrors).to.deep.equal({ tags: 'TOO_LONG' })
+    })
+
+    it('should report unknown and invalid query parameters', () => {
+      const schema = { page: { type: 'NUMBER', required: true }, active: 'BOOLEAN' }
+      const { req, res, next } = createMockReqResNext({}, { active: 'yes', foo: 'bar' })
+
+      validateQuery(schema)(req, res, next)
+
+      expect(res.statusCode).to.equal(422)
+      expect(res.jsonData.code).to.equal('VALIDATION_FAILED')
+      expect({ ...res.jsonData.fieldErrors }).to.deep.equal({ page: 'REQUIRED', active: 'INVALID_TYPE', foo: 'INVALID_OPTION' })
     })
   })
 })

@@ -1,10 +1,12 @@
 const { doubleCsrf } = require('csrf-csrf')
+const { API_ERROR_CODES } = require('../constants/api-error-codes')
+const { sendApiError } = require('./api-errors')
 const LOG = new Logger('CSRF')
 
 const isProduction = process.env.NODE_ENV === 'production'
 
 const { doubleCsrfProtection, generateCsrfToken } = doubleCsrf({
-  getSecret: () => env.csrfSecret || 'csrf-secret-for-local-dev',
+  getSecret: () => env.csrfSecret,
   getSessionIdentifier: (req) => req.sessionID || '',
   cookieName: '__Host-csrf',
   cookieOptions: {
@@ -24,7 +26,7 @@ const csrfTokenEndpoint = (req, res) => {
 const csrfErrorHandler = (err, req, res, next) => {
   if (err.code === 'EBADCSRFTOKEN') {
     LOG.warn(`CSRF token validation failed for IP: ${req.ip}`)
-    return res.status(403).json({ error: 'Ungültiges CSRF-Token' })
+    return sendApiError(res, 403, API_ERROR_CODES.CSRF_TOKEN_INVALID, 'Invalid CSRF token')
   }
   next(err)
 }

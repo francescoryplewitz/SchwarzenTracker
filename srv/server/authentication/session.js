@@ -12,7 +12,7 @@ const registerSession = function (app) {
 
   const params = {
     name: 'st.sid',
-    secret: 'somesecretforlocal',
+    secret: env.sessionSecret,
     resave: false,
     rolling: true,
     saveUninitialized: true,

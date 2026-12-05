@@ -2,8 +2,10 @@ const fs = require('fs')
 const path = require('path')
 require('dotenv').config()
 
-const file = fs.readFileSync(path.resolve(__dirname, '../.env'))
-console.log(file?.toString())
+const missingSecrets = ['SESSIONSECRET', 'CSRFSECRET'].filter(name => !process.env[name])
+if (missingSecrets.length) {
+  throw new Error(`Missing required secrets: ${missingSecrets.join(', ')}`)
+}
 
 const secrets = {
   auth: {
@@ -25,11 +27,10 @@ const secrets = {
     port: process.env.DB_PORT,
     database: process.env.DB_DATABASE
   },
-  jobs: {
-    run: process.env.JOBSRUN
-  },
+  sessionSecret: process.env.SESSIONSECRET,
+  csrfSecret: process.env.CSRFSECRET,
   domain: process.env.DOMAIN,
-  stage: process.env.STAGE,
+  stage: process.env.STAGE
 }
 console.log('----Setting Secrets----')
 console.log(`Example secret: DB:SCHEMA = ${process.env.AUTH_URL}`)

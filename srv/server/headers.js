@@ -60,7 +60,7 @@ const registerHelmet = (app) => {
   // Referrer Policy
   app.use(helmet.referrerPolicy({ policy: 'no-referrer' }))
 
-  // Permissions Policy (manuell gesetzt)
+  // Permissions Policy (set manually)
   app.use((req, res, next) => {
     res.setHeader(
       'Permissions-Policy',
@@ -81,7 +81,7 @@ const registerCors = (app) => {
       if (!origin) return callback(null, false)
       try {
         const originHostname = new URL(origin).hostname
-        const valid = whitelist.some(url => originHostname === url || originHostname.endsWith('.' + url))
+        const valid = whitelist.some(url => originHostname === url || originHostname.endsWith(`.${url}`))
         callback(null, valid)
       } catch {
         callback(null, false)

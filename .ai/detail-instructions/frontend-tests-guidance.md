@@ -16,6 +16,14 @@
 - after mocking all api interactions start writing test 
 - when youre done writing tests, check if tests are working properly by running "npm run test:frontend"
 
+### UI kit specs
+
+- Kit specs live in `ui-kit/tests/` (`components/<group>/ui<Name>.spec.js`, helpers and composables in `unit/`), one spec per component.
+- Mount with `mountWithQuasar` from `ui-kit/tests/setup/mountWithQuasar.js` (options `locale`, `dark`, plus mount options); cleanup runs automatically.
+- Select elements through `data-test`; components used several times get a `testId` prefix. Selectors: `ui-kit/ai-instructions/component-map.md`.
+- The kit calls no API: no fixtures, MSW handlers or provider tests. Assert emitted events (`update:modelValue`, `commit`, ...) and the DOM.
+- Run `npm run test:ui-kit`; coverage thresholds are 95 % statements, lines and functions and 90 % branches on `ui-kit/src/**`.
+
 ### general guideline for writing tests
 - Exercise realistic user journeys: trigger all relevant actions via clicks, typing, option selection, or keyboard shortcuts; avoid calling component methods directly.  
 - Verify the visible outcome in the DOM: texts, table rows, buttons, dialogs, and status indicators must reflect the expected state after each interaction.  

@@ -1,6 +1,9 @@
 const prisma = require('../data/prisma')
 const LOG = new Logger('PLANS')
 const { getCopySuffix, getRequestLocale } = require('../common/locale')
+const { sendForbiddenError, sendNotFoundError, sendValidationError } = require('../server/api-errors')
+const { FIELD_ERROR_CODES } = require('../constants/api-error-codes')
+const { MUSCLE_GROUPS } = require('../constants/exercise-options')
 const PLAN_DAY_TYPES = ['BOTH', 'A', 'B']
 
 const applyExerciseTranslations = (exercise) => {
@@ -52,9 +55,26 @@ const calculatePlanDuration = (exercises) => {
   return totalDuration
 }
 
+// Sends the matching error and returns false when the user may not modify the plan
+const canModifyPlan = (res, plan, userId) => {
+  if (!plan) {
+    sendNotFoundError(res, 'Plan not found')
+    return false
+  }
+  if (plan.isSystem) {
+    sendForbiddenError(res, 'System plans cannot be modified')
+    return false
+  }
+  if (plan.createdById !== userId) {
+    sendForbiddenError(res, 'You can only modify your own plans')
+    return false
+  }
+  return true
+}
+
 const buildPlanWhere = (req, locale) => {
   const { search, onlyFavorites, onlyOwn, onlySystem, muscleGroups } = req.query
-  const userId = req.session?.user?.id
+  const userId = req.session.user.id
   const where = {}
 
   if (search) {
@@ -66,10 +86,10 @@ const buildPlanWhere = (req, locale) => {
   if (onlySystem) {
     where.isSystem = true
   }
-  if (onlyOwn && userId) {
+  if (onlyOwn) {
     where.createdById = userId
   }
-  if (onlyFavorites && userId) {
+  if (onlyFavorites) {
     where.favorites = { some: { userId } }
   }
   if (muscleGroups) {
@@ -88,7 +108,7 @@ const buildPlanWhere = (req, locale) => {
 
 const buildPlanQuery = (req) => {
   const { skip } = req.query
-  const userId = req.session?.user?.id
+  const userId = req.session.user.id
   const locale = getRequestLocale(req)
   const where = buildPlanWhere(req, locale)
 
@@ -110,13 +130,18 @@ const buildPlanQuery = (req) => {
         },
         orderBy: { sortOrder: 'asc' }
       },
-      favorites: userId ? { where: { userId }, select: { userId: true } } : false
+      favorites: { where: { userId }, select: { userId: true } }
     }
   }
 }
 
-const getPlans = async (req, res) => {
-  const { count } = req.query
+const hasInvalidMuscleGroup = muscleGroups => muscleGroups.split(',').some(group => !MUSCLE_GROUPS.includes(group))
+
+const getPlans = async (req, res, next) => {
+  const { count, muscleGroups } = req.query
+  if (muscleGroups && hasInvalidMuscleGroup(muscleGroups)) {
+    return sendValidationError(res, { muscleGroups: FIELD_ERROR_CODES.INVALID_OPTION })
+  }
 
   try {
     if (count) {
@@ -133,7 +158,7 @@ const getPlans = async (req, res) => {
 
     const result = plans.map(p => ({
       ...p,
-      isFavorite: p.favorites?.length > 0,
+      isFavorite: p.favorites.length > 0,
       exerciseCount: p.exercises.length,
       estimatedDuration: calculatePlanDuration(p.exercises),
       favorites: undefined,
@@ -143,14 +168,13 @@ const getPlans = async (req, res) => {
     LOG.info(`Fetched ${result.length} plans`)
     return res.status(200).send(result)
   } catch (e) {
-    LOG.error(`Could not get plans: ${e}`)
-    return res.status(400).send()
+    return next(e)
   }
 }
 
-const getPlan = async (req, res) => {
+const getPlan = async (req, res, next) => {
   const { id } = req.params
-  const userId = req.session?.user?.id
+  const userId = req.session.user.id
   const locale = getRequestLocale(req)
 
   try {
@@ -177,33 +201,29 @@ const getPlan = async (req, res) => {
             }
           }
         },
-        favorites: userId ? { where: { userId }, select: { userId: true } } : false
+        favorites: { where: { userId }, select: { userId: true } }
       }
     })
 
-    if (!plan) {
-      LOG.info(`Plan ${id} not found`)
-      return res.status(404).send()
-    }
+    if (!plan) return sendNotFoundError(res, 'Plan not found')
 
     applyPlanTranslations(plan)
     plan.exercises.forEach(planExercise => applyExerciseTranslations(planExercise.exercise))
 
     const result = {
       ...plan,
-      isFavorite: plan.favorites?.length > 0
+      isFavorite: plan.favorites.length > 0
     }
     delete result.favorites
 
     LOG.info(`Fetched plan ${id}`)
     return res.status(200).send(result)
   } catch (e) {
-    LOG.error(`Could not get plan ${id}: ${e}`)
-    return res.status(400).send()
+    return next(e)
   }
 }
 
-const createPlan = async (req, res) => {
+const createPlan = async (req, res, next) => {
   const userId = req.session.user.id
 
   try {
@@ -218,32 +238,18 @@ const createPlan = async (req, res) => {
     LOG.info(`Created plan ${plan.id} by user ${userId}`)
     return res.status(201).send(plan)
   } catch (e) {
-    LOG.error(`Could not create plan: ${e}`)
-    return res.status(400).send()
+    return next(e)
   }
 }
 
-const updatePlan = async (req, res) => {
+const updatePlan = async (req, res, next) => {
   const { id } = req.params
   const userId = req.session.user.id
 
   try {
     const existing = await prisma.trainingPlan.findUnique({ where: { id } })
 
-    if (!existing) {
-      LOG.info(`Plan ${id} not found for update`)
-      return res.status(404).send()
-    }
-
-    if (existing.isSystem) {
-      LOG.info(`Cannot edit system plan ${id}`)
-      return res.status(403).send({ error: 'System-Pläne können nicht bearbeitet werden' })
-    }
-
-    if (existing.createdById !== userId) {
-      LOG.info(`User ${userId} not authorized to edit plan ${id}`)
-      return res.status(403).send({ error: 'Du kannst nur eigene Pläne bearbeiten' })
-    }
+    if (!canModifyPlan(res, existing, userId)) return
 
     const updated = await prisma.trainingPlan.update({
       where: { id },
@@ -255,43 +261,28 @@ const updatePlan = async (req, res) => {
     LOG.info(`Updated plan ${id}`)
     return res.status(200).send(updated)
   } catch (e) {
-    LOG.error(`Could not update plan ${id}: ${e}`)
-    return res.status(400).send()
+    return next(e)
   }
 }
 
-const deletePlan = async (req, res) => {
+const deletePlan = async (req, res, next) => {
   const { id } = req.params
   const userId = req.session.user.id
 
   try {
     const existing = await prisma.trainingPlan.findUnique({ where: { id } })
 
-    if (!existing) {
-      LOG.info(`Plan ${id} not found for deletion`)
-      return res.status(404).send()
-    }
-
-    if (existing.isSystem) {
-      LOG.info(`Cannot delete system plan ${id}`)
-      return res.status(403).send({ error: 'System-Pläne können nicht gelöscht werden' })
-    }
-
-    if (existing.createdById !== userId) {
-      LOG.info(`User ${userId} not authorized to delete plan ${id}`)
-      return res.status(403).send({ error: 'Du kannst nur eigene Pläne löschen' })
-    }
+    if (!canModifyPlan(res, existing, userId)) return
 
     await prisma.trainingPlan.delete({ where: { id } })
     LOG.info(`Deleted plan ${id}`)
     return res.status(204).send()
   } catch (e) {
-    LOG.error(`Could not delete plan ${id}: ${e}`)
-    return res.status(400).send()
+    return next(e)
   }
 }
 
-const copyPlan = async (req, res) => {
+const copyPlan = async (req, res, next) => {
   const { id } = req.params
   const userId = req.session.user.id
   const locale = getRequestLocale(req)
@@ -314,10 +305,7 @@ const copyPlan = async (req, res) => {
       }
     })
 
-    if (!original) {
-      LOG.info(`Plan ${id} not found for copying`)
-      return res.status(404).send()
-    }
+    if (!original) return sendNotFoundError(res, 'Plan not found')
 
     const translation = original.translations[0]
     const name = original.isSystem && translation ? translation.name : original.name
@@ -372,12 +360,11 @@ const copyPlan = async (req, res) => {
     LOG.info(`Copied plan ${id} to ${copy.id} by user ${userId}`)
     return res.status(201).send(copy)
   } catch (e) {
-    LOG.error(`Could not copy plan ${id}: ${e}`)
-    return res.status(400).send()
+    return next(e)
   }
 }
 
-const addExercise = async (req, res) => {
+const addExercise = async (req, res, next) => {
   const { id } = req.params
   const userId = req.session.user.id
   const { exerciseId, sets, minReps, maxReps, targetWeight, restSeconds, notes, dayType } = req.body
@@ -385,26 +372,16 @@ const addExercise = async (req, res) => {
   const selectedDayType = dayType || 'BOTH'
 
   if (!PLAN_DAY_TYPES.includes(selectedDayType)) {
-    return res.status(400).send({ error: 'Ungültiger Trainingstag für die Übung' })
+    return sendValidationError(res, { dayType: FIELD_ERROR_CODES.INVALID_OPTION })
   }
 
   try {
     const plan = await prisma.trainingPlan.findUnique({ where: { id } })
 
-    if (!plan) {
-      LOG.info(`Plan ${id} not found`)
-      return res.status(404).send()
-    }
+    if (!canModifyPlan(res, plan, userId)) return
 
-    if (plan.isSystem) {
-      LOG.info(`Cannot add exercise to system plan ${id}`)
-      return res.status(403).send({ error: 'Zu System-Plänen können keine Übungen hinzugefügt werden' })
-    }
-
-    if (plan.createdById !== userId) {
-      LOG.info(`User ${userId} not authorized to modify plan ${id}`)
-      return res.status(403).send({ error: 'Du kannst nur eigene Pläne bearbeiten' })
-    }
+    const exercise = await prisma.exercise.findUnique({ where: { id: exerciseId }, select: { id: true } })
+    if (!exercise) return sendValidationError(res, { exerciseId: FIELD_ERROR_CODES.INVALID_OPTION })
 
     const maxOrder = await prisma.planExercise.aggregate({
       where: { planId: id },
@@ -448,47 +425,30 @@ const addExercise = async (req, res) => {
     LOG.info(`Added exercise ${exerciseId} to plan ${id}`)
     return res.status(201).send(planExercise)
   } catch (e) {
-    LOG.error(`Could not add exercise to plan ${id}: ${e}`)
-    return res.status(400).send()
+    return next(e)
   }
 }
 
-const updatePlanExercise = async (req, res) => {
+const updatePlanExercise = async (req, res, next) => {
   const { id, exerciseId } = req.params
   const userId = req.session.user.id
   const { sets, minReps, maxReps, targetWeight, restSeconds, notes, dayType } = req.body
   const locale = getRequestLocale(req)
 
   if (dayType && !PLAN_DAY_TYPES.includes(dayType)) {
-    return res.status(400).send({ error: 'Ungültiger Trainingstag für die Übung' })
+    return sendValidationError(res, { dayType: FIELD_ERROR_CODES.INVALID_OPTION })
   }
 
   try {
     const plan = await prisma.trainingPlan.findUnique({ where: { id } })
 
-    if (!plan) {
-      LOG.info(`Plan ${id} not found`)
-      return res.status(404).send()
-    }
-
-    if (plan.isSystem) {
-      LOG.info(`Cannot update exercise in system plan ${id}`)
-      return res.status(403).send({ error: 'System-Pläne können nicht bearbeitet werden' })
-    }
-
-    if (plan.createdById !== userId) {
-      LOG.info(`User ${userId} not authorized to modify plan ${id}`)
-      return res.status(403).send({ error: 'Du kannst nur eigene Pläne bearbeiten' })
-    }
+    if (!canModifyPlan(res, plan, userId)) return
 
     const planExercise = await prisma.planExercise.findFirst({
       where: { planId: id, exerciseId }
     })
 
-    if (!planExercise) {
-      LOG.info(`Exercise ${exerciseId} not found in plan ${id}`)
-      return res.status(404).send()
-    }
+    if (!planExercise) return sendNotFoundError(res, 'Plan exercise not found')
 
     const updated = await prisma.$transaction(async (tx) => {
       const updatedExercise = await tx.planExercise.update({
@@ -521,53 +481,35 @@ const updatePlanExercise = async (req, res) => {
     LOG.info(`Updated exercise ${exerciseId} in plan ${id}`)
     return res.status(200).send(updated)
   } catch (e) {
-    LOG.error(`Could not update exercise in plan ${id}: ${e}`)
-    return res.status(400).send()
+    return next(e)
   }
 }
 
-const removeExercise = async (req, res) => {
+const removeExercise = async (req, res, next) => {
   const { id, exerciseId } = req.params
   const userId = req.session.user.id
 
   try {
     const plan = await prisma.trainingPlan.findUnique({ where: { id } })
 
-    if (!plan) {
-      LOG.info(`Plan ${id} not found`)
-      return res.status(404).send()
-    }
-
-    if (plan.isSystem) {
-      LOG.info(`Cannot remove exercise from system plan ${id}`)
-      return res.status(403).send({ error: 'System-Pläne können nicht bearbeitet werden' })
-    }
-
-    if (plan.createdById !== userId) {
-      LOG.info(`User ${userId} not authorized to modify plan ${id}`)
-      return res.status(403).send({ error: 'Du kannst nur eigene Pläne bearbeiten' })
-    }
+    if (!canModifyPlan(res, plan, userId)) return
 
     const planExercise = await prisma.planExercise.findFirst({
       where: { planId: id, exerciseId }
     })
 
-    if (!planExercise) {
-      LOG.info(`Exercise ${exerciseId} not found in plan ${id}`)
-      return res.status(404).send()
-    }
+    if (!planExercise) return sendNotFoundError(res, 'Plan exercise not found')
 
     await prisma.planExercise.delete({ where: { id: planExercise.id } })
 
     LOG.info(`Removed exercise ${exerciseId} from plan ${id}`)
     return res.status(204).send()
   } catch (e) {
-    LOG.error(`Could not remove exercise from plan ${id}: ${e}`)
-    return res.status(400).send()
+    return next(e)
   }
 }
 
-const reorderExercises = async (req, res) => {
+const reorderExercises = async (req, res, next) => {
   const { id } = req.params
   const userId = req.session.user.id
   const { order } = req.body
@@ -575,25 +517,12 @@ const reorderExercises = async (req, res) => {
   try {
     const plan = await prisma.trainingPlan.findUnique({ where: { id } })
 
-    if (!plan) {
-      LOG.info(`Plan ${id} not found`)
-      return res.status(404).send()
-    }
-
-    if (plan.isSystem) {
-      LOG.info(`Cannot reorder exercises in system plan ${id}`)
-      return res.status(403).send({ error: 'System-Pläne können nicht bearbeitet werden' })
-    }
-
-    if (plan.createdById !== userId) {
-      LOG.info(`User ${userId} not authorized to modify plan ${id}`)
-      return res.status(403).send({ error: 'Du kannst nur eigene Pläne bearbeiten' })
-    }
+    if (!canModifyPlan(res, plan, userId)) return
 
     await prisma.$transaction(
       order.map(item =>
-        prisma.planExercise.update({
-          where: { id: item.id },
+        prisma.planExercise.updateMany({
+          where: { id: item.id, planId: id },
           data: { sortOrder: item.sortOrder }
         })
       )
@@ -602,22 +531,18 @@ const reorderExercises = async (req, res) => {
     LOG.info(`Reordered exercises in plan ${id}`)
     return res.status(200).send({ success: true })
   } catch (e) {
-    LOG.error(`Could not reorder exercises in plan ${id}: ${e}`)
-    return res.status(400).send()
+    return next(e)
   }
 }
 
-const addFavorite = async (req, res) => {
+const addFavorite = async (req, res, next) => {
   const { id } = req.params
   const userId = req.session.user.id
 
   try {
     const plan = await prisma.trainingPlan.findUnique({ where: { id } })
 
-    if (!plan) {
-      LOG.info(`Plan ${id} not found for favorite`)
-      return res.status(404).send()
-    }
+    if (!plan) return sendNotFoundError(res, 'Plan not found')
 
     await prisma.userPlanFavorite.upsert({
       where: { userId_planId: { userId, planId: id } },
@@ -628,25 +553,25 @@ const addFavorite = async (req, res) => {
     LOG.info(`User ${userId} favorited plan ${id}`)
     return res.status(201).send()
   } catch (e) {
-    LOG.error(`Could not add favorite for plan ${id}: ${e}`)
-    return res.status(400).send()
+    return next(e)
   }
 }
 
-const removeFavorite = async (req, res) => {
+const removeFavorite = async (req, res, next) => {
   const { id } = req.params
   const userId = req.session.user.id
 
   try {
-    await prisma.userPlanFavorite.delete({
-      where: { userId_planId: { userId, planId: id } }
+    const { count } = await prisma.userPlanFavorite.deleteMany({
+      where: { userId, planId: id }
     })
+
+    if (count === 0) return sendNotFoundError(res, 'Favorite not found')
 
     LOG.info(`User ${userId} unfavorited plan ${id}`)
     return res.status(204).send()
   } catch (e) {
-    LOG.info(`Favorite not found for user ${userId} on plan ${id}`)
-    return res.status(404).send()
+    return next(e)
   }
 }
 

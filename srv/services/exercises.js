@@ -1,6 +1,8 @@
 const prisma = require('../data/prisma')
 const LOG = new Logger('EXERCISES')
 const { getRequestLocale } = require('../common/locale')
+const { FIELD_ERROR_CODES } = require('../constants/api-error-codes')
+const { sendValidationError, sendForbiddenError, sendNotFoundError } = require('../server/api-errors')
 
 const applyVariantTranslations = (exercise) => {
   for (const variant of exercise.variants) {
@@ -27,7 +29,7 @@ const applyExerciseTranslations = (exercise) => {
 
 const buildExerciseWhere = (req, locale) => {
   const { search, muscleGroup, equipment, category, onlyFavorites, onlyOwn } = req.query
-  const userId = req.session?.user?.id
+  const userId = req.session.user.id
   const where = {}
 
   if (search) {
@@ -45,10 +47,10 @@ const buildExerciseWhere = (req, locale) => {
   if (category) {
     where.category = category
   }
-  if (onlyFavorites && userId) {
+  if (onlyFavorites) {
     where.userFavorites = { some: { userId } }
   }
-  if (onlyOwn && userId) {
+  if (onlyOwn) {
     where.createdById = userId
   }
 
@@ -85,7 +87,7 @@ const buildExerciseQuery = (req) => {
   }
 }
 
-const getExercises = async (req, res) => {
+const getExercises = async (req, res, next) => {
   const { count } = req.query
 
   try {
@@ -103,14 +105,13 @@ const getExercises = async (req, res) => {
     LOG.info(`Fetched ${exercises.length} exercises`)
     return res.status(200).send(exercises)
   } catch (e) {
-    LOG.error(`Could not get exercises: ${e}`)
-    return res.status(400).send()
+    return next(e)
   }
 }
 
-const getExercise = async (req, res) => {
+const getExercise = async (req, res, next) => {
   const { id } = req.params
-  const userId = req.session?.user?.id
+  const userId = req.session.user.id
   const locale = getRequestLocale(req)
 
   try {
@@ -130,32 +131,31 @@ const getExercise = async (req, res) => {
           }
         },
         images: { orderBy: { sortOrder: 'asc' } },
-        userFavorites: userId ? { where: { userId } } : false
+        userFavorites: { where: { userId } }
       }
     })
 
     if (!exercise) {
       LOG.info(`Exercise ${id} not found`)
-      return res.status(404).send()
+      return sendNotFoundError(res, 'Exercise not found')
     }
 
     applyExerciseTranslations(exercise)
 
     const result = {
       ...exercise,
-      isFavorite: exercise.userFavorites?.length > 0
+      isFavorite: exercise.userFavorites.length > 0
     }
     delete result.userFavorites
 
     LOG.info(`Fetched exercise ${id}`)
     return res.status(200).send(result)
   } catch (e) {
-    LOG.error(`Could not get exercise ${id}: ${e}`)
-    return res.status(400).send()
+    return next(e)
   }
 }
 
-const createExercise = async (req, res) => {
+const createExercise = async (req, res, next) => {
   const userId = req.session.user.id
 
   try {
@@ -169,12 +169,11 @@ const createExercise = async (req, res) => {
     LOG.info(`Created exercise ${exercise.id} by user ${userId}`)
     return res.status(201).send(exercise)
   } catch (e) {
-    LOG.error(`Could not create exercise: ${e}`)
-    return res.status(400).send()
+    return next(e)
   }
 }
 
-const updateExercise = async (req, res) => {
+const updateExercise = async (req, res, next) => {
   const { id } = req.params
   const userId = req.session.user.id
 
@@ -183,17 +182,17 @@ const updateExercise = async (req, res) => {
 
     if (!existing) {
       LOG.info(`Exercise ${id} not found for update`)
-      return res.status(404).send()
+      return sendNotFoundError(res, 'Exercise not found')
     }
 
     if (existing.isSystem) {
       LOG.info(`Cannot edit system exercise ${id}`)
-      return res.status(403).send({ error: 'System-Übungen können nicht bearbeitet werden' })
+      return sendForbiddenError(res, 'System exercises cannot be edited')
     }
 
     if (existing.createdById !== userId) {
       LOG.info(`User ${userId} not authorized to edit exercise ${id}`)
-      return res.status(403).send({ error: 'Du kannst nur eigene Übungen bearbeiten' })
+      return sendForbiddenError(res, 'Only own exercises can be edited')
     }
 
     const updated = await prisma.exercise.update({
@@ -203,12 +202,11 @@ const updateExercise = async (req, res) => {
     LOG.info(`Updated exercise ${id}`)
     return res.status(200).send(updated)
   } catch (e) {
-    LOG.error(`Could not update exercise ${id}: ${e}`)
-    return res.status(400).send()
+    return next(e)
   }
 }
 
-const deleteExercise = async (req, res) => {
+const deleteExercise = async (req, res, next) => {
   const { id } = req.params
   const userId = req.session.user.id
 
@@ -217,29 +215,28 @@ const deleteExercise = async (req, res) => {
 
     if (!existing) {
       LOG.info(`Exercise ${id} not found for deletion`)
-      return res.status(404).send()
+      return sendNotFoundError(res, 'Exercise not found')
     }
 
     if (existing.isSystem) {
       LOG.info(`Cannot delete system exercise ${id}`)
-      return res.status(403).send({ error: 'System-Übungen können nicht gelöscht werden' })
+      return sendForbiddenError(res, 'System exercises cannot be deleted')
     }
 
     if (existing.createdById !== userId) {
       LOG.info(`User ${userId} not authorized to delete exercise ${id}`)
-      return res.status(403).send({ error: 'Du kannst nur eigene Übungen löschen' })
+      return sendForbiddenError(res, 'Only own exercises can be deleted')
     }
 
     await prisma.exercise.delete({ where: { id } })
     LOG.info(`Deleted exercise ${id}`)
     return res.status(204).send()
   } catch (e) {
-    LOG.error(`Could not delete exercise ${id}: ${e}`)
-    return res.status(400).send()
+    return next(e)
   }
 }
 
-const getExerciseNoteHistory = async (req, res) => {
+const getExerciseNoteHistory = async (req, res, next) => {
   const { id } = req.params
   const userId = req.session.user.id
 
@@ -251,7 +248,7 @@ const getExerciseNoteHistory = async (req, res) => {
 
     if (!exercise) {
       LOG.info(`Exercise ${id} not found for note history`)
-      return res.status(404).send()
+      return sendNotFoundError(res, 'Exercise not found')
     }
 
     const notes = await prisma.exerciseNoteHistory.findMany({
@@ -271,15 +268,16 @@ const getExerciseNoteHistory = async (req, res) => {
       notes
     })
   } catch (e) {
-    LOG.error(`Could not load note history for exercise ${id}: ${e}`)
-    return res.status(400).send()
+    return next(e)
   }
 }
 
-const createExerciseNote = async (req, res) => {
+const createExerciseNote = async (req, res, next) => {
   const { id } = req.params
   const userId = req.session.user.id
-  const { note } = req.body
+  const trimmedNote = req.body.note.trim()
+
+  if (!trimmedNote) return sendValidationError(res, { note: FIELD_ERROR_CODES.REQUIRED })
 
   try {
     const exercise = await prisma.exercise.findUnique({
@@ -289,13 +287,7 @@ const createExerciseNote = async (req, res) => {
 
     if (!exercise) {
       LOG.info(`Exercise ${id} not found for note creation`)
-      return res.status(404).send()
-    }
-
-    const trimmedNote = note.trim()
-
-    if (!trimmedNote) {
-      return res.status(400).send({ error: 'Notiz darf nicht leer sein' })
+      return sendNotFoundError(res, 'Exercise not found')
     }
 
     const createdNote = await prisma.$transaction(async (tx) => {
@@ -330,15 +322,16 @@ const createExerciseNote = async (req, res) => {
       note: createdNote.historyEntry
     })
   } catch (e) {
-    LOG.error(`Could not create note for exercise ${id}: ${e}`)
-    return res.status(400).send()
+    return next(e)
   }
 }
 
-const updateExerciseNote = async (req, res) => {
+const updateExerciseNote = async (req, res, next) => {
   const { id, noteId } = req.params
   const userId = req.session.user.id
-  const { note } = req.body
+  const trimmedNote = req.body.note.trim()
+
+  if (!trimmedNote) return sendValidationError(res, { note: FIELD_ERROR_CODES.REQUIRED })
 
   try {
     const exercise = await prisma.exercise.findUnique({
@@ -348,7 +341,7 @@ const updateExerciseNote = async (req, res) => {
 
     if (!exercise) {
       LOG.info(`Exercise ${id} not found for note update`)
-      return res.status(404).send()
+      return sendNotFoundError(res, 'Exercise not found')
     }
 
     const existingNote = await prisma.exerciseNoteHistory.findFirst({
@@ -362,12 +355,7 @@ const updateExerciseNote = async (req, res) => {
 
     if (!existingNote) {
       LOG.info(`Note ${noteId} not found for exercise ${id} by user ${userId}`)
-      return res.status(404).send()
-    }
-
-    const trimmedNote = note.trim()
-    if (!trimmedNote) {
-      return res.status(400).send({ error: 'Notiz darf nicht leer sein' })
+      return sendNotFoundError(res, 'Note not found')
     }
 
     const updateResult = await prisma.$transaction(async (tx) => {
@@ -413,12 +401,11 @@ const updateExerciseNote = async (req, res) => {
       note: updateResult.updatedNote
     })
   } catch (e) {
-    LOG.error(`Could not update note for exercise ${id}: ${e}`)
-    return res.status(400).send()
+    return next(e)
   }
 }
 
-const forkExercise = async (req, res) => {
+const forkExercise = async (req, res, next) => {
   const { id } = req.params
   const userId = req.session.user.id
   const locale = getRequestLocale(req)
@@ -437,7 +424,7 @@ const forkExercise = async (req, res) => {
 
     if (!original) {
       LOG.info(`Exercise ${id} not found for forking`)
-      return res.status(404).send()
+      return sendNotFoundError(res, 'Exercise not found')
     }
 
     const translation = original.translations[0]
@@ -462,12 +449,11 @@ const forkExercise = async (req, res) => {
     LOG.info(`Forked exercise ${id} to ${forked.id} by user ${userId}`)
     return res.status(201).send(forked)
   } catch (e) {
-    LOG.error(`Could not fork exercise ${id}: ${e}`)
-    return res.status(400).send()
+    return next(e)
   }
 }
 
-const addVariant = async (req, res) => {
+const addVariant = async (req, res, next) => {
   const { id } = req.params
   const { title, description, equipment } = req.body
   const userId = req.session.user.id
@@ -477,17 +463,17 @@ const addVariant = async (req, res) => {
 
     if (!exercise) {
       LOG.info(`Exercise ${id} not found`)
-      return res.status(404).send()
+      return sendNotFoundError(res, 'Exercise not found')
     }
 
     if (exercise.isSystem) {
       LOG.info(`Cannot add variant to system exercise ${id}`)
-      return res.status(403).send({ error: 'Zu System-Übungen können keine Varianten hinzugefügt werden' })
+      return sendForbiddenError(res, 'Variants cannot be added to system exercises')
     }
 
     if (exercise.createdById !== userId) {
       LOG.info(`User ${userId} not authorized to add variant to exercise ${id}`)
-      return res.status(403).send({ error: 'Du kannst nur zu eigenen Übungen Varianten hinzufügen' })
+      return sendForbiddenError(res, 'Variants can only be added to own exercises')
     }
 
     const variant = await prisma.exerciseVariant.create({
@@ -502,12 +488,11 @@ const addVariant = async (req, res) => {
     LOG.info(`Created variant ${variant.id} for exercise ${id}`)
     return res.status(201).send(variant)
   } catch (e) {
-    LOG.error(`Could not create variant for exercise ${id}: ${e}`)
-    return res.status(400).send()
+    return next(e)
   }
 }
 
-const addFavorite = async (req, res) => {
+const addFavorite = async (req, res, next) => {
   const { id } = req.params
   const userId = req.session.user.id
 
@@ -516,7 +501,7 @@ const addFavorite = async (req, res) => {
 
     if (!exercise) {
       LOG.info(`Exercise ${id} not found for favorite`)
-      return res.status(404).send()
+      return sendNotFoundError(res, 'Exercise not found')
     }
 
     await prisma.userExerciseFavorite.upsert({
@@ -528,25 +513,28 @@ const addFavorite = async (req, res) => {
     LOG.info(`User ${userId} favorited exercise ${id}`)
     return res.status(201).send()
   } catch (e) {
-    LOG.error(`Could not add favorite for exercise ${id}: ${e}`)
-    return res.status(400).send()
+    return next(e)
   }
 }
 
-const removeFavorite = async (req, res) => {
+const removeFavorite = async (req, res, next) => {
   const { id } = req.params
   const userId = req.session.user.id
 
   try {
-    await prisma.userExerciseFavorite.delete({
-      where: { userId_exerciseId: { userId, exerciseId: id } }
+    const { count } = await prisma.userExerciseFavorite.deleteMany({
+      where: { userId, exerciseId: id }
     })
+
+    if (count === 0) {
+      LOG.info(`Favorite not found for user ${userId} on exercise ${id}`)
+      return sendNotFoundError(res, 'Favorite not found')
+    }
 
     LOG.info(`User ${userId} unfavorited exercise ${id}`)
     return res.status(204).send()
   } catch (e) {
-    LOG.info(`Favorite not found for user ${userId} on exercise ${id}`)
-    return res.status(404).send()
+    return next(e)
   }
 }
 

@@ -1,4 +1,5 @@
 const prisma = require('../prisma')
+const LOG = new Logger('SEED-EXERCISES')
 
 const systemExercises = [
   {
@@ -257,36 +258,39 @@ const upsertExerciseTranslations = async (exerciseId, translations) => {
   )
 }
 
-async function seedExercises () {
-  try {
-    console.log('Seeding exercises...')
-
-    for (const exercise of systemExercises) {
-      const existing = await findExistingExercise(exercise)
-      const { translations, ...exerciseData } = exercise
-
-      if (!existing) {
-        const created = await prisma.exercise.create({
-          data: {
-            ...exerciseData,
-            translations: { create: translations }
-          }
-        })
-        console.log(`Created: ${created.name}`)
-      } else {
-        const updated = await prisma.exercise.update({
-          where: { id: existing.id },
-          data: exerciseData
-        })
-        await upsertExerciseTranslations(existing.id, translations)
-        console.log(`Updated: ${updated.name}`)
-      }
+const createExercise = async (exercise) => {
+  const { translations, ...exerciseData } = exercise
+  const created = await prisma.exercise.create({
+    data: {
+      ...exerciseData,
+      translations: { create: translations }
     }
+  })
+  LOG.info(`Created: ${created.name}`)
+}
 
-    console.log('Exercise seeding complete!')
-  } catch (e) {
-    console.log('Exercise tables not yet migrated, skipping seed')
+const updateExercise = async (existing, exercise) => {
+  const { translations, ...exerciseData } = exercise
+  const updated = await prisma.exercise.update({
+    where: { id: existing.id },
+    data: exerciseData
+  })
+  await upsertExerciseTranslations(existing.id, translations)
+  LOG.info(`Updated: ${updated.name}`)
+}
+
+const seedExercise = async (exercise) => {
+  const existing = await findExistingExercise(exercise)
+  if (existing) return updateExercise(existing, exercise)
+  return createExercise(exercise)
+}
+
+async function seedExercises () {
+  LOG.info('Seeding exercises...')
+  for (const exercise of systemExercises) {
+    await seedExercise(exercise)
   }
+  LOG.info('Exercise seeding complete')
 }
 
 module.exports = { seedExercises, systemExercises }

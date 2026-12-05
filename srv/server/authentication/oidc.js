@@ -1,6 +1,8 @@
 const LOG = new Logger('OIDC')
 const crypto = require('crypto')
 const prisma = require('../../data/prisma')
+const { USER_ROLES } = require('../../constants/user-roles')
+const { sendAuthenticationRequiredError } = require('../api-errors')
 
 let oidcConfig
 let oidc
@@ -8,7 +10,7 @@ let oidc
 const initOidc = async () => {
   oidc = await import('openid-client')
   const idpUrl = new URL(env.auth.idpUrl)
-  LOG.info('Discovering OIDC provider at ' + env.auth.idpUrl)
+  LOG.info(`Discovering OIDC provider at ${env.auth.idpUrl}`)
 
   const options = idpUrl.protocol === 'http:'
     ? { execute: [oidc.allowInsecureRequests] }
@@ -26,7 +28,7 @@ const initOidc = async () => {
 
 const upsertUser = async (claims) => {
   const role = claims.role
-  const roles = role ? [role] : ['user']
+  const roles = role ? [role] : [USER_ROLES.USER]
 
   return await prisma.user.upsert({
     where: { externalId: claims.sub },
@@ -46,9 +48,10 @@ const upsertUser = async (claims) => {
   })
 }
 
+const PUBLIC_PATHS = ['/login', '/callback', '/logout', '/api/health', '/api/version', '/api/device', '/api/csrf-token']
+
 const isPublicPath = (url) => {
-  const publicPaths = ['/login', '/callback', '/logout', '/device', '/version', '/health', '/csrf-token']
-  return publicPaths.some(p => url.startsWith(p))
+  return PUBLIC_PATHS.some(p => url.startsWith(p))
 }
 
 const isStaticAsset = (url) => {
@@ -65,7 +68,7 @@ const isStaticAsset = (url) => {
 const registerOidc = (app) => {
   LOG.info('Register OIDC authentication handler')
 
-  app.get('/login', async (req, res) => {
+  app.get('/login', async (req, res, next) => {
     try {
       const codeVerifier = oidc.randomPKCECodeVerifier()
       const codeChallenge = await oidc.calculatePKCECodeChallenge(codeVerifier)
@@ -83,14 +86,13 @@ const registerOidc = (app) => {
 
       LOG.info(`Redirecting to IDP: ${redirectTo.href}`)
       res.redirect(redirectTo.href)
-    } catch (error) {
-      LOG.error(`OIDC login redirect failed: ${error.message}`)
-      res.status(500).json({ error: 'Login failed' })
+    } catch (e) {
+      return next(e)
     }
   })
 
   app.get('/callback', async (req, res) => {
-    const currentUrl = new URL(req.protocol + '://' + req.get('host') + req.originalUrl)
+    const currentUrl = new URL(`${req.protocol}://${req.get('host')}${req.originalUrl}`)
     const codeVerifier = req.session.pkceCodeVerifier
     const expectedState = req.session.oauthState
     delete req.session.pkceCodeVerifier
@@ -124,7 +126,7 @@ const registerOidc = (app) => {
   })
 
   app.get('/logout', (req, res) => {
-    LOG.info('Logout user: ' + req.session?.user?.id)
+    LOG.info(`Logout user: ${req.session?.user?.id}`)
     req.session.destroy(() => {
       res.redirect('/#/login')
     })
@@ -134,7 +136,7 @@ const registerOidc = (app) => {
     if (isPublicPath(req.originalUrl) || isStaticAsset(req.originalUrl)) return next()
 
     req.user = req.session?.user
-    if (!req.user) return res.status(401).json({ error: 'Not authenticated' })
+    if (!req.user) return sendAuthenticationRequiredError(res)
     next()
   })
 }

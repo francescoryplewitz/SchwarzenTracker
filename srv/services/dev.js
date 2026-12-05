@@ -1,9 +1,12 @@
 const prisma = require('../data/prisma')
+const { DEFAULT_DEV_USER } = require('../server/authentication/dev-auth')
+const { FIELD_ERROR_CODES } = require('../constants/api-error-codes')
+const { sendValidationError } = require('../server/api-errors')
 const LOG = new Logger('DEV-SERVICE')
 
-const getUsersFromDb = async () => {
+const getUsers = async (req, res, next) => {
   try {
-    return await prisma.user.findMany({
+    const users = await prisma.user.findMany({
       select: {
         id: true,
         firstName: true,
@@ -13,39 +16,30 @@ const getUsersFromDb = async () => {
       },
       orderBy: { id: 'asc' }
     })
+    return res.status(200).json(users)
   } catch (e) {
-    LOG.error('Could not get users')
-    LOG.error(`Error is: ${e}`)
-    return false
+    return next(e)
   }
-}
-
-const getUsers = async (req, res) => {
-  const users = await getUsersFromDb()
-  if (!users) return res.status(500).json({ error: 'Failed to fetch users' })
-  return res.status(200).json(users)
 }
 
 const getConfig = (req, res) => {
-  const devConfig = req.session?.devUser || { userId: 1, roles: ['user'] }
+  const devConfig = req.session.devUser || DEFAULT_DEV_USER
   return res.status(200).json(devConfig)
 }
 
+const buildConfigFieldErrors = ({ userId, roles }) => {
+  const fieldErrors = {}
+  if (typeof userId !== 'number') fieldErrors.userId = FIELD_ERROR_CODES.INVALID_TYPE
+  if (!Array.isArray(roles)) fieldErrors.roles = FIELD_ERROR_CODES.INVALID_TYPE
+  return fieldErrors
+}
+
 const setConfig = (req, res) => {
+  const fieldErrors = buildConfigFieldErrors(req.body)
+  if (Object.keys(fieldErrors).length > 0) return sendValidationError(res, fieldErrors)
+
   const { userId, roles } = req.body
-
-  if (!userId || typeof userId !== 'number') {
-    return res.status(400).json({ error: 'userId is required and must be a number' })
-  }
-
-  if (!Array.isArray(roles)) {
-    return res.status(400).json({ error: 'roles must be an array' })
-  }
-
-  req.session.devUser = {
-    userId,
-    roles
-  }
+  req.session.devUser = { userId, roles }
 
   LOG.info(`Dev config updated: User ${userId} with roles [${roles.join(', ')}]`)
   return res.status(200).json(req.session.devUser)

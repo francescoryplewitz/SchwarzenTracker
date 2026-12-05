@@ -3,6 +3,7 @@ const { GET, POST } = server.httpOperations()
 describe('Dev authentication endpoints', () => {
   before(async function () {
     await server.checkConnection()
+    server.setService('/api')
     server.resetSession()
   })
 
