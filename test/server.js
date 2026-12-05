@@ -16,7 +16,7 @@ for (const user of users) {
 module.exports = new (class {
   constructor () {
     this.url = env.url || env.domain
-    this.service = ''
+    this.service = '/api'
     this.headers = { 'Content-Type': 'application/json' }
     this.jar = new CookieJar()
     this.client = wrapper(axios.create({ jar: this.jar, withCredentials: true }))
@@ -63,7 +63,7 @@ module.exports = new (class {
   }
 
   async checkConnection () {
-    const result = await axios.get(this.url).catch(_e => {
+    const result = await axios.get(`${this.url}/api/health`).catch(_e => {
       return { status: 500 }
     })
     if (result.status === 500) {
@@ -85,7 +85,7 @@ module.exports = new (class {
     if (!config) {
       throw new Error(`Unknown auth preset: ${preset}. Available: ${Object.keys(authPresets).join(', ')}`)
     }
-    const url = `${this.url}/dev/config`
+    const url = `${this.url}/api/dev/config`
     return await this.client({
       url,
       method: 'POST',

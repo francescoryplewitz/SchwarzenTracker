@@ -1,4 +1,6 @@
 const rateLimit = require('express-rate-limit')
+const { API_ERROR_CODES } = require('../constants/api-error-codes')
+const { sendApiError } = require('./api-errors')
 const LOG = new Logger('RATE-LIMIT')
 
 const isProduction = process.env.NODE_ENV === 'production'
@@ -14,39 +16,18 @@ const createLimiter = (windowMs, max, message) => {
   return rateLimit({
     windowMs,
     max,
-    message: { error: message },
     standardHeaders: true,
     legacyHeaders: false,
     handler: (req, res) => {
       LOG.warn(`Rate limit exceeded for IP: ${req.ip}`)
-      res.status(429).json({ error: message })
+      sendApiError(res, 429, API_ERROR_CODES.RATE_LIMITED, message)
     }
   })
 }
 
 // General API limiter: 100 requests per minute
-const apiLimiter = createLimiter(
-  60 * 1000,
-  100,
-  'Zu viele Anfragen. Bitte versuche es später erneut.'
-)
-
-// Auth limiter: 10 requests per 15 minutes
-const authLimiter = createLimiter(
-  15 * 60 * 1000,
-  10,
-  'Zu viele Anmeldeversuche. Bitte versuche es später erneut.'
-)
-
-// File upload limiter: 20 uploads per hour
-const uploadLimiter = createLimiter(
-  60 * 60 * 1000,
-  20,
-  'Zu viele Uploads. Bitte versuche es später erneut.'
-)
+const apiLimiter = createLimiter(60 * 1000, 100, 'Too many requests. Please try again later.')
 
 module.exports = {
-  apiLimiter,
-  authLimiter,
-  uploadLimiter
+  apiLimiter
 }

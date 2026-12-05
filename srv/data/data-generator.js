@@ -3,8 +3,9 @@ const fs = require('fs')
 const path = require('path')
 const { seedExercises } = require('./seed/exercises')
 const { seedPlans } = require('./seed/plans')
+const LOG = new Logger('DATA-GENERATOR')
 
-// Hilfsfunktionen zum Laden der JSON-Dateien
+// Helpers for loading JSON files
 const loadDirectory = (dir) => {
   const files = fs.readdirSync(path.resolve(__dirname, `./${dir}`))
   return files.map(file => {
@@ -25,7 +26,7 @@ const mapFiles = (dir) => {
   }, {})
 }
 
-// Datenbank-Operationen
+// Database operations
 const resetEntities = async () => {
   try {
     await prisma.$transaction([
@@ -51,18 +52,11 @@ const resetEntities = async () => {
       prisma.exercise.deleteMany()
     ])
   } catch (e) {
-    console.log('Tables not yet migrated, skipping reset')
+    LOG.warn(`Reset failed, skipping: ${e.message}`)
   }
 }
 
-const insertMockData = (files) => {
-  return prisma.$transaction([
-    prisma.user.createMany({ data: files.user })
-  ])
-}
-
 const upsertData = (data) => {
-  if (Object.keys(data).length === 0) return
   return prisma.$transaction(
     Object.entries(data)
       .flatMap(([key, values]) =>
@@ -77,10 +71,8 @@ const upsertData = (data) => {
   )
 }
 
-// Definition der Klasse
 class DataGenerator {
   constructor () {
-    // this.mockdata = mapFiles('mockdata')
     this.structuredata = mapFiles('structuredata')
   }
 
@@ -92,12 +84,7 @@ class DataGenerator {
 
   async resetMockdata () {
     await resetEntities()
-    await upsertData(this.structuredata)
-    if (this.mockdata && Object.keys(this.mockdata).length > 0) {
-      await insertMockData(this.mockdata)
-    }
-    await seedExercises()
-    await seedPlans()
+    await this.init()
   }
 
   async reset () {

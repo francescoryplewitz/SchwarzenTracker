@@ -1,6 +1,7 @@
 const prisma = require('../data/prisma')
 const { getRequestLocale } = require('../common/locale')
-const LOG = new Logger('STATS')
+const { sendValidationError } = require('../server/api-errors')
+const { FIELD_ERROR_CODES } = require('../constants/api-error-codes')
 
 const RANGE_WEEKS = {
   '8w': 8,
@@ -118,7 +119,7 @@ const isBetterSet = (candidate, current) => {
   return false
 }
 
-const getWorkoutsTrend = async (req, res) => {
+const getWorkoutsTrend = async (req, res, next) => {
   const userId = req.session.user.id
   const weeks = getRangeWeeks(req.query.range)
   const startDate = getRangeStartDate(weeks)
@@ -150,13 +151,12 @@ const getWorkoutsTrend = async (req, res) => {
       rangeWeeks: weeks,
       points
     })
-  } catch (error) {
-    LOG.error(`Could not load workouts trend: ${error}`)
-    return res.status(400).send()
+  } catch (e) {
+    return next(e)
   }
 }
 
-const getExerciseTrend = async (req, res) => {
+const getExerciseTrend = async (req, res, next) => {
   const userId = req.session.user.id
   const locale = getRequestLocale(req)
   const weeks = getRangeWeeks(req.query.range)
@@ -261,20 +261,19 @@ const getExerciseTrend = async (req, res) => {
       availableExercises,
       points
     })
-  } catch (error) {
-    LOG.error(`Could not load exercise trend: ${error}`)
-    return res.status(400).send()
+  } catch (e) {
+    return next(e)
   }
 }
 
-const getMuscleGroupTrend = async (req, res) => {
+const getMuscleGroupTrend = async (req, res, next) => {
   const userId = req.session.user.id
   const weeks = getRangeWeeks(req.query.range)
   const startDate = getRangeStartDate(weeks)
   const muscleGroup = req.query.muscleGroup
 
   if (!MUSCLE_GROUPS.includes(muscleGroup)) {
-    return res.status(400).send({ error: 'Ungültige Muskelgruppe' })
+    return sendValidationError(res, { muscleGroup: FIELD_ERROR_CODES.INVALID_OPTION })
   }
 
   try {
@@ -377,9 +376,8 @@ const getMuscleGroupTrend = async (req, res) => {
       muscleGroup,
       points
     })
-  } catch (error) {
-    LOG.error(`Could not load muscle group trend: ${error}`)
-    return res.status(400).send()
+  } catch (e) {
+    return next(e)
   }
 }
 

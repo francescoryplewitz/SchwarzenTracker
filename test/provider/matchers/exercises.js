@@ -74,6 +74,18 @@ const forkedExerciseMatcher = {
   forkedFromId: isString
 }
 
+// Matcher for error responses ({ code, message })
+const apiErrorMatcher = {
+  code: isString,
+  message: isString
+}
+
+// Matcher for validation error responses ({ code, message, fieldErrors })
+const validationErrorMatcher = {
+  ...apiErrorMatcher,
+  fieldErrors: (v) => typeof v === 'object' && Object.values(v).every(isString)
+}
+
 // Helper function to validate object against matcher
 const validateAgainstMatcher = (obj, matcher, path = '') => {
   const errors = []
@@ -101,5 +113,7 @@ module.exports = {
   variantMatcher,
   exerciseMutationMatcher,
   forkedExerciseMatcher,
+  apiErrorMatcher,
+  validationErrorMatcher,
   validateAgainstMatcher
 }

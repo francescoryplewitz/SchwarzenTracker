@@ -1,3 +1,4 @@
+const { API_ERROR_CODES, FIELD_ERROR_CODES } = require('../../srv/constants/api-error-codes')
 const { GET, POST, PATCH, DELETE } = server.httpOperations()
 
 describe('Plan endpoints', () => {
@@ -277,6 +278,13 @@ describe('Plan endpoints', () => {
       expect(count).to.be.at.least(0)
     })
 
+    it('should return 422 for an unknown muscle group filter', async () => {
+      const result = await GET('/plans?muscleGroups=FOO')
+      expect(result.status).to.equal(422)
+      expect(result.data.code).to.equal(API_ERROR_CODES.VALIDATION_FAILED)
+      expect(result.data.fieldErrors.muscleGroups).to.equal(FIELD_ERROR_CODES.INVALID_OPTION)
+    })
+
     it('should filter by search term', async () => {
       const result = await GET('/plans?search=Test')
       expect(result.status).to.equal(200)
@@ -376,6 +384,7 @@ describe('Plan endpoints', () => {
     it('should return 404 for non-existent plan', async () => {
       const result = await GET('/plans/non-existent-id')
       expect(result.status).to.equal(404)
+      expect(result.data.code).to.equal(API_ERROR_CODES.NOT_FOUND)
     })
 
     it('should include isFavorite when user has favorited the plan', async () => {
@@ -410,7 +419,9 @@ describe('Plan endpoints', () => {
       const result = await POST('/plans', {
         description: 'Test description'
       })
-      expect(result.status).to.equal(400)
+      expect(result.status).to.equal(422)
+      expect(result.data.code).to.equal(API_ERROR_CODES.VALIDATION_FAILED)
+      expect(result.data.fieldErrors.name).to.equal(FIELD_ERROR_CODES.REQUIRED)
     })
   })
 
@@ -430,6 +441,7 @@ describe('Plan endpoints', () => {
         name: 'Test'
       })
       expect(result.status).to.equal(404)
+      expect(result.data.code).to.equal(API_ERROR_CODES.NOT_FOUND)
     })
 
     it('should return 403 when editing system plan', async () => {
@@ -441,6 +453,7 @@ describe('Plan endpoints', () => {
           name: 'Hacked Name'
         })
         expect(result.status).to.equal(403)
+        expect(result.data.code).to.equal(API_ERROR_CODES.FORBIDDEN)
       }
     })
 
@@ -459,6 +472,7 @@ describe('Plan endpoints', () => {
         name: 'Hacked Name'
       })
       expect(result.status).to.equal(403)
+      expect(result.data.code).to.equal(API_ERROR_CODES.FORBIDDEN)
       
       // Switch back to admin
       await server.setAuth('admin')
@@ -481,6 +495,7 @@ describe('Plan endpoints', () => {
     it('should return 404 for non-existent plan', async () => {
       const result = await DELETE('/plans/non-existent-id')
       expect(result.status).to.equal(404)
+      expect(result.data.code).to.equal(API_ERROR_CODES.NOT_FOUND)
     })
 
     it('should return 403 when deleting system plan', async () => {
@@ -490,6 +505,7 @@ describe('Plan endpoints', () => {
         const systemPlanId = plansResult.data[0].id
         const result = await DELETE(`/plans/${systemPlanId}`)
         expect(result.status).to.equal(403)
+        expect(result.data.code).to.equal(API_ERROR_CODES.FORBIDDEN)
       }
     })
 
@@ -506,6 +522,7 @@ describe('Plan endpoints', () => {
       
       const result = await DELETE(`/plans/${otherPlanId}`)
       expect(result.status).to.equal(403)
+      expect(result.data.code).to.equal(API_ERROR_CODES.FORBIDDEN)
       
       // Clean up and switch back to admin
       await server.setAuth('admin')
@@ -526,6 +543,7 @@ describe('Plan endpoints', () => {
     it('should return 404 for non-existent plan', async () => {
       const result = await POST('/plans/non-existent-id/copy')
       expect(result.status).to.equal(404)
+      expect(result.data.code).to.equal(API_ERROR_CODES.NOT_FOUND)
     })
 
     it('should copy plan with all exercises', async () => {
@@ -597,11 +615,35 @@ describe('Plan endpoints', () => {
       expect(result.data.maxReps).to.equal(12)
     })
 
+    it('should return 422 for invalid dayType', async () => {
+      const planResult = await POST('/plans', { name: 'Plan for DayType Test' })
+
+      const result = await POST(`/plans/${planResult.data.id}/exercises`, {
+        exerciseId: createdExerciseId,
+        dayType: 'C'
+      })
+      expect(result.status).to.equal(422)
+      expect(result.data.code).to.equal(API_ERROR_CODES.VALIDATION_FAILED)
+      expect(result.data.fieldErrors.dayType).to.equal(FIELD_ERROR_CODES.INVALID_OPTION)
+    })
+
+    it('should return 422 for unknown exerciseId', async () => {
+      const planResult = await POST('/plans', { name: 'Plan for Unknown Exercise Test' })
+
+      const result = await POST(`/plans/${planResult.data.id}/exercises`, {
+        exerciseId: 'non-existent-exercise-id'
+      })
+      expect(result.status).to.equal(422)
+      expect(result.data.code).to.equal(API_ERROR_CODES.VALIDATION_FAILED)
+      expect(result.data.fieldErrors.exerciseId).to.equal(FIELD_ERROR_CODES.INVALID_OPTION)
+    })
+
     it('should return 404 for non-existent plan', async () => {
       const result = await POST('/plans/non-existent-id/exercises', {
         exerciseId: createdExerciseId
       })
       expect(result.status).to.equal(404)
+      expect(result.data.code).to.equal(API_ERROR_CODES.NOT_FOUND)
     })
 
     it('should return 403 when adding exercise to system plan', async () => {
@@ -613,6 +655,7 @@ describe('Plan endpoints', () => {
           exerciseId: createdExerciseId
         })
         expect(result.status).to.equal(403)
+        expect(result.data.code).to.equal(API_ERROR_CODES.FORBIDDEN)
       }
     })
 
@@ -631,6 +674,7 @@ describe('Plan endpoints', () => {
         exerciseId: createdExerciseId
       })
       expect(result.status).to.equal(403)
+      expect(result.data.code).to.equal(API_ERROR_CODES.FORBIDDEN)
       
       // Clean up and switch back to admin
       await server.setAuth('admin')
@@ -676,6 +720,7 @@ describe('Plan endpoints', () => {
         sets: 5
       })
       expect(result.status).to.equal(404)
+      expect(result.data.code).to.equal(API_ERROR_CODES.NOT_FOUND)
     })
 
     it('should return 404 for non-existent exercise in plan', async () => {
@@ -690,6 +735,7 @@ describe('Plan endpoints', () => {
         sets: 5
       })
       expect(result.status).to.equal(404)
+      expect(result.data.code).to.equal(API_ERROR_CODES.NOT_FOUND)
     })
 
     it('should return 403 when updating exercise in system plan', async () => {
@@ -705,6 +751,7 @@ describe('Plan endpoints', () => {
               sets: 5
             })
             expect(result.status).to.equal(403)
+            expect(result.data.code).to.equal(API_ERROR_CODES.FORBIDDEN)
           }
         }
       }
@@ -734,6 +781,7 @@ describe('Plan endpoints', () => {
     it('should return 404 for non-existent plan', async () => {
       const result = await DELETE('/plans/non-existent-id/exercises/test-exercise-id')
       expect(result.status).to.equal(404)
+      expect(result.data.code).to.equal(API_ERROR_CODES.NOT_FOUND)
     })
 
     it('should return 404 for non-existent exercise in plan', async () => {
@@ -746,6 +794,7 @@ describe('Plan endpoints', () => {
 
       const result = await DELETE(`/plans/${testPlanId}/exercises/non-existent-exercise-id`)
       expect(result.status).to.equal(404)
+      expect(result.data.code).to.equal(API_ERROR_CODES.NOT_FOUND)
     })
 
     it('should return 403 when removing exercise from system plan', async () => {
@@ -759,6 +808,7 @@ describe('Plan endpoints', () => {
             const exerciseId = fullPlan.data.exercises[0].exercise.id
             const result = await DELETE(`/plans/${systemPlan.id}/exercises/${exerciseId}`)
             expect(result.status).to.equal(403)
+            expect(result.data.code).to.equal(API_ERROR_CODES.FORBIDDEN)
           }
         }
       }
@@ -819,6 +869,7 @@ describe('Plan endpoints', () => {
         order: [{ id: 'test', sortOrder: 1 }]
       })
       expect(result.status).to.equal(404)
+      expect(result.data.code).to.equal(API_ERROR_CODES.NOT_FOUND)
     })
 
     it('should return 403 when reordering exercises in system plan', async () => {
@@ -833,6 +884,7 @@ describe('Plan endpoints', () => {
               order: fullPlan.data.exercises.map((e, i) => ({ id: e.id, sortOrder: i + 1 }))
             })
             expect(result.status).to.equal(403)
+            expect(result.data.code).to.equal(API_ERROR_CODES.FORBIDDEN)
           }
         }
       }
@@ -880,12 +932,14 @@ describe('Plan endpoints', () => {
       await new Promise(resolve => setTimeout(resolve, 100))
       const result = await DELETE(`/plans/${favoritePlanId}/favorite`)
       expect(result.status).to.equal(404)
+      expect(result.data.code).to.equal(API_ERROR_CODES.NOT_FOUND)
     })
 
     it('should return 404 for non-existent plan', async () => {
       await new Promise(resolve => setTimeout(resolve, 100))
       const result = await POST('/plans/non-existent-id/favorite')
       expect(result.status).to.equal(404)
+      expect(result.data.code).to.equal(API_ERROR_CODES.NOT_FOUND)
     })
   })
 })

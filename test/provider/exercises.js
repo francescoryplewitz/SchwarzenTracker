@@ -4,6 +4,8 @@ const {
   variantMatcher,
   exerciseMutationMatcher,
   forkedExerciseMatcher,
+  apiErrorMatcher,
+  validationErrorMatcher,
   validateAgainstMatcher
 } = require('./matchers/exercises')
 
@@ -12,7 +14,6 @@ const { GET, POST, PATCH, DELETE } = server.httpOperations()
 describe('Exercise API Contract Tests', () => {
   let createdExerciseId
   let systemExerciseId
-  let createdVariantId
 
   before(async function () {
     await server.checkConnection()
@@ -136,6 +137,7 @@ describe('Exercise API Contract Tests', () => {
   })
 
   describe('POST /exercises/:id/variants - Variant Response Structure', () => {
+    // Variants can only be added to own exercises, system exercises return 403
     it('should return created variant matching variant structure', async () => {
       const variant = {
         title: 'Provider Test Variant',
@@ -143,13 +145,11 @@ describe('Exercise API Contract Tests', () => {
         equipment: 'DUMBBELL'
       }
 
-      const result = await POST(`/exercises/${systemExerciseId}/variants`, variant)
+      const result = await POST(`/exercises/${createdExerciseId}/variants`, variant)
       expect(result.status).to.equal(201)
 
       const errors = validateAgainstMatcher(result.data, variantMatcher)
       expect(errors, `Structure validation failed: ${errors.join(', ')}`).to.be.empty
-
-      createdVariantId = result.data.id
     })
 
     it('should include exerciseId in variant response', async () => {
@@ -158,8 +158,27 @@ describe('Exercise API Contract Tests', () => {
         description: 'Another test variant'
       }
 
-      const result = await POST(`/exercises/${systemExerciseId}/variants`, variant)
-      expect(result.data.exerciseId).to.equal(systemExerciseId)
+      const result = await POST(`/exercises/${createdExerciseId}/variants`, variant)
+      expect(result.status).to.equal(201)
+      expect(result.data.exerciseId).to.equal(createdExerciseId)
+    })
+  })
+
+  describe('Error Response Structure', () => {
+    it('should return error contract for missing exercise', async () => {
+      const result = await GET('/exercises/non-existent-id')
+      expect(result.status).to.equal(404)
+      const errors = validateAgainstMatcher(result.data, apiErrorMatcher)
+      expect(errors, `Structure validation failed: ${errors.join(', ')}`).to.be.empty
+      expect(result.data.code).to.equal('NOT_FOUND')
+    })
+
+    it('should return error contract with field errors for invalid exercise', async () => {
+      const result = await POST('/exercises', { name: 'Missing category' })
+      expect(result.status).to.equal(422)
+      const errors = validateAgainstMatcher(result.data, validationErrorMatcher)
+      expect(errors, `Structure validation failed: ${errors.join(', ')}`).to.be.empty
+      expect(result.data.code).to.equal('VALIDATION_FAILED')
     })
   })
 

@@ -1,70 +1,116 @@
 # Agent instructions
 
-**Important** Never under any cicumstances leave the project directory. Always stay in the project directory. Never execute commands outside, it is never the appropriate approach to solve any issue. 
+## Scope
 
-- never try to resolve issues regarding to prisma migrations. ask me to do it.
+- Never leave the project directory. Do not run commands outside this repository; it is never the appropriate approach to solve an issue.
+- Exception (owner approval 2026-12-05): read-only access to the two reference projects
+  - VELO: `/Users/rypl/Documents/VELO`
+  - Svenja Mobile: `/Users/rypl/Documents/Sanierung-worktrees/mobile_app`
+- In the reference projects: only read. Never write, never run scripts, never install anything there.
+- `docs/migration-roadmap.md` is the shared memory of the migration (stages, decisions, status). Read it before planning work and update status and new decisions at the end of a stage.
+- Always implement the smallest viable fix first. Prefer direct changes over new abstractions.
 
-**Comment Language**
-  - All comments in your test code should be written in **English**.
+## Database and Prisma
 
+- The schema is managed by `custom-prisma-handler/` on top of `prisma/schema.prisma`. `prisma/migrations` no longer exists; do not recreate it.
+- Prisma 7: the CLI reads the database URL from `prisma.config.js` (`DATABASE_URL`, loaded from `.env`), the client connects through `@prisma/adapter-pg` in `srv/data/prisma.js`. Run `npm run db:init` after schema changes; generate is not triggered automatically.
+- Schema changes: run `npm run db:plan` and review the plan before `npm run db:apply`.
+- `npm run db:reset:test` inside the test scripts (`test:ci`, `test:provider`, `test`) is expected and allowed.
+- Agents never run `db:apply` or `db:reset` against development or production, and never run `prisma migrate ...` or `prisma db push`.
+- On schema or database issues (drift, failed apply, data problems), stop and ask the owner to resolve them.
+- Model new domain fields in the correct domain location. Do not hide them in unrelated JSON blobs.
 
-## CRITICAL RULES (Non-negotiable)
+## Core Rules
 
-- NO defensive checks in internal code
-- NO nested try-catch blocks
-- NO cloning objects - mutate directly (client side)
-- NO semicolons
-- Debounced v-model watching (500ms) for autosave, NOT blur events (client side)
-- Push/mutate arrays directly after API calls, NEVER reload full list (client side)
+- No semicolons.
+- No nested try/catch blocks. Use a single try/catch block instead.
+- No defensive checks in internal code. Validate at system boundaries only (user input, API requests).
+- No cloning objects on the client. Mutate references directly.
+- Autosave uses commit events, not debounced `v-model` watching and not a deep watcher:
+  - text fields commit on blur or Enter
+  - selects, toggles and date pickers commit immediately
+  - each commit sends a PATCH with only the committed field
+  - the concrete UI-kit components and the saving guide arrive with the UI Kit in Etappe 1
+- Push/mutate arrays directly after API calls. Never reload the full list.
 
+## Code Style
 
-## code style
-- use camelCase for variables and functions
-- use PascalCase for classes
-- use kebab-case for file names in ./srv directory
-- use camelCase for file names in ./frontend directory
-- use single quotes for strings
-- do not use semicolons if not absolutly necessary
-- if you write messages for users, write this messages in german and use "Du". No formal speech like "Sie".
-- never use nested try catch blocks. use single try catch block instead.
-- avoid bloated methods — break complex logic into small, single-purpose helper functions.
-- No defensive programming in internal code.
-    Internal functions within the same file or module must not perform null checks, type checks, or similar defensive validations.
-    If an internal call passes invalid data, the code is allowed to crash — this is intentional and helps reveal integration issues immediately.
-    All validation is performed strictly at system boundaries (e.g., user input, API requests), never inside internal logic.
+- Use camelCase for variables and functions.
+- Use PascalCase for classes.
+- Use kebab-case for file names in `srv/`.
+- Use camelCase for file names in `frontend/`.
+- Use single quotes for strings.
+- Do not use semicolons unless absolutely necessary.
+- Avoid bloated methods. Break complex logic into small, single-purpose helper functions.
+- No defensive programming in internal code. Internal functions within the same file or module must not perform null checks, type checks or similar validations. If an internal call passes invalid data, the code may crash; this reveals integration issues immediately.
+- Comments in test code must be written in English.
+- Messages for users are written in German and use "Du", never the formal "Sie".
 
-## frontend code style
-- note eslint rules of vue components: should always have multi-word  names. vue/multi-word-component-names
-- NEVER add `// eslint-disable` or `// eslint-disable-next-line` comments. If ESLint reports an error, fix the code pattern - do not suppress the warning. The agent must never disable ESLint rules.
+## Frontend Rules
 
-## backend code style
-- tests database models by using guidance at .ai/detail-instructions/db-model-guidance.md
+- Vue components always have multi-word names (`vue/multi-word-component-names`).
+- Never add `// eslint-disable` or `// eslint-disable-next-line`. If ESLint reports an error, fix the code pattern.
+- Never show server error messages to the user. Map the error `code` from the API to a fixed German text.
+- The old `frontend/` is reference material only until Etappe 7 and is no longer developed.
 
-## Globals (Backend)
-The following globals are available in backend code without requiring imports:
-- `Logger` - Logging utility. Usage: `const LOG = new Logger('MODULE_NAME')`
-- `env` - Environment configuration from `.secrets.json`
+## Backend Rules
 
-## environment variables
-- if you add new environment variables, you must update `ENV.md` with the new variable
-- document the variable name, description, and whether it's required for development or production
+- All JSON routes live under `/api`. Only the OIDC routes `/login`, `/callback` and `/logout` stay at the root.
+- Every non-public route uses `authorize` with role constants from `srv/constants/user-roles.js`, e.g. `authorize([USER_ROLES.USER])`. Public routes: `/api/health`, `/api/version`, `/api/device`, `/api/csrf-token`, the OIDC routes and `/api/dev/*` (registered only in development/test).
+- Error responses always have the shape `{ code, message, fieldErrors? }`. Use the helpers in `srv/server/api-errors.js` and the codes in `srv/constants/api-error-codes.js`. Never hand-roll `{ error: ... }` or plain-text error bodies.
+- Input validation failures return `422 VALIDATION_FAILED` with `fieldErrors`.
+- Server messages and logs are English. The client maps error codes to German texts.
+- The seed runs on server start only in development and test (dev users from `srv/data/structuredata/user.json`, system exercises and plans). Production system exercises and plans are seeded manually with `npm run db:seed` (idempotent, no dev users).
+- Backend lint gate: `.eslintrc.gate.js` (max-lines, max-lines-per-function, max-depth, max-statements, complexity, no-console, ...). The `max-lines` rule has a temporary exception for `srv/services/workouts.js`, `plans.js` and `exercises.js` until Etappe 3–5 split them. Do not add new exceptions.
+- Place reusable option arrays (e.g. statuses) and codes in `srv/constants`.
+- Database model tests follow `.ai/detail-instructions/db-model-guidance.md`.
+
+## Backend Globals
+
+The following globals are available in backend code without imports:
+
+- `Logger` - logging utility. Usage: `const LOG = new Logger('MODULE_NAME')`
+- `env` - environment configuration from `.secrets.json`
+
+## Environment Variables
+
+- When adding environment variables, update `docs/ENV.md`.
+- Document the variable name, description and whether it is required for development or production.
 
 ## Pre-flight Checklist (MANDATORY)
 
-BEFORE writing any code, you MUST read the appropriate guidance file:
-- Follow the project specific instructions in PROJECT-SPECIFIC.md
-- Creating a page or component? → MUST read .ai/detail-instructions/vue-guidance.md
-- Creating CRUD endpoints? → MUST read .ai/detail-instructions/crud-operations.md
-- Writing frontend tests? → MUST read .ai/detail-instructions/frontend-tests-guidance.md
-- Writing backend tests? → MUST read .ai/detail-instructions/srv-tests-guidance.md
-- Using icons? → MUST check .ai/detail-instructions/icon-map.md
-- Using colors? → MUST check .ai/detail-instructions/color-schema.md
+Before writing any code, you MUST read the applicable guidance:
 
-## PR instructions
-- write a short title which describes the changes you made. title should be 3 words at max 
+- Always: follow `PROJECT-SPECIFIC.md`.
+- Creating a page or component? MUST read `.ai/detail-instructions/vue-guidance.md`.
+- Creating CRUD endpoints? MUST read `.ai/detail-instructions/crud-operations.md`.
+- Writing frontend tests? MUST read `.ai/detail-instructions/frontend-tests-guidance.md`.
+- Writing backend tests? MUST read `.ai/detail-instructions/srv-tests-guidance.md`.
+- Using icons? MUST check `.ai/detail-instructions/icon-map.md`.
+- Using colors? MUST check `.ai/detail-instructions/color-schema.md`.
 
-## Branch instructions
-- do not use extra long branch names. keep it short and descriptive.
+## Script Usage
+
+- Prefer existing `npm run ...` scripts over one-off command chains.
+- Never modify or override `PATH` (no inline `PATH=...`, no `export PATH=...`).
+- If `npm`, `npx` or `node` are not found, stop and report the environment problem.
+- Never call mocha or `start-server-and-test` directly.
+- For backend linting use `npm run lint`; do not run targeted `npx standard` or `npx eslint` commands.
+- Do not stop the local database container after tests unless the owner asks.
+
+## Test Commands
+
+- Backend unit and integration tests: `npm run test:ci`.
+- Provider tests: `npm run test:provider`. Never run provider tests via `npm run test:ci`.
+- Frontend tests: `npm run test:frontend`; for a single spec: `npm run test:frontend -- <spec>`.
+- Lint: `npm run lint` (backend gate and frontend).
+- For focused runs, temporarily mark the relevant test or describe block with `.only`, run the script, then remove all `.only` markers.
+- Run an unfocused full suite only when needed for final verification or when the owner asks.
+
+## PR and Branches
+
+- PR titles are short and describe the change in at most three words.
+- Branch names are short and descriptive.
 
 # Final Review & Target State Guidelines
 
@@ -72,20 +118,17 @@ BEFORE writing any code, you MUST read the appropriate guidance file:
 
 Apply this strictly after completion:
 
--   Remove all unnecessary checks, clones, abstractions, wrappers, andx
-    intermediate steps.
--   Remove anything that is not strictly required for the described
-    functionality.
--   If a solution consists of more code elements than necessary while a
-    simpler alternative exists → simplify.
+- Remove all unnecessary checks, clones, abstractions, wrappers and intermediate steps.
+- Remove anything that is not strictly required for the described functionality.
+- If a solution consists of more code elements than necessary while a simpler alternative exists, simplify.
 
-## Target State (What We Always Aim For)
+## Target State
 
--   Minimum code, maximum clarity.
--   No unnecessary safety mechanisms.
--   Few files, few functions, no complexity without clear benefit.
--   Direct mutation paths are standard when they are functionally
-    appropriate and technically stable.
+- Minimum code, maximum clarity.
+- No unnecessary safety mechanisms.
+- Few files, few functions, no complexity without clear benefit.
+- Direct mutation paths are standard when they are functionally appropriate and technically stable.
 
 ## Lint
-- when your done run npm run lint to fix any linting errors
+
+- When you are done, run `npm run lint` and fix any linting errors.

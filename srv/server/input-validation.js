@@ -1,87 +1,69 @@
 const validator = require('validator') // For additional validations, including email
+const { FIELD_ERROR_CODES } = require('../constants/api-error-codes')
+const { sendValidationError } = require('./api-errors')
 const LOG = new Logger('INPUT')
-// Type validation functions
+
+const { REQUIRED, INVALID_TYPE, TOO_LONG, TOO_SHORT, OUT_OF_RANGE, INVALID_OPTION } = FIELD_ERROR_CODES
+
+const MAX_DEPTH = 10
+const MAX_ARRAY_SIZE = 100
+// Only alphanumeric characters, spaces and safe special characters
+const CLEANSTRING_REGEX = /^[a-zA-Z0-9.,-_äöüßÄÖÜ\s]*$/
+// ISO 8601 Format: YYYY-MM-DDTHH:mm:ss.sssZ or YYYY-MM-DD
+const ISO_TIMESTAMP_REGEX = /^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}:\d{2}(\.\d{3})?Z?)?$/
+const FLAT_PARAM_TYPES = ['NUMBER', 'BOOLEAN', 'STRING', 'CLEANSTRING', 'EMAIL', 'TIMESTAMP']
+const BOOLEAN_STRINGS = { true: true, false: false }
+
+const checkLength = (value, { length, minLength, maxLength }) => {
+  if (length && value.length !== length) return value.length > length ? TOO_LONG : TOO_SHORT
+  if (minLength && value.length < minLength) return TOO_SHORT
+  if (maxLength && value.length > maxLength) return TOO_LONG
+  return null
+}
+
+const checkOption = (value, { values }) => values && !values.includes(value) ? INVALID_OPTION : null
+
+const checkRange = (value, { min, max }) => {
+  if (min !== undefined && value < min) return OUT_OF_RANGE
+  if (max !== undefined && value > max) return OUT_OF_RANGE
+  return null
+}
+
+// Compare year, month, day to ensure validity (catches "2024-13-45")
+const matchesCalendarDate = (value, date) => {
+  const [year, month, day] = value.split('T')[0].split('-').map(Number)
+  return year === date.getUTCFullYear() && month === date.getUTCMonth() + 1 && day === date.getUTCDate()
+}
+
+const isValidTimestamp = (value) => {
+  if (!ISO_TIMESTAMP_REGEX.test(value)) return false
+  const date = new Date(value)
+  if (isNaN(date.getTime())) return false
+  const year = date.getUTCFullYear()
+  if (year < 1000 || year > 9999) return false
+  return matchesCalendarDate(value, date)
+}
+
+// Type validators return null for valid values, otherwise a field error code
 const typeValidators = {
-  STRING: (value, constraints = {}) => {
-    if (value === undefined || value === null) return true
-    if (typeof value !== 'string') return false
-    if (constraints.length && value.length !== constraints.length) return false
-    if (constraints.minLength && value.length < constraints.minLength) { return false }
-    if (constraints.maxLength && value.length > constraints.maxLength) { return false }
-    return true
-  },
-  CLEANSTRING: (value, constraints = {}) => {
-    if (value === undefined || value === null) return true
-    if (typeof value !== 'string') return false
-    // Only alphanumeric characters, spaces and safe special characters
-    const regex = /^[a-zA-Z0-9.,-_äöüßÄÖÜ\s]*$/
-    if (!regex.test(value)) return false
-    if (constraints.length && value.length !== constraints.length) return false
-    if (constraints.minLength && value.length < constraints.minLength) { return false }
-    if (constraints.maxLength && value.length > constraints.maxLength) { return false }
-    return true
-  },
-  EMAIL: (value, constraints = {}) => {
-    if (value === undefined || value === null) return true
-    if (typeof value !== 'string') return false
-    if (!validator.isEmail(value)) return false
-    if (constraints.length && value.length !== constraints.length) return false
-    if (constraints.minLength && value.length < constraints.minLength) { return false }
-    if (constraints.maxLength && value.length > constraints.maxLength) { return false }
-    return true
-  },
-  BOOLEAN: value => {
-    if (value === undefined || value === null) return true
-    return typeof value === 'boolean'
-  },
-  NUMBER: (value, constraints = {}) => {
-    if (value === undefined || value === null) return true
-    if (typeof value !== 'number' || isNaN(value) || !isFinite(value)) return false
-    if (constraints.min !== undefined && value < constraints.min) {
-      return false
-    }
-    if (constraints.max !== undefined && value > constraints.max) {
-      return false
-    }
-    return true
-  },
-  DATE: value => {
-    if (value === undefined || value === null) return true
-    return value instanceof Date && !isNaN(value)
-  },
-  TIMESTAMP: value => {
-    if (value === undefined || value === null) return true
-    if (typeof value !== 'string') return false
+  STRING: (value, constraints) => typeof value === 'string' ? checkOption(value, constraints) || checkLength(value, constraints) : INVALID_TYPE,
+  CLEANSTRING: (value, constraints) => typeof value === 'string' && CLEANSTRING_REGEX.test(value) ? checkLength(value, constraints) : INVALID_TYPE,
+  EMAIL: (value, constraints) => typeof value === 'string' && validator.isEmail(value) ? checkLength(value, constraints) : INVALID_TYPE,
+  BOOLEAN: value => typeof value === 'boolean' ? null : INVALID_TYPE,
+  NUMBER: (value, constraints) => typeof value === 'number' && Number.isFinite(value) ? checkRange(value, constraints) : INVALID_TYPE,
+  DATE: value => value instanceof Date && !isNaN(value) ? null : INVALID_TYPE,
+  TIMESTAMP: value => typeof value === 'string' && isValidTimestamp(value) ? null : INVALID_TYPE,
+  OBJECT: value => typeof value === 'object' && !Array.isArray(value) ? null : INVALID_TYPE,
+  ARRAY: value => Array.isArray(value) ? null : INVALID_TYPE
+}
 
-    // ISO 8601 Format: YYYY-MM-DDTHH:mm:ss.sssZ or YYYY-MM-DD
-    const isoRegex = /^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}:\d{2}(\.\d{3})?Z?)?$/
-    if (!isoRegex.test(value)) return false
+// null is accepted for every type, required fields are checked before
+const checkValue = (type, value, constraints) => {
+  return value === null ? null : typeValidators[type](value, constraints)
+}
 
-    const date = new Date(value)
-    if (isNaN(date.getTime())) return false
-
-    // Validate year range (1000-9999)
-    const year = date.getUTCFullYear()
-    if (year < 1000 || year > 9999) return false
-
-    // Compare year, month, day to ensure validity (catches "2024-13-45")
-    const [inputYear, inputMonth, inputDay] = value.split('T')[0].split('-').map(Number)
-    if (inputYear !== date.getUTCFullYear() ||
-        inputMonth !== (date.getUTCMonth() + 1) ||
-        inputDay !== date.getUTCDate()) {
-      return false
-    }
-
-    return true
-  },
-  OBJECT: value => {
-    if (value === undefined || value === null) return true
-    return typeof value === 'object' && value !== null && !Array.isArray(value)
-  },
-  ARRAY: value => {
-    if (value === undefined || value === null) return true
-    return Array.isArray(value)
-  }
+const addFieldError = (fieldErrors, fieldPath, code) => {
+  if (code) fieldErrors[fieldPath] = code
 }
 
 // Extracts constraints and required status from type definition
@@ -127,7 +109,8 @@ const extractConstraints = typeDef => {
         minLength: typeDef.minLength,
         maxLength: typeDef.maxLength,
         min: typeDef.min,
-        max: typeDef.max
+        max: typeDef.max,
+        values: typeDef.values
       },
       required: typeDef.required || false
     }
@@ -135,265 +118,146 @@ const extractConstraints = typeDef => {
   return { type: typeDef, constraints: {}, required: false }
 }
 
-// Validation function for nested structures
-const validatePayload = (data, schema, path = '', depth = 0) => {
-  const errors = []
+const filterAllowedFields = (data, schema, path) => {
   const filtered = {}
-
-  // Protection against excessive nesting depth
-  const MAX_DEPTH = 10
-  if (depth > MAX_DEPTH) {
-    errors.push('Maximum nesting depth exceeded')
-    return { errors, filtered }
-  }
-
-  // Protection against Prototype Pollution
-  const dangerousKeys = ['__proto__', 'constructor', 'prototype']
-
-  // Check for non-allowed attributes
   for (const key in data) {
-    // Block dangerous keys
-    if (dangerousKeys.includes(key)) {
-      LOG.warn(`Dangerous property ${path}${key} blocked`)
-      continue
-    }
-
-    if (!(key in schema)) {
+    if (!Object.hasOwn(schema, key)) {
       LOG.warn(`Property ${path}${key} is not allowed and got filtered`)
       continue
     }
     filtered[key] = data[key]
   }
-
-  // Validate allowed attributes
-  for (const key in schema) {
-    const typeDef = schema[key]
-    const value = filtered[key]
-    const {
-      type,
-      constraints,
-      schema: nestedSchema,
-      elementType,
-      required
-    } = extractConstraints(typeDef)
-
-    // Check for missing required fields, objects or arrays
-    if (required && (value === undefined || value === null)) {
-      errors.push(`Missing required field: ${path}${key}`)
-      continue
-    }
-
-    // Skip validation if field is not required and not present
-    if (value === undefined) {
-      continue
-    }
-
-    // Validation by type
-    if (type === 'OBJECT' && nestedSchema) {
-      if (typeof value !== 'object' || Array.isArray(value)) {
-        errors.push(`Invalid type for ${path}${key}: expected object`)
-        continue
-      }
-      const { errors: nestedErrors, filtered: nestedFiltered } = validatePayload(
-        value,
-        nestedSchema,
-        `${path}${key}.`,
-        depth + 1
-      )
-      errors.push(...nestedErrors)
-      filtered[key] = nestedFiltered
-    } else if (type === 'ARRAY' && elementType) {
-      if (!Array.isArray(value)) {
-        errors.push(`Invalid type for ${path}${key}: expected array`)
-        continue
-      }
-
-      // Protection against oversized arrays
-      const MAX_ARRAY_SIZE = 100
-      if (value.length > MAX_ARRAY_SIZE) {
-        errors.push(`Array ${path}${key} exceeds maximum size of ${MAX_ARRAY_SIZE}`)
-        continue
-      }
-
-      filtered[key] = []
-      value.forEach((item, index) => {
-        if (elementType.type === 'OBJECT') {
-          const { errors: nestedErrors, filtered: nestedFiltered } = validatePayload(
-            item,
-            elementType.schema,
-            `${path}${key}[${index}].`,
-            depth + 1
-          )
-          errors.push(...nestedErrors)
-          if (nestedErrors.length === 0) {
-            filtered[key].push(nestedFiltered)
-          }
-        } else {
-          const isValid = typeValidators[elementType.type](
-            item,
-            elementType.constraints
-          )
-          if (!isValid) {
-            errors.push(
-              `Invalid type for ${path}${key}[${index}]: expected ${elementType.type}`
-            )
-          } else {
-            filtered[key].push(item)
-          }
-        }
-      })
-    } else {
-      const isValid = typeValidators[type](value, constraints)
-      if (!isValid) {
-        errors.push(`Invalid type for ${path}${key}: expected ${type}`)
-      } else {
-        filtered[key] = value
-      }
-    }
-  }
-
-  return { errors, filtered }
+  return filtered
 }
 
-// Validates flat key-value structures (query strings or URL params)
-// Query/params are always strings initially, so type coercion is needed for NUMBER
-const validateFlatParams = (data, schema, source) => {
-  const errors = []
-  const validated = {}
-
-  // Protection against Prototype Pollution
-  const dangerousKeys = ['__proto__', 'constructor', 'prototype']
-
-  // Check for dangerous keys
-  for (const key in data) {
-    if (dangerousKeys.includes(key)) {
-      errors.push(`Dangerous property ${key} blocked`)
-      continue
-    }
+const validateNestedObject = (value, schema, fieldPath, depth, fieldErrors) => {
+  if (typeof value !== 'object' || Array.isArray(value)) {
+    fieldErrors[fieldPath] = INVALID_TYPE
+    return value
   }
+  return validatePayload(value, schema, `${fieldPath}.`, depth + 1, fieldErrors)
+}
 
-  // Validate each schema field
+const validateArrayItem = (item, elementType, itemPath, depth, fieldErrors) => {
+  if (elementType.schema) {
+    return validatePayload(item, elementType.schema, `${itemPath}.`, depth + 1, fieldErrors)
+  }
+  addFieldError(fieldErrors, itemPath, checkValue(elementType.type, item, elementType.constraints))
+  return item
+}
+
+const validateArray = (value, elementType, fieldPath, depth, fieldErrors) => {
+  if (!Array.isArray(value)) {
+    fieldErrors[fieldPath] = INVALID_TYPE
+    return value
+  }
+  if (value.length > MAX_ARRAY_SIZE) {
+    fieldErrors[fieldPath] = TOO_LONG
+    return value
+  }
+  return value.map((item, index) => validateArrayItem(item, elementType, `${fieldPath}[${index}]`, depth, fieldErrors))
+}
+
+const validatePayloadField = (filtered, key, typeDef, fieldPath, depth, fieldErrors) => {
+  const value = filtered[key]
+  const { type, constraints, schema, elementType, required } = extractConstraints(typeDef)
+
+  if (value === undefined || value === null) {
+    if (required) fieldErrors[fieldPath] = REQUIRED
+    return
+  }
+  if (type === 'OBJECT' && schema) {
+    filtered[key] = validateNestedObject(value, schema, fieldPath, depth, fieldErrors)
+    return
+  }
+  if (type === 'ARRAY' && elementType) {
+    filtered[key] = validateArray(value, elementType, fieldPath, depth, fieldErrors)
+    return
+  }
+  addFieldError(fieldErrors, fieldPath, checkValue(type, value, constraints))
+}
+
+// Validates nested structures, collects field errors and returns the filtered data
+const validatePayload = (data, schema, path, depth, fieldErrors) => {
+  if (depth > MAX_DEPTH) {
+    fieldErrors[path.slice(0, -1)] = INVALID_TYPE
+    return {}
+  }
+  const filtered = filterAllowedFields(data, schema, path)
   for (const key in schema) {
-    const typeDef = schema[key]
-    const rawValue = data[key]
-    const { type, constraints, required } = extractConstraints(typeDef)
-
-    // Check required
-    if (required && (rawValue === undefined || rawValue === '')) {
-      errors.push(`Missing required ${source} parameter: ${key}`)
-      continue
-    }
-
-    // Skip if not provided and not required
-    if (rawValue === undefined) {
-      continue
-    }
-
-    // Type-specific validation with coercion for query/params (they come as strings)
-    let value = rawValue
-    let isValid = false
-
-    switch (type) {
-      case 'NUMBER': {
-        const parsed = Number(rawValue)
-        if (!isFinite(parsed)) {
-          errors.push(`Invalid ${source} parameter ${key}: expected finite number`)
-          continue
-        }
-        value = parsed
-        isValid = typeValidators.NUMBER(value, constraints)
-        break
-      }
-      case 'BOOLEAN': {
-        if (rawValue === 'true') value = true
-        else if (rawValue === 'false') value = false
-        else {
-          errors.push(`Invalid ${source} parameter ${key}: expected boolean (true/false)`)
-          continue
-        }
-        isValid = true
-        break
-      }
-      case 'STRING':
-      case 'CLEANSTRING':
-      case 'EMAIL':
-      case 'TIMESTAMP': {
-        isValid = typeValidators[type](rawValue, constraints)
-        break
-      }
-      default: {
-        // For unsupported types in flat params, treat as string
-        isValid = typeValidators.STRING(rawValue, constraints)
-      }
-    }
-
-    if (!isValid) {
-      errors.push(`Invalid ${source} parameter ${key}: expected ${type}`)
-    } else {
-      validated[key] = value
-    }
+    validatePayloadField(filtered, key, schema[key], `${path}${key}`, depth, fieldErrors)
   }
+  return filtered
+}
 
-  // Check for unknown parameters (strict validation)
+// Query/params are always strings initially, so type coercion is needed for NUMBER and BOOLEAN
+const coerceFlatParam = (rawValue, type) => {
+  if (type === 'NUMBER') return Number(rawValue)
+  if (type === 'BOOLEAN') return BOOLEAN_STRINGS[rawValue] ?? rawValue
+  return rawValue
+}
+
+const validateFlatParam = (rawValue, key, typeDef, validated, fieldErrors) => {
+  const { type, constraints, required } = extractConstraints(typeDef)
+
+  if (required && (rawValue === undefined || rawValue === '')) {
+    fieldErrors[key] = REQUIRED
+    return
+  }
+  if (rawValue === undefined) return
+
+  // Unsupported types in flat params are treated as string
+  const flatType = FLAT_PARAM_TYPES.includes(type) ? type : 'STRING'
+  const value = coerceFlatParam(rawValue, flatType)
+  const code = typeValidators[flatType](value, constraints)
+  if (code) {
+    fieldErrors[key] = code
+    return
+  }
+  validated[key] = value
+}
+
+// Validates flat key-value structures (query strings or URL params), unknown keys are rejected
+const validateFlatParams = (data, schema, fieldErrors) => {
+  const validated = {}
+  for (const key in schema) {
+    validateFlatParam(data[key], key, schema[key], validated, fieldErrors)
+  }
   for (const key in data) {
-    if (dangerousKeys.includes(key)) continue
-    if (!(key in schema)) {
-      errors.push(`Unknown ${source} parameter: ${key}`)
-    }
+    if (!Object.hasOwn(schema, key)) fieldErrors[key] = INVALID_OPTION
   }
+  return validated
+}
 
-  return { errors, validated }
+const rejectRequest = (res, source, fieldErrors) => {
+  LOG.error(`Validation of ${source} failed: ${JSON.stringify(fieldErrors)}`)
+  return sendValidationError(res, fieldErrors)
 }
 
 // Express Middleware for request body
 const validate = schema => {
   return (req, res, next) => {
-    const { errors, filtered } = validatePayload(req.body, schema)
-
-    if (errors.length > 0) {
-      // Detailed errors only in log
-      const errorMessage = `Validation failed:\n${errors.join('\n')}`
-      LOG.error(errorMessage)
-      // Generic error message to client
-      return res.status(400).json({ error: 'Validation failed: Invalid request data' })
-    }
-
-    // Replace req.body with filtered data
+    const fieldErrors = {}
+    const filtered = validatePayload(req.body, schema, '', 0, fieldErrors)
+    if (Object.keys(fieldErrors).length > 0) return rejectRequest(res, 'body', fieldErrors)
     req.body = filtered
     next()
   }
 }
 
-// Express Middleware for query parameters
-const validateQuery = schema => {
+// Express Middleware factory for query and URL parameters
+const createFlatValidator = (source) => schema => {
   return (req, res, next) => {
-    const { errors, validated } = validateFlatParams(req.query, schema, 'query')
-
-    if (errors.length > 0) {
-      const errorMessage = `Query validation failed:\n${errors.join('\n')}`
-      LOG.error(errorMessage)
-      return res.status(400).json({ error: 'Validation failed: Invalid query parameters' })
-    }
-
-    req.query = validated
+    // Null prototype so that dangerous keys like __proto__ are recorded as own properties
+    const fieldErrors = Object.create(null)
+    const validated = validateFlatParams(req[source], schema, fieldErrors)
+    if (Object.keys(fieldErrors).length > 0) return rejectRequest(res, source, fieldErrors)
+    req[source] = validated
     next()
   }
 }
 
-// Express Middleware for URL parameters
-const validateParams = schema => {
-  return (req, res, next) => {
-    const { errors, validated } = validateFlatParams(req.params, schema, 'param')
-
-    if (errors.length > 0) {
-      const errorMessage = `Param validation failed:\n${errors.join('\n')}`
-      LOG.error(errorMessage)
-      return res.status(400).json({ error: 'Validation failed: Invalid URL parameters' })
-    }
-
-    req.params = validated
-    next()
-  }
-}
+const validateQuery = createFlatValidator('query')
+const validateParams = createFlatValidator('params')
 
 module.exports = { validate, validateQuery, validateParams }

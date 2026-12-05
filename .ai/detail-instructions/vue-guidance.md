@@ -363,18 +363,24 @@ const save = async () => {
 
 ### Autosave
 
-Do not use blur events to trigger patch processes. Instead, watch the `v-model` object with a 500ms debounce:
+Autosave uses commit events (see `AGENTS.md`). Do not watch the `v-model` object with a debounce or a deep watcher.
+
+- Text fields commit on blur or Enter.
+- Selects, toggles and date pickers commit immediately on change.
+- Each commit sends a PATCH with only the committed field, not the whole object.
 
 ```js
-import { watch } from 'vue'
-import { debounce } from 'quasar'
-
-const debouncedPatch = debounce(async () => {
-  await api.patch(`/items/${props.item.id}`, props.item)
-}, 500)
-
-watch(() => props.item, debouncedPatch, { deep: true })
+const commitField = async (field) => {
+  await api.patch(`/items/${item.value.id}`, { [field]: item.value[field] })
+}
 ```
+
+```vue
+<q-input v-model="item.name" @blur="commitField('name')" @keyup.enter="commitField('name')" />
+<q-toggle v-model="item.active" @update:model-value="commitField('active')" />
+```
+
+The concrete UI-kit input components and the saving guide arrive with the UI Kit in Etappe 1 and replace this manual wiring.
 
 
 ## 5. Client State Management

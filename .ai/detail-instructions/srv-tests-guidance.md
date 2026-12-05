@@ -1,10 +1,15 @@
 ## Test instructions
-- if you change code in ./srv folder, consider if it would be helpful to write a test for it.
+- Backend behavior changes must add or update tests in the same change.
+- API endpoint changes require integration tests for the affected endpoints and their endpoint-specific edge cases.
 - test coverage threshold is 80%
-- run tests by npm run test:ci 
-- after text execution you get a c8 coverage table, analyze it and decide if critical areas are not covered
-- tests are base on mocha, do not run npx mocha directly. Use npm run test:ci instead and set relevant tests or describe blocks to .only so not all tests running while debugging
-- check ./test/setup.js, have in mind what globals are existing 
+- run backend unit and integration tests with `npm run test:ci`; run provider tests with `npm run test:provider` (never via `test:ci`)
+- after test execution you get a c8 coverage table, analyze it and decide if critical areas are not covered
+- tests are based on mocha, but never run mocha directly (`npx mocha`, `mocha`, etc.) and never run `start-server-and-test` directly
+- for focused runs while writing or debugging tests, set only the relevant test(s) or describe block(s) to `.only` temporarily, run the script, then remove all `.only` markers
+- focused `.only` runs can fail the global c8 threshold because only a slice ran; inspect the behavior result and the coverage of the touched files
+- the `db:reset:test` step inside the test scripts is expected and allowed; never run `db:apply`/`db:reset` against development or production and never run `prisma migrate` or `prisma db push`
+- test scripts leave the local database container running; do not stop it unless the owner asks
+- check ./test/setup.js, have in mind what globals are existing
 - check ./test/server.js, have in mind what methods are available on the server object
 - Don't use server.reset excessively after every test step. If you need fresh data, run the reset specifically within the test that requires it — not automatically after each one.
 - run the tests locally, debug any issues, fix the errors you find, and repeat the process until all suites are stable and passing
@@ -20,23 +25,9 @@ Unit Tests are suitable for isolated functions and services without HTTP communi
 - Data transformations and formatting
 - Validation functions
 
-**Examples**: Helper functions in `srv/common/`, service methods that use Prisma directly
+**Examples**: validation logic in `srv/server/input-validation.js`, service methods that use Prisma directly
 
-**Example structure:**
-```js
-const { expect } = require('chai')
-const helper = require('../../srv/common/helper')
-const prisma = require('../../srv/data/prisma')
-
-describe('Helper functions', () => {
-  describe('buildSelectorFromQuery', () => {
-    it('should build selector with valid columns', () => {
-      const result = helper.buildSelectorFromQuery('name,email,id', ['name', 'email', 'id', 'phone'])
-      expect(result).to.deep.equal({ name: true, email: true, id: true })
-    })
-  })
-})
-```
+Canonical references: `test/unit/input-validation.js`, `test/unit/exercises.js`
 
 ### When to Use Integration Tests?
 
@@ -67,8 +58,31 @@ describe('resource related tests', () => {
     })
     expect(result).to.have.status(201)
   })
+  it('should reject missing name', async () => {
+    const result = await POST('/resource', { email: 'test@example.com' })
+    expect(result).to.have.status(422)
+    expect(result.data.code).to.equal('VALIDATION_FAILED')
+    expect(result.data.fieldErrors).to.have.property('name')
+  })
+  it('should return 404 for unknown resource', async () => {
+    const result = await GET('/resource/does-not-exist')
+    expect(result).to.have.status(404)
+    expect(result.data.code).to.equal('NOT_FOUND')
+  })
 })
 ```
+
+### API Prefix
+
+- All JSON routes live under `/api`, so integration tests call `server.setService('/api')` once in `before`.
+- Only the OIDC routes (`/login`, `/callback`, `/logout`) and the test-only `/shutdown` route are at the root.
+
+### Error Assertions
+
+- Error bodies follow the contract `{ code, message, fieldErrors? }` (see `srv/server/api-errors.js`, `srv/constants/api-error-codes.js`).
+- Assert the status and `code` (and `fieldErrors` keys/codes for validation). Never assert `message` text; messages are English and may change.
+- Input validation failures are `422` with code `VALIDATION_FAILED`.
+- Missing login is `401 AUTHENTICATION_REQUIRED`, missing role is `403 FORBIDDEN`, invalid CSRF token is `403 CSRF_TOKEN_INVALID`.
 
 ## Technologies Used
 
@@ -146,10 +160,11 @@ await server.setAuth('admin')
 await server.setAuth('standard')
 ```
 
-**Custom roles:** For testing specific role combinations not in presets, POST directly:
+**Custom roles:** Only in authentication, authorization or dev-auth tests, where role behavior itself is under test, POST directly (with service `/api`):
 ```js
 await POST('/dev/config', { userId: 1, roles: ['admin'] })
 ```
+Routes declare their roles via `authorize([USER_ROLES.USER])` with constants from `srv/constants/user-roles.js`.
 
 **Adding new test users:** Add entries to `srv/data/structuredata/user.json`. The preset key will be the `firstName` in lowercase.
 

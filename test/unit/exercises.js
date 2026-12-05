@@ -11,10 +11,10 @@ global.Logger = class {
 
 const { buildExerciseWhere, buildExerciseQuery } = require('../../srv/services/exercises')
 
-// Helper to create mock request
-const createMockReq = (query = {}, session = {}) => ({
+// Helper to create mock request with a logged-in user (every route requires authorize)
+const createMockReq = (query = {}) => ({
   query,
-  session
+  session: { user: { id: 1 } }
 })
 
 describe('Exercise Service Helper Functions', () => {
@@ -54,35 +54,17 @@ describe('Exercise Service Helper Functions', () => {
       expect(where).to.have.property('category', 'COMPOUND')
     })
 
-    it('should filter by onlyFavorites when user is logged in', () => {
-      const req = createMockReq(
-        { onlyFavorites: true },
-        { user: { id: 1 } }
-      )
+    it('should filter by onlyFavorites', () => {
+      const req = createMockReq({ onlyFavorites: true })
       const where = buildExerciseWhere(req, 'en')
       expect(where).to.have.property('userFavorites')
       expect(where.userFavorites).to.deep.equal({ some: { userId: 1 } })
     })
 
-    it('should not filter by onlyFavorites when user is not logged in', () => {
-      const req = createMockReq({ onlyFavorites: true })
-      const where = buildExerciseWhere(req, 'en')
-      expect(where).to.not.have.property('userFavorites')
-    })
-
-    it('should filter by onlyOwn when user is logged in', () => {
-      const req = createMockReq(
-        { onlyOwn: true },
-        { user: { id: 1 } }
-      )
-      const where = buildExerciseWhere(req, 'en')
-      expect(where).to.have.property('createdById', 1)
-    })
-
-    it('should not filter by onlyOwn when user is not logged in', () => {
+    it('should filter by onlyOwn', () => {
       const req = createMockReq({ onlyOwn: true })
       const where = buildExerciseWhere(req, 'en')
-      expect(where).to.not.have.property('createdById')
+      expect(where).to.have.property('createdById', 1)
     })
 
     it('should combine multiple filters', () => {

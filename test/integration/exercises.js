@@ -1,5 +1,10 @@
 const { GET, POST, PATCH, DELETE } = server.httpOperations()
 
+const expectApiError = (result, status, code) => {
+  expect(result.status).to.equal(status)
+  expect(result.data.code).to.equal(code)
+}
+
 describe('Exercise endpoints', () => {
   let createdExerciseId
   let systemExerciseId
@@ -9,6 +14,19 @@ describe('Exercise endpoints', () => {
     await server.reset()
     server.setService('/api')
     await server.setAuth('admin')
+  })
+
+  describe('Authorization', () => {
+    after(async () => {
+      await server.setAuth('admin')
+    })
+
+    it('should return 401 AUTHENTICATION_REQUIRED for exercise list without user', async () => {
+      // Dev auth resolves no user for an unknown user id
+      await POST('/dev/config', { userId: 999999, roles: ['user'] })
+      const result = await GET('/exercises')
+      expectApiError(result, 401, 'AUTHENTICATION_REQUIRED')
+    })
   })
 
   describe('GET /exercises', () => {
@@ -50,6 +68,12 @@ describe('Exercise endpoints', () => {
       })
     })
 
+    it('should reject invalid enum values in the query', async () => {
+      const result = await GET('/exercises?muscleGroup=FOO')
+      expectApiError(result, 422, 'VALIDATION_FAILED')
+      expect(result.data.fieldErrors).to.deep.equal({ muscleGroup: 'INVALID_OPTION' })
+    })
+
     it('should search by name', async () => {
       const result = await GET('/exercises?search=bench')
       expect(result.status).to.equal(200)
@@ -87,7 +111,7 @@ describe('Exercise endpoints', () => {
 
     it('should return 404 for non-existent exercise', async () => {
       const result = await GET('/exercises/non-existent-id')
-      expect(result.status).to.equal(404)
+      expectApiError(result, 404, 'NOT_FOUND')
     })
   })
 
@@ -110,16 +134,40 @@ describe('Exercise endpoints', () => {
 
     it('should require name field', async () => {
       const result = await POST('/exercises', {
+        description: 'Test',
         category: 'COMPOUND'
       })
-      expect(result.status).to.equal(400)
+      expectApiError(result, 422, 'VALIDATION_FAILED')
+      expect(result.data.fieldErrors).to.deep.equal({ name: 'REQUIRED' })
     })
 
     it('should require category field', async () => {
       const result = await POST('/exercises', {
-        name: 'Test'
+        name: 'Test',
+        description: 'Test'
       })
-      expect(result.status).to.equal(400)
+      expectApiError(result, 422, 'VALIDATION_FAILED')
+      expect(result.data.fieldErrors).to.deep.equal({ category: 'REQUIRED' })
+    })
+
+    it('should require description field', async () => {
+      const result = await POST('/exercises', {
+        name: 'Test',
+        category: 'COMPOUND'
+      })
+      expectApiError(result, 422, 'VALIDATION_FAILED')
+      expect(result.data.fieldErrors).to.deep.equal({ description: 'REQUIRED' })
+    })
+
+    it('should reject invalid enum values in the body', async () => {
+      const result = await POST('/exercises', {
+        name: 'Test',
+        description: 'Test',
+        category: 'FOO',
+        muscleGroups: ['CHEST', 'FOO']
+      })
+      expectApiError(result, 422, 'VALIDATION_FAILED')
+      expect(result.data.fieldErrors).to.deep.equal({ category: 'INVALID_OPTION', 'muscleGroups[1]': 'INVALID_OPTION' })
     })
   })
 
@@ -136,14 +184,14 @@ describe('Exercise endpoints', () => {
       const result = await PATCH('/exercises/non-existent-id', {
         name: 'Test'
       })
-      expect(result.status).to.equal(404)
+      expectApiError(result, 404, 'NOT_FOUND')
     })
 
     it('should return 403 when editing system exercise', async () => {
       const result = await PATCH(`/exercises/${systemExerciseId}`, {
         name: 'Hacked Name'
       })
-      expect(result.status).to.equal(403)
+      expectApiError(result, 403, 'FORBIDDEN')
     })
   })
 
@@ -192,7 +240,7 @@ describe('Exercise endpoints', () => {
       expect(new Date(result.data.notes[0].createdAt).getTime()).to.be.at.least(new Date(result.data.notes[1].createdAt).getTime())
     })
 
-    it('should update an existing history entry', async () => {
+    it('should update an older history entry without changing the latest note', async () => {
       const result = await PATCH(`/exercises/${createdExerciseId}/note/${createdNoteId}`, {
         note: 'Refined technique note'
       })
@@ -200,7 +248,36 @@ describe('Exercise endpoints', () => {
       expect(result.status).to.equal(200)
       expect(result.data.note.id).to.equal(createdNoteId)
       expect(result.data.note.note).to.equal('Refined technique note')
+      expect(result.data.latestNote).to.equal(null)
+      expect(result.data.latestNoteCreatedAt).to.equal(null)
+    })
+
+    it('should update the latest history entry and return its timestamp', async () => {
+      const history = await GET(`/exercises/${createdExerciseId}/note-history`)
+      const latestNoteId = history.data.notes[0].id
+
+      const result = await PATCH(`/exercises/${createdExerciseId}/note/${latestNoteId}`, {
+        note: 'Refined latest note'
+      })
+
+      expect(result.status).to.equal(200)
+      expect(result.data.latestNote).to.equal('Refined latest note')
       expect(result.data.latestNoteCreatedAt).to.exist
+    })
+
+    it('should reject a blank note', async () => {
+      const result = await POST(`/exercises/${createdExerciseId}/note`, {
+        note: '   '
+      })
+      expectApiError(result, 422, 'VALIDATION_FAILED')
+      expect(result.data.fieldErrors).to.deep.equal({ note: 'REQUIRED' })
+    })
+
+    it('should return 404 for a non-existent history entry', async () => {
+      const result = await PATCH(`/exercises/${createdExerciseId}/note/non-existent-id`, {
+        note: 'Missing note'
+      })
+      expectApiError(result, 404, 'NOT_FOUND')
     })
   })
 
@@ -215,7 +292,7 @@ describe('Exercise endpoints', () => {
 
     it('should return 404 for non-existent exercise', async () => {
       const result = await POST('/exercises/non-existent-id/fork')
-      expect(result.status).to.equal(404)
+      expectApiError(result, 404, 'NOT_FOUND')
     })
   })
 
@@ -244,7 +321,14 @@ describe('Exercise endpoints', () => {
       const result = await POST('/exercises/non-existent-id/variants', {
         title: 'Variant'
       })
-      expect(result.status).to.equal(404)
+      expectApiError(result, 404, 'NOT_FOUND')
+    })
+
+    it('should return 403 FORBIDDEN for system exercises', async () => {
+      const result = await POST(`/exercises/${systemExerciseId}/variants`, {
+        title: 'Variant'
+      })
+      expectApiError(result, 403, 'FORBIDDEN')
     })
   })
 
@@ -272,19 +356,19 @@ describe('Exercise endpoints', () => {
 
     it('should return 404 when removing non-existent favorite', async () => {
       const result = await DELETE(`/exercises/${systemExerciseId}/favorite`)
-      expect(result.status).to.equal(404)
+      expectApiError(result, 404, 'NOT_FOUND')
     })
 
     it('should return 404 for non-existent exercise', async () => {
       const result = await POST('/exercises/non-existent-id/favorite')
-      expect(result.status).to.equal(404)
+      expectApiError(result, 404, 'NOT_FOUND')
     })
   })
 
   describe('DELETE /exercises/:id', () => {
     it('should return 403 when deleting system exercise', async () => {
       const result = await DELETE(`/exercises/${systemExerciseId}`)
-      expect(result.status).to.equal(403)
+      expectApiError(result, 403, 'FORBIDDEN')
     })
 
     it('should delete own exercise', async () => {
@@ -294,12 +378,12 @@ describe('Exercise endpoints', () => {
 
     it('should return 404 after deletion', async () => {
       const result = await GET(`/exercises/${createdExerciseId}`)
-      expect(result.status).to.equal(404)
+      expectApiError(result, 404, 'NOT_FOUND')
     })
 
     it('should return 404 for non-existent exercise', async () => {
       const result = await DELETE('/exercises/non-existent-id')
-      expect(result.status).to.equal(404)
+      expectApiError(result, 404, 'NOT_FOUND')
     })
   })
 })

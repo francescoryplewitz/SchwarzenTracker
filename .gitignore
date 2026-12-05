@@ -15,3 +15,7 @@ backup-migrations
 local-migrations
 int-migrations
 tmp-migrations
+# CI test logs
+backend-test-output.log
+provider-test-output.log
+frontend/frontend-test-output.log
