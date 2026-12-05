@@ -57,7 +57,7 @@ Offen:
 | # | Etappe | Status |
 |---|---|---|
 | 0 | Fundament | in Review (Branch `etappe-0`) |
-| 1 | UI Kit | umgesetzt und reviewt, bereit für Commit/PR (Branch `etappe-1`, Plan `.ai/features/etappe-1-ui-kit.md`) |
+| 1 | UI Kit | umgesetzt und reviewt (Branch `etappe-0`, alle Etappen in einem PR, Plan `.ai/features/etappe-1-ui-kit.md`) |
 | 2 | App-Gerüst und Offline-Kern | offen |
 | 3 | Übungen | offen |
 | 4 | Trainingspläne | offen |

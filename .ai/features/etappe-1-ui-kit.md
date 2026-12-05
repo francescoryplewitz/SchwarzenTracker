@@ -1,6 +1,6 @@
 # Etappe 1 – UI Kit
 
-Status: Umgesetzt, PR-Review Runde 1 behoben, Schlussprüfung grün (2026-12-05). Branch `etappe-1`, nicht committet.
+Status: Umgesetzt, PR-Review Runde 1 behoben, Schlussprüfung grün (2026-12-05). Committet auf Branch `etappe-0` (alle Etappen in einem PR).
 Quelle: `docs/migration-roadmap.md`, Abschnitt „1 UI Kit“.
 
 ## Scope
