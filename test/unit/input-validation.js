@@ -258,6 +258,37 @@ describe('Input Validation', () => {
       })
     })
 
+    describe('UUID type', () => {
+      const schema = { id: { type: 'UUID' } }
+
+      it('should pass a v4 UUID', () => {
+        const { req, res, next, wasNextCalled } = createMockReqResNext({ id: '3f2b8c1e-9a4d-4c7b-8e2f-1a2b3c4d5e6f' })
+
+        validate(schema)(req, res, next)
+
+        expect(wasNextCalled()).to.be.true
+      })
+
+      it('should reject a non UUID string with INVALID_TYPE', () => {
+        const { req, res, next, wasNextCalled } = createMockReqResNext({ id: 'clx0abc123' })
+
+        validate(schema)(req, res, next)
+
+        expect(wasNextCalled()).to.be.false
+        expect(res.statusCode).to.equal(422)
+        expect(res.jsonData.fieldErrors).to.deep.equal({ id: 'INVALID_TYPE' })
+      })
+
+      it('should reject a UUID of another version', () => {
+        const { req, res, next, wasNextCalled } = createMockReqResNext({ id: '3f2b8c1e-9a4d-1c7b-8e2f-1a2b3c4d5e6f' })
+
+        validate(schema)(req, res, next)
+
+        expect(wasNextCalled()).to.be.false
+        expect(res.statusCode).to.equal(422)
+      })
+    })
+
     describe('BOOLEAN type', () => {
       it('should pass true value', () => {
         const schema = { active: 'BOOLEAN' }
@@ -885,6 +916,19 @@ describe('Input Validation', () => {
 
         expect(wasNextCalled()).to.be.false
         expect(res.statusCode).to.equal(422)
+      })
+
+      it('should reject null with INVALID_TYPE for notNull fields but accept a missing value', () => {
+        const schema = { name: { type: 'STRING', notNull: true }, tags: Object.assign(['STRING'], { notNull: true }) }
+        const rejected = createMockReqResNext({ name: null, tags: null })
+        const accepted = createMockReqResNext({})
+
+        validate(schema)(rejected.req, rejected.res, rejected.next)
+        validate(schema)(accepted.req, accepted.res, accepted.next)
+
+        expect(rejected.res.statusCode).to.equal(422)
+        expect(rejected.res.jsonData.fieldErrors).to.deep.equal({ name: 'INVALID_TYPE', tags: 'INVALID_TYPE' })
+        expect(accepted.wasNextCalled()).to.be.true
       })
 
       it('should accept null for optional NUMBER field', () => {

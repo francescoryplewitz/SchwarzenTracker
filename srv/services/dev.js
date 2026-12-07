@@ -1,7 +1,7 @@
 const prisma = require('../data/prisma')
-const { DEFAULT_DEV_USER } = require('../server/authentication/dev-auth')
 const { FIELD_ERROR_CODES } = require('../constants/api-error-codes')
 const { sendValidationError } = require('../server/api-errors')
+const { SESSION_COOKIE_NAME } = require('../constants/session')
 const LOG = new Logger('DEV-SERVICE')
 
 const getUsers = async (req, res, next) => {
@@ -23,8 +23,7 @@ const getUsers = async (req, res, next) => {
 }
 
 const getConfig = (req, res) => {
-  const devConfig = req.session.devUser || DEFAULT_DEV_USER
-  return res.status(200).json(devConfig)
+  return res.status(200).json(req.session.devUser ?? null)
 }
 
 const buildConfigFieldErrors = ({ userId, roles }) => {
@@ -45,8 +44,17 @@ const setConfig = (req, res) => {
   return res.status(200).json(req.session.devUser)
 }
 
+const logout = (req, res, next) => {
+  req.session.destroy((e) => {
+    if (e) return next(e)
+    res.clearCookie(SESSION_COOKIE_NAME, { path: '/' })
+    return res.status(204).end()
+  })
+}
+
 module.exports = {
   getUsers,
   getConfig,
-  setConfig
+  setConfig,
+  logout
 }

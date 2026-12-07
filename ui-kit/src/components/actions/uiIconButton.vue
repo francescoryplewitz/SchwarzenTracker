@@ -3,7 +3,7 @@
     round
     unelevated
     class="ui-icon-button"
-    :class="[`ui-icon-button--${variant}`, { 'ui-glass--liquid': variant === 'glass' }]"
+    :class="[`ui-icon-button--${variant}`, { 'ui-glass--liquid': variant === 'glass', 'ui-icon-button--active': active }]"
     :icon="icon"
     :aria-label="label"
     data-test="ui-icon-button"
@@ -37,7 +37,8 @@ export default defineComponent({
       default: 'plain',
       validator: value => ['plain', 'tint', 'outline', 'glass'].includes(value)
     },
-    count: { type: Number, default: 0 }
+    count: { type: Number, default: 0 },
+    active: { type: Boolean, default: false }
   },
 
   emits: ['click']
@@ -70,6 +71,11 @@ export default defineComponent({
 .q-btn.ui-icon-button--outline {
   background: transparent;
   box-shadow: inset 0 0 0 1px var(--ui-line-strong);
+}
+
+// Toggled on state, e.g. a set favorite star
+.q-btn.ui-icon-button--active {
+  color: var(--ui-accent);
 }
 
 .ui-icon-button__count.q-badge {

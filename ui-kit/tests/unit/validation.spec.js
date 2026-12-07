@@ -32,6 +32,14 @@ describe('validation', () => {
       expect(rules.max(500, 'Zu groß')(500)).toBe(true)
       expect(rules.max(500, 'Zu groß')(null)).toBe(true)
     })
+
+    it('url accepts only http and https addresses and skips blank values', () => {
+      const rule = rules.url('Keine Adresse')
+
+      expect(['https://youtube.com/watch?v=x', 'http://example.com', '', null].map(rule)).toEqual([true, true, true, true])
+      expect(['youtube.com/watch?v=x', 'javascript:alert(1)', 'ftp://example.com', 'https://'].map(rule))
+        .toEqual(['Keine Adresse', 'Keine Adresse', 'Keine Adresse', 'Keine Adresse'])
+    })
   })
 
   describe('validate', () => {

@@ -122,12 +122,11 @@ jobs:
           node-version: 22
           cache: npm
           cache-dependency-path: |
-            package-lock.json
-            frontend/package-lock.json
             ui-kit/package-lock.json
+            app/package-lock.json
 
       - name: Install dependencies
-        run: npm run install:all
+        run: cd ui-kit && npm ci && cd ../app && npm ci
 
       - name: Run frontend tests
         id: frontend-tests
@@ -138,8 +137,8 @@ jobs:
         if: always()
         env:
           SUMMARY_TITLE: Frontend-Tests
-          COVERAGE_LCOV_PATH: frontend/coverage/lcov.info
-          TEST_RESULTS_PATH: frontend/frontend-test-output.log
+          COVERAGE_LCOV_PATH: app/coverage/lcov.info
+          TEST_RESULTS_PATH: app/frontend-test-output.log
           TEST_RESULTS_FORMAT: vitest-log
         run: node scripts/ci/write-test-summary.js
 
@@ -149,11 +148,13 @@ jobs:
         with:
           name: frontend-tests
           path: |
-            frontend/frontend-test-output.log
-            frontend/coverage/**
+            app/frontend-test-output.log
+            app/coverage/**
           if-no-files-found: ignore
 
-      # Non-blocking until the new app frontend exists (Etappe 2): add a fail step here then
+      - name: Fail on frontend test errors
+        if: steps.frontend-tests.outcome == 'failure'
+        run: exit 1
 
   ui-kit-tests:
     name: UI kit tests
@@ -189,11 +190,11 @@ jobs:
           cache: npm
           cache-dependency-path: |
             package-lock.json
-            frontend/package-lock.json
             ui-kit/package-lock.json
+            app/package-lock.json
 
       - name: Install dependencies
-        run: npm run install:all
+        run: npm ci --include=optional && cd ui-kit && npm ci && cd ../app && npm ci
 
       - name: Run lint
         run: npm run lint
@@ -234,14 +235,116 @@ jobs:
           cache: npm
           cache-dependency-path: |
             package-lock.json
-            frontend/package-lock.json
-            ui-kit/package-lock.json
+            app/package-lock.json
 
       - name: Install dependencies
-        run: npm run install:all
+        run: npm ci --include=optional && cd app && npm ci
 
-      - name: Check backend licenses
+      - name: Check backend and app licenses
         run: npm run license:check
 
-      - name: Check frontend licenses
-        run: cd frontend && npm run license:check
+  changes:
+    name: Detect app changes
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      mobile: ${{ steps.filter.outputs.mobile }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Filter paths
+        uses: dorny/paths-filter@v4
+        id: filter
+        with:
+          filters: |
+            mobile:
+              - 'app/**'
+              - 'ui-kit/**'
+              - '.github/workflows/pull-request-qa.yaml'
+
+  mobile-web-build:
+    name: Mobile web build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            ui-kit/package-lock.json
+            app/package-lock.json
+
+      - name: Install dependencies
+        run: cd ui-kit && npm ci && cd ../app && npm ci
+
+      - name: Build app
+        env:
+          APP_API_URL: https://api.example.invalid
+        run: npm run build:mobile
+
+      - name: Upload web bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: mobile-web
+          path: app/dist
+          if-no-files-found: error
+
+  mobile-native-build:
+    name: Mobile native build (${{ matrix.platform }})
+    needs: [changes, mobile-web-build]
+    if: needs.changes.outputs.mobile == 'true'
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: [ios, android]
+    runs-on: ${{ matrix.platform == 'ios' && 'macos-26' || 'ubuntu-latest' }}
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+
+      - name: Download web bundle
+        uses: actions/download-artifact@v4
+        with:
+          name: mobile-web
+          path: app/dist
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Setup Java
+        if: matrix.platform == 'android'
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+
+      - name: Sync native project
+        run: npx --no-install cap sync ${{ matrix.platform }}
+
+      - name: Build Android debug APK
+        if: matrix.platform == 'android'
+        working-directory: app/android
+        run: ./gradlew assembleDebug
+
+      - name: Build iOS simulator app
+        if: matrix.platform == 'ios'
+        working-directory: app/ios/App
+        run: xcodebuild -project App.xcodeproj -scheme App -configuration Debug -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build

@@ -1,0 +1,209 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { flushPromises } from '@vue/test-utils'
+import { RouterView, createMemoryHistory, createWebHashHistory } from 'vue-router'
+import { HttpResponse, http } from 'msw'
+import { icons } from '@schwarzentracker/ui-kit'
+import { server } from '../setup/server.js'
+import { apiUrl } from '../setup/handlers/session.js'
+import exerciseSnapshot from '../fixtures/exerciseSnapshot.json'
+import { createAppRouter } from '../../src/router.js'
+import '../../src/session/currentUser.js'
+import { listEntries } from '../../src/offline/outbox.js'
+import { stopSync, syncNow } from '../../src/offline/sync.js'
+import { getExercise } from '../../src/exercises/exerciseStore.js'
+import { mountWithQuasar } from '../setup/mountWithQuasar.js'
+
+const [systemExercise, ownExercise] = exerciseSnapshot
+
+// Rendered through the router view, so the router passes the id and replaces the page on leaving.
+// Without a list before it the page is a deep link without app history.
+const mountPage = async (id, { fromList = false } = {}) => {
+  const router = createAppRouter(fromList ? createWebHashHistory() : createMemoryHistory())
+  if (fromList) {
+    router.push('/exercises')
+    await router.isReady()
+  }
+  router.push(`/exercises/${id}`)
+  await router.isReady()
+  const { wrapper } = mountWithQuasar(RouterView, { router, attachTo: document.body })
+  await flushPromises()
+  return { wrapper, router }
+}
+
+const title = wrapper => wrapper.find('[data-test="ui-app-page-header-title"]').text()
+const subtitle = wrapper => wrapper.find('[data-test="ui-app-page-header-subtitle"]').text()
+const outboxEntries = async () => (await listEntries()).map(({ kind, entityId, payload }) => ({ kind, entityId, payload }))
+
+beforeEach(async () => {
+  await syncNow()
+})
+
+afterEach(async () => {
+  await stopSync()
+  vi.restoreAllMocks()
+})
+
+describe('ExerciseDetailPage', () => {
+  describe('System exercise', () => {
+    it('shows name, category and equipment, the muscle map and the copy action', async () => {
+      const { wrapper } = await mountPage(systemExercise.id)
+
+      expect(title(wrapper)).toBe('Schrägbankdrücken (Langhantel)')
+      expect(subtitle(wrapper)).toBe('Grundübung · Langhantel')
+      expect(wrapper.find('[data-test="exercise-kind"]').text()).toBe('System-Übung')
+      expect(wrapper.findAll('[data-test^="ui-muscle-map-legend-"]').map(entry => entry.text())).toEqual(['Brust', 'Schultern', 'Trizeps'])
+      expect(wrapper.find('[data-test="exercise-copy"]').exists()).toBe(true)
+      expect(wrapper.find('[data-test="exercise-menu-trigger"]').exists()).toBe(false)
+      expect(wrapper.find('[data-test="exercise-video"]').exists()).toBe(false)
+    })
+
+    it('opens the list with the back button of a deep link', async () => {
+      const { wrapper, router } = await mountPage(systemExercise.id)
+
+      await wrapper.find('[data-test="ui-app-page-header-start"] [data-test="exercise-back"]').trigger('click')
+      await flushPromises()
+
+      expect(router.currentRoute.value.path).toBe('/exercises')
+    })
+
+    it('goes back in the app history with the back button', async () => {
+      const { wrapper, router } = await mountPage(systemExercise.id, { fromList: true })
+      const back = vi.spyOn(router, 'back')
+
+      await wrapper.find('[data-test="exercise-back"]').trigger('click')
+
+      expect(back).toHaveBeenCalled()
+      await vi.waitFor(() => expect(router.currentRoute.value.path).toBe('/exercises'))
+    })
+
+    it('copies the exercise and opens the copy', async () => {
+      let body
+      server.use(http.post(apiUrl('/exercises'), async ({ request }) => {
+        body = await request.json()
+        return HttpResponse.json({ ...systemExercise, ...body, isSystem: false, isFavorite: false }, { status: 201 })
+      }))
+      const { wrapper, router } = await mountPage(systemExercise.id)
+
+      await wrapper.find('[data-test="exercise-copy"]').trigger('click')
+      await flushPromises()
+
+      const copyId = router.currentRoute.value.params.id
+      expect(copyId).not.toBe(systemExercise.id)
+      expect(title(wrapper)).toBe('Schrägbankdrücken (Langhantel)')
+      expect(subtitle(wrapper)).toBe('Kopie von Schrägbankdrücken (Langhantel)')
+      expect(wrapper.find('[data-test="exercise-kind"]').text()).toBe('Eigene Übung')
+      expect(wrapper.find('[data-test="exercise-menu-trigger"]').exists()).toBe(true)
+
+      await syncNow()
+
+      expect(body).toMatchObject({ id: copyId, forkedFromId: systemExercise.id, name: systemExercise.name })
+    })
+
+    it('copies once on a double tap and goes back from the copy to the list', async () => {
+      const { wrapper, router } = await mountPage(systemExercise.id, { fromList: true })
+
+      await wrapper.find('[data-test="exercise-copy"]').trigger('click')
+      await wrapper.find('[data-test="exercise-copy"]').trigger('click')
+      await flushPromises()
+
+      expect((await outboxEntries()).map(({ kind }) => kind)).toEqual(['exerciseCreate'])
+      expect(router.currentRoute.value.params.id).not.toBe(systemExercise.id)
+
+      await wrapper.find('[data-test="exercise-back"]').trigger('click')
+
+      await vi.waitFor(() => expect(router.currentRoute.value.path).toBe('/exercises'))
+    })
+  })
+
+  describe('Own exercise', () => {
+    it('keeps the input of an open sheet when a sync ends', async () => {
+      const { wrapper } = await mountPage(ownExercise.id)
+
+      await wrapper.find('[data-test="exercise-field-name"]').trigger('click')
+      await flushPromises()
+      const input = document.querySelector('[data-test="exercise-field-name-input"]')
+      input.value = 'Hammer-Curls'
+      input.dispatchEvent(new Event('input'))
+      await flushPromises()
+      await syncNow()
+      await flushPromises()
+
+      expect(document.querySelector('[data-test="exercise-field-name-input"]').value).toBe('Hammer-Curls')
+      expect(title(wrapper)).toBe('Hammer-Curls')
+    })
+
+    it('toggles the favorite in the header', async () => {
+      const { wrapper } = await mountPage(ownExercise.id)
+
+      await wrapper.find('[data-test="exercise-favorite"]').trigger('click')
+      await flushPromises()
+
+      expect(wrapper.find(`[data-test="exercise-favorite"] .${icons.action.favorite}`).exists()).toBe(true)
+      expect(wrapper.find('[data-test="exercise-favorite"]').classes()).toContain('ui-icon-button--active')
+      expect(await outboxEntries()).toEqual([{ kind: 'exerciseFavoritePatch', entityId: ownExercise.id, payload: { isFavorite: true } }])
+    })
+
+    it('opens the video in the system browser', async () => {
+      const open = vi.spyOn(window, 'open').mockImplementation(() => null)
+      const { wrapper } = await mountPage(ownExercise.id)
+
+      await wrapper.find('[data-test="exercise-video"]').trigger('click')
+
+      expect(open).toHaveBeenCalledWith('https://example.com/curls', '_blank')
+    })
+
+    it('deletes the exercise after the confirmation and returns to the list', async () => {
+      const { wrapper, router } = await mountPage(ownExercise.id)
+
+      await wrapper.find('[data-test="exercise-menu-trigger"]').trigger('click')
+      await flushPromises()
+      document.querySelector('[data-test="exercise-menu-item-delete"]').click()
+      await flushPromises()
+      expect(document.querySelector('[data-test="ui-confirm-dialog-message"]').textContent).toContain('„Kurzhantel-Curls“ wird gelöscht.')
+      document.querySelector('[data-test="ui-confirm-dialog-confirm"]').click()
+      await flushPromises()
+
+      expect(router.currentRoute.value.path).toBe('/exercises')
+      expect(await getExercise(ownExercise.id)).toBe(null)
+      expect(await outboxEntries()).toEqual([{ kind: 'exerciseDelete', entityId: ownExercise.id, payload: { name: 'Kurzhantel-Curls' } }])
+    })
+
+    it('keeps the exercise when the deletion is cancelled', async () => {
+      const { wrapper, router } = await mountPage(ownExercise.id)
+
+      await wrapper.find('[data-test="exercise-menu-trigger"]').trigger('click')
+      await flushPromises()
+      document.querySelector('[data-test="exercise-menu-item-delete"]').click()
+      await flushPromises()
+      document.querySelector('[data-test="ui-confirm-dialog-cancel"]').click()
+      await flushPromises()
+
+      expect(router.currentRoute.value.path).toBe(`/exercises/${ownExercise.id}`)
+      expect(await outboxEntries()).toEqual([])
+    })
+  })
+
+  describe('Missing exercise', () => {
+    it('shows an exercise of a deep link once the next sync brings it', async () => {
+      const newExercise = { ...ownExercise, id: 'new-exercise', name: 'Ausfallschritte' }
+      const { wrapper } = await mountPage(newExercise.id)
+      expect(wrapper.find('[data-test="exercise-missing"]').exists()).toBe(true)
+
+      server.use(http.get(apiUrl('/exercises/snapshot'), () => HttpResponse.json([...exerciseSnapshot, newExercise])))
+      await syncNow()
+      await flushPromises()
+
+      expect(title(wrapper)).toBe('Ausfallschritte')
+    })
+
+    it('shows the empty state with the way back to the list', async () => {
+      const { wrapper, router } = await mountPage('missing')
+
+      expect(wrapper.find('[data-test="exercise-missing"]').text()).toContain('Übung nicht gefunden')
+      await wrapper.find('[data-test="exercise-missing-back"]').trigger('click')
+      await flushPromises()
+
+      expect(router.currentRoute.value.path).toBe('/exercises')
+    })
+  })
+})

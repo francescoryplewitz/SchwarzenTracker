@@ -10,12 +10,12 @@ import { icons } from '@schwarzentracker/ui-kit'
 
 | Group | Use | Names |
 | --- | --- | --- |
-| `icons.action` | Buttons, menus | add, edit, delete, copy, share, more, close, play, pause, skip, tap |
-| `icons.navigation` | Header, nav pill, side menu, chevrons | back, chevronLeft/Right/Up, menu, training, plans, history, statistics, calendar, profile, profileOutline |
+| `icons.action` | Buttons, menus | add, edit, delete, copy, favorite, favoriteOutline, external, retry, discard, share, more, close, play, pause, skip, tap |
+| `icons.navigation` | Header, nav pill, side menu, chevrons | back, chevronLeft/Right/Up, menu, logout, training, plans, history, statistics, calendar, profile, profileOutline |
 | `icons.status` | Badges, banners, confirm dialogs | positive, warning, warningOutline, negative, error, info, infoOutline, finished |
 | `icons.data` | Tables, empty states, metrics | trend, list, target, duration, sort, sortAscending, sortDescending |
 | `icons.form` | Inputs, search, filter | search, filter, check, date, dropdown |
-| `icons.tracker` | Training domain | workout, exercise, muscle, cable |
+| `icons.tracker` | Training domain | workout, exercise, muscle, cable, category, equipment, rest |
 | `icons.richText` | Rich-text toolbar | bold, italic, heading, bulletList, orderedList, link, unlink, table, addRow, addColumn, deleteRow, deleteColumn, deleteTable |
 
 ## Rules

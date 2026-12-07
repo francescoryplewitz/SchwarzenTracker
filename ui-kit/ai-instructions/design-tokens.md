@@ -38,7 +38,7 @@ Helper classes: `.ui-eyebrow` (11px, uppercase, .18em tracking, muted), `.ui-num
 - Grays only from Slate; Navy instead of black.
 - Jost weights: large title 300, headings, labels and text 400, numbers and buttons 500. No 200 or bold.
 - Radii: card 14, button and field 10; sheets, menus and panels as in the table.
-- Touch targets at least 44px; safe areas through `env(safe-area-inset-*)` (sheet, dialog, nav pill).
+- Touch targets at least 44px; safe areas through `env(safe-area-inset-*)` (sheet, dialog, `UiAppFrame` for top and bottom, `UiAppPage` for left and right; each edge has exactly one owner).
 
 ## Glass
 

@@ -45,6 +45,15 @@ validate({
 })
 ```
 
+Optional fields accept `null`. A field that may be omitted but must never be `null` (database column `NOT NULL`) gets `notNull: true`; `null` then fails with `INVALID_TYPE` (`422`) instead of a database error (`500`). For arrays use `Object.assign([elementType], { notNull: true })`.
+
+```js
+validate({
+  name: { type: 'STRING', notNull: true },
+  videoUrl: { type: 'STRING' }
+})
+```
+
 ---
 
 ## Query Parameter Validation
@@ -72,6 +81,23 @@ app.get('/api/items', authorize([USER_ROLES.USER]), validateQuery({
 - `BOOLEAN` - true/false (parsed from string "true"/"false")
 - `CLEANSTRING` - Alphanumeric only
 - `TIMESTAMP` - ISO date strings
+
+---
+
+## App Domain Convention (from Etappe 3)
+
+Every domain the offline app (`app/`) syncs follows this contract. It overrides the generic rules below where they differ. App side: `.ai/detail-instructions/app-guidance.md`.
+
+- **Create**: the device sends the `id` (UUID v4) in the POST body.
+  - New `id` → `201` with the created record.
+  - Same `id` again from the same owner and parent → `200` with the stored record, nothing changes (idempotent resend from the outbox).
+  - Same `id` with a foreign owner or parent → `409 CONFLICT`.
+  - `id` is not a UUID → `422 VALIDATION_FAILED` with `fieldErrors.id`. Validate it with the type `UUID` in `srv/server/input-validation.js` (v4 format, otherwise `INVALID_TYPE`), e.g. `id: { type: 'UUID', required: true }`.
+- **Update**: PATCH carries only the changed fields and returns the full record with `200`.
+- **Pull**: one snapshot endpoint per domain returns all records of the user, e.g. `GET /api/exercises/snapshot` → `200 [record, ...]`. No pagination, no filters. The app replaces its table with it, except records with open outbox entries.
+- Deletes stay hard deletes (`204`); there is no `deletedAt`. A record missing from the snapshot is gone.
+- **Idempotent states** (a flag the user toggles, e.g. favorite) use `PUT` with the target state instead of `POST`/`DELETE` pairs, so a resend from the outbox gives the same result: `PUT /api/exercises/:id/favorite { isFavorite }` → `200 { exerciseId, isFavorite }`.
+- **Domain refusals** (`409`) carry a domain code from `srv/constants/api-error-codes.js` instead of the generic `CONFLICT`, e.g. `409 EXERCISE_IN_USE` when an exercise used in a plan is deleted. The app stores the code with the failed outbox entry and shows the matching reason.
 
 ---
 

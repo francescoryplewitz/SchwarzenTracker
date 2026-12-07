@@ -54,8 +54,9 @@
 - Vue components always have multi-word names (`vue/multi-word-component-names`).
 - Never add `// eslint-disable` or `// eslint-disable-next-line`. If ESLint reports an error, fix the code pattern.
 - Never show server error messages to the user. Map the error `code` from the API to a fixed German text.
-- The old `frontend/` is reference material only until Etappe 7 and is no longer developed.
+- The frontend is the mobile app in `app/` (Vite, Quasar, Capacitor for iOS and Android). The old `frontend/` is reference material only until Etappe 7 and is no longer developed.
 - New UI is built only from the UI kit `ui-kit/` (`@schwarzentracker/ui-kit`). Entry point: `ui-kit/ai-instructions/index.md`.
+- App data is read from the local store and written through the offline outbox, never with direct API calls from pages (`.ai/detail-instructions/app-guidance.md`).
 - Kit candidate rule: a missing or recurring UI building block is built in the kit first (component, spec, playground section), then used in the app. No local generic components or CSS.
 
 ## Backend Rules
@@ -66,7 +67,7 @@
 - Input validation failures return `422 VALIDATION_FAILED` with `fieldErrors`.
 - Server messages and logs are English. The client maps error codes to German texts.
 - The seed runs on server start only in development and test (dev users from `srv/data/structuredata/user.json`, system exercises and plans). Production system exercises and plans are seeded manually with `npm run db:seed` (idempotent, no dev users).
-- Backend lint gate: `.eslintrc.gate.js` (max-lines, max-lines-per-function, max-depth, max-statements, complexity, no-console, ...). The `max-lines` rule has a temporary exception for `srv/services/workouts.js`, `plans.js` and `exercises.js` until Etappe 3–5 split them. Do not add new exceptions.
+- Backend lint gate: `.eslintrc.gate.js` (max-lines, max-lines-per-function, max-depth, max-statements, complexity, no-console, ...). The `max-lines` rule has a temporary exception for `srv/services/workouts.js` and `plans.js` until Etappe 4–5 split them. Do not add new exceptions.
 - Place reusable option arrays (e.g. statuses) and codes in `srv/constants`.
 - Database model tests follow `.ai/detail-instructions/db-model-guidance.md`.
 
@@ -88,6 +89,7 @@ Before writing any code, you MUST read the applicable guidance:
 
 - Always: follow `PROJECT-SPECIFIC.md`.
 - Creating a page or component? MUST read `.ai/detail-instructions/vue-guidance.md`.
+- Working in the app `app/` (pages, API client, offline core, native projects)? MUST read `.ai/detail-instructions/app-guidance.md`.
 - Creating CRUD endpoints? MUST read `.ai/detail-instructions/crud-operations.md`.
 - Writing frontend tests? MUST read `.ai/detail-instructions/frontend-tests-guidance.md`.
 - Writing backend tests? MUST read `.ai/detail-instructions/srv-tests-guidance.md`.
@@ -107,9 +109,9 @@ Before writing any code, you MUST read the applicable guidance:
 
 - Backend unit and integration tests: `npm run test:ci`.
 - Provider tests: `npm run test:provider`. Never run provider tests via `npm run test:ci`.
-- Frontend tests: `npm run test:frontend`; for a single spec: `npm run test:frontend -- <spec>`.
+- Frontend tests (app `app/`): `npm run test:frontend`; for a single spec: `npm run test:frontend -- <spec>`. With coverage thresholds (final verification, CI): `npm run test:frontend:coverage`.
 - UI kit tests: `npm run test:ui-kit`.
-- Lint: `npm run lint` (backend gate, frontend and ui-kit).
+- Lint: `npm run lint` (backend gate, app and ui-kit).
 - For focused runs, temporarily mark the relevant test or describe block with `.only`, run the script, then remove all `.only` markers.
 - Run an unfocused full suite only when needed for final verification or when the owner asks.
 

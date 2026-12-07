@@ -4,6 +4,11 @@ export const icons = {
     edit: 'mdi-pencil-outline',
     delete: 'mdi-trash-can-outline',
     copy: 'mdi-content-copy',
+    favorite: 'mdi-star',
+    favoriteOutline: 'mdi-star-outline',
+    external: 'mdi-open-in-new',
+    retry: 'mdi-refresh',
+    discard: 'mdi-undo',
     share: 'mdi-share-variant-outline',
     more: 'mdi-dots-horizontal',
     close: 'mdi-close',
@@ -18,6 +23,7 @@ export const icons = {
     chevronRight: 'mdi-chevron-right',
     chevronUp: 'mdi-chevron-up',
     menu: 'mdi-menu',
+    logout: 'mdi-logout',
     training: 'mdi-play-circle-outline',
     plans: 'mdi-clipboard-text-outline',
     history: 'mdi-history',
@@ -56,7 +62,10 @@ export const icons = {
     workout: 'mdi-dumbbell',
     exercise: 'mdi-weight-lifter',
     muscle: 'mdi-arm-flex',
-    cable: 'mdi-arrow-collapse-horizontal'
+    cable: 'mdi-arrow-collapse-horizontal',
+    category: 'mdi-shape-outline',
+    equipment: 'mdi-dumbbell',
+    rest: 'mdi-timer-outline'
   },
   richText: {
     bold: 'mdi-format-bold',

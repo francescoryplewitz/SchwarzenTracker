@@ -1,3 +1,4 @@
+const { randomUUID } = require('crypto')
 const { API_ERROR_CODES, FIELD_ERROR_CODES } = require('../../srv/constants/api-error-codes')
 const { GET, POST, PATCH, DELETE } = server.httpOperations()
 
@@ -29,6 +30,7 @@ describe('Plan endpoints', () => {
     it('should calculate estimatedDuration correctly for plan with exercises', async () => {
       // Create an exercise first
       const exerciseResult = await POST('/exercises', {
+        id: randomUUID(),
         name: 'Test Exercise',
         description: 'Test',
         category: 'COMPOUND',
@@ -95,6 +97,7 @@ describe('Plan endpoints', () => {
     it('should calculate estimatedDuration for plan with multiple exercises', async () => {
       // Create second exercise
       const exercise2Result = await POST('/exercises', {
+        id: randomUUID(),
         name: 'Test Exercise 2',
         description: 'Test 2',
         category: 'ISOLATION',
@@ -825,6 +828,7 @@ describe('Plan endpoints', () => {
       const reorderPlanId = planResult.data.id
 
       const exercise2Result = await POST('/exercises', {
+        id: randomUUID(),
         name: 'Reorder Test Exercise 2',
         description: 'Test 2',
         category: 'COMPOUND',

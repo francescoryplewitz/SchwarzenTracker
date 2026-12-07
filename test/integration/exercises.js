@@ -1,19 +1,49 @@
-const { GET, POST, PATCH, DELETE } = server.httpOperations()
+const { randomUUID } = require('crypto')
+const { systemExercises } = require('../../srv/data/seed/exercises')
+const { GET, POST, PATCH, PUT, DELETE } = server.httpOperations()
+
+const RECORD_KEYS = [
+  'id', 'name', 'description', 'muscleGroups', 'category', 'equipment', 'videoUrl',
+  'recommendedRestSeconds', 'isSystem', 'forkedFromId', 'createdById', 'isFavorite', 'updatedAt'
+]
 
 const expectApiError = (result, status, code) => {
   expect(result.status).to.equal(status)
   expect(result.data.code).to.equal(code)
 }
 
+const exerciseBody = (overrides = {}) => ({
+  id: randomUUID(),
+  name: 'Test Exercise',
+  description: 'Test description',
+  category: 'COMPOUND',
+  muscleGroups: ['CHEST', 'TRICEPS'],
+  equipment: 'DUMBBELL',
+  ...overrides
+})
+
+const loadSnapshot = async () => {
+  const result = await GET('/exercises/snapshot')
+  expect(result.status).to.equal(200)
+  return result.data
+}
+
 describe('Exercise endpoints', () => {
   let createdExerciseId
-  let systemExerciseId
+  let foreignExerciseId
+  let systemExercise
 
   before(async function () {
     await server.checkConnection()
     await server.reset()
     server.setService('/api')
+    // The standard user owns the foreign exercise, all other steps run as admin
+    await server.setAuth('standard')
+    const foreign = await POST('/exercises', exerciseBody({ name: 'Foreign Exercise' }))
+    expect(foreign.status).to.equal(201)
+    foreignExerciseId = foreign.data.id
     await server.setAuth('admin')
+    systemExercise = (await loadSnapshot()).find(exercise => exercise.isSystem)
   })
 
   describe('Authorization', () => {
@@ -21,177 +51,214 @@ describe('Exercise endpoints', () => {
       await server.setAuth('admin')
     })
 
-    it('should return 401 AUTHENTICATION_REQUIRED for exercise list without user', async () => {
+    it('should return 401 AUTHENTICATION_REQUIRED for the snapshot without user', async () => {
       // Dev auth resolves no user for an unknown user id
       await POST('/dev/config', { userId: 999999, roles: ['user'] })
-      const result = await GET('/exercises')
+      const result = await GET('/exercises/snapshot')
       expectApiError(result, 401, 'AUTHENTICATION_REQUIRED')
     })
   })
 
-  describe('GET /exercises', () => {
-    it('should return list of exercises', async () => {
-      const result = await GET('/exercises')
-      expect(result.status).to.equal(200)
-      expect(result.data).to.be.an('array')
-      expect(result.data.length).to.be.greaterThan(0)
-      // Find a system exercise explicitly
-      const systemExercise = result.data.find(ex => ex.isSystem === true)
-      expect(systemExercise).to.exist
-      systemExerciseId = systemExercise.id
-    })
-
-    it('should filter by muscleGroup', async () => {
-      const result = await GET('/exercises?muscleGroup=CHEST')
-      expect(result.status).to.equal(200)
-      expect(result.data).to.be.an('array')
-      result.data.forEach(exercise => {
-        expect(exercise.muscleGroups).to.include('CHEST')
-      })
-    })
-
-    it('should filter by equipment', async () => {
-      const result = await GET('/exercises?equipment=BARBELL')
-      expect(result.status).to.equal(200)
-      expect(result.data).to.be.an('array')
-      result.data.forEach(exercise => {
-        expect(exercise.equipment).to.equal('BARBELL')
-      })
-    })
-
-    it('should filter by category', async () => {
-      const result = await GET('/exercises?category=COMPOUND')
-      expect(result.status).to.equal(200)
-      expect(result.data).to.be.an('array')
-      result.data.forEach(exercise => {
-        expect(exercise.category).to.equal('COMPOUND')
-      })
-    })
-
-    it('should reject invalid enum values in the query', async () => {
-      const result = await GET('/exercises?muscleGroup=FOO')
-      expectApiError(result, 422, 'VALIDATION_FAILED')
-      expect(result.data.fieldErrors).to.deep.equal({ muscleGroup: 'INVALID_OPTION' })
-    })
-
-    it('should search by name', async () => {
-      const result = await GET('/exercises?search=bench')
-      expect(result.status).to.equal(200)
-      expect(result.data).to.be.an('array')
-      expect(result.data.length).to.be.greaterThan(0)
-    })
-
-    it('should return count when requested', async () => {
-      const result = await GET('/exercises?count=true')
-      expect(result.status).to.equal(200)
-      expect(parseInt(result.data)).to.be.a('number')
-    })
-
-    it('should support pagination with skip', async () => {
-      const firstPage = await GET('/exercises?skip=0')
-      const secondPage = await GET('/exercises?skip=5')
-      expect(firstPage.status).to.equal(200)
-      expect(secondPage.status).to.equal(200)
-      if (firstPage.data.length > 5 && secondPage.data.length > 0) {
-        expect(firstPage.data[0].id).to.not.equal(secondPage.data[0].id)
-      }
-    })
-  })
-
-  describe('GET /exercises/:id', () => {
-    it('should return single exercise with details', async () => {
-      const result = await GET(`/exercises/${systemExerciseId}`)
-      expect(result.status).to.equal(200)
-      expect(result.data).to.have.property('id', systemExerciseId)
-      expect(result.data).to.have.property('name')
-      expect(result.data).to.have.property('description')
-      expect(result.data).to.have.property('muscleGroups')
-      expect(result.data).to.have.property('category')
-    })
-
-    it('should return 404 for non-existent exercise', async () => {
-      const result = await GET('/exercises/non-existent-id')
-      expectApiError(result, 404, 'NOT_FOUND')
-    })
-  })
-
   describe('POST /exercises', () => {
-    it('should create new exercise', async () => {
-      const newExercise = {
-        name: 'Test Exercise',
-        description: 'Test description',
-        muscleGroups: ['CHEST', 'TRICEPS'],
-        category: 'COMPOUND',
-        equipment: 'DUMBBELL'
-      }
-      const result = await POST('/exercises', newExercise)
+    it('should create a new exercise with the device id', async () => {
+      const body = exerciseBody()
+      const result = await POST('/exercises', body)
       expect(result.status).to.equal(201)
-      expect(result.data).to.have.property('id')
-      expect(result.data.name).to.equal('Test Exercise')
-      expect(result.data.isSystem).to.equal(false)
+      expect(result.data).to.have.all.keys(RECORD_KEYS)
+      expect(result.data).to.include({ id: body.id, name: 'Test Exercise', isSystem: false, isFavorite: false, forkedFromId: null, createdById: 2 })
+      expect(result.data.muscleGroups).to.deep.equal(['CHEST', 'TRICEPS'])
       createdExerciseId = result.data.id
     })
 
-    it('should require name field', async () => {
-      const result = await POST('/exercises', {
-        description: 'Test',
-        category: 'COMPOUND'
-      })
-      expectApiError(result, 422, 'VALIDATION_FAILED')
-      expect(result.data.fieldErrors).to.deep.equal({ name: 'REQUIRED' })
+    it('should return the stored exercise for a resend of the same id', async () => {
+      const result = await POST('/exercises', exerciseBody({ id: createdExerciseId, name: 'Changed On Resend' }))
+      expect(result.status).to.equal(200)
+      expect(result.data.id).to.equal(createdExerciseId)
+      expect(result.data.name).to.equal('Test Exercise')
     })
 
-    it('should require category field', async () => {
-      const result = await POST('/exercises', {
-        name: 'Test',
-        description: 'Test'
-      })
-      expectApiError(result, 422, 'VALIDATION_FAILED')
-      expect(result.data.fieldErrors).to.deep.equal({ category: 'REQUIRED' })
+    it('should return 409 CONFLICT for the id of a foreign exercise', async () => {
+      const result = await POST('/exercises', exerciseBody({ id: foreignExerciseId }))
+      expectApiError(result, 409, 'CONFLICT')
     })
 
-    it('should require description field', async () => {
-      const result = await POST('/exercises', {
-        name: 'Test',
-        category: 'COMPOUND'
-      })
+    it('should default the description to an empty string', async () => {
+      const result = await POST('/exercises', { id: randomUUID(), name: 'No Description', category: 'ISOLATION' })
+      expect(result.status).to.equal(201)
+      expect(result.data.description).to.equal('')
+      expect(result.data.muscleGroups).to.deep.equal([])
+    })
+
+    it('should create a copy of a system exercise with forkedFromId', async () => {
+      const result = await POST('/exercises', exerciseBody({ name: systemExercise.name, forkedFromId: systemExercise.id }))
+      expect(result.status).to.equal(201)
+      expect(result.data.forkedFromId).to.equal(systemExercise.id)
+      expect(result.data.isSystem).to.equal(false)
+    })
+
+    it('should reject a forkedFromId of a foreign exercise with NOT_FOUND', async () => {
+      const result = await POST('/exercises', exerciseBody({ forkedFromId: foreignExerciseId }))
       expectApiError(result, 422, 'VALIDATION_FAILED')
-      expect(result.data.fieldErrors).to.deep.equal({ description: 'REQUIRED' })
+      expect(result.data.fieldErrors).to.deep.equal({ forkedFromId: 'NOT_FOUND' })
+    })
+
+    it('should reject an unknown forkedFromId with NOT_FOUND', async () => {
+      const result = await POST('/exercises', exerciseBody({ forkedFromId: 'non-existent-id' }))
+      expectApiError(result, 422, 'VALIDATION_FAILED')
+      expect(result.data.fieldErrors).to.deep.equal({ forkedFromId: 'NOT_FOUND' })
+    })
+
+    it('should reject an id that is not a UUID', async () => {
+      const result = await POST('/exercises', exerciseBody({ id: 'not-a-uuid' }))
+      expectApiError(result, 422, 'VALIDATION_FAILED')
+      expect(result.data.fieldErrors).to.deep.equal({ id: 'INVALID_TYPE' })
+    })
+
+    it('should require id, name and category', async () => {
+      const result = await POST('/exercises', { description: 'Test' })
+      expectApiError(result, 422, 'VALIDATION_FAILED')
+      expect(result.data.fieldErrors).to.deep.equal({ id: 'REQUIRED', name: 'REQUIRED', category: 'REQUIRED' })
     })
 
     it('should reject invalid enum values in the body', async () => {
-      const result = await POST('/exercises', {
-        name: 'Test',
-        description: 'Test',
-        category: 'FOO',
-        muscleGroups: ['CHEST', 'FOO']
-      })
+      const result = await POST('/exercises', exerciseBody({ category: 'FOO', muscleGroups: ['CHEST', 'FOO'] }))
       expectApiError(result, 422, 'VALIDATION_FAILED')
       expect(result.data.fieldErrors).to.deep.equal({ category: 'INVALID_OPTION', 'muscleGroups[1]': 'INVALID_OPTION' })
+    })
+
+    it('should reject null for not nullable optional fields', async () => {
+      const result = await POST('/exercises', exerciseBody({ description: null, muscleGroups: null }))
+      expectApiError(result, 422, 'VALIDATION_FAILED')
+      expect(result.data.fieldErrors).to.deep.equal({ description: 'INVALID_TYPE', muscleGroups: 'INVALID_TYPE' })
+    })
+
+    it('should store duplicate muscle groups once', async () => {
+      const result = await POST('/exercises', exerciseBody({ muscleGroups: ['CHEST', 'CHEST', 'TRICEPS'] }))
+      expect(result.status).to.equal(201)
+      expect(result.data.muscleGroups).to.deep.equal(['CHEST', 'TRICEPS'])
+    })
+  })
+
+  describe('GET /exercises/snapshot', () => {
+    after(async () => {
+      await PATCH('/user/locale', { locale: 'en' })
+    })
+
+    it('should return system and own exercises but no foreign exercise', async () => {
+      const snapshot = await loadSnapshot()
+      const ids = snapshot.map(exercise => exercise.id)
+      expect(ids).to.include(createdExerciseId)
+      expect(ids).to.not.include(foreignExerciseId)
+      snapshot.forEach(exercise => {
+        expect(exercise).to.have.all.keys(RECORD_KEYS)
+        expect(exercise.isSystem || exercise.createdById === 2).to.equal(true)
+      })
+      expect(snapshot.filter(exercise => exercise.isSystem)).to.have.length(systemExercises.length)
+    })
+
+    it('should return system exercises in English for an English user', async () => {
+      const snapshot = await loadSnapshot()
+      const names = snapshot.map(exercise => exercise.name)
+      expect(names).to.include('Incline barbell bench press')
+    })
+
+    it('should translate system exercises but not own exercises for a German user', async () => {
+      await PATCH('/user/locale', { locale: 'de' })
+      const snapshot = await loadSnapshot()
+      const incline = snapshot.find(exercise => exercise.name === 'Schrägbankdrücken (Langhantel)')
+      expect(incline.description).to.match(/^1\. Lege die Hantel/)
+      expect(snapshot.find(exercise => exercise.id === createdExerciseId).name).to.equal('Test Exercise')
     })
   })
 
   describe('PATCH /exercises/:id', () => {
-    it('should update own exercise', async () => {
-      const result = await PATCH(`/exercises/${createdExerciseId}`, {
-        name: 'Updated Exercise Name'
-      })
+    it('should update own exercise and return the record', async () => {
+      const result = await PATCH(`/exercises/${createdExerciseId}`, { name: 'Updated Exercise Name', muscleGroups: ['BACK'] })
       expect(result.status).to.equal(200)
+      expect(result.data).to.have.all.keys(RECORD_KEYS)
       expect(result.data.name).to.equal('Updated Exercise Name')
+      expect(result.data.muscleGroups).to.deep.equal(['BACK'])
+    })
+
+    it('should store duplicate muscle groups once', async () => {
+      const result = await PATCH(`/exercises/${createdExerciseId}`, { muscleGroups: ['BACK', 'BACK'] })
+      expect(result.status).to.equal(200)
+      expect(result.data.muscleGroups).to.deep.equal(['BACK'])
+    })
+
+    it('should reject null for not nullable fields', async () => {
+      const result = await PATCH(`/exercises/${createdExerciseId}`, { name: null, description: null, category: null, muscleGroups: null })
+      expectApiError(result, 422, 'VALIDATION_FAILED')
+      expect(result.data.fieldErrors).to.deep.equal({
+        name: 'INVALID_TYPE', description: 'INVALID_TYPE', category: 'INVALID_TYPE', muscleGroups: 'INVALID_TYPE'
+      })
     })
 
     it('should return 404 for non-existent exercise', async () => {
-      const result = await PATCH('/exercises/non-existent-id', {
-        name: 'Test'
-      })
+      const result = await PATCH('/exercises/non-existent-id', { name: 'Test' })
       expectApiError(result, 404, 'NOT_FOUND')
     })
 
     it('should return 403 when editing system exercise', async () => {
-      const result = await PATCH(`/exercises/${systemExerciseId}`, {
-        name: 'Hacked Name'
-      })
+      const result = await PATCH(`/exercises/${systemExercise.id}`, { name: 'Hacked Name' })
       expectApiError(result, 403, 'FORBIDDEN')
+    })
+
+    it('should return 403 when editing a foreign exercise', async () => {
+      const result = await PATCH(`/exercises/${foreignExerciseId}`, { name: 'Hacked Name' })
+      expectApiError(result, 403, 'FORBIDDEN')
+    })
+  })
+
+  describe('PUT /exercises/:id/favorite', () => {
+    const isFavoriteInSnapshot = async (id) => {
+      const snapshot = await loadSnapshot()
+      return snapshot.find(exercise => exercise.id === id).isFavorite
+    }
+
+    it('should mark a system exercise as favorite', async () => {
+      const result = await PUT(`/exercises/${systemExercise.id}/favorite`, { isFavorite: true })
+      expect(result.status).to.equal(200)
+      expect(result.data).to.deep.equal({ exerciseId: systemExercise.id, isFavorite: true })
+      expect(await isFavoriteInSnapshot(systemExercise.id)).to.equal(true)
+    })
+
+    it('should keep the favorite per user', async () => {
+      await server.setAuth('standard')
+      const isFavorite = await isFavoriteInSnapshot(systemExercise.id)
+      await server.setAuth('admin')
+      expect(isFavorite).to.equal(false)
+    })
+
+    it('should accept marking a favorite again', async () => {
+      const result = await PUT(`/exercises/${systemExercise.id}/favorite`, { isFavorite: true })
+      expect(result.status).to.equal(200)
+      expect(await isFavoriteInSnapshot(systemExercise.id)).to.equal(true)
+    })
+
+    it('should remove the favorite and accept removing it again', async () => {
+      const first = await PUT(`/exercises/${systemExercise.id}/favorite`, { isFavorite: false })
+      expect(first.status).to.equal(200)
+      expect(first.data).to.deep.equal({ exerciseId: systemExercise.id, isFavorite: false })
+      const second = await PUT(`/exercises/${systemExercise.id}/favorite`, { isFavorite: false })
+      expect(second.status).to.equal(200)
+      expect(await isFavoriteInSnapshot(systemExercise.id)).to.equal(false)
+    })
+
+    it('should return 404 for a foreign exercise', async () => {
+      const result = await PUT(`/exercises/${foreignExerciseId}/favorite`, { isFavorite: true })
+      expectApiError(result, 404, 'NOT_FOUND')
+    })
+
+    it('should return 404 for non-existent exercise', async () => {
+      const result = await PUT('/exercises/non-existent-id/favorite', { isFavorite: true })
+      expectApiError(result, 404, 'NOT_FOUND')
+    })
+
+    it('should require isFavorite', async () => {
+      const result = await PUT(`/exercises/${systemExercise.id}/favorite`, {})
+      expectApiError(result, 422, 'VALIDATION_FAILED')
+      expect(result.data.fieldErrors).to.deep.equal({ isFavorite: 'REQUIRED' })
     })
   })
 
@@ -281,108 +348,36 @@ describe('Exercise endpoints', () => {
     })
   })
 
-  describe('POST /exercises/:id/fork', () => {
-    it('should fork existing exercise', async () => {
-      const result = await POST(`/exercises/${systemExerciseId}/fork`)
-      expect(result.status).to.equal(201)
-      expect(result.data).to.have.property('id')
-      expect(result.data.forkedFromId).to.equal(systemExerciseId)
-      expect(result.data.isSystem).to.equal(false)
-    })
-
-    it('should return 404 for non-existent exercise', async () => {
-      const result = await POST('/exercises/non-existent-id/fork')
-      expectApiError(result, 404, 'NOT_FOUND')
-    })
-  })
-
-  describe('POST /exercises/:id/variants', () => {
-    it('should create variant for existing exercise', async () => {
-      // Create own exercise first
-      const exerciseResult = await POST('/exercises', {
-        name: 'Test Exercise for Variant',
-        description: 'Test',
-        category: 'COMPOUND',
-        muscleGroups: ['CHEST']
-      })
-      expect(exerciseResult.status).to.equal(201)
-      const ownExerciseId = exerciseResult.data.id
-
-      const variant = {
-        title: 'Schrägbank Variante',
-        description: 'Schrägbank Version'
-      }
-      const result = await POST(`/exercises/${ownExerciseId}/variants`, variant)
-      expect(result.status).to.equal(201)
-      expect(result.data.exerciseId).to.equal(ownExerciseId)
-    })
-
-    it('should return 404 for non-existent parent exercise', async () => {
-      const result = await POST('/exercises/non-existent-id/variants', {
-        title: 'Variant'
-      })
-      expectApiError(result, 404, 'NOT_FOUND')
-    })
-
-    it('should return 403 FORBIDDEN for system exercises', async () => {
-      const result = await POST(`/exercises/${systemExerciseId}/variants`, {
-        title: 'Variant'
-      })
-      expectApiError(result, 403, 'FORBIDDEN')
-    })
-  })
-
-  describe('POST/DELETE /exercises/:id/favorite', () => {
-    it('should add exercise to favorites', async () => {
-      const result = await POST(`/exercises/${systemExerciseId}/favorite`)
-      expect(result.status).to.equal(201)
-    })
-
-    it('should not fail when adding already favorited exercise', async () => {
-      const result = await POST(`/exercises/${systemExerciseId}/favorite`)
-      expect(result.status).to.equal(201)
-    })
-
-    it('should show isFavorite in exercise detail', async () => {
-      const result = await GET(`/exercises/${systemExerciseId}`)
-      expect(result.status).to.equal(200)
-      expect(result.data.isFavorite).to.equal(true)
-    })
-
-    it('should remove exercise from favorites', async () => {
-      const result = await DELETE(`/exercises/${systemExerciseId}/favorite`)
-      expect(result.status).to.equal(204)
-    })
-
-    it('should return 404 when removing non-existent favorite', async () => {
-      const result = await DELETE(`/exercises/${systemExerciseId}/favorite`)
-      expectApiError(result, 404, 'NOT_FOUND')
-    })
-
-    it('should return 404 for non-existent exercise', async () => {
-      const result = await POST('/exercises/non-existent-id/favorite')
-      expectApiError(result, 404, 'NOT_FOUND')
-    })
-  })
-
   describe('DELETE /exercises/:id', () => {
+    it('should return 409 EXERCISE_IN_USE for an exercise used in a plan', async () => {
+      const exercise = await POST('/exercises', exerciseBody({ name: 'Planned Exercise' }))
+      const plan = await POST('/plans', { name: 'Exercise In Use Plan', description: 'Test' })
+      const planExercise = await POST(`/plans/${plan.data.id}/exercises`, { exerciseId: exercise.data.id, sets: 3, minReps: 8, maxReps: 12 })
+      expect(planExercise.status).to.equal(201)
+
+      const result = await DELETE(`/exercises/${exercise.data.id}`)
+      expectApiError(result, 409, 'EXERCISE_IN_USE')
+    })
+
     it('should return 403 when deleting system exercise', async () => {
-      const result = await DELETE(`/exercises/${systemExerciseId}`)
+      const result = await DELETE(`/exercises/${systemExercise.id}`)
       expectApiError(result, 403, 'FORBIDDEN')
     })
 
-    it('should delete own exercise', async () => {
+    it('should return 403 when deleting a foreign exercise', async () => {
+      const result = await DELETE(`/exercises/${foreignExerciseId}`)
+      expectApiError(result, 403, 'FORBIDDEN')
+    })
+
+    it('should delete own exercise and remove it from the snapshot', async () => {
       const result = await DELETE(`/exercises/${createdExerciseId}`)
       expect(result.status).to.equal(204)
-    })
-
-    it('should return 404 after deletion', async () => {
-      const result = await GET(`/exercises/${createdExerciseId}`)
-      expectApiError(result, 404, 'NOT_FOUND')
+      const snapshot = await loadSnapshot()
+      expect(snapshot.map(exercise => exercise.id)).to.not.include(createdExerciseId)
     })
 
     it('should return 404 for non-existent exercise', async () => {
-      const result = await DELETE('/exercises/non-existent-id')
+      const result = await DELETE(`/exercises/${createdExerciseId}`)
       expectApiError(result, 404, 'NOT_FOUND')
     })
   })

@@ -9,7 +9,8 @@ export const rules = {
   maxLength: (length, message) => optional(value => String(value).length <= length || message),
   number: message => optional(value => Number.isFinite(Number(value)) || message),
   min: (limit, message) => optional(value => Number(value) >= limit || message),
-  max: (limit, message) => optional(value => Number(value) <= limit || message)
+  max: (limit, message) => optional(value => Number(value) <= limit || message),
+  url: message => optional(value => /^https?:\/\/\S+$/i.test(value) || message)
 }
 
 // Returns true or the message of the first failing rule

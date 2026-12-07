@@ -16,6 +16,8 @@ describe('UiListRow', () => {
     expect(wrapper.find('.ui-list-row__icon').exists()).toBe(false)
     expect(wrapper.find('[data-test="ui-list-row-value"]').exists()).toBe(false)
     expect(wrapper.find('[data-test="ui-list-row-chevron"]').exists()).toBe(false)
+    expect(wrapper.find('[data-test="ui-list-row-description"]').exists()).toBe(false)
+    expect(wrapper.attributes('role')).toBe('button')
     expect(wrapper.classes()).toContain('ui-list-row--default')
     expect(wrapper.classes()).not.toContain('ui-list-row--selected')
     expect(wrapper.attributes('aria-current')).toBeUndefined()
@@ -36,6 +38,33 @@ describe('UiListRow', () => {
     expect(wrapper.find('[data-test="bench-value"]').text()).toBe('Brust')
     expect(wrapper.find('[data-test="check"]').exists()).toBe(true)
     expect(wrapper.find('[data-test="bench-chevron"]').classes()).toContain(icons.navigation.chevronRight)
+  })
+
+  it('renders a description line and a badge next to the label', () => {
+    const wrapper = mountRow(
+      { description: 'Brust, Trizeps · Langhantel · Verbund' },
+      { slots: { badge: '<span data-test="own">Eigene</span>' } }
+    )
+
+    expect(wrapper.find('[data-test="ui-list-row-description"]').text()).toBe('Brust, Trizeps · Langhantel · Verbund')
+    expect(wrapper.find('.ui-list-row__heading [data-test="own"]').exists()).toBe(true)
+  })
+
+  it('renders a wrapping note line in the negative tone', () => {
+    const wrapper = mountRow({ note: 'Die Übung wird in einem Trainingsplan verwendet.' })
+
+    expect(wrapper.find('[data-test="ui-list-row-note"]').text()).toBe('Die Übung wird in einem Trainingsplan verwendet.')
+  })
+
+  it('is no button and emits no click when not clickable', async () => {
+    const wrapper = mountRow({ clickable: false })
+
+    expect(wrapper.attributes('role')).toBeUndefined()
+    expect(wrapper.attributes('tabindex')).toBeUndefined()
+
+    await wrapper.trigger('click')
+
+    expect(wrapper.emitted('click')).toBeUndefined()
   })
 
   it('renders a numeric zero value', () => {

@@ -1,0 +1,14 @@
+{
+  "id": 1,
+  "lastName": "User",
+  "firstName": "Standard",
+  "email": "user@example.com",
+  "mobile": null,
+  "roles": ["user"],
+  "externalId": "user-001",
+  "createdAt": "2026-02-25T10:49:23.489Z",
+  "modifiedAt": "2026-12-05T12:56:32.191Z",
+  "isActive": true,
+  "filterSettings": {},
+  "locale": "de"
+}

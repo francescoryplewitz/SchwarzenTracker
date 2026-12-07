@@ -27,4 +27,5 @@ import { UiRichTextField, vSanitizedHtml } from '@schwarzentracker/ui-kit/rich-t
 - Colors only through `--ui-*` tokens ([design-tokens.md](./design-tokens.md)); no hex values in app code.
 - Select tests through `data-test`; components that appear several times take a `testId` prefix.
 - Kit candidate rule: UI that recurs (or obviously will) is built in the kit first, with spec and playground section, then used in the app. Do not build a local generic variant in a page.
+- Every app screen is `UiAppFrame` (once, in the app root) around `UiAppPage` (per page); do not add own fixed headers, bottom bars or safe-area padding.
 - The playground (`npm run start:ui-kit`) is reference and demo only; never mount it in the app.

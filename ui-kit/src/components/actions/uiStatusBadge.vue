@@ -1,7 +1,7 @@
 <template>
   <span
     class="ui-status-badge"
-    :class="`ui-status-badge--${tone}`"
+    :class="[`ui-status-badge--${tone}`, { 'ui-status-badge--dot': dot }]"
     data-test="ui-status-badge"
   >{{ label }}</span>
 </template>
@@ -18,7 +18,9 @@ export default defineComponent({
       type: String,
       default: 'neutral',
       validator: value => ['positive', 'warning', 'negative', 'info', 'neutral'].includes(value)
-    }
+    },
+    // Compact badges like "Eigene" go without the dot
+    dot: { type: Boolean, default: true }
   }
 })
 </script>
@@ -34,14 +36,14 @@ export default defineComponent({
   font-size: var(--ui-font-12);
   font-weight: var(--ui-weight-medium);
   white-space: nowrap;
+}
 
-  &::before {
-    content: '';
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: currentColor;
-  }
+.ui-status-badge--dot::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
 }
 
 @each $tone in positive, warning, negative, info {

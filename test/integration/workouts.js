@@ -1,3 +1,4 @@
+const { randomUUID } = require('crypto')
 const { GET, POST, PATCH, DELETE } = server.httpOperations()
 
 describe('Workout endpoints', () => {
@@ -13,6 +14,7 @@ describe('Workout endpoints', () => {
 
     // Create exercise for testing
     const exerciseResult = await POST('/exercises', {
+      id: randomUUID(),
       name: 'Workout Test Exercise',
       description: 'Test',
       category: 'COMPOUND',
@@ -459,6 +461,7 @@ describe('Workout endpoints', () => {
 
     it('should return 404 when exercise is not in workout', async () => {
       const newExercise = await POST('/exercises', {
+        id: randomUUID(),
         name: 'Workout Unused Exercise',
         description: 'Test',
         category: 'COMPOUND',
@@ -639,6 +642,7 @@ describe('Workout endpoints', () => {
     // Creates an exercise and adds it to the split plan for the given day type
     const addSplitExercise = async (name, sets, dayType) => {
       const exerciseResult = await POST('/exercises', {
+        id: randomUUID(),
         name,
         description: 'Test',
         category: 'COMPOUND',

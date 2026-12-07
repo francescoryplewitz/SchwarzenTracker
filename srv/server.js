@@ -15,6 +15,7 @@ const registerRoutes = require('./routes/index')
 const registerHeaders = require('./server/headers')
 const registerAuthentication = require('./server/authentication/index')
 const registerSession = require('./server/authentication/session')
+const registerAppContract = require('./server/app-contract')
 const registerProduction = require('./server/production')
 const { apiLimiter } = require('./server/rate-limit')
 const { doubleCsrfProtection, csrfErrorHandler } = require('./server/csrf')
@@ -44,6 +45,7 @@ const startServer = async () => {
   app.use(apiLimiter)
   app.use(cookieParser())
   registerSession(app)
+  registerAppContract(app)
   await registerAuthentication(app)
 
   if (!isDevOrTest) {

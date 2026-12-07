@@ -2,6 +2,7 @@
   <ui-icon-button
     :label="label"
     :icon="icons.action.more"
+    :variant="variant"
     :data-test="`${testId}-trigger`"
   >
     <q-menu
@@ -45,6 +46,7 @@ export default defineComponent({
   props: {
     label: { type: String, required: true },
     actions: { type: Array, required: true },
+    variant: { type: String, default: 'plain' },
     testId: { type: String, default: 'ui-action-menu' }
   },
 

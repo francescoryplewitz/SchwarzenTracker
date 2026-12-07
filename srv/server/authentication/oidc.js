@@ -3,6 +3,7 @@ const crypto = require('crypto')
 const prisma = require('../../data/prisma')
 const { USER_ROLES } = require('../../constants/user-roles')
 const { sendAuthenticationRequiredError } = require('../api-errors')
+const { PUBLIC_PATHS } = require('../../constants/public-paths')
 
 let oidcConfig
 let oidc
@@ -47,8 +48,6 @@ const upsertUser = async (claims) => {
     }
   })
 }
-
-const PUBLIC_PATHS = ['/login', '/callback', '/logout', '/api/health', '/api/version', '/api/device', '/api/csrf-token']
 
 const isPublicPath = (url) => {
   return PUBLIC_PATHS.some(p => url.startsWith(p))

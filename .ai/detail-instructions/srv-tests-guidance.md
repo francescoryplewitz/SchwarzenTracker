@@ -27,7 +27,7 @@ Unit Tests are suitable for isolated functions and services without HTTP communi
 
 **Examples**: validation logic in `srv/server/input-validation.js`, service methods that use Prisma directly
 
-Canonical references: `test/unit/input-validation.js`, `test/unit/exercises.js`
+Canonical reference: `test/unit/input-validation.js`
 
 ### When to Use Integration Tests?
 

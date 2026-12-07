@@ -1,12 +1,12 @@
 # Migrations-Roadmap
 
-Stand: 2026-12-05
+Stand: 2026-12-07
 
 Ziel: SchwarzenTracker wird eine Mobile-only-App auf Capacitor-Basis mit eigenem UI Kit. Das bestehende Web-Frontend wird nicht weiterentwickelt und am Ende gelöscht. Bestandsdaten werden einmalig am Schluss aus dem Produktiv-Backup migriert, bis dahin gibt es keine Rücksicht auf Abwärtskompatibilität.
 
 ## Arbeitsweise
 
-- Jede Etappe läuft in einer eigenen Session mit eigenem Branch und PR.
+- Jede Etappe läuft in einer eigenen Session. Alle Etappen gehen in einen gemeinsamen Branch und PR (Owner 2026-12-05).
 - Jede Etappe beginnt mit einer Planung, die der Owner freigibt, bevor Code entsteht.
 - Diese Datei ist das gemeinsame Gedächtnis: Am Ende jeder Etappe werden Status und neue Entscheidungen hier nachgetragen.
 - Jede Domänen-Etappe startet mit einer Bestandsaufnahme der Domäne: was bleibt, was fliegt raus, was wird erweitert.
@@ -42,15 +42,23 @@ Nicht übernehmen: BRALE-Schriften und -Farben, App-ID und Development-Team aus 
 | Seed | Beim Start nur in Entwicklung und Test. Produktion: `npm run db:seed` von Hand nach dem Deployment (nur System-Übungen und -Pläne) |
 | Prisma | Version 7 mit `@prisma/adapter-pg` und `prisma.config.js`. Override für `effect` nötig, bis Prisma eine sichere Version mitbringt |
 | Lizenzen | EPL-2.0 ist erlaubt (Owner 2026-12-05) |
-| CI | GitHub Actions `pull-request-qa.yaml`. Der Frontend-Job ist bis Etappe 2 nicht blockierend |
+| CI | GitHub Actions `pull-request-qa.yaml`. Der Frontend-Job testet seit Etappe 2 die neue App `app/` und blockiert. Web-Build bei jedem PR, nativer Build (iOS/Android ohne Signing) bei Änderungen in `app/` oder `ui-kit/` |
 | UI Kit | Eigenes Paket `ui-kit/` (`@schwarzentracker/ui-kit`) ohne Build-Schritt, die App kompiliert die Quellen. Neue UI entsteht nur aus dem Kit; fehlende Bausteine kommen zuerst ins Kit. Einstieg für Agenten: `ui-kit/ai-instructions/index.md` |
 | Kit-Umfang | Neben den geplanten Bausteinen gehören Datentabelle, Rich Text (Tiptap), Seitenmenü und Dirty-Guard ins Kit (Owner 2026-12-05). Rich Text liegt im eigenen Einstieg `./rich-text`; Tiptap und DOMPurify sind optionale peerDeps |
 | Speichern | Kit-Eingaben senden Commit-Events, `useFieldPatch` patcht einzelne Felder über ein injiziertes `patch` und kennt weder API noch Store |
+| Login auf dem Gerät | Vorerst nur die bestehende Dev-Auth. Der echte Login mit neuem IDP (Ausgangspunkt PKCE, Tokens im sicheren Gerätespeicher, zentrale 401-Behandlung) kommt später (Owner 2026-12-05) |
+| Offline-Konflikte | Das Gerät gewinnt: offline gemachte Änderungen überschreiben beim Sync den Serverstand (Owner 2026-12-05) |
+| App | Eigenes Paket `app/` (`com.schwarzentracker.app`, „SchwarzenTracker“), Capacitor 8 mit reinem Vite. Untere Pille: Training, Pläne, Übungen, Statistik; Profil und Abmelden im Seitenmenü (Owner 2026-12-05) |
+| Offline-Daten | Vollständige Kopie der Nutzerdaten auf dem Gerät. Pro Domäne ein Snapshot-Endpunkt, die App ersetzt ihre Tabelle bis auf Datensätze mit offenen Outbox-Einträgen. Das Gerät vergibt UUIDs, Creates sind idempotent (Owner 2026-12-05, Regeln in `crud-operations.md` und `app-guidance.md`) |
+| Vertrags-Header | Jede `/api`-Anfrage außer den öffentlichen und `/api/dev/*` sendet `X-App-Contract: 1`; fehlend 400, veraltet 426. Das alte `frontend/` läuft gegen diesen Server nicht mehr |
+| Sichtbarkeit Übungen | Ein Nutzer sieht nur System-Übungen und seine eigenen; der Snapshot liefert genau diese (Owner 2026-12-07) |
+| Übungs-Varianten und -Bilder | Entfernt samt Modellen, Endpunkten und UI; die Video-URL bleibt (Owner 2026-12-07) |
+| Löschen verwendeter Übungen | Steckt eine eigene Übung in einem Plan, lehnt der Server das Löschen mit `409 EXERCISE_IN_USE` ab; die App zeigt den Eintrag als „Nicht übertragen“ mit Grund. Ab Etappe 4 verhindert die App das Löschen schon lokal (Owner 2026-12-07) |
+| Nicht übertragene Einträge | Eigene Seite `/unsent` mit Einträgen je Domäne („Erneut senden“, „Verwerfen“), Zähler am Menü-Knopf und im Seitenmenü, Hinweis-Banner auf Domänen-Listen (Owner 2026-12-07, Mockup UI-07 V2) |
 
 Offen:
 
-- Login auf dem Gerät: wird zu Beginn von Etappe 2 entworfen. Es kommt ein anderer IDP als bisher (Owner 2026-12-05), Ausgangspunkt ist PKCE, Tokens im sicheren Gerätespeicher, zentrale 401-Behandlung im API-Client.
-- Konfliktregel für Offline-Schreibzugriffe: wird in Etappe 2 festgelegt.
+- Echter Login mit neuem IDP: Zeitpunkt und Anbieter folgen.
 
 ## Etappen
 
@@ -58,8 +66,8 @@ Offen:
 |---|---|---|
 | 0 | Fundament | in Review (Branch `etappe-0`) |
 | 1 | UI Kit | umgesetzt und reviewt (Branch `etappe-0`, alle Etappen in einem PR, Plan `.ai/features/etappe-1-ui-kit.md`) |
-| 2 | App-Gerüst und Offline-Kern | offen |
-| 3 | Übungen | offen |
+| 2 | App-Gerüst und Offline-Kern | umgesetzt und reviewt (Branch `etappe-0`, Plan `.ai/features/etappe-2-app-geruest.md`) |
+| 3 | Übungen | umgesetzt, Review ausstehend (Branch `etappe-0`, Plan `.ai/features/etappe-3-uebungen.md`) |
 | 4 | Trainingspläne | offen |
 | 5 | Workouts | offen |
 | 6 | Statistiken | offen |
@@ -104,9 +112,25 @@ Ergebnis (2026-12-05): Kit in `ui-kit/` mit Playground (`npm run start:ui-kit`),
 - i18n mit Deutsch und Englisch.
 - CI-Jobs für Web- und Native-Build.
 
+Ergebnis (2026-12-05): App in `app/` mit Dev-Anmeldung, Rahmen, Pille, Verbindungsanzeige, Offline-Kern (SQLite, Outbox, Sync) und i18n; im iOS-Simulator geprüft (Anmeldung, Navigation, Seitenmenü, Abmelden), Android-Build grün. Regeln für Agenten in `.ai/detail-instructions/app-guidance.md`. Hinweise für Etappe 3:
+- Erste Domäne braucht: Migration v2 mit der Tabelle, Snapshot-Endpunkt, Create mit Geräte-UUID (idempotent), `registerPull` und `registerSender`.
+- Ein echtes Gerät im WLAN geht erst mit dem richtigen Login (Session-Cookie `sameSite: lax`).
+- Offene Kit-Kandidaten: Ladezustand für Seiten (Login nutzt vorerst `q-spinner`).
+
 ### 3 Übungen
 
 Erste Domäne und Referenz für alle weiteren. Bestand: Bibliothek mit Suche und Filtern, Detail mit Varianten und Muskel-Diagramm, eigene Übungen, Kopieren, Favoriten.
+
+Ergebnis (2026-12-07): Backend mit Snapshot `GET /api/exercises/snapshot` (System + eigene), idempotentem Create mit Geräte-UUID (Validierungstyp `UUID`), `PUT /api/exercises/:id/favorite`, `409 EXERCISE_IN_USE`; Varianten, Bilder und die alten Listen-, Detail-, Fork- und Favoriten-Endpunkte sind entfernt. Kit mit `UiMuscleMap`, `UiFieldRow` und Erweiterungen (`UiListRow`, `UiStatusBadge`, `UiSelectField`, `UiSideMenu`, Icons). App mit SQLite-Migration v2, Domänen-Modul `app/src/exercises/exerciseStore.js` (Referenz für weitere Domänen), Seiten Liste und Detail (Suche, Filter, Anlegen, Autosave, Kopieren, Favorit, Löschen) und der Seite „Nicht übertragen“. Regeln in `app-guidance.md` und `crud-operations.md`. Für den Owner:
+- Entwicklungs-DB: `db:apply` ist gelaufen (2026-12-07).
+- Im iOS-Simulator geprüft (2026-12-07): Liste, Suche, Filter, Favorit, Kopieren, Bearbeiten, Anlegen, Löschen, 409 mit „Nicht übertragen“ und Verwerfen. Offline/online nur durch Tests abgedeckt. Abweichungen zu den Mockups S-1 bis S-4 behoben: Seitenaktionen von `UiAppPage` stehen in der Kopfzeile von `UiAppFrame` (Zurück ersetzt das Menü), `UiIconButton active`, `UiActionMenu variant`; Details im Etappen-Plan.
+- Lokaler Start: belegt Docker-MinIO Port 9001, `PORT=9101 npm run mobile:ios` nutzen.
+
+Hinweise für Etappe 4:
+- Die Übungsauswahl für Pläne liest die lokale Tabelle `exercises` über `listExercises()`.
+- Plan-Muskel-Diagramm mit `UiMuscleMap` und Balken-Legende (Mockup UI-06 V1); die Einheiten-Beschriftung der Legende (`legendUnitLabel`) kommt erst dann ins Kit.
+- Sobald Pläne lokal liegen, verhindert die App das Löschen einer in einem Plan verwendeten Übung schon lokal; `409 EXERCISE_IN_USE` bleibt als Server-Regel.
+- Bekannte Lücke (Review Etappe 3, F-15): `addExercise` in `srv/services/plans.js` prüft nur die Existenz der Übung, nicht ihre Sichtbarkeit. Mit bekannter UUID kann ein Nutzer eine fremde eigene Übung in seinen Plan legen; danach blockiert `409 EXERCISE_IN_USE` das Löschen durch den Besitzer. In Etappe 4 beheben (`addExercise` prüft Sichtbarkeit über `visibleWhere`).
 
 ### 4 Trainingspläne
 

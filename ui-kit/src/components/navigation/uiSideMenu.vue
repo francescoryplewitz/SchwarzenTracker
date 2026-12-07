@@ -44,7 +44,20 @@
               :to="item.to"
               :test-id="`${testId}-${item.value}`"
               @click="select(item.value)"
-            />
+            >
+              <template
+                v-if="item.count"
+                #end
+              >
+                <q-badge
+                  rounded
+                  class="ui-side-menu__count ui-num"
+                  :data-test="`${testId}-${item.value}-count`"
+                >
+                  {{ item.count }}
+                </q-badge>
+              </template>
+            </ui-list-row>
           </ui-list-group>
         </nav>
       </div>
@@ -169,6 +182,17 @@ export default defineComponent({
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
+}
+
+// Same counter as UiIconButton count
+.ui-side-menu__count.q-badge {
+  min-width: 20px;
+  height: 20px;
+  justify-content: center;
+  padding: 0 6px;
+  background: var(--ui-primary-bg);
+  color: var(--ui-primary-on);
+  font-size: var(--ui-font-12);
 }
 
 .ui-side-menu__footer {

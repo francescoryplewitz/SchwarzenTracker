@@ -29,6 +29,18 @@ const sendConflictError = (res, message) => {
   return sendApiError(res, 409, API_ERROR_CODES.CONFLICT, message)
 }
 
+const sendExerciseInUseError = (res) => {
+  return sendApiError(res, 409, API_ERROR_CODES.EXERCISE_IN_USE, 'Exercise is used in a plan')
+}
+
+const sendAppContractRequiredError = (res) => {
+  return sendApiError(res, 400, API_ERROR_CODES.APP_CONTRACT_REQUIRED, 'App contract header required')
+}
+
+const sendAppContractUnsupportedError = (res) => {
+  return sendApiError(res, 426, API_ERROR_CODES.APP_CONTRACT_UNSUPPORTED, 'App contract version not supported')
+}
+
 const handleUnexpectedError = (err, req, res, next) => {
   if (err.expose && err.status < 500) return sendApiError(res, err.status, API_ERROR_CODES.INVALID_REQUEST, err.message)
 
@@ -44,5 +56,8 @@ module.exports = {
   sendAuthenticationRequiredError,
   sendForbiddenError,
   sendNotFoundError,
-  sendConflictError
+  sendConflictError,
+  sendExerciseInUseError,
+  sendAppContractRequiredError,
+  sendAppContractUnsupportedError
 }

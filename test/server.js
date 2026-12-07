@@ -17,16 +17,16 @@ module.exports = new (class {
   constructor () {
     this.url = env.url || env.domain
     this.service = '/api'
-    this.headers = { 'Content-Type': 'application/json' }
+    this.headers = { 'Content-Type': 'application/json', 'x-app-contract': '1' }
     this.jar = new CookieJar()
     this.client = wrapper(axios.create({ jar: this.jar, withCredentials: true }))
   }
 
   httpOperations () {
     return {
-      GET: async (path, service = this.service) => {
+      GET: async (path, service = this.service, headers = this.headers) => {
         const url = `${this.url}${service ? service : ''}${path}`
-        return await this.client({ url, method: 'GET' }).catch(e => {
+        return await this.client({ url, method: 'GET', headers }).catch(e => {
           if (e.response) return e.response
           return { status: 500, data: { error: e.message } }
         })

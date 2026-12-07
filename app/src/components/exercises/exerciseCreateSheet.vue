@@ -1,0 +1,87 @@
+<template>
+  <ui-sheet
+    :model-value="modelValue"
+    :title="t('exercises.create.title')"
+    :close-label="t('exercises.close')"
+    test-id="exercise-create-sheet"
+    @update:model-value="$emit('update:modelValue', $event)"
+  >
+    <ui-text-input
+      v-model="name"
+      :label="t('exercises.create.name')"
+      :error-message="nameError"
+      test-id="exercise-create-name"
+      @update:model-value="nameError = ''"
+    />
+    <ui-select-field
+      v-model="category"
+      :label="t('exercises.create.category')"
+      :options="categoryOptions"
+      :sheet-title="t('exercises.create.category')"
+      :close-label="t('exercises.close')"
+      :empty-text="t('exercises.noOptions')"
+      :error-message="categoryError"
+      test-id="exercise-create-category"
+      @update:model-value="categoryError = ''"
+    />
+    <template #footer>
+      <ui-action-button
+        :label="t('exercises.create.submit')"
+        block
+        :loading="saving"
+        data-test="exercise-create-submit"
+        @click="create"
+      />
+    </template>
+  </ui-sheet>
+</template>
+
+<script>
+import { computed, defineComponent, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
+import { UiActionButton, UiSelectField, UiSheet, UiTextInput } from '@schwarzentracker/ui-kit'
+import { rules, validate } from '@schwarzentracker/ui-kit/validation'
+import { createExercise } from '../../exercises/exerciseStore.js'
+import { categories, toOptions } from './exerciseOptions.js'
+
+const message = result => (result === true ? '' : result)
+
+export default defineComponent({
+  name: 'ExerciseCreateSheet',
+
+  components: { UiActionButton, UiSelectField, UiSheet, UiTextInput },
+
+  props: {
+    modelValue: { type: Boolean, default: false }
+  },
+
+  emits: ['update:modelValue', 'created'],
+
+  setup (props, { emit }) {
+    const { t } = useI18n()
+    const name = ref('')
+    const category = ref(null)
+    const nameError = ref('')
+    const categoryError = ref('')
+    const saving = ref(false)
+    const categoryOptions = computed(() => toOptions(t, 'categories', categories))
+
+    const create = async () => {
+      nameError.value = message(validate(name.value, [rules.required(t('exercises.create.nameRequired'))]))
+      categoryError.value = message(validate(category.value, [rules.required(t('exercises.create.categoryRequired'))]))
+      if (saving.value || nameError.value || categoryError.value) {
+        return
+      }
+      saving.value = true
+      const exercise = await createExercise({ name: name.value.trim(), category: category.value })
+      saving.value = false
+      name.value = ''
+      category.value = null
+      emit('update:modelValue', false)
+      emit('created', exercise)
+    }
+
+    return { t, name, category, nameError, categoryError, saving, categoryOptions, create }
+  }
+})
+</script>

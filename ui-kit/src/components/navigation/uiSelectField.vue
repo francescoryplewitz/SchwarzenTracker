@@ -1,5 +1,32 @@
 <template>
+  <!-- Row and sheet without wrapper, so UiListGroup keeps its separators between the rows -->
+  <ui-list-row
+    v-if="appearance === 'row'"
+    v-bind="$attrs"
+    class="ui-select-field ui-select-field--row"
+    :class="{ 'ui-select-field--error': errorMessage !== '' }"
+    :label="label"
+    :icon="icon"
+    :value="pending ? undefined : rowValue"
+    :description="errorMessage || undefined"
+    chevron
+    :clickable="!disable"
+    :test-id="testId"
+    @click="openSheet"
+  >
+    <template
+      v-if="pending"
+      #end
+    >
+      <q-spinner
+        class="ui-select-field__pending"
+        :data-test="`${testId}-pending`"
+      />
+    </template>
+  </ui-list-row>
   <ui-field-frame
+    v-else
+    v-bind="$attrs"
     class="ui-select-field"
     :label="label"
     :input-id="inputId"
@@ -64,66 +91,65 @@
         </template>
       </q-input>
     </div>
-
-    <ui-sheet
-      :model-value="sheetOpen"
-      :title="sheetTitle"
-      :close-label="closeLabel"
-      :test-id="`${testId}-sheet`"
-      @update:model-value="closeSheet"
-    >
-      <q-input
-        v-if="searchable"
-        v-model="search"
-        borderless
-        dense
-        class="ui-select-field__search"
-        :placeholder="searchPlaceholder"
-        :aria-label="searchPlaceholder"
-        :data-test="`${testId}-search`"
-      >
-        <template #prepend>
-          <q-icon :name="icons.form.search" />
-        </template>
-      </q-input>
-      <ui-list-group
-        v-if="visibleOptions.length > 0"
-        role="listbox"
-        :aria-label="sheetTitle"
-        :aria-multiselectable="multiple ? 'true' : undefined"
-        :data-test="`${testId}-options`"
-      >
-        <ui-list-row
-          v-for="option in visibleOptions"
-          :key="option.value"
-          role="option"
-          :aria-selected="isSelected(option.value) ? 'true' : 'false'"
-          :label="option.label"
-          :value="option.meta"
-          :class="{ 'ui-select-field__option--selected': isSelected(option.value) }"
-          :test-id="`${testId}-option-${option.value}`"
-          @click="pick(option.value)"
-        >
-          <template #end>
-            <!-- Hidden instead of removed, so the meta values stay aligned -->
-            <q-icon
-              class="ui-select-field__check"
-              :class="{ 'ui-select-field__check--visible': isSelected(option.value) }"
-              :name="icons.form.check"
-              :data-test="`${testId}-option-${option.value}-check`"
-            />
-          </template>
-        </ui-list-row>
-      </ui-list-group>
-      <p
-        v-else
-        class="ui-select-field__empty"
-        :data-test="`${testId}-empty`"
-      >
-        {{ emptyText }}
-      </p>
-    </ui-sheet>
   </ui-field-frame>
+  <ui-sheet
+    :model-value="sheetOpen"
+    :title="sheetTitle"
+    :close-label="closeLabel"
+    :test-id="`${testId}-sheet`"
+    @update:model-value="closeSheet"
+  >
+    <q-input
+      v-if="searchable"
+      v-model="search"
+      borderless
+      dense
+      class="ui-select-field__search"
+      :placeholder="searchPlaceholder"
+      :aria-label="searchPlaceholder"
+      :data-test="`${testId}-search`"
+    >
+      <template #prepend>
+        <q-icon :name="icons.form.search" />
+      </template>
+    </q-input>
+    <ui-list-group
+      v-if="visibleOptions.length > 0"
+      role="listbox"
+      :aria-label="sheetTitle"
+      :aria-multiselectable="multiple ? 'true' : undefined"
+      :data-test="`${testId}-options`"
+    >
+      <ui-list-row
+        v-for="option in visibleOptions"
+        :key="option.value"
+        role="option"
+        :aria-selected="isSelected(option.value) ? 'true' : 'false'"
+        :label="option.label"
+        :value="option.meta"
+        :class="{ 'ui-select-field__option--selected': isSelected(option.value) }"
+        :test-id="`${testId}-option-${option.value}`"
+        @click="pick(option.value)"
+      >
+        <template #end>
+          <!-- Hidden instead of removed, so the meta values stay aligned -->
+          <q-icon
+            class="ui-select-field__check"
+            :class="{ 'ui-select-field__check--visible': isSelected(option.value) }"
+            :name="icons.form.check"
+            :data-test="`${testId}-option-${option.value}-check`"
+          />
+        </template>
+      </ui-list-row>
+    </ui-list-group>
+    <p
+      v-else
+      class="ui-select-field__empty"
+      :data-test="`${testId}-empty`"
+    >
+      {{ emptyText }}
+    </p>
+  </ui-sheet>
 </template>
 
 <script>
@@ -142,12 +168,23 @@ export default defineComponent({
 
   components: { UiFieldFrame, UiFilterChip, UiListGroup, UiListRow, UiSheet },
 
+  // Two root nodes (field or row plus sheet): attributes go to the visible field
+  inheritAttrs: false,
+
   props: {
     // A single value, or an array of values with multiple
     modelValue: { type: [String, Number, Array], default: null },
     label: { type: String, required: true },
     options: { type: Array, required: true },
     multiple: { type: Boolean, default: false },
+    // 'row' renders a list row (icon, label left, chosen values right) for UiListGroup
+    appearance: {
+      type: String,
+      default: 'field',
+      validator: value => ['field', 'row'].includes(value)
+    },
+    // Only used with appearance 'row'
+    icon: { type: String, default: undefined },
     searchable: { type: Boolean, default: false },
     sheetTitle: { type: String, required: true },
     closeLabel: { type: String, required: true },
@@ -175,6 +212,9 @@ export default defineComponent({
     const isSelected = value => (props.multiple ? props.modelValue.includes(value) : props.modelValue === value)
     const selectedLabel = computed(() => props.options.find(option => option.value === props.modelValue)?.label ?? '')
     const selectedOptions = computed(() => props.options.filter(option => props.modelValue.includes(option.value)))
+    const rowValue = computed(() => (props.multiple
+      ? selectedOptions.value.map(option => option.label).join(', ')
+      : selectedLabel.value))
     const visibleOptions = computed(() => {
       const query = search.value.toLowerCase()
       return props.options.filter(option => option.label.toLowerCase().includes(query))
@@ -228,6 +268,7 @@ export default defineComponent({
       isSelected,
       selectedLabel,
       selectedOptions,
+      rowValue,
       visibleOptions,
       openSheet,
       closeSheet,
@@ -291,6 +332,10 @@ export default defineComponent({
     outline: 2px solid var(--ui-accent);
     outline-offset: 2px;
   }
+}
+
+.ui-select-field--error .ui-list-row__description {
+  color: var(--ui-negative);
 }
 
 .ui-select-field__pending {

@@ -16,6 +16,7 @@ Every rule returns `true` or its message. The message is always a required argum
 | `rules.minLength(n, message)` / `rules.maxLength(n, message)` | Text length |
 | `rules.number(message)` | Finite number |
 | `rules.min(n, message)` / `rules.max(n, message)` | Numeric bounds |
+| `rules.url(message)` | Absolute `http://` or `https://` address |
 
 `validate(value, fieldRules)` returns `true` or the first failing message.
 

@@ -57,4 +57,9 @@ describe('UiIconButton', () => {
 
     expect(wrapper.find('[data-test="ui-icon-button-count"]').text()).toBe('3')
   })
+
+  it('marks the active state only when set', () => {
+    expect(mountButton().classes()).not.toContain('ui-icon-button--active')
+    expect(mountButton({ active: true }).classes()).toContain('ui-icon-button--active')
+  })
 })

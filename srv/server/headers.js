@@ -1,6 +1,7 @@
 const helmet = require('helmet')
 const cors = require('cors')
 const crypto = require('crypto')
+const { APP_CONTRACT } = require('../constants/app-contract')
 const LOG = new Logger('SERVER')
 
 const isProduction = process.env.NODE_ENV === 'production'
@@ -88,7 +89,7 @@ const registerCors = (app) => {
       }
     },
     credentials: true,
-    allowedHeaders: ['Origin', 'X-Requested-With', 'Content-Type', 'Accept', 'x-csrf-token'],
+    allowedHeaders: ['Origin', 'X-Requested-With', 'Content-Type', 'Accept', 'x-csrf-token', APP_CONTRACT.HEADER],
     methods: ['GET', 'HEAD', 'PUT', 'PATCH', 'POST', 'DELETE'],
     preflightContinue: false,
     optionsSuccessStatus: 204

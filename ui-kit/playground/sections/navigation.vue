@@ -126,6 +126,7 @@ const menuItems = [
   { value: 'training', label: 'Training', icon: icons.navigation.training },
   { value: 'history', label: 'Verlauf', icon: icons.navigation.history },
   { value: 'calendar', label: 'Kalender', icon: icons.navigation.calendar },
+  { value: 'unsent', label: 'Nicht übertragen', icon: icons.action.retry, count: 3 },
   { value: 'profile', label: 'Profil', icon: icons.navigation.profileOutline }
 ]
 

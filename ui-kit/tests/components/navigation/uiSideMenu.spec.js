@@ -9,7 +9,8 @@ const query = selector => document.body.querySelector(selector)
 
 const items = [
   { value: 'training', label: 'Training', icon: icons.navigation.training },
-  { value: 'history', label: 'Verlauf', icon: icons.navigation.history }
+  { value: 'history', label: 'Verlauf', icon: icons.navigation.history },
+  { value: 'unsent', label: 'Nicht übertragen', icon: icons.action.retry, count: 3 }
 ]
 
 // Host page with a real v-model, so the menu opens and closes like in the app
@@ -70,6 +71,13 @@ describe('UiSideMenu', () => {
       expect(query('[data-test="ui-side-menu-training-label"]').textContent).toBe('Training')
       expect(query(`[data-test="ui-side-menu-history"] .${icons.navigation.history}`)).not.toBe(null)
       expect(query('[data-test="ui-side-menu-footer"]')).toBe(null)
+    })
+
+    it('shows the count of an item and none without a count', async () => {
+      await openMenu()
+
+      expect(query('[data-test="ui-side-menu-unsent-count"]').textContent.trim()).toBe('3')
+      expect(query('[data-test="ui-side-menu-training-count"]')).toBe(null)
     })
 
     it('renders the header and footer slots', async () => {

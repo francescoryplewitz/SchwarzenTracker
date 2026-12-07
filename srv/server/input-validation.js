@@ -49,6 +49,7 @@ const typeValidators = {
   STRING: (value, constraints) => typeof value === 'string' ? checkOption(value, constraints) || checkLength(value, constraints) : INVALID_TYPE,
   CLEANSTRING: (value, constraints) => typeof value === 'string' && CLEANSTRING_REGEX.test(value) ? checkLength(value, constraints) : INVALID_TYPE,
   EMAIL: (value, constraints) => typeof value === 'string' && validator.isEmail(value) ? checkLength(value, constraints) : INVALID_TYPE,
+  UUID: value => typeof value === 'string' && validator.isUUID(value, 4) ? null : INVALID_TYPE,
   BOOLEAN: value => typeof value === 'boolean' ? null : INVALID_TYPE,
   NUMBER: (value, constraints) => typeof value === 'number' && Number.isFinite(value) ? checkRange(value, constraints) : INVALID_TYPE,
   DATE: value => value instanceof Date && !isNaN(value) ? null : INVALID_TYPE,
@@ -76,7 +77,8 @@ const extractConstraints = typeDef => {
       type: 'ARRAY',
       elementType: extractConstraints(typeDef[0]),
       constraints: {},
-      required: typeDef.required || false
+      required: typeDef.required || false,
+      notNull: typeDef.notNull || false
     }
   }
   if (typeof typeDef === 'object') {
@@ -112,7 +114,8 @@ const extractConstraints = typeDef => {
         max: typeDef.max,
         values: typeDef.values
       },
-      required: typeDef.required || false
+      required: typeDef.required || false,
+      notNull: typeDef.notNull || false
     }
   }
   return { type: typeDef, constraints: {}, required: false }
@@ -158,12 +161,18 @@ const validateArray = (value, elementType, fieldPath, depth, fieldErrors) => {
   return value.map((item, index) => validateArrayItem(item, elementType, `${fieldPath}[${index}]`, depth, fieldErrors))
 }
 
+// Optional fields accept null unless they are marked notNull
+const missingValueCode = (value, required, notNull) => {
+  if (required) return REQUIRED
+  return value === null && notNull ? INVALID_TYPE : null
+}
+
 const validatePayloadField = (filtered, key, typeDef, fieldPath, depth, fieldErrors) => {
   const value = filtered[key]
-  const { type, constraints, schema, elementType, required } = extractConstraints(typeDef)
+  const { type, constraints, schema, elementType, required, notNull } = extractConstraints(typeDef)
 
   if (value === undefined || value === null) {
-    if (required) fieldErrors[fieldPath] = REQUIRED
+    addFieldError(fieldErrors, fieldPath, missingValueCode(value, required, notNull))
     return
   }
   if (type === 'OBJECT' && schema) {

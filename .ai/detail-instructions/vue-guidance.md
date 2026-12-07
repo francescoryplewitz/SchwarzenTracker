@@ -9,7 +9,7 @@
 │  PAGE (e.g., ExercisesPage.vue)                     │
 │  - Thin wrapper, minimal template                   │
 │  - Holds reactive state (arrays, objects)           │
-│  - Fetches data on mount                            │
+│  - Loads data from the local store on mount        │
 │  - Passes references to child components            │
 ├─────────────────────────────────────────────────────┤
 │  ┌──────────────┐  ┌──────────────┐                 │
@@ -40,42 +40,43 @@ Pages are **thin orchestration layers**. They:
 - Live in `src/pages/`
 - Are registered in the router
 - Hold the **single source of truth** for data (reactive arrays/objects)
-- Fetch data once on mount
+- Load data once on mount from the local store (SQLite through the offline core), never with a GET request
 - Pass **references** (not copies) to child components
 - Contain minimal template code - delegate UI to components
 
 ```vue
 <!-- src/pages/exercisesPage.vue -->
 <template>
-  <ui-page-header :title="t('exercises.title')" />
-  <exercise-list :exercises="exercises" />
-  <ui-action-button
-    :label="t('exercises.create')"
-    :icon="icons.action.add"
-    @click="createOpen = true"
-  />
-  <exercise-create-sheet
-    v-model="createOpen"
-    :exercises="exercises"
-  />
+  <ui-app-page :title="t('exercises.title')">
+    <exercise-list :exercises="exercises" />
+    <ui-action-button
+      :label="t('exercises.create')"
+      :icon="icons.action.add"
+      @click="createOpen = true"
+    />
+    <exercise-create-sheet
+      v-model="createOpen"
+      :exercises="exercises"
+    />
+  </ui-app-page>
 </template>
 
 <script>
 import { defineComponent, onMounted, ref } from 'vue'
-import { UiActionButton, UiPageHeader, icons } from '@schwarzentracker/ui-kit'
-import ExerciseList from 'components/exercise/exerciseList.vue'
-import ExerciseCreateSheet from 'components/exercise/exerciseCreateSheet.vue'
+import { UiActionButton, UiAppPage, icons } from '@schwarzentracker/ui-kit'
+import { listExercises } from '../domains/exercises.js'
+import ExerciseList from '../components/exercise/exerciseList.vue'
+import ExerciseCreateSheet from '../components/exercise/exerciseCreateSheet.vue'
 
 export default defineComponent({
   name: 'ExercisesPage',
-  components: { UiActionButton, UiPageHeader, ExerciseList, ExerciseCreateSheet },
+  components: { UiActionButton, UiAppPage, ExerciseList, ExerciseCreateSheet },
   setup () {
     const exercises = ref([])
     const createOpen = ref(false)
 
     onMounted(async () => {
-      const { data } = await api.get('/api/exercises')
-      exercises.value = data
+      exercises.value = await listExercises()
     })
 
     return { icons, exercises, createOpen }
@@ -84,7 +85,7 @@ export default defineComponent({
 </script>
 ```
 
-`api` and `t` come from the app.
+`t` comes from the app (`app/src/i18n`). The app has no path aliases; import with relative paths. Domain functions such as `listExercises`, `createExercise`, `updateExercise` and `deleteExercise` come from the domain module of each stage (path in the example is illustrative); they read SQLite and write locally plus `enqueue`. Rules: `.ai/detail-instructions/app-guidance.md`.
 
 ### Components
 
@@ -93,8 +94,8 @@ Components are **reusable UI building blocks**. They:
 - Live in `src/components/` (organized by feature)
 - Receive data as **props** (references, not copies)
 - **Mutate the received references directly** - no cloning, no emitting back
-- Handle user interactions and API calls
-- Push new items directly into received arrays after POST
+- Handle user interactions and writes through the domain functions (local write plus outbox), never direct API calls
+- Push new items directly into received arrays after a create
 - Are unaware of routing or global app state
 
 ```vue
@@ -121,6 +122,7 @@ Components are **reusable UI building blocks**. They:
 <script>
 import { defineComponent, toRef } from 'vue'
 import { UiDataTable, UiDataTableActions, defineColumns, icons } from '@schwarzentracker/ui-kit'
+import { deleteExercise } from '../../domains/exercises.js'
 
 export default defineComponent({
   name: 'ExerciseList',
@@ -137,7 +139,7 @@ export default defineComponent({
     }
 
     const remove = async (key, exercise) => {
-      await api.delete(`/api/exercises/${exercise.id}`)
+      await deleteExercise(exercise.id)
       items.value.splice(items.value.indexOf(exercise), 1)
     }
 
@@ -149,11 +151,11 @@ export default defineComponent({
 
 ### Data Flow Rules
 
-1. **Page owns the data** - only the page calls the initial GET
+1. **Page owns the data** - only the page loads the initial data from the local store
 2. **Components receive references** - never clone props
 3. **Mutations propagate automatically** - editing `props.exercise.name` updates the parent
-4. **POST results get pushed** - after creating, push the response directly into the array
-5. **No reload after changes** - never re-fetch lists after create/update/delete
+4. **Creates get pushed** - the device generates the id, writes the record locally and pushes it directly into the array
+5. **No reload after changes** - never re-read lists after create/update/delete
 6. **No emit chains for data** - data flows by reference, not by events
 
 ### When to Create a Component
@@ -175,7 +177,7 @@ If not specified, ask the developer at which path the new page should be placed.
 
 ### 2.1 Theme (UI Kit)
 
-Pages are composed from UI kit components (`ui-kit/ai-instructions/component-map.md`), starting with `UiPageHeader`. There is no page-local header, card or glass CSS.
+Pages are composed from UI kit components (`ui-kit/ai-instructions/component-map.md`), wrapped in `UiAppPage` (`<ui-app-page :title>`), which renders the page header. Pages do not use `UiPageHeader` directly. There is no page-local header, card or glass CSS.
 
 - Dark is the default (Quasar `config: { dark: true }`). Light mode exists and is switched only through Quasar `Dark.set(false)`; never add a page-local theme class.
 - Colors only through `--ui-*` role tokens (`--ui-bg`, `--ui-surface`, `--ui-text`, `--ui-text-muted`, `--ui-accent`, ...), never hex values or Quasar color classes. Role tokens switch with the mode, so one style works in both.
@@ -229,7 +231,7 @@ Use UI kit components first, then Quasar utilities. Only fall back to custom CSS
 
 ### Create and Edit
 
-- Create: a `UiSheet` with the minimum fields and an explicit create action (POST), then push the result into the parent list. No field PATCH before a real `id` exists.
+- Create: a `UiSheet` with the minimum fields and an explicit create action. The device generates the `id` (UUID v4, `crypto.randomUUID()`), writes the record to the local store and enqueues the create in the outbox, then pushes the record into the parent list. The record has its final `id` at once, so field edits may follow immediately; the outbox sends create and patches in order.
 - Edit: fields of an existing record autosave one by one through `useFieldPatch`; there is no separate edit mode and no save button.
 - Details: create flow and commit rules in `ui-kit/ai-instructions/saving.md`.
 
@@ -256,9 +258,10 @@ Autosave uses the commit events of the kit inputs and `useFieldPatch` (see `AGEN
 ```js
 const fieldPatch = useFieldPatch({
   model: props.exercise,
-  patch: payload => api.patch(`/api/exercises/${props.exercise.id}`, payload),
+  // Writes the field locally and enqueues the patch; the outbox sends it
+  patch: payload => updateExercise(props.exercise.id, payload),
   rules: { name: [rules.required(t('validation.required'))] },
-  errorText: code => t(`apiError.${code}`)
+  errorText: code => t(`errors.${code}`)
 })
 ```
 
@@ -307,14 +310,14 @@ For edit operations, the sheet receives a direct reference to the item inside th
 
 Do not create detached copies unless explicitly required (e.g., for rollback scenarios).
 
-### After POST (Create)
+### After Create
 
-Use the object returned by the server response and push it directly into the array:
+The domain function stores the new record locally (with the device-generated `id`) and returns it; push it directly into the array:
 
 ```js
-const create = async (newItem) => {
-  const { data } = await api.post('/api/items', newItem)
-  props.items.push(data)
+const create = async (fields) => {
+  const exercise = await createExercise({ id: crypto.randomUUID(), ...fields })
+  items.value.push(exercise)
   sheetOpen.value = false
 }
 ```
@@ -323,11 +326,11 @@ const create = async (newItem) => {
 
 Do not re-fetch the updated object. The edited object is already a reference to the item inside the array - it's already up to date.
 
-Updates go through `useFieldPatch`: each PATCH sends only the committed field and the response is not merged into the model (`ui-kit/ai-instructions/saving.md`).
+Updates go through `useFieldPatch`: each commit writes only the committed field locally and enqueues it; the server response is not merged into the model (`ui-kit/ai-instructions/saving.md`).
 
 ### After DELETE
 
-Remove the item from the array by index or filter - never reload the full list.
+Delete through the domain function (local delete plus outbox) and remove the item from the array by index or filter - never reload the full list.
 
 
 ## 6. Prohibitions

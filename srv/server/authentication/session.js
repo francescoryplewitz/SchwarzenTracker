@@ -1,5 +1,6 @@
 const session = require('express-session')
 const MemoryStore = require('memorystore')(session)
+const { SESSION_COOKIE_NAME } = require('../../constants/session')
 
 const registerSession = function (app) {
   app.use((req, res, next) => {
@@ -11,7 +12,7 @@ const registerSession = function (app) {
   })
 
   const params = {
-    name: 'st.sid',
+    name: SESSION_COOKIE_NAME,
     secret: env.sessionSecret,
     resave: false,
     rolling: true,

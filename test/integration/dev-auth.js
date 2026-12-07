@@ -11,6 +11,45 @@ describe('Dev authentication endpoints', () => {
     server.resetSession()
   })
 
+  describe('Session', () => {
+    it('should return 401 AUTHENTICATION_REQUIRED without a selected dev user', async () => {
+      const result = await GET('/user/current')
+      expect(result.status).to.equal(401)
+      expect(result.data.code).to.equal('AUTHENTICATION_REQUIRED')
+    })
+
+    it('should return null config without a selected dev user', async () => {
+      const result = await GET('/dev/config')
+      expect(result.status).to.equal(200)
+      expect(result.data).to.equal(null)
+    })
+
+    it('should return the selected dev user config', async () => {
+      await server.setAuth('admin')
+      const result = await GET('/dev/config')
+      expect(result.status).to.equal(200)
+      expect(result.data).to.deep.equal({ userId: 2, roles: ['admin', 'user'] })
+    })
+
+    it('should end the session on logout', async () => {
+      await server.setAuth('standard')
+      expect((await GET('/user/current')).status).to.equal(200)
+
+      const result = await POST('/dev/logout')
+      expect(result.status).to.equal(204)
+
+      const afterLogout = await GET('/user/current')
+      expect(afterLogout.status).to.equal(401)
+      expect(afterLogout.data.code).to.equal('AUTHENTICATION_REQUIRED')
+      expect((await GET('/dev/config')).data).to.equal(null)
+    })
+
+    it('should answer logout without a session with 204', async () => {
+      const result = await POST('/dev/logout')
+      expect(result.status).to.equal(204)
+    })
+  })
+
   describe('Admin-only endpoint', () => {
     it('should allow access for users with admin role', async () => {
       await POST('/dev/config', { userId: 1, roles: ['admin'] })

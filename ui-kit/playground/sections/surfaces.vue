@@ -69,6 +69,37 @@
       />
     </ui-list-group>
 
+    <ui-list-group
+      class="surfaces-section__group"
+      caption="Bibliothek"
+    >
+      <ui-list-row
+        v-for="exercise in library"
+        :key="exercise.label"
+        :label="exercise.label"
+        :description="exercise.description"
+        @click="lastEvent = exercise.label"
+      >
+        <template
+          v-if="exercise.own"
+          #badge
+        >
+          <ui-status-badge
+            label="Eigene"
+            tone="info"
+            :dot="false"
+          />
+        </template>
+        <template #end>
+          <ui-icon-button
+            :label="exercise.favorite ? 'Favorit entfernen' : 'Als Favorit markieren'"
+            :icon="exercise.favorite ? icons.action.favorite : icons.action.favoriteOutline"
+            @click.stop="exercise.favorite = !exercise.favorite"
+          />
+        </template>
+      </ui-list-row>
+    </ui-list-group>
+
     <div class="surfaces-section__buttons">
       <ui-action-button
         :label="`Muskelgruppe: ${selectedMuscle}`"
@@ -104,7 +135,7 @@
 </template>
 
 <script>
-import { defineComponent, ref } from 'vue'
+import { defineComponent, reactive, ref } from 'vue'
 import { icons } from '../../src/constants/icons.js'
 import { UiActionButton, UiIconButton, UiStatusBadge } from '../../src/components/actions/index.js'
 import { UiCard, UiConfirmDialog, UiListGroup, UiListRow, UiPageHeader } from '../../src/components/surfaces/index.js'
@@ -137,8 +168,13 @@ export default defineComponent({
     const sheetOpen = ref(false)
     const confirmOpen = ref(false)
     const lastEvent = ref('–')
+    const library = reactive([
+      { label: 'Bankdrücken', description: 'Brust, Trizeps, Schultern · Langhantel · Verbund', favorite: true, own: false },
+      { label: 'Kabelzug-Crossover', description: 'Brust · Kabelzug · Isolation', favorite: false, own: true },
+      { label: 'Hackenschmidt-Kniebeuge mit sehr langem Namen', description: 'Quadrizeps, Gesäß, Beinbeuger · Maschine · Verbund', favorite: false, own: true }
+    ])
 
-    return { icons, exercises, selectedExercise, selectedMuscle, sheetOpen, confirmOpen, lastEvent }
+    return { icons, exercises, library, selectedExercise, selectedMuscle, sheetOpen, confirmOpen, lastEvent }
   }
 })
 </script>

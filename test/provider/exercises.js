@@ -1,15 +1,19 @@
+const { randomUUID } = require('crypto')
 const {
-  exerciseListItemMatcher,
-  exerciseDetailMatcher,
-  variantMatcher,
-  exerciseMutationMatcher,
-  forkedExerciseMatcher,
+  exerciseRecordMatcher,
+  exerciseFavoriteMatcher,
   apiErrorMatcher,
   validationErrorMatcher,
   validateAgainstMatcher
 } = require('./matchers/exercises')
 
-const { GET, POST, PATCH, DELETE } = server.httpOperations()
+const { GET, POST, PATCH, PUT, DELETE } = server.httpOperations()
+
+const expectMatch = (data, matcher) => {
+  const errors = validateAgainstMatcher(data, matcher)
+  expect(errors, `Structure validation failed: ${errors.join(', ')}`).to.be.empty
+  expect(Object.keys(data)).to.have.members(Object.keys(matcher))
+}
 
 describe('Exercise API Contract Tests', () => {
   let createdExerciseId
@@ -20,189 +24,77 @@ describe('Exercise API Contract Tests', () => {
     await server.reset()
     server.setService('/api')
     await server.setAuth('admin')
+    const snapshot = await GET('/exercises/snapshot')
+    expect(snapshot.status).to.equal(200)
+    systemExerciseId = snapshot.data.find(exercise => exercise.isSystem).id
   })
 
-  describe('GET /exercises - List Response Structure', () => {
-    it('should return array of exercises matching list item structure', async () => {
-      const result = await GET('/exercises')
+  describe('GET /exercises/snapshot', () => {
+    it('should return exercise records', async () => {
+      const result = await GET('/exercises/snapshot')
       expect(result.status).to.equal(200)
-      expect(result.data).to.be.an('array')
-      expect(result.data.length).to.be.greaterThan(0)
-
-      // Validate first exercise matches expected structure
-      const exercise = result.data[0]
-      const errors = validateAgainstMatcher(exercise, exerciseListItemMatcher)
-      expect(errors, `Structure validation failed: ${errors.join(', ')}`).to.be.empty
-
-      // Store for later tests
-      systemExerciseId = exercise.id
-    })
-
-    it('should include _count.variants in list response', async () => {
-      const result = await GET('/exercises')
-      expect(result.status).to.equal(200)
-
-      const exercise = result.data[0]
-      expect(exercise).to.have.property('_count')
-      expect(exercise._count).to.have.property('variants')
-      expect(exercise._count.variants).to.be.a('number')
-    })
-
-    it('should have muscleGroups as array of strings', async () => {
-      const result = await GET('/exercises')
-      const exercise = result.data[0]
-
-      expect(exercise.muscleGroups).to.be.an('array')
-      exercise.muscleGroups.forEach(mg => {
-        expect(mg).to.be.a('string')
-      })
+      expect(result.data).to.be.an('array').that.is.not.empty
+      result.data.forEach(exercise => expectMatch(exercise, exerciseRecordMatcher))
     })
   })
 
-  describe('GET /exercises/:id - Detail Response Structure', () => {
-    it('should return exercise matching detail structure', async () => {
-      const result = await GET(`/exercises/${systemExerciseId}`)
-      expect(result.status).to.equal(200)
-
-      const errors = validateAgainstMatcher(result.data, exerciseDetailMatcher)
-      expect(errors, `Structure validation failed: ${errors.join(', ')}`).to.be.empty
-    })
-
-    it('should include variants array in detail response', async () => {
-      const result = await GET(`/exercises/${systemExerciseId}`)
-      expect(result.data).to.have.property('variants')
-      expect(result.data.variants).to.be.an('array')
-    })
-
-    it('should include images array in detail response', async () => {
-      const result = await GET(`/exercises/${systemExerciseId}`)
-      expect(result.data).to.have.property('images')
-      expect(result.data.images).to.be.an('array')
-    })
-
-    it('should include isFavorite boolean in detail response', async () => {
-      const result = await GET(`/exercises/${systemExerciseId}`)
-      expect(result.data).to.have.property('isFavorite')
-      expect(result.data.isFavorite).to.be.a('boolean')
-    })
-  })
-
-  describe('POST /exercises - Create Response Structure', () => {
-    it('should return created exercise matching mutation structure', async () => {
-      const newExercise = {
+  describe('POST /exercises', () => {
+    it('should return the created exercise record', async () => {
+      const result = await POST('/exercises', {
+        id: randomUUID(),
         name: 'Provider Test Exercise',
-        description: 'Test description for provider test',
-        muscleGroups: ['CHEST', 'TRICEPS'],
         category: 'COMPOUND',
-        equipment: 'BARBELL'
-      }
-
-      const result = await POST('/exercises', newExercise)
+        muscleGroups: ['CHEST', 'TRICEPS'],
+        equipment: 'BARBELL',
+        recommendedRestSeconds: 90,
+        forkedFromId: systemExerciseId
+      })
       expect(result.status).to.equal(201)
-
-      const errors = validateAgainstMatcher(result.data, exerciseMutationMatcher)
-      expect(errors, `Structure validation failed: ${errors.join(', ')}`).to.be.empty
-
+      expectMatch(result.data, exerciseRecordMatcher)
       createdExerciseId = result.data.id
     })
 
-    it('should set isSystem to false for user-created exercises', async () => {
-      const result = await GET(`/exercises/${createdExerciseId}`)
-      expect(result.data.isSystem).to.equal(false)
-    })
-  })
-
-  describe('PATCH /exercises/:id - Update Response Structure', () => {
-    it('should return updated exercise matching mutation structure', async () => {
-      const result = await PATCH(`/exercises/${createdExerciseId}`, {
-        name: 'Updated Provider Test Exercise'
-      })
+    it('should return the stored exercise record for a resend', async () => {
+      const result = await POST('/exercises', { id: createdExerciseId, name: 'Resend', category: 'COMPOUND' })
       expect(result.status).to.equal(200)
-
-      const errors = validateAgainstMatcher(result.data, exerciseMutationMatcher)
-      expect(errors, `Structure validation failed: ${errors.join(', ')}`).to.be.empty
+      expectMatch(result.data, exerciseRecordMatcher)
     })
   })
 
-  describe('POST /exercises/:id/fork - Fork Response Structure', () => {
-    it('should return forked exercise with forkedFromId', async () => {
-      const result = await POST(`/exercises/${systemExerciseId}/fork`)
-      expect(result.status).to.equal(201)
-
-      const errors = validateAgainstMatcher(result.data, forkedExerciseMatcher)
-      expect(errors, `Structure validation failed: ${errors.join(', ')}`).to.be.empty
-
-      expect(result.data.forkedFromId).to.equal(systemExerciseId)
+  describe('PATCH /exercises/:id', () => {
+    it('should return the updated exercise record', async () => {
+      const result = await PATCH(`/exercises/${createdExerciseId}`, { name: 'Updated Provider Test Exercise' })
+      expect(result.status).to.equal(200)
+      expectMatch(result.data, exerciseRecordMatcher)
     })
   })
 
-  describe('POST /exercises/:id/variants - Variant Response Structure', () => {
-    // Variants can only be added to own exercises, system exercises return 403
-    it('should return created variant matching variant structure', async () => {
-      const variant = {
-        title: 'Provider Test Variant',
-        description: 'Test variant for provider test',
-        equipment: 'DUMBBELL'
-      }
-
-      const result = await POST(`/exercises/${createdExerciseId}/variants`, variant)
-      expect(result.status).to.equal(201)
-
-      const errors = validateAgainstMatcher(result.data, variantMatcher)
-      expect(errors, `Structure validation failed: ${errors.join(', ')}`).to.be.empty
-    })
-
-    it('should include exerciseId in variant response', async () => {
-      const variant = {
-        title: 'Another Variant',
-        description: 'Another test variant'
-      }
-
-      const result = await POST(`/exercises/${createdExerciseId}/variants`, variant)
-      expect(result.status).to.equal(201)
-      expect(result.data.exerciseId).to.equal(createdExerciseId)
+  describe('PUT /exercises/:id/favorite', () => {
+    it('should return the favorite state', async () => {
+      const result = await PUT(`/exercises/${systemExerciseId}/favorite`, { isFavorite: true })
+      expect(result.status).to.equal(200)
+      expectMatch(result.data, exerciseFavoriteMatcher)
     })
   })
 
   describe('Error Response Structure', () => {
-    it('should return error contract for missing exercise', async () => {
-      const result = await GET('/exercises/non-existent-id')
-      expect(result.status).to.equal(404)
-      const errors = validateAgainstMatcher(result.data, apiErrorMatcher)
-      expect(errors, `Structure validation failed: ${errors.join(', ')}`).to.be.empty
-      expect(result.data.code).to.equal('NOT_FOUND')
-    })
-
-    it('should return error contract with field errors for invalid exercise', async () => {
-      const result = await POST('/exercises', { name: 'Missing category' })
-      expect(result.status).to.equal(422)
-      const errors = validateAgainstMatcher(result.data, validationErrorMatcher)
-      expect(errors, `Structure validation failed: ${errors.join(', ')}`).to.be.empty
-      expect(result.data.code).to.equal('VALIDATION_FAILED')
-    })
-  })
-
-  describe('POST/DELETE /exercises/:id/favorite - Favorite Response Structure', () => {
-    it('should return 201 with empty body on favorite add', async () => {
-      const result = await POST(`/exercises/${systemExerciseId}/favorite`)
-      expect(result.status).to.equal(201)
-    })
-
-    it('should update isFavorite in detail response after adding', async () => {
-      const result = await GET(`/exercises/${systemExerciseId}`)
-      expect(result.data.isFavorite).to.equal(true)
-    })
-
-    it('should return 204 on favorite removal', async () => {
-      const result = await DELETE(`/exercises/${systemExerciseId}/favorite`)
-      expect(result.status).to.equal(204)
-    })
-  })
-
-  describe('DELETE /exercises/:id - Delete Response Structure', () => {
-    it('should return 204 on successful deletion', async () => {
+    it('should return the error contract for EXERCISE_IN_USE', async () => {
+      const plan = await POST('/plans', { name: 'Provider Plan' })
+      expect(plan.status).to.equal(201)
+      const planExercise = await POST(`/plans/${plan.data.id}/exercises`, { exerciseId: createdExerciseId, sets: 3 })
+      expect(planExercise.status).to.equal(201)
       const result = await DELETE(`/exercises/${createdExerciseId}`)
-      expect(result.status).to.equal(204)
+      expect(result.status).to.equal(409)
+      expectMatch(result.data, apiErrorMatcher)
+      expect(result.data.code).to.equal('EXERCISE_IN_USE')
+    })
+
+    it('should return the error contract with field errors for an invalid exercise', async () => {
+      const result = await POST('/exercises', { id: 'not-a-uuid', name: 'Missing category' })
+      expect(result.status).to.equal(422)
+      expectMatch(result.data, validationErrorMatcher)
+      expect(result.data.code).to.equal('VALIDATION_FAILED')
+      expect(result.data.fieldErrors).to.deep.equal({ id: 'INVALID_TYPE', category: 'REQUIRED' })
     })
   })
 })

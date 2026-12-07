@@ -303,4 +303,83 @@ describe('UiSelectField', () => {
       expect(wrapper.emitted('commit')).toBeUndefined()
     })
   })
+
+  describe('Attributes', () => {
+    it.each(['field', 'row'])('passes class and aria attributes to the visible %s', (appearance) => {
+      const wrapper = mountField({ appearance, class: 'extra', 'aria-describedby': 'hint' })
+      const root = wrapper.find('.ui-select-field')
+
+      expect(root.classes()).toContain('extra')
+      expect(root.attributes('aria-describedby')).toBe('hint')
+    })
+  })
+
+  describe('Row appearance', () => {
+    const row = wrapper => wrapper.get('[data-test="ui-select-field"]')
+
+    it('shows icon, label and the chosen value as a list row with chevron', () => {
+      const wrapper = mountField({ appearance: 'row', icon: icons.tracker.category })
+
+      expect(row(wrapper).classes()).toContain('ui-list-row')
+      expect(wrapper.find('.ui-field__label').exists()).toBe(false)
+      expect(wrapper.find(`.ui-list-row__icon .${icons.tracker.category}`).exists()).toBe(true)
+      expect(wrapper.get('[data-test="ui-select-field-label"]').text()).toBe('Muskelgruppe')
+      expect(wrapper.get('[data-test="ui-select-field-value"]').text()).toBe('Brust')
+      expect(wrapper.find('[data-test="ui-select-field-chevron"]').exists()).toBe(true)
+    })
+
+    it('selects an option, commits and closes the sheet', async () => {
+      const wrapper = mountField({ appearance: 'row' })
+      await row(wrapper).trigger('click')
+      await vi.waitFor(() => expect(sheet()).not.toBe(null))
+
+      option('back').click()
+
+      await vi.waitFor(() => expect(sheet()).toBe(null))
+      expect(wrapper.emitted('update:modelValue')).toEqual([['back']])
+      expect(wrapper.emitted('commit')).toHaveLength(1)
+      expect(wrapper.get('[data-test="ui-select-field-value"]').text()).toBe('Rücken')
+    })
+
+    it('shows the chosen values of a multi select and commits once on close', async () => {
+      const wrapper = mountMultiple({ appearance: 'row' })
+      expect(wrapper.get('[data-test="ui-select-field-value"]').text()).toBe('Langhantel, Flachbank')
+      expect(wrapper.find('.ui-filter-chip').exists()).toBe(false)
+
+      await row(wrapper).trigger('click')
+      await vi.waitFor(() => expect(sheet()).not.toBe(null))
+      option('cable').click()
+      await flushPromises()
+
+      expect(wrapper.emitted('commit')).toBeUndefined()
+
+      await closeSheet()
+
+      expect(wrapper.emitted('commit')).toHaveLength(1)
+      expect(wrapper.get('[data-test="ui-select-field-value"]').text()).toBe('Langhantel, Flachbank, Kabelzug')
+    })
+
+    it('shows a spinner instead of the value while pending', () => {
+      const wrapper = mountField({ appearance: 'row', pending: true })
+
+      expect(wrapper.find('[data-test="ui-select-field-pending"]').exists()).toBe(true)
+      expect(wrapper.find('[data-test="ui-select-field-value"]').exists()).toBe(false)
+    })
+
+    it('shows an error message as second line', () => {
+      const wrapper = mountField({ appearance: 'row', errorMessage: 'Speichern fehlgeschlagen.' })
+
+      expect(row(wrapper).classes()).toContain('ui-select-field--error')
+      expect(wrapper.get('[data-test="ui-select-field-description"]').text()).toBe('Speichern fehlgeschlagen.')
+    })
+
+    it('does not open while disabled', async () => {
+      const wrapper = mountField({ appearance: 'row', disable: true })
+
+      await row(wrapper).trigger('click')
+      await flushPromises()
+
+      expect(sheet()).toBe(null)
+    })
+  })
 })

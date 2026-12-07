@@ -1,0 +1,47 @@
+[
+  {
+    "id": "cmiv1q2xk0003u8l4h9f2a7bd",
+    "name": "Schrägbankdrücken (Langhantel)",
+    "description": "1. Lege die Hantel auf Schulterhöhe ab\n2. Senke die Stange kontrolliert zur oberen Brust\n3. Drücke die Stange explosiv nach oben\n4. Halte die Schulterblätter stabil",
+    "muscleGroups": ["CHEST", "SHOULDERS", "TRICEPS"],
+    "category": "COMPOUND",
+    "equipment": "BARBELL",
+    "videoUrl": null,
+    "recommendedRestSeconds": 180,
+    "isSystem": true,
+    "forkedFromId": null,
+    "createdById": null,
+    "isFavorite": true,
+    "updatedAt": "2026-12-07T08:12:40.118Z"
+  },
+  {
+    "id": "f3b1c6de-2a4f-4c8e-9b7a-5d1e0f2a3b4c",
+    "name": "Kurzhantel-Curls",
+    "description": "",
+    "muscleGroups": ["BICEPS", "FOREARMS"],
+    "category": "ISOLATION",
+    "equipment": "DUMBBELL",
+    "videoUrl": "https://example.com/curls",
+    "recommendedRestSeconds": 90,
+    "isSystem": false,
+    "forkedFromId": null,
+    "createdById": 1,
+    "isFavorite": false,
+    "updatedAt": "2026-12-07T09:30:02.551Z"
+  },
+  {
+    "id": "cmiv1q2xm0007u8l4c3d9e1fa",
+    "name": "Beinstrecker (Maschine)",
+    "description": "1. Stelle das Polster knapp über dem Fußgelenk ein\n2. Strecke die Knie kontrolliert nach oben\n3. Halte kurz in der Endposition\n4. Senke langsam ab",
+    "muscleGroups": ["QUADS"],
+    "category": "ISOLATION",
+    "equipment": "MACHINE",
+    "videoUrl": null,
+    "recommendedRestSeconds": 120,
+    "isSystem": true,
+    "forkedFromId": null,
+    "createdById": null,
+    "isFavorite": false,
+    "updatedAt": "2026-12-07T08:12:40.118Z"
+  }
+]

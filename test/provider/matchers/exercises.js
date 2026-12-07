@@ -1,77 +1,36 @@
+const { MUSCLE_GROUPS, EXERCISE_CATEGORIES, EQUIPMENT } = require('../../../srv/constants/exercise-options')
+
 // Matcher functions for validating API response structure
 // Used by provider tests to ensure contract between client and server
 
 const isString = (v) => typeof v === 'string'
 const isBoolean = (v) => typeof v === 'boolean'
-const isNumber = (v) => typeof v === 'number'
 const isArray = (v) => Array.isArray(v)
 const isOptionalString = (v) => v === null || typeof v === 'string'
 const isOptionalNumber = (v) => v === null || typeof v === 'number'
+const isOneOf = (values) => (v) => values.includes(v)
 
-// Matcher for exercise list item (GET /api/exercises)
-const exerciseListItemMatcher = {
+// Matcher for an exercise record (snapshot, create and patch responses)
+const exerciseRecordMatcher = {
   id: isString,
   name: isString,
   description: isString,
-  muscleGroups: isArray,
-  category: isString,
-  equipment: isOptionalString,
+  muscleGroups: (v) => isArray(v) && v.every(isOneOf(MUSCLE_GROUPS)),
+  category: isOneOf(EXERCISE_CATEGORIES),
+  equipment: (v) => v === null || EQUIPMENT.includes(v),
   videoUrl: isOptionalString,
+  recommendedRestSeconds: isOptionalNumber,
   isSystem: isBoolean,
-  createdAt: isString,
-  updatedAt: isString,
-  _count: (v) => typeof v === 'object' && isNumber(v.variants)
-}
-
-// Matcher for exercise detail (GET /api/exercises/:id)
-// Note: Detail response has full variants array instead of _count
-const exerciseDetailMatcher = {
-  id: isString,
-  name: isString,
-  description: isString,
-  muscleGroups: isArray,
-  category: isString,
-  equipment: isOptionalString,
-  videoUrl: isOptionalString,
-  isSystem: isBoolean,
-  createdAt: isString,
-  updatedAt: isString,
-  variants: isArray,
-  images: isArray,
-  isFavorite: isBoolean,
   forkedFromId: isOptionalString,
-  createdById: isOptionalNumber
+  createdById: isOptionalNumber,
+  isFavorite: isBoolean,
+  updatedAt: isString
 }
 
-// Matcher for variant in detail response
-const variantMatcher = {
-  id: isString,
-  title: isString,
-  description: isOptionalString,
-  equipment: isOptionalString,
+// Matcher for the favorite state (PUT /api/exercises/:id/favorite)
+const exerciseFavoriteMatcher = {
   exerciseId: isString,
-  createdAt: isString,
-  updatedAt: isString
-}
-
-// Matcher for created/updated exercise response
-const exerciseMutationMatcher = {
-  id: isString,
-  name: isString,
-  description: isString,
-  muscleGroups: isArray,
-  category: isString,
-  equipment: isOptionalString,
-  videoUrl: isOptionalString,
-  isSystem: isBoolean,
-  createdAt: isString,
-  updatedAt: isString
-}
-
-// Matcher for forked exercise response
-const forkedExerciseMatcher = {
-  ...exerciseMutationMatcher,
-  forkedFromId: isString
+  isFavorite: isBoolean
 }
 
 // Matcher for error responses ({ code, message })
@@ -108,11 +67,8 @@ const validateAgainstMatcher = (obj, matcher, path = '') => {
 }
 
 module.exports = {
-  exerciseListItemMatcher,
-  exerciseDetailMatcher,
-  variantMatcher,
-  exerciseMutationMatcher,
-  forkedExerciseMatcher,
+  exerciseRecordMatcher,
+  exerciseFavoriteMatcher,
   apiErrorMatcher,
   validationErrorMatcher,
   validateAgainstMatcher

@@ -1,6 +1,6 @@
 <template>
   <q-item
-    clickable
+    :clickable="clickable"
     :to="to"
     class="ui-list-row"
     :class="[`ui-list-row--${tone}`, { 'ui-list-row--icon': icon, 'ui-list-row--selected': selected }]"
@@ -14,10 +14,25 @@
     >
       <q-icon :name="icon" />
     </span>
-    <span
-      class="ui-list-row__label"
-      :data-test="`${testId}-label`"
-    >{{ label }}</span>
+    <span class="ui-list-row__text">
+      <span class="ui-list-row__heading">
+        <span
+          class="ui-list-row__label"
+          :data-test="`${testId}-label`"
+        >{{ label }}</span>
+        <slot name="badge" />
+      </span>
+      <span
+        v-if="description"
+        class="ui-list-row__description"
+        :data-test="`${testId}-description`"
+      >{{ description }}</span>
+      <span
+        v-if="note"
+        class="ui-list-row__note"
+        :data-test="`${testId}-note`"
+      >{{ note }}</span>
+    </span>
     <span
       v-if="value !== undefined"
       class="ui-list-row__value ui-num"
@@ -43,9 +58,15 @@ export default defineComponent({
   props: {
     label: { type: String, required: true },
     icon: { type: String, default: undefined },
+    // Second, muted text line below the label, cut off with an ellipsis
+    description: { type: String, default: undefined },
+    // Third line in the negative tone that wraps, e.g. why an entry failed
+    note: { type: String, default: undefined },
     value: { type: [String, Number], default: undefined },
     chevron: { type: Boolean, default: false },
     selected: { type: Boolean, default: false },
+    // Display-only rows (e.g. read-only values) are no button and take no focus
+    clickable: { type: Boolean, default: true },
     to: { type: [String, Object], default: undefined },
     tone: {
       type: String,
@@ -88,12 +109,43 @@ export default defineComponent({
   font-size: 18px;
 }
 
-.ui-list-row__label {
+.ui-list-row__text {
+  display: flex;
   flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding: var(--ui-space-2) 0;
+}
+
+.ui-list-row__heading {
+  display: flex;
+  align-items: center;
+  gap: var(--ui-space-2);
+  min-width: 0;
+
+  // Badges keep their size, the label is cut off
+  > :not(.ui-list-row__label) {
+    flex: none;
+  }
+}
+
+.ui-list-row__label,
+.ui-list-row__description {
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.ui-list-row__description {
+  color: var(--ui-text-muted);
+  font-size: var(--ui-font-13);
+}
+
+.ui-list-row__note {
+  color: var(--ui-negative);
+  font-size: var(--ui-font-13);
 }
 
 .ui-list-row__value {

@@ -1,0 +1,208 @@
+<template>
+  <ui-app-page
+    v-if="exercise"
+    :title="exercise.name"
+    :subtitle="subtitle"
+  >
+    <template #start>
+      <ui-icon-button
+        variant="glass"
+        :label="t('exercises.detail.back')"
+        :icon="icons.navigation.back"
+        data-test="exercise-back"
+        @click="back"
+      />
+    </template>
+    <template #actions>
+      <ui-icon-button
+        variant="glass"
+        :label="t(exercise.isFavorite ? 'exercises.unfavorite' : 'exercises.favorite')"
+        :icon="exercise.isFavorite ? icons.action.favorite : icons.action.favoriteOutline"
+        :active="exercise.isFavorite"
+        data-test="exercise-favorite"
+        @click="setFavorite(exercise, !exercise.isFavorite)"
+      />
+      <ui-icon-button
+        v-if="exercise.isSystem"
+        variant="glass"
+        :label="t('exercises.detail.copy')"
+        :icon="icons.action.copy"
+        data-test="exercise-copy"
+        @click="copy"
+      />
+      <ui-action-menu
+        v-else
+        variant="glass"
+        :label="t('exercises.detail.more')"
+        :actions="[{ key: 'delete', label: t('exercises.detail.delete'), icon: icons.action.delete, tone: 'negative' }]"
+        test-id="exercise-menu"
+        @select="confirmOpen = true"
+      />
+    </template>
+    <ui-card
+      :title="t('exercises.detail.muscleGroups')"
+      test-id="exercise-muscles"
+    >
+      <template #badge>
+        <ui-status-badge
+          :tone="exercise.isSystem ? 'neutral' : 'info'"
+          :label="t(exercise.isSystem ? 'exercises.detail.system' : 'exercises.detail.own')"
+          data-test="exercise-kind"
+        />
+      </template>
+      <ui-muscle-map
+        :labels="muscleLabels(t)"
+        :aria-label="t('exercises.detail.muscleMap')"
+        :front-label="t('exercises.detail.front')"
+        :back-label="t('exercises.detail.backSide')"
+        :values="muscleValues"
+        show-legend
+      />
+    </ui-card>
+    <!-- New field states per exercise, e.g. after opening a copy -->
+    <exercise-fields
+      :key="`fields-${exercise.id}`"
+      :exercise="exercise"
+    />
+    <exercise-execution
+      :key="`execution-${exercise.id}`"
+      :exercise="exercise"
+    />
+    <ui-list-group v-if="exercise.videoUrl">
+      <ui-list-row
+        :label="t('exercises.detail.video')"
+        :icon="icons.action.play"
+        test-id="exercise-video"
+        @click="openVideo"
+      >
+        <template #end>
+          <q-icon :name="icons.action.external" />
+        </template>
+      </ui-list-row>
+    </ui-list-group>
+    <ui-confirm-dialog
+      v-model="confirmOpen"
+      :title="t('exercises.detail.deleteTitle')"
+      :message="t('exercises.detail.deleteMessage', { name: exercise.name })"
+      :confirm-label="t('exercises.detail.delete')"
+      :cancel-label="t('exercises.detail.cancel')"
+      :icon="icons.action.delete"
+      @confirm="remove"
+    />
+  </ui-app-page>
+  <ui-app-page
+    v-else-if="exercise === null"
+    :title="t('exercises.title')"
+  >
+    <ui-empty-state
+      :title="t('exercises.detail.missingTitle')"
+      :description="t('exercises.detail.missingDescription')"
+      :icon="icons.tracker.exercise"
+      data-test="exercise-missing"
+    >
+      <template #action>
+        <ui-action-button
+          :label="t('exercises.detail.backToList')"
+          tone="secondary"
+          data-test="exercise-missing-back"
+          @click="backToList"
+        />
+      </template>
+    </ui-empty-state>
+  </ui-app-page>
+</template>
+
+<script>
+import { computed, defineComponent, ref, watch } from 'vue'
+import { useRouter } from 'vue-router'
+import { useI18n } from 'vue-i18n'
+import {
+  UiActionButton, UiActionMenu, UiAppPage, UiCard, UiConfirmDialog, UiEmptyState, UiIconButton, UiListGroup, UiListRow,
+  UiMuscleMap, UiStatusBadge, icons
+} from '@schwarzentracker/ui-kit'
+import { copyExercise, deleteExercise, getExercise, setFavorite } from '../exercises/exerciseStore.js'
+import { lastSyncedAt } from '../offline/sync.js'
+import ExerciseFields from '../components/exercises/exerciseFields.vue'
+import ExerciseExecution from '../components/exercises/exerciseExecution.vue'
+import { muscleLabels } from '../components/exercises/exerciseOptions.js'
+
+export default defineComponent({
+  name: 'ExerciseDetailPage',
+
+  components: {
+    UiActionButton,
+    UiActionMenu,
+    UiAppPage,
+    UiCard,
+    UiConfirmDialog,
+    UiEmptyState,
+    UiIconButton,
+    UiListGroup,
+    UiListRow,
+    UiMuscleMap,
+    UiStatusBadge,
+    ExerciseFields,
+    ExerciseExecution
+  },
+
+  props: {
+    id: { type: String, required: true }
+  },
+
+  setup (props) {
+    const { t } = useI18n()
+    const router = useRouter()
+    // undefined while loading, null when the exercise is not stored (e.g. deleted)
+    const exercise = ref(undefined)
+    const source = ref(null)
+    const confirmOpen = ref(false)
+
+    let copying = false
+
+    const load = async () => {
+      exercise.value = await getExercise(props.id)
+      source.value = exercise.value?.forkedFromId ? await getExercise(exercise.value.forkedFromId) : null
+    }
+
+    // The copy opens on the same page
+    watch(() => props.id, load, { immediate: true })
+    // A sync only fills a page opened before the first pull; a shown record stays, so open sheets keep their input
+    // (the device wins, the page loads fresh on every opening)
+    watch(lastSyncedAt, () => {
+      if (exercise.value == null) {
+        load()
+      }
+    })
+
+    const subtitle = computed(() => (source.value
+      ? t('exercises.detail.copyOf', { name: source.value.name })
+      : [t(`categories.${exercise.value.category}`), exercise.value.equipment && t(`equipment.${exercise.value.equipment}`)].filter(Boolean).join(' · ')))
+    const muscleValues = computed(() => Object.fromEntries(exercise.value.muscleGroups.map(key => [key, 1])))
+
+    // Replace keeps the deleted or missing exercise out of the history
+    const backToList = () => router.replace('/exercises')
+
+    const back = () => (router.options.history.state.back ? router.back() : backToList())
+
+    // Replace, so "back" from the copy does not return to the original
+    const copy = async () => {
+      if (copying) {
+        return
+      }
+      copying = true
+      const created = await copyExercise(exercise.value)
+      copying = false
+      router.replace(`/exercises/${created.id}`)
+    }
+
+    const remove = async () => {
+      await deleteExercise(exercise.value)
+      backToList()
+    }
+
+    const openVideo = () => window.open(exercise.value.videoUrl, '_blank')
+
+    return { t, icons, exercise, confirmOpen, subtitle, muscleValues, muscleLabels, back, backToList, copy, remove, openVideo, setFavorite }
+  }
+})
+</script>
