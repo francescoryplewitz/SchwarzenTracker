@@ -42,6 +42,7 @@
       />
     </ui-app-page>
     <router-view v-else />
+    <ui-toast />
     <template
       v-if="isAppRoute && !route.meta.hideNav"
       #bottom
@@ -76,7 +77,7 @@ import { computed, defineComponent, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import {
-  UiAppFrame, UiAppPage, UiConfirmDialog, UiEmptyState, UiIconButton, UiNavPill, UiSideMenu, UiStatusBadge, icons
+  UiAppFrame, UiAppPage, UiConfirmDialog, UiEmptyState, UiIconButton, UiNavPill, UiSideMenu, UiStatusBadge, UiToast, icons
 } from '@schwarzentracker/ui-kit'
 import { isOnline } from './offline/connectivity.js'
 import { isSyncing, syncBlocked } from './offline/sync.js'
@@ -86,7 +87,7 @@ import { failedCount } from './outbox/unsentEntries.js'
 export default defineComponent({
   name: 'AppRoot',
 
-  components: { UiAppFrame, UiAppPage, UiConfirmDialog, UiEmptyState, UiIconButton, UiNavPill, UiSideMenu, UiStatusBadge },
+  components: { UiAppFrame, UiAppPage, UiConfirmDialog, UiEmptyState, UiIconButton, UiNavPill, UiSideMenu, UiStatusBadge, UiToast },
 
   setup () {
     const { t } = useI18n()

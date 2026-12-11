@@ -11,6 +11,7 @@ import { i18n, kitLocale } from './i18n/index.js'
 import { startSession } from './session/currentUser.js'
 // Domain modules register their outbox senders and pulls before the first sync
 import './exercises/exerciseStore.js'
+import './plans/planStore.js'
 
 createApp(AppRoot)
   .use(Quasar, { plugins: { Dark }, iconSet, config: { dark: true } })

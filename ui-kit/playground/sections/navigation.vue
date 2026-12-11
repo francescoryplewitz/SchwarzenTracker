@@ -7,6 +7,11 @@
       :filter-count="filterCount"
       @filter="filterCount = filterCount === 0 ? 2 : 0"
     />
+    <ui-search-bar
+      v-model="search"
+      class="navigation-section__gap"
+      placeholder="Ohne Filter-Knopf (kein filterLabel)"
+    />
     <ui-tab-pill
       v-model="tab"
       class="navigation-section__gap"

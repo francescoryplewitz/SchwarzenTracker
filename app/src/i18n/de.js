@@ -66,13 +66,22 @@ export default {
     emptyTitle: 'Keine abgelehnten Änderungen',
     emptyDescription: 'Hier erscheinen Änderungen, die der Server abgelehnt hat.',
     domains: {
-      exercises: 'Übungen'
+      exercises: 'Übungen',
+      plans: 'Pläne'
     },
     actions: {
       exerciseCreate: 'Übung angelegt',
       exercisePatch: 'Übung geändert',
       exerciseDelete: 'Übung gelöscht',
-      exerciseFavoritePatch: 'Favorit geändert'
+      exerciseFavoritePatch: 'Favorit geändert',
+      planCreate: 'Plan angelegt',
+      planPatch: 'Plan geändert',
+      planDelete: 'Plan gelöscht',
+      planFavoritePatch: 'Favorit geändert',
+      planOrderPatch: 'Reihenfolge geändert',
+      planExerciseCreate: 'Übung hinzugefügt',
+      planExercisePatch: 'Ziele geändert',
+      planExerciseDelete: 'Übung entfernt'
     },
     reasons: {
       EXERCISE_IN_USE: 'Die Übung wird in einem Trainingsplan verwendet.',
@@ -88,10 +97,6 @@ export default {
     training: {
       title: 'Training',
       description: 'Hier startest Du bald Dein Training.'
-    },
-    plans: {
-      title: 'Pläne',
-      description: 'Hier verwaltest Du bald Deine Trainingspläne.'
     },
     statistics: {
       title: 'Statistik',
@@ -171,6 +176,130 @@ export default {
       missingDescription: 'Die Übung wurde gelöscht oder ist nicht mehr vorhanden.',
       backToList: 'Zur Übungsliste'
     }
+  },
+  plans: {
+    title: 'Pläne',
+    count: '{shown} von {total} Plänen',
+    search: 'Pläne suchen',
+    close: 'Schließen',
+    done: 'Fertig',
+    undo: 'Rückgängig',
+    own: 'Eigener',
+    system: 'System',
+    unsent: 'Nicht übertragen',
+    favorite: 'Als Favorit markieren',
+    unfavorite: 'Favorit entfernen',
+    noOptions: 'Keine Einträge',
+    exerciseCount: 'Keine Übungen | Eine Übung | {count} Übungen',
+    duration: 'ca. {minutes} min',
+    emptyTitle: 'Noch keine Pläne',
+    emptyDescription: 'Lege Deinen ersten Plan an.',
+    noResultsTitle: 'Keine Treffer',
+    noResultsDescription: 'Kein Plan passt zu Deiner Suche und den Filtern.',
+    filters: {
+      title: 'Filter',
+      muscleGroups: 'Muskelgruppe',
+      onlyFavorites: 'Nur Favoriten',
+      onlyOwn: 'Nur eigene Pläne',
+      onlySystem: 'Nur System-Pläne',
+      favoritesChip: 'Favoriten',
+      ownChip: 'Eigene',
+      systemChip: 'System',
+      remove: 'Filter {filter} entfernen',
+      reset: 'Zurücksetzen',
+      resetAll: 'Filter zurücksetzen'
+    },
+    create: {
+      title: 'Plan anlegen',
+      name: 'Name',
+      submit: 'Anlegen',
+      nameRequired: 'Bitte gib einen Namen ein.'
+    },
+    detail: {
+      back: 'Zurück',
+      more: 'Weitere Aktionen',
+      copy: 'Kopieren',
+      copySystem: 'Eigene Kopie erstellen',
+      copyName: '{name} (Kopie)',
+      sort: 'Sortieren',
+      delete: 'Löschen',
+      deleteTitle: 'Plan löschen?',
+      deleteMessage: '„{name}“ wird gelöscht. Der Trainingsverlauf bleibt erhalten.',
+      cancel: 'Abbrechen',
+      system: 'System-Plan',
+      own: 'Eigener Plan',
+      totalSets: 'Keine Sätze | Ein Satz | {count} Sätze',
+      muscleMap: 'Trainierte Muskelgruppen',
+      front: 'Vorne',
+      backSide: 'Hinten',
+      setsPerMuscle: 'Sätze je Muskelgruppe',
+      setsUnit: 'Sätze',
+      untrained: 'Nicht trainiert',
+      general: 'Allgemein',
+      name: 'Name',
+      description: 'Beschreibung',
+      notSet: '–',
+      duration: 'Geschätzte Dauer',
+      durationFormula: '{count} Sätze × 45 s + Pausen',
+      exercises: 'Übungen · keine Einträge | Übungen · ein Eintrag | Übungen · {count} Einträge',
+      addExercise: 'Übung hinzufügen',
+      note: 'Mit Notiz',
+      missingTitle: 'Plan nicht gefunden',
+      missingDescription: 'Der Plan wurde gelöscht oder ist nicht mehr vorhanden.',
+      backToList: 'Zur Planliste'
+    },
+    targets: {
+      reps: '{sets} × {reps}',
+      weight: '{weight} kg',
+      rest: '{time} Pause'
+    },
+    picker: {
+      title: 'Übung hinzufügen',
+      search: 'Übungen suchen',
+      emptyTitle: 'Keine Treffer',
+      emptyDescription: 'Keine Übung passt zu Deiner Suche.'
+    },
+    order: {
+      title: 'Reihenfolge',
+      caption: 'Keine Übungen | Eine Übung | {count} Übungen',
+      handle: 'Ziehen zum Sortieren',
+      moved: '{name} auf Platz {position}'
+    },
+    exercise: {
+      targets: 'Ziele',
+      sets: 'Sätze',
+      reps: 'Wiederholungen',
+      repsUnit: 'Wdh.',
+      repsHint: 'Min liegt nie über Max. Für eine feste Zahl stellst Du beide gleich ein.',
+      min: 'Min',
+      max: 'Max',
+      rangeSeparator: 'bis',
+      weight: 'Zielgewicht',
+      weightUnit: 'kg',
+      noTarget: 'Kein Ziel',
+      rest: 'Pause',
+      seconds: 'Sekunden',
+      restDefault: 'Standard',
+      restDefaultValue: 'Standard · {time}',
+      day: 'Trainingstag',
+      note: 'Notiz',
+      view: 'Übung ansehen',
+      remove: 'Aus Plan entfernen',
+      removeTitle: 'Übung entfernen?',
+      removeMessage: '„{name}“ wird aus dem Plan entfernt.',
+      cancel: 'Abbrechen',
+      directInput: 'Wert direkt eingeben',
+      integer: 'Ganze Zahl',
+      fraction: 'Nachkommastelle',
+      missingTitle: 'Übung nicht gefunden',
+      missingDescription: 'Die Übung ist nicht mehr in diesem Plan.',
+      backToPlan: 'Zum Plan'
+    }
+  },
+  dayTypes: {
+    BOTH: 'Beide Tage',
+    A: 'Tag A',
+    B: 'Tag B'
   },
   muscleGroups: {
     CHEST: 'Brust',

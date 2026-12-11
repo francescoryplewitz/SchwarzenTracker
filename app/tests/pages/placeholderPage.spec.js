@@ -7,7 +7,6 @@ import { setLocale } from '../../src/i18n/index.js'
 
 const sections = [
   { section: 'training', title: 'Training', icon: icons.navigation.training },
-  { section: 'plans', title: 'Pläne', icon: icons.navigation.plans },
   { section: 'statistics', title: 'Statistik', icon: icons.navigation.statistics }
 ]
 
@@ -21,13 +20,13 @@ describe('PlaceholderPage', () => {
   })
 
   it('switches the texts when the language changes', async () => {
-    const { wrapper, locale } = mountWithQuasar(PlaceholderPage, { props: { section: 'plans' } })
+    const { wrapper, locale } = mountWithQuasar(PlaceholderPage, { props: { section: 'training' } })
 
     setLocale('en')
     await nextTick()
 
-    expect(wrapper.find('[data-test="ui-app-page-header-title"]').text()).toBe('Plans')
-    expect(wrapper.find('[data-test="ui-empty-state"]').text()).toContain('You will manage your training plans here soon.')
+    expect(wrapper.find('[data-test="ui-app-page-header-title"]').text()).toBe('Training')
+    expect(wrapper.find('[data-test="ui-empty-state"]').text()).toContain('You will start your training here soon.')
     expect(locale.value).toBe('en-US')
     expect(document.documentElement.lang).toBe('en')
   })

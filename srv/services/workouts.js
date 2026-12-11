@@ -9,7 +9,7 @@ const {
   sendConflictError
 } = require('../server/api-errors')
 const { FIELD_ERROR_CODES } = require('../constants/api-error-codes')
-const PLAN_DAY_TYPES = ['BOTH', 'A', 'B']
+const { PLAN_DAY_TYPES } = require('../constants/plan-options')
 const WORKOUT_DAY_TYPES = ['A', 'B']
 const EXERCISE_EXECUTION_FEEDBACKS = ['POSITIVE', 'NEGATIVE']
 const ACTIVE_WORKOUT_STATUSES = ['IN_PROGRESS', 'PAUSED']
@@ -48,7 +48,7 @@ const applyExerciseTranslations = (exercise, feedbackMap) => {
 
 const applyWorkoutTranslations = (workout, feedbackMap) => {
   for (const set of workout.sets) {
-    applyExerciseTranslations(set.planExercise.exercise, feedbackMap)
+    applyExerciseTranslations(set.exercise, feedbackMap)
   }
 }
 
@@ -75,13 +75,13 @@ const buildCurrentMaxes = (sets) => {
   const maxes = new Map()
 
   for (const set of sets) {
-    if (!set.completedAt) continue
+    if (!set.completedAt || !set.planExerciseId) continue
     if (!maxes.has(set.planExerciseId)) {
       maxes.set(set.planExerciseId, {
         maxWeight: null,
         maxReps: null,
-        exerciseId: set.planExercise.exercise.id,
-        exerciseName: set.planExercise.exercise.name
+        exerciseId: set.exercise.id,
+        exerciseName: set.exercise.name
       })
     }
     const entry = maxes.get(set.planExerciseId)
@@ -177,7 +177,7 @@ const collectWorkoutExerciseIds = (workout) => {
   const seenExerciseIds = new Set()
 
   for (const set of workout.sets) {
-    const exerciseId = set.planExercise.exercise.id
+    const exerciseId = set.exerciseId
     if (seenExerciseIds.has(exerciseId)) continue
     seenExerciseIds.add(exerciseId)
     exerciseIds.push(exerciseId)
@@ -273,26 +273,16 @@ const isPlanExerciseEnabledForDay = (planExercise, dayType) => {
   return planExercise.dayType === dayType
 }
 
-const buildWorkoutSetsInclude = (locale, userId) => ({
-  sets: {
-    orderBy: { sortOrder: 'asc' },
-    include: {
-      planExercise: {
-        include: {
-          exercise: {
-            include: buildExerciseInclude(locale, userId)
-          }
-        }
-      }
-    }
+const buildSetExerciseInclude = (locale, userId) => ({
+  exercise: {
+    include: buildExerciseInclude(locale, userId)
   }
 })
 
-const buildPlanExerciseInclude = (locale, userId) => ({
-  include: {
-    exercise: {
-      include: buildExerciseInclude(locale, userId)
-    }
+const buildWorkoutSetsInclude = (locale, userId) => ({
+  sets: {
+    orderBy: { sortOrder: 'asc' },
+    include: buildSetExerciseInclude(locale, userId)
   }
 })
 
@@ -476,7 +466,7 @@ const findPlanForWorkout = (planId, userId, locale) => {
         select: { name: true, description: true }
       },
       exercises: {
-        orderBy: { sortOrder: 'asc' },
+        orderBy: [{ sortOrder: 'asc' }, { id: 'asc' }],
         include: {
           exercise: {
             include: {
@@ -485,9 +475,6 @@ const findPlanForWorkout = (planId, userId, locale) => {
                 select: { name: true, description: true }
               }
             }
-          },
-          planSets: {
-            orderBy: { setNumber: 'asc' }
           },
           progressSets: {
             where: { userId },
@@ -530,17 +517,18 @@ const buildWorkoutSetsData = (activeExercises) => {
   for (const planExercise of activeExercises) {
     const progressMap = buildProgressMap(planExercise.progressSets)
 
-    for (const planSet of planExercise.planSets) {
-      const progressSet = progressMap[planSet.setNumber]
+    for (let setNumber = 1; setNumber <= planExercise.sets; setNumber++) {
+      const progressSet = progressMap[setNumber]
       setsData.push({
         planExerciseId: planExercise.id,
-        setNumber: planSet.setNumber,
-        targetWeight: planSet.targetWeight,
-        targetMinReps: planSet.targetMinReps,
-        targetMaxReps: planSet.targetMaxReps,
+        exerciseId: planExercise.exerciseId,
+        setNumber,
+        targetWeight: planExercise.targetWeight,
+        targetMinReps: planExercise.minReps,
+        targetMaxReps: planExercise.maxReps,
         weight: progressSet ? progressSet.weight : null,
         reps: progressSet ? progressSet.reps : null,
-        restSeconds: planExercise.restSeconds || planExercise.exercise.recommendedRestSeconds || 90,
+        restSeconds: planExercise.restSeconds ?? planExercise.exercise.recommendedRestSeconds ?? 90,
         sortOrder: sortOrder++
       })
     }
@@ -680,7 +668,8 @@ const syncProgressSets = async (tx, workoutId, userId) => {
     where: {
       workoutId,
       completedAt: { not: null },
-      reps: { not: null }
+      reps: { not: null },
+      planExerciseId: { not: null }
     },
     orderBy: [
       { planExerciseId: 'asc' },
@@ -802,13 +791,11 @@ const updateSet = async (req, res, next) => {
     const updated = await prisma.workoutSet.update({
       where: { id: setId },
       data: { weight, reps },
-      include: {
-        planExercise: buildPlanExerciseInclude(locale, userId)
-      }
+      include: buildSetExerciseInclude(locale, userId)
     })
 
-    const feedbackMap = await getExerciseExecutionFeedbackMap(userId, [updated.planExercise.exercise.id])
-    applyExerciseTranslations(updated.planExercise.exercise, feedbackMap)
+    const feedbackMap = await getExerciseExecutionFeedbackMap(userId, [updated.exerciseId])
+    applyExerciseTranslations(updated.exercise, feedbackMap)
     LOG.info(`Updated set ${setId} in workout ${id}`)
     return res.status(200).send(updated)
   } catch (e) {
@@ -845,20 +832,18 @@ const completeSet = async (req, res, next) => {
     const updated = await prisma.workoutSet.update({
       where: { id: setId },
       data: { completedAt: new Date() },
-      include: {
-        planExercise: buildPlanExerciseInclude(locale, userId)
-      }
+      include: buildSetExerciseInclude(locale, userId)
     })
 
-    const feedbackMap = await getExerciseExecutionFeedbackMap(userId, [updated.planExercise.exercise.id])
-    applyExerciseTranslations(updated.planExercise.exercise, feedbackMap)
+    const feedbackMap = await getExerciseExecutionFeedbackMap(userId, [updated.exerciseId])
+    applyExerciseTranslations(updated.exercise, feedbackMap)
 
     const nextSet = workout.sets[setIndex + 1] || null
 
     LOG.info(`Completed set ${setId} in workout ${id}`)
     return res.status(200).send({
       set: updated,
-      restSeconds: updated.restSeconds || updated.planExercise?.exercise?.recommendedRestSeconds || 90,
+      restSeconds: updated.restSeconds ?? updated.exercise.recommendedRestSeconds ?? 90,
       nextSetId: nextSet?.id || null
     })
   } catch (e) {
@@ -884,7 +869,7 @@ const updateExerciseExecutionFeedback = async (req, res, next) => {
     const workoutSet = await prisma.workoutSet.findFirst({
       where: {
         workoutId: id,
-        planExercise: { exerciseId }
+        exerciseId
       },
       select: { id: true }
     })

@@ -49,5 +49,37 @@ export const migrations = [
       // Error code of the server answer of a failed entry (e.g. EXERCISE_IN_USE)
       'ALTER TABLE outbox ADD COLUMN errorCode TEXT'
     ]
+  },
+  {
+    toVersion: 3,
+    statements: [
+      // Training plans: system plans and the own plans of the user (snapshot of GET /api/plans/snapshot)
+      `CREATE TABLE plans (
+        id TEXT PRIMARY KEY NOT NULL,
+        name TEXT NOT NULL,
+        description TEXT,
+        isSystem INTEGER NOT NULL,
+        isFavorite INTEGER NOT NULL,
+        createdById INTEGER,
+        updatedAt TEXT NOT NULL
+      )`,
+      // Exercises of a plan with their targets; the same exercise may appear several times in one plan
+      `CREATE TABLE planExercises (
+        id TEXT PRIMARY KEY NOT NULL,
+        planId TEXT NOT NULL,
+        exerciseId TEXT NOT NULL,
+        dayType TEXT NOT NULL,
+        sortOrder INTEGER NOT NULL,
+        sets INTEGER NOT NULL,
+        minReps INTEGER NOT NULL,
+        maxReps INTEGER NOT NULL,
+        targetWeight REAL,
+        restSeconds INTEGER,
+        notes TEXT,
+        updatedAt TEXT NOT NULL
+      )`,
+      // Parent record of a child write (e.g. the plan of a plan exercise); the flush holds the child behind its parent
+      'ALTER TABLE outbox ADD COLUMN parentId TEXT'
+    ]
   }
 ]

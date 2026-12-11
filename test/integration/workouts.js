@@ -1,6 +1,15 @@
 const { randomUUID } = require('crypto')
 const { GET, POST, PATCH, DELETE } = server.httpOperations()
 
+const createPlan = (name, description) => POST('/plans', { id: randomUUID(), name, description })
+
+const addPlanExercise = (planId, body) => POST(`/plans/${planId}/exercises`, { id: randomUUID(), sortOrder: 0, ...body })
+
+const createExercise = async (name, muscleGroups = ['CHEST']) => {
+  const result = await POST('/exercises', { id: randomUUID(), name, description: 'Test', category: 'COMPOUND', muscleGroups })
+  return result.data.id
+}
+
 describe('Workout endpoints', () => {
   let testPlanId
   let testExerciseId
@@ -12,25 +21,10 @@ describe('Workout endpoints', () => {
     server.setService('/api')
     await server.setAuth('admin')
 
-    // Create exercise for testing
-    const exerciseResult = await POST('/exercises', {
-      id: randomUUID(),
-      name: 'Workout Test Exercise',
-      description: 'Test',
-      category: 'COMPOUND',
-      muscleGroups: ['CHEST']
-    })
-    testExerciseId = exerciseResult.data.id
-
-    // Create plan for testing
-    const planResult = await POST('/plans', {
-      name: 'Workout Test Plan',
-      description: 'Test plan for workouts'
-    })
+    testExerciseId = await createExercise('Workout Test Exercise')
+    const planResult = await createPlan('Workout Test Plan', 'Test plan for workouts')
     testPlanId = planResult.data.id
-
-    // Add exercises to plan
-    await POST(`/plans/${testPlanId}/exercises`, {
+    await addPlanExercise(testPlanId, {
       exerciseId: testExerciseId,
       sets: 3,
       minReps: 8,
@@ -68,23 +62,17 @@ describe('Workout endpoints', () => {
     })
 
     it('should allow creating workout from system plan', async () => {
-      const plansResult = await GET('/plans?onlySystem=true')
-      if (plansResult.data.length > 0) {
-        const systemPlanId = plansResult.data[0].id
-        const result = await POST('/workouts', { planId: systemPlanId })
-        expect(result.status).to.equal(201)
-        expect(result.data.status).to.equal('IN_PROGRESS')
-        // Clean up
-        await PATCH(`/workouts/${result.data.id}`, { action: 'abandon' })
-      }
+      const snapshot = await GET('/plans/snapshot')
+      const systemPlan = snapshot.data.find(plan => plan.isSystem)
+      const result = await POST('/workouts', { planId: systemPlan.id })
+      expect(result.status).to.equal(201)
+      expect(result.data.status).to.equal('IN_PROGRESS')
+      await PATCH(`/workouts/${result.data.id}`, { action: 'abandon' })
     })
 
     it('should return 403 for plan owned by another user', async () => {
       // Create a plan as admin
-      const planResult = await POST('/plans', {
-        name: 'Admin Plan',
-        description: 'Test'
-      })
+      const planResult = await createPlan('Admin Plan', 'Test')
       const adminPlanId = planResult.data.id
 
       // Switch to standard user
@@ -98,6 +86,15 @@ describe('Workout endpoints', () => {
       await server.setAuth('admin')
     })
 
+    it('should keep a rest of zero seconds from the plan exercise', async () => {
+      const plan = await createPlan('Zero Rest Plan', 'Test')
+      await addPlanExercise(plan.data.id, { exerciseId: testExerciseId, sets: 1, restSeconds: 0 })
+      const result = await POST('/workouts', { planId: plan.data.id })
+      expect(result.status).to.equal(201)
+      expect(result.data.sets[0].restSeconds).to.equal(0)
+      await PATCH(`/workouts/${result.data.id}`, { action: 'abandon' })
+    })
+
     it('should snapshot target values from plan exercises', async () => {
       const result = await POST('/workouts', { planId: testPlanId })
       expect(result.status).to.equal(201)
@@ -107,6 +104,7 @@ describe('Workout endpoints', () => {
       expect(firstSet.targetMaxReps).to.equal(12)
       expect(firstSet.restSeconds).to.equal(60)
       expect(firstSet.setNumber).to.equal(1)
+      expect(firstSet.exerciseId).to.equal(testExerciseId)
 
       createdWorkoutId = result.data.id
     })
@@ -195,15 +193,14 @@ describe('Workout endpoints', () => {
       expect(result.data).to.have.property('id', workoutIdForGet)
       expect(result.data).to.have.property('sets')
       expect(result.data.sets).to.be.an('array')
-      expect(result.data.sets[0]).to.have.property('planExercise')
-      expect(result.data.sets[0].planExercise).to.have.property('exercise')
+      expect(result.data.sets[0].exercise.id).to.equal(testExerciseId)
     })
 
     it('should include exercise userNote when available', async () => {
       await POST(`/exercises/${testExerciseId}/note`, { note: 'Don\'t bounce the reps' })
       const result = await GET(`/workouts/${workoutIdForGet}`)
       expect(result.status).to.equal(200)
-      expect(result.data.sets[0].planExercise.exercise.userNote).to.equal('Don\'t bounce the reps')
+      expect(result.data.sets[0].exercise.userNote).to.equal('Don\'t bounce the reps')
     })
 
     it('should return consistent userNoteCreatedAt after latest note update', async () => {
@@ -219,8 +216,8 @@ describe('Workout endpoints', () => {
 
       const workoutResult = await GET(`/workouts/${workoutIdForGet}`)
       expect(workoutResult.status).to.equal(200)
-      expect(workoutResult.data.sets[0].planExercise.exercise.userNote).to.equal('Keep core very tight')
-      expect(new Date(workoutResult.data.sets[0].planExercise.exercise.userNoteCreatedAt).getTime()).to.equal(new Date(updated.data.latestNoteCreatedAt).getTime())
+      expect(workoutResult.data.sets[0].exercise.userNote).to.equal('Keep core very tight')
+      expect(new Date(workoutResult.data.sets[0].exercise.userNoteCreatedAt).getTime()).to.equal(new Date(updated.data.latestNoteCreatedAt).getTime())
     })
 
     it('should return 404 for non-existent workout', async () => {
@@ -439,7 +436,7 @@ describe('Workout endpoints', () => {
     it('should expose latest feedback on workout exercise data', async () => {
       const result = await GET(`/workouts/${feedbackWorkoutId}`)
       expect(result.status).to.equal(200)
-      expect(result.data.sets[0].planExercise.exercise.lastExecutionFeedback).to.equal('NEGATIVE')
+      expect(result.data.sets[0].exercise.lastExecutionFeedback).to.equal('NEGATIVE')
     })
 
     it('should return 422 for invalid feedback value', async () => {
@@ -460,14 +457,8 @@ describe('Workout endpoints', () => {
     })
 
     it('should return 404 when exercise is not in workout', async () => {
-      const newExercise = await POST('/exercises', {
-        id: randomUUID(),
-        name: 'Workout Unused Exercise',
-        description: 'Test',
-        category: 'COMPOUND',
-        muscleGroups: ['BACK']
-      })
-      const result = await PATCH(`/workouts/${feedbackWorkoutId}/exercises/${newExercise.data.id}/execution-feedback`, {
+      const newExerciseId = await createExercise('Workout Unused Exercise', ['BACK'])
+      const result = await PATCH(`/workouts/${feedbackWorkoutId}/exercises/${newExerciseId}/execution-feedback`, {
         feedback: 'POSITIVE'
       })
       expect(result.status).to.equal(404)
@@ -638,27 +629,17 @@ describe('Workout endpoints', () => {
 
   describe('Split day plans', () => {
     let splitPlanId
+    const dayTypeByExerciseId = {}
 
     // Creates an exercise and adds it to the split plan for the given day type
     const addSplitExercise = async (name, sets, dayType) => {
-      const exerciseResult = await POST('/exercises', {
-        id: randomUUID(),
-        name,
-        description: 'Test',
-        category: 'COMPOUND',
-        muscleGroups: ['CHEST']
-      })
-      await POST(`/plans/${splitPlanId}/exercises`, {
-        exerciseId: exerciseResult.data.id,
-        sets,
-        minReps: 8,
-        maxReps: 12,
-        dayType
-      })
+      const exerciseId = await createExercise(name)
+      dayTypeByExerciseId[exerciseId] = dayType
+      await addPlanExercise(splitPlanId, { exerciseId, sets, minReps: 8, maxReps: 12, dayType })
     }
 
     before(async () => {
-      const planResult = await POST('/plans', { name: 'Split Test Plan' })
+      const planResult = await createPlan('Split Test Plan')
       splitPlanId = planResult.data.id
       await addSplitExercise('Split Day A Exercise', 2, 'A')
       await addSplitExercise('Split Day B Exercise', 3, 'B')
@@ -687,7 +668,7 @@ describe('Workout endpoints', () => {
       expect(result.status).to.equal(201)
       expect(result.data.dayType).to.equal('A')
       expect(result.data.sets).to.have.length(3)
-      const setDayTypes = result.data.sets.map(set => set.planExercise.dayType)
+      const setDayTypes = result.data.sets.map(set => dayTypeByExerciseId[set.exerciseId])
       expect(setDayTypes).to.have.members(['A', 'A', 'BOTH'])
 
       await PATCH(`/workouts/${result.data.id}`, { action: 'complete', forceComplete: true })
@@ -706,9 +687,9 @@ describe('Workout endpoints', () => {
     let progressPlanId
 
     before(async () => {
-      const planResult = await POST('/plans', { name: 'Progress Test Plan' })
+      const planResult = await createPlan('Progress Test Plan')
       progressPlanId = planResult.data.id
-      await POST(`/plans/${progressPlanId}/exercises`, {
+      await addPlanExercise(progressPlanId, {
         exerciseId: testExerciseId,
         sets: 1,
         minReps: 8,
@@ -733,6 +714,79 @@ describe('Workout endpoints', () => {
       expect(secondWorkout.data.sets[0].reps).to.equal(10)
 
       await PATCH(`/workouts/${secondWorkout.data.id}`, { action: 'abandon' })
+    })
+  })
+
+  describe('Decoupling from plans', () => {
+    // Fills every set of the workout with values, completes the sets and the workout
+    const finishWorkout = async (workout, weight, reps) => {
+      for (const set of workout.sets) {
+        await PATCH(`/workouts/${workout.id}/sets/${set.id}`, { weight, reps })
+        await POST(`/workouts/${workout.id}/sets/${set.id}/complete`)
+      }
+      const result = await PATCH(`/workouts/${workout.id}`, { action: 'complete' })
+      expect(result.status).to.equal(200)
+    }
+
+    const loadTrends = async (exerciseId) => {
+      const exerciseTrend = await GET(`/stats/exercise-trend?exerciseId=${exerciseId}`)
+      const muscleGroupTrend = await GET('/stats/muscle-group-trend?muscleGroup=GLUTES')
+      expect(exerciseTrend.status).to.equal(200)
+      expect(muscleGroupTrend.status).to.equal(200)
+      return { exerciseTrend: exerciseTrend.data, muscleGroupTrend: muscleGroupTrend.data }
+    }
+
+    it('should keep workouts and statistics when the plan is deleted', async () => {
+      const exerciseId = await createExercise('Decoupled Plan Exercise', ['GLUTES'])
+      const plan = await createPlan('Decoupled Plan')
+      await addPlanExercise(plan.data.id, { exerciseId, sets: 2, minReps: 8, maxReps: 12 })
+      const completedWorkout = await POST('/workouts', { planId: plan.data.id })
+      await finishWorkout(completedWorkout.data, 100, 8)
+      const runningWorkout = await POST('/workouts', { planId: plan.data.id })
+      const trendsBefore = await loadTrends(exerciseId)
+      expect(trendsBefore.exerciseTrend.points).to.have.length(1)
+
+      const deleted = await DELETE(`/plans/${plan.data.id}`)
+      expect(deleted.status).to.equal(204)
+
+      const result = await GET(`/workouts/${completedWorkout.data.id}`)
+      expect(result.status).to.equal(200)
+      expect(result.data.planId).to.equal(null)
+      expect(result.data.planName).to.equal('Decoupled Plan')
+      expect(result.data.sets.map(set => set.planExerciseId)).to.deep.equal([null, null])
+      expect(result.data.sets.map(set => set.exercise.id)).to.deep.equal([exerciseId, exerciseId])
+      expect(result.data.sets.map(set => set.weight)).to.deep.equal([100, 100])
+      expect(await loadTrends(exerciseId)).to.deep.equal(trendsBefore)
+
+      // A running workout of the deleted plan can still be finished
+      await finishWorkout(runningWorkout.data, 105, 8)
+      const finished = await GET(`/workouts/${runningWorkout.data.id}`)
+      expect(finished.data.status).to.equal('COMPLETED')
+      expect(finished.data.planId).to.equal(null)
+      expect(finished.data.personalRecords).to.deep.equal([])
+    })
+
+    it('should keep workout sets when the plan exercise is removed', async () => {
+      const removedExerciseId = await createExercise('Removed Plan Exercise')
+      const plan = await createPlan('Plan Exercise Removal Plan')
+      const removedPlanExercise = await addPlanExercise(plan.data.id, { exerciseId: removedExerciseId, sets: 1, minReps: 8, maxReps: 12 })
+      await addPlanExercise(plan.data.id, { exerciseId: testExerciseId, sets: 1, minReps: 8, maxReps: 12, sortOrder: 1 })
+      const workout = await POST('/workouts', { planId: plan.data.id })
+      await finishWorkout(workout.data, 60, 10)
+
+      const deleted = await DELETE(`/plans/${plan.data.id}/exercises/${removedPlanExercise.data.id}`)
+      expect(deleted.status).to.equal(204)
+
+      const result = await GET(`/workouts/${workout.data.id}`)
+      expect(result.status).to.equal(200)
+      expect(result.data.planId).to.equal(plan.data.id)
+      const removedSet = result.data.sets.find(set => set.exerciseId === removedExerciseId)
+      expect(removedSet.planExerciseId).to.equal(null)
+      expect(removedSet.exercise.name).to.equal('Removed Plan Exercise')
+      expect(removedSet.weight).to.equal(60)
+      expect(removedSet.reps).to.equal(10)
+      expect(removedSet.targetMinReps).to.equal(8)
+      expect(removedSet.targetMaxReps).to.equal(12)
     })
   })
 })

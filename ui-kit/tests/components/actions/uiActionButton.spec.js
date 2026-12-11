@@ -49,6 +49,13 @@ describe('UiActionButton', () => {
     expect(wrapper.classes()).toContain('ui-action-button--block')
   })
 
+  it('renders as a compact pill for the header row when pill is set', () => {
+    const wrapper = mountButton({ label: 'Fertig', pill: true })
+
+    expect(wrapper.classes()).toEqual(expect.arrayContaining(['ui-action-button--pill', 'ui-action-button--primary']))
+    expect(mountButton().classes()).not.toContain('ui-action-button--pill')
+  })
+
   it('shows a spinner with the label and emits nothing while loading', async () => {
     const wrapper = mountButton({ label: 'Speichert …', loading: true })
 

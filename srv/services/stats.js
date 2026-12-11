@@ -166,14 +166,10 @@ const getExerciseTrend = async (req, res, next) => {
   try {
     const availableExercises = await prisma.exercise.findMany({
       where: {
-        planExercises: {
+        workoutSets: {
           some: {
-            workoutSets: {
-              some: {
-                completedAt: { not: null },
-                workout: buildCompletedWorkoutWhere(userId, startDate, planId, dayType)
-              }
-            }
+            completedAt: { not: null },
+            workout: buildCompletedWorkoutWhere(userId, startDate, planId, dayType)
           }
         }
       },
@@ -210,9 +206,7 @@ const getExerciseTrend = async (req, res, next) => {
       where: {
         completedAt: { not: null },
         workout: buildCompletedWorkoutWhere(userId, startDate, planId, dayType),
-        planExercise: {
-          exerciseId: selectedExerciseId
-        }
+        exerciseId: selectedExerciseId
       },
       select: {
         workoutId: true,
@@ -281,11 +275,9 @@ const getMuscleGroupTrend = async (req, res, next) => {
       where: {
         completedAt: { not: null },
         workout: buildCompletedWorkoutWhere(userId, startDate),
-        planExercise: {
-          exercise: {
-            muscleGroups: {
-              has: muscleGroup
-            }
+        exercise: {
+          muscleGroups: {
+            has: muscleGroup
           }
         }
       },
@@ -298,14 +290,10 @@ const getMuscleGroupTrend = async (req, res, next) => {
             completedAt: true
           }
         },
-        planExercise: {
+        exerciseId: true,
+        exercise: {
           select: {
-            exerciseId: true,
-            exercise: {
-              select: {
-                category: true
-              }
-            }
+            category: true
           }
         }
       },
@@ -321,7 +309,7 @@ const getMuscleGroupTrend = async (req, res, next) => {
     for (const set of sets) {
       if (set.weight === null || set.reps === null || set.weight <= 0 || set.reps <= 0) continue
 
-      const exerciseId = set.planExercise.exerciseId
+      const exerciseId = set.exerciseId
       const workoutId = set.workoutId
 
       if (!topSetByExerciseWorkout.has(exerciseId)) {
@@ -332,7 +320,7 @@ const getMuscleGroupTrend = async (req, res, next) => {
       const candidate = {
         weekStart: toIsoDate(getUtcWeekStart(new Date(set.workout.completedAt))),
         e1rm: getE1rm(set.weight, set.reps),
-        factor: getCategoryFactor(set.planExercise.exercise.category),
+        factor: getCategoryFactor(set.exercise.category),
         weight: set.weight,
         reps: set.reps,
         date: set.workout.completedAt

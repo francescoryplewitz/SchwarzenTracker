@@ -4,7 +4,7 @@
     no-caps
     :ripple="false"
     class="ui-action-button"
-    :class="[`ui-action-button--${tone}`, { 'ui-action-button--block': block }]"
+    :class="[`ui-action-button--${tone}`, { 'ui-action-button--block': block, 'ui-action-button--pill': pill }]"
     :icon="icon"
     :icon-right="iconRight"
     :label="label"
@@ -39,7 +39,9 @@ export default defineComponent({
     loading: { type: Boolean, default: false },
     disable: { type: Boolean, default: false },
     to: { type: [String, Object], default: undefined },
-    block: { type: Boolean, default: false }
+    block: { type: Boolean, default: false },
+    // Compact pill for the header row, e.g. "Fertig" next to glass icon buttons
+    pill: { type: Boolean, default: false }
   },
 
   emits: ['click']
@@ -73,6 +75,12 @@ export default defineComponent({
 
 .q-btn.ui-action-button--block {
   width: 100%;
+}
+
+.q-btn.ui-action-button--pill {
+  min-height: var(--ui-touch-min);
+  padding: 0 var(--ui-space-4);
+  border-radius: var(--ui-radius-pill);
 }
 
 .q-btn.ui-action-button--primary {

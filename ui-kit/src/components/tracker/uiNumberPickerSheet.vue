@@ -7,8 +7,24 @@
     @update:model-value="$emit('update:open', $event)"
   >
     <div class="ui-number-picker-sheet__display">
+      <div
+        v-if="range"
+        class="ui-number-picker-sheet__range"
+        :data-test="`${testId}-display`"
+      >
+        <span class="ui-number-picker-sheet__number ui-num">{{ formatValue(value[0]) }}</span>
+        <span
+          class="ui-number-picker-sheet__dash"
+          aria-hidden="true"
+        >–</span>
+        <span class="ui-number-picker-sheet__number ui-num">{{ formatValue(value[1]) }}</span>
+        <span
+          class="ui-number-picker-sheet__unit"
+          :data-test="`${testId}-unit`"
+        >{{ unitLabel }}</span>
+      </div>
       <input
-        v-if="editing"
+        v-else-if="editing"
         ref="input"
         v-model="text"
         class="ui-number-picker-sheet__input ui-num"
@@ -47,14 +63,45 @@
       {{ hint }}
     </p>
     <div
+      v-if="range"
+      class="ui-number-picker-sheet__heads"
+      aria-hidden="true"
+    >
+      <span class="ui-eyebrow">{{ minLabel }}</span>
+      <span class="ui-eyebrow">{{ maxLabel }}</span>
+    </div>
+    <div
       class="ui-number-picker-sheet__wheels"
-      :class="{ 'ui-number-picker-sheet__wheels--dual': dual }"
+      :class="{ 'ui-number-picker-sheet__wheels--dual': dual, 'ui-number-picker-sheet__wheels--range': range }"
     >
       <div
         class="ui-number-picker-sheet__band"
         aria-hidden="true"
       />
-      <template v-if="dual">
+      <!-- Coupled: turning min above max pulls max along and the other way round -->
+      <template v-if="range">
+        <ui-wheel
+          :model-value="value[0]"
+          :values="singleValues"
+          :aria-label="minLabel"
+          :formatter="formatValue"
+          :test-id="`${testId}-min`"
+          @update:model-value="value = [$event, Math.max($event, value[1])]"
+        />
+        <span
+          class="ui-number-picker-sheet__range-separator"
+          aria-hidden="true"
+        >{{ rangeSeparator }}</span>
+        <ui-wheel
+          :model-value="value[1]"
+          :values="singleValues"
+          :aria-label="maxLabel"
+          :formatter="formatValue"
+          :test-id="`${testId}-max`"
+          @update:model-value="value = [Math.min(value[0], $event), $event]"
+        />
+      </template>
+      <template v-else-if="dual">
         <ui-wheel
           class="ui-number-picker-sheet__wheel--integer"
           :model-value="parts.integer"
@@ -86,6 +133,7 @@
         :test-id="`${testId}-wheel`"
       />
       <span
+        v-if="!range"
         class="ui-number-picker-sheet__band-unit"
         aria-hidden="true"
       >{{ unitLabel }}</span>
@@ -94,7 +142,19 @@
       <ui-action-button
         :label="doneLabel"
         :data-test="`${testId}-done`"
-        @click="done"
+        @click="finish(value)"
+      />
+    </template>
+    <template
+      v-if="emptyLabel"
+      #footer
+    >
+      <ui-action-button
+        tone="secondary"
+        block
+        :label="emptyLabel"
+        :data-test="`${testId}-empty`"
+        @click="finish(null)"
       />
     </template>
   </ui-sheet>
@@ -116,7 +176,10 @@ export default defineComponent({
   components: { UiActionButton, UiSheet, UiWheel },
 
   props: {
-    modelValue: { type: Number, required: true },
+    // Number; [min, max] with range; null (no value) with emptyLabel, the wheels then start at emptyStart
+    modelValue: { type: [Number, Array, null], required: true },
+    // Start of the wheels while modelValue is null, e.g. the default rest; defaults to min
+    emptyStart: { type: Number, default: undefined },
     open: { type: Boolean, default: false },
     title: { type: String, required: true },
     unitLabel: { type: String, required: true },
@@ -131,6 +194,14 @@ export default defineComponent({
     integerLabel: { type: String, required: true },
     fractionLabel: { type: String, required: true },
     hint: { type: String, default: '' },
+    // Footer action that commits null, e.g. "Kein Ziel" or "Standard"
+    emptyLabel: { type: String, default: undefined },
+    // Two coupled wheels for [min, max] with min <= max; only for step >= 1, no direct input
+    range: { type: Boolean, default: false },
+    // Required with range: wheel names and column headings, text between the wheels
+    minLabel: { type: String, default: undefined },
+    maxLabel: { type: String, default: undefined },
+    rangeSeparator: { type: String, default: undefined },
     testId: { type: String, default: 'ui-number-picker-sheet' }
   },
 
@@ -141,8 +212,17 @@ export default defineComponent({
     const { parseNumber } = useUiFormat()
     const input = useTemplateRef('input')
     const snap = value => snapValue(value, props)
+    const snapModel = () => {
+      if (props.modelValue === null) {
+        return snap(props.emptyStart ?? props.min)
+      }
+      return props.range ? props.modelValue.map(snap) : snap(props.modelValue)
+    }
     // Value on the wheels; only "Fertig" hands it to the model
-    const value = ref(snap(props.modelValue))
+    const value = ref(snapModel())
+    // An empty value stays empty until the wheels move or a value is typed
+    const touched = ref(false)
+    watch(value, () => { touched.value = true }, { flush: 'sync' })
     const editing = ref(false)
     const text = ref('')
 
@@ -164,7 +244,8 @@ export default defineComponent({
 
     watch(() => props.open, (open) => {
       if (open) {
-        value.value = snap(props.modelValue)
+        value.value = snapModel()
+        touched.value = false
         editing.value = false
       }
     })
@@ -181,13 +262,19 @@ export default defineComponent({
       const parsed = parseNumber(text.value)
       if (parsed !== null && !Number.isNaN(parsed)) {
         value.value = snap(parsed)
+        touched.value = true
       }
       editing.value = false
     }
 
-    const done = () => {
-      if (value.value !== props.modelValue) {
-        emit('update:modelValue', value.value)
+    // String compares numbers, [min, max] and null alike
+    const finish = (next) => {
+      if (props.modelValue === null && next !== null && !touched.value) {
+        emit('update:open', false)
+        return
+      }
+      if (String(next) !== String(props.modelValue)) {
+        emit('update:modelValue', next)
       }
       emit('commit')
       emit('update:open', false)
@@ -209,7 +296,7 @@ export default defineComponent({
       decimalSeparator,
       startEditing,
       applyText,
-      done
+      finish
     }
   }
 })
@@ -223,7 +310,8 @@ export default defineComponent({
   padding-top: var(--ui-space-1);
 }
 
-.ui-number-picker-sheet__value {
+.ui-number-picker-sheet__value,
+.ui-number-picker-sheet__range {
   display: inline-flex;
   align-items: baseline;
   gap: var(--ui-space-2);
@@ -246,6 +334,20 @@ export default defineComponent({
 .ui-number-picker-sheet__unit {
   color: var(--ui-text-muted);
   font-size: var(--ui-font-17);
+}
+
+.ui-number-picker-sheet__range {
+  cursor: default;
+
+  .ui-number-picker-sheet__number {
+    border-bottom: 0;
+  }
+}
+
+.ui-number-picker-sheet__dash {
+  color: var(--ui-text-muted);
+  font-size: var(--ui-font-20);
+  font-weight: var(--ui-weight-light);
 }
 
 .ui-number-picker-sheet__edit {
@@ -284,6 +386,28 @@ export default defineComponent({
 
 .ui-number-picker-sheet__wheels--dual {
   grid-template-columns: 1fr 14px 1fr;
+}
+
+.ui-number-picker-sheet__heads {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  margin-bottom: var(--ui-space-1);
+  padding: 0 64px;
+  color: var(--ui-text-muted);
+  text-align: center;
+}
+
+.ui-number-picker-sheet__wheels--range {
+  grid-template-columns: 1fr 40px 1fr;
+}
+
+.ui-number-picker-sheet__range-separator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ui-accent-text);
+  font-size: var(--ui-font-15);
 }
 
 .ui-number-picker-sheet__wheels .ui-wheel:focus-visible {

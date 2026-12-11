@@ -15,7 +15,6 @@ import { UiAppPage, UiEmptyState, icons } from '@schwarzentracker/ui-kit'
 
 const sectionIcons = {
   training: icons.navigation.training,
-  plans: icons.navigation.plans,
   statistics: icons.navigation.statistics
 }
 

@@ -24,7 +24,8 @@ app/
 │   ├── offline/          # database, migrations, kvStore, outbox, sync, connectivity
 │   ├── outbox/           # entryLabels, unsentEntries (UI side of failed entries)
 │   ├── exercises/        # exerciseStore.js (domain module, section 6)
-│   ├── components/       # app components per domain (components/exercises/), unsentNotice.vue
+│   ├── plans/            # planStore.js (domain module with child records), planMetrics.js (duration, sets per muscle group)
+│   ├── components/       # app components per domain (components/exercises/, components/plans/), unsentNotice.vue
 │   ├── i18n/             # de.js, en.js, index.js
 │   └── pages/
 └── tests/                # specs, setup, mocks/capacitor, fixtures
@@ -43,6 +44,8 @@ app/
 - `appRoot.vue` owns the frame with `UiAppFrame`: connectivity and sync state (`UiStatusBadge` "Offline" / "Wird aktualisiert …") in the head, `UiNavPill` (Training, Pläne, Übungen, Statistik) in the `bottom` slot, `UiSideMenu` with Profil and Abmelden.
 - The frame is always rendered (it owns the top and bottom safe areas). On public routes (`/login`) and before the first navigation the `start`, `center` and `bottom` slots stay empty: no menu, no status, no pill.
 - Every page is wrapped in `UiAppPage` (`title` required, optional `subtitle`, `start` slot for the back button on sub pages, `actions` slot). Both slots appear in the frame header row; a `start` slot replaces the menu button there. Pages never build their own header and never set safe-area padding themselves.
+- Pages that need the full height (e.g. the unsent entries page, the plan sort mode `/plans/:id/order`) set `meta: { hideNav: true }` on their route; `appRoot.vue` then hides the nav pill. A mode of a page that hides the pill is its own route, not a page state.
+- Toasts: `appRoot.vue` places one `UiToast` in the default slot of `UiAppFrame`; pages and components call `useUiToast().show({ message, actionLabel, onAction, ... })` (e.g. "Rückgängig" in the plan sort mode) and never render their own toast.
 - Fixed elements outside the frame respect `env(safe-area-inset-*)`.
 - Missing building blocks go into the kit first (kit candidate rule in `AGENTS.md`).
 
@@ -73,21 +76,21 @@ The whole app works offline. The device holds a full copy of the user's data per
 
 ### Writes
 
-- Writes have exactly one path: change the local row (and the referenced view object) first, then `enqueue({ kind, entityId, payload })` in `src/offline/outbox.js`. Never send a write request from a page or component.
+- Writes have exactly one path: change the local row (and the referenced view object) first, then `enqueue({ kind, entityId, parentId, payload })` in `src/offline/outbox.js`. `parentId` is set only for writes of child records (the parent record, e.g. the plan of a plan exercise) and stored as `outbox.parentId` (`null` otherwise). Never send a write request from a page or component.
 - Creates use a device-generated UUID v4 (`crypto.randomUUID()`) as `id`; a resent create is idempotent on the server.
-- Kinds ending in `Patch` (e.g. `exercisePatch`) are merged field by field (`json_set`) into the newest pending or failed entry of the `entityId`, but only when that entry has the same `kind`; otherwise a new entry is added, so a patch never moves before a later write of another kind. Other kinds are never merged.
+- Kinds ending in `Patch` (e.g. `exercisePatch`) are merged field by field (`json_set`) into the newest pending or failed entry of the `entityId` or of its children (`entityId = ? OR parentId = ?`), but only when that entry has the same `kind`; otherwise a new entry is added, so a patch never moves before a later write of another kind or of a child (e.g. an order patch before a later child create). Other kinds are never merged.
 - Each `kind` has one sender: `registerSender(kind, fn)`. The sender sends the request and applies the server response to the local row.
 - `useFieldPatch` gets a `patch` that writes locally and enqueues; it never calls the API.
 - Local multi-row changes run in one transaction with `runStatements(list)`. Build `IN (...)` lists with `placeholders(list)` from `src/offline/database.js`.
 
 ### Flush rules (`flushOutbox()`)
 
-- Entries are sent in order (`seq`).
+- Entries are sent in `seq` order, except entries that wait for their entity or parent (below); a waiting entry is overtaken by later entries of other entities.
 - Request without response (network failure, timeout: axios error with `request` and no `response`), `401`, `426`, `429` → stop the whole flush; the entry stays `pending`. `429` stops because the server limits per client, so every further request of the run would be rejected as well.
-- `5xx`, `408` → hold back this entity for the current run; other entities are still sent.
+- `5xx`, `408` → hold back this entity and the entries whose `parentId` is this entity for the current run; a held child entry also holds back its parent (and with it all other children of the parent), so no later parent write (e.g. an order patch) overtakes the child; other entities are still sent.
 - Other `4xx` → mark the entry `failed` ("Nicht übertragen") with `errorStatus` and `errorCode` (`code` of the error body) with the actions "Erneut senden" (`retryEntries(ids)`, which notifies the sync) and "Verwerfen" (`discardEntries(ids)`).
 - Any error without a request (code error, SQLite error of the sender while storing the response) → mark the entry `failed` with `errorStatus` and `errorCode` `null`.
-- A `failed` entry holds back the later entries of its entity until it is retried or discarded. `enqueue`, `retryEntries` and `discardEntries` notify the sync.
+- A `failed` entry holds back the later entries of its entity and all entries whose `parentId` is its entity until it is retried or discarded. `enqueue`, `retryEntries` and `discardEntries` notify the sync. In SQL the parent check is `parentId IS NULL OR parentId NOT IN (...)`, because `NULL NOT IN (...)` is never true.
 - Success → delete the entry only if its payload did not change while it was sent.
 - `listEntries()` and `hasUnsentEntries()` feed the UI (failed list, logout warning).
 
@@ -102,13 +105,13 @@ The whole app works offline. The device holds a full copy of the user's data per
 - `startSync()` is called once at app start: it starts connectivity and wires the triggers (`onOutboxChange` for writes).
 - `onOutboxChange(listener)` holds several listeners (called after `enqueue`, `retryEntries` and `discardEntries`, not awaited): the sync sends, `unsentEntries.js` refreshes `failedCount`.
 - `await stopSync()` on logout before `clearAll()`: no new run starts (triggers, retry, queued following run), the retry timer is cleared, and it resolves after the running run ended (its error is ignored). The next `syncNow()` (login) or `startSync()` allows runs again.
-- Triggers: app start, reconnect (`onReconnect`), resume (`onResume`), after every `enqueue` when `isOnline`. A run retries once after 30 seconds while online and not blocked when it failed for another reason than `401`/`426`, or when it leaves sendable entries (`hasSendableEntries()`: pending entries whose entity has no `failed` entry). Entries waiting behind a `failed` entry never cause a retry.
+- Triggers: app start, reconnect (`onReconnect`), resume (`onResume`), after every `enqueue` when `isOnline`. A run retries once after 30 seconds while online and not blocked when it failed for another reason than `401`/`426`, or when it leaves sendable entries (`hasSendableEntries()`: pending entries whose entity and parent have no `failed` entry). Entries waiting behind a `failed` entry never cause a retry.
 - Connectivity (`src/offline/connectivity.js`): `isOnline`, `onReconnect(fn)`, `onResume(fn)` over `@capacitor/network` and `@capacitor/app`.
 
 ### Database and migrations
 
 - `openDatabase()`, `queryRows`, `runStatement(sql, params)`, `runStatements(list)`, `clearAll()` in `src/offline/database.js`.
-- Migrations in `src/offline/migrations.js` are an append-only list `{ toVersion, statements }`. Never edit or reorder a released migration; add a new version. v1 creates `outbox` and `kv`; v2 creates `exercises` and `exerciseMuscleGroups` and adds `outbox.errorCode`.
+- Migrations in `src/offline/migrations.js` are an append-only list `{ toVersion, statements }`. Never edit or reorder a released migration; add a new version. v1 creates `outbox` and `kv`; v2 creates `exercises` and `exerciseMuscleGroups` and adds `outbox.errorCode`; v3 creates `plans` and `planExercises` and adds `outbox.parentId`.
 - Domain tables arrive with their domain stage (Etappe 3 onwards); model fields as columns, not as JSON blobs. Lists of a record get their own table (e.g. `exerciseMuscleGroups`).
 
 ### Domain module
@@ -122,6 +125,20 @@ One module per domain owns its tables, writes, senders, pull and entry labels. R
 - Pull: load the snapshot, `entityIdsWithOutbox(<all kinds of the domain>)`, then in one transaction delete all rows except those ids and insert the snapshot records except those ids (device wins, a locally deleted record is not inserted again).
 - Labels: `registerEntryLabel(kind, async entry => ({ domain, title, action, icon }))` in `src/outbox/entryLabels.js` for every kind; `title` is the record name (from the row, after a delete from the newest outbox entry of the entity that carries the name), `action` an i18n key (`unsent.actions.<kind>`), `icon` the kit icon of the write. The generic page knows no domain kinds.
 - Import the module from `main.js` (section 2).
+
+### Domains with child records
+
+A domain whose records own child records with their own id and endpoints (plan → plan exercises) treats the parent as the unit of sync. Reference: `src/plans/planStore.js`.
+
+- Kinds: the parent kinds have the parent as entity (`planCreate`, `planPatch`, `planDelete`, `planFavoritePatch`, `planOrderPatch`); the child kinds have the child as entity and the parent as `parentId` (`planExerciseCreate`, `planExercisePatch`, `planExerciseDelete`). The sender takes `entry.parentId` for the path (`/plans/:planId/exercises/...`) and sends the payload as body.
+- Flush: a child entry waits while its parent is held in the run or has a `failed` entry (e.g. the parent create got `5xx` or `4xx`), so it never reaches the server before its parent exists. A held child (`5xx`, `408`) holds its parent for the rest of the run, so a later parent write (order, patch) never goes out before the child create. A parent patch is never merged across a later child entry (merge rule above).
+- Held parent (pull): a parent is held while it or one of its children has an open outbox entry (pending or failed). The pull keeps the parent row and all its local child rows unchanged and skips the snapshot data of that parent; all other parents and their children are replaced in one transaction.
+- Senders store a server answer (parent record, child record, favorite, order) only while the sent entry, with unchanged payload, is the only open entry of the whole parent (its own entries and those of all its children). The entity-only rule of the domain module is not enough here: a pending child write would otherwise be overwritten by an earlier parent answer.
+- Deleting the parent on the device deletes its child rows and drops the open entries of its children (`parentId`) in the same transaction (the server deletes the children with the parent), then enqueues the parent delete.
+- The order of the children is its own state of the parent: `<domain>OrderPatch` (`planOrderPatch { ids }`, entity = parent, last state wins by the `Patch` merge) → `PUT /api/<domain>/:id/<child>-order`. Locally `sortOrder` follows the list position from 0, like the server stores it. Undo sends the previous order as a new order patch.
+- `failed<Domain>Ids()` marks the parent when it or one of its children has a failed entry.
+- Children with a local reference to another domain (plan exercise → exercise) attach the local record of that domain when reading (`exercise`). The pull of the referencing domain runs after the pull of the referenced one (module import order) and removes, in its transaction, local children whose referenced record is not stored (e.g. its create was discarded) together with their outbox entries.
+- Known limit: a child does not wait for the create of the referenced record of another domain (`planExerciseCreate` does not wait for `exerciseCreate` of the same exercise). When that create is held or failed, the child create may fail (`4xx`); "Erneut senden" sends it again once the referenced record exists.
 
 ### Unsent entries ("Nicht übertragen")
 

@@ -42,6 +42,6 @@ Helper classes: `.ui-eyebrow` (11px, uppercase, .18em tracking, muted), `.ui-num
 
 ## Glass
 
-- Glass only on floating or framing surfaces: nav pill, tab pill, search bar, sheets, side menu, action menu, confirm dialog, rest timer, timer pill, header buttons (`UiIconButton variant="glass"`). Lists, groups, cards and forms stay opaque.
+- Glass only on floating or framing surfaces: nav pill, tab pill, search bar, sheets, side menu, action menu, confirm dialog, rest timer, timer pill, toast, header buttons (`UiIconButton variant="glass"`). Lists, groups, cards and forms stay opaque.
 - `.ui-glass`: flat glass for bars. `.ui-glass--liquid`: floating glass with highlight, edge and shadow.
 - `prefers-reduced-transparency: reduce` replaces glass with `--ui-surface` and no blur. Do not override this fallback.

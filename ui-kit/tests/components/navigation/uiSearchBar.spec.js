@@ -58,6 +58,14 @@ describe('UiSearchBar', () => {
     expect(wrapper.find('[data-test="ui-icon-button-count"]').exists()).toBe(false)
   })
 
+  it('renders no filter button without filterLabel', () => {
+    const wrapper = mountBar({ filterLabel: undefined })
+
+    expect(wrapper.find('[data-test="ui-search-bar-filter"]').exists()).toBe(false)
+    expect(wrapper.classes()).toContain('ui-search-bar--plain')
+    expect(wrapper.find('[data-test="ui-search-bar-input"]').exists()).toBe(true)
+  })
+
   it('prefixes the selectors with testId', () => {
     const wrapper = mountBar({ testId: 'exercise-search' })
 

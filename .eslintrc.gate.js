@@ -31,8 +31,8 @@ module.exports = {
       }
     },
     {
-      // Temporary exception until Etappe 4/5 splits these services
-      files: ['srv/services/workouts.js', 'srv/services/plans.js'],
+      // Temporary exception until Etappe 5 splits this service
+      files: ['srv/services/workouts.js'],
       rules: {
         'max-lines': 'off'
       }

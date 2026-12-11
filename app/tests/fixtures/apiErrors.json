@@ -2,8 +2,11 @@
   "authenticationRequired": { "code": "AUTHENTICATION_REQUIRED", "message": "Authentication required" },
   "appContractUnsupported": { "code": "APP_CONTRACT_UNSUPPORTED", "message": "App contract version not supported" },
   "localeValidationFailed": { "code": "VALIDATION_FAILED", "message": "Validation failed", "fieldErrors": { "locale": "INVALID_OPTION" } },
-  "exerciseInUse": { "code": "EXERCISE_IN_USE", "message": "Exercise is used in a plan" },
+  "exerciseInUse": { "code": "EXERCISE_IN_USE", "message": "Exercise is in use" },
   "exerciseForbidden": { "code": "FORBIDDEN", "message": "Only own exercises can be changed" },
   "exerciseNotFound": { "code": "NOT_FOUND", "message": "Exercise not found" },
-  "exerciseValidationFailed": { "code": "VALIDATION_FAILED", "message": "Validation failed", "fieldErrors": { "forkedFromId": "NOT_FOUND" } }
+  "exerciseValidationFailed": { "code": "VALIDATION_FAILED", "message": "Validation failed", "fieldErrors": { "forkedFromId": "NOT_FOUND" } },
+  "planNotFound": { "code": "NOT_FOUND", "message": "Plan not found" },
+  "planExerciseNotFound": { "code": "NOT_FOUND", "message": "Plan exercise not found" },
+  "planExerciseValidationFailed": { "code": "VALIDATION_FAILED", "message": "Validation failed", "fieldErrors": { "minReps": "OUT_OF_RANGE" } }
 }

@@ -30,7 +30,7 @@ const sendConflictError = (res, message) => {
 }
 
 const sendExerciseInUseError = (res) => {
-  return sendApiError(res, 409, API_ERROR_CODES.EXERCISE_IN_USE, 'Exercise is used in a plan')
+  return sendApiError(res, 409, API_ERROR_CODES.EXERCISE_IN_USE, 'Exercise is in use')
 }
 
 const sendAppContractRequiredError = (res) => {

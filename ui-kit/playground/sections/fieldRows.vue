@@ -16,6 +16,18 @@
         :icon="icons.tracker.rest"
         value="3:00 min"
       />
+      <ui-field-row
+        label="Pause im Plan"
+        :icon="icons.tracker.rest"
+        value="Standard · 3:00"
+        muted
+      />
+      <ui-field-row
+        label="Beschreibung"
+        :icon="icons.data.description"
+        description="Zwei Oberkörper-Tage im Wechsel: A schwer, B mit mehr Wiederholungen."
+        wrap
+      />
     </ui-list-group>
 
     <ui-list-group

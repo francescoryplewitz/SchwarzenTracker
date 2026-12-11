@@ -10,7 +10,7 @@
         @click="picker.open = true"
       >
         <span class="ui-eyebrow">{{ picker.title }}</span>
-        <span class="tracker-pickers-section__number ui-num">{{ formatNumber(picker.value) }} {{ picker.unitLabel }}</span>
+        <span class="tracker-pickers-section__number ui-num">{{ display(picker) }}</span>
       </button>
     </div>
 
@@ -49,13 +49,14 @@
       :max="picker.max"
       :step="picker.step"
       :hint="picker.hint"
+      v-bind="picker.extra"
       done-label="Fertig"
       close-label="Schließen"
       direct-input-hint="Wert direkt eingeben"
       integer-label="Ganze Zahl"
       fraction-label="Nachkommastellen"
       :test-id="`tracker-pickers-${picker.key}`"
-      @update:model-value="log.unshift(`${picker.title}: update:modelValue ${formatNumber($event)}`)"
+      @update:model-value="log.unshift(`${picker.title}: update:modelValue ${JSON.stringify($event)}`)"
       @commit="log.unshift(`${picker.title}: commit`)"
     />
 
@@ -86,13 +87,35 @@ export default defineComponent({
     const { formatNumber } = useUiFormat()
     const pickers = reactive([
       { key: 'weight', title: 'Gewicht', unitLabel: 'kg', min: 0, max: 300, step: 0.25, value: 82.5, open: false, hint: 'Tippe auf den Wert, um ihn direkt einzugeben' },
-      { key: 'reps', title: 'Wiederholungen', unitLabel: 'Wdh.', min: 0, max: 50, step: 1, value: 8, open: false, hint: 'Letztes Mal: 6 Wdh. mit 82,5 kg' }
+      { key: 'reps', title: 'Wiederholungen', unitLabel: 'Wdh.', min: 0, max: 50, step: 1, value: 8, open: false, hint: 'Letztes Mal: 6 Wdh. mit 82,5 kg' },
+      {
+        key: 'repRange',
+        title: 'Wdh.-Bereich',
+        unitLabel: 'Wdh.',
+        min: 1,
+        max: 50,
+        step: 1,
+        value: [8, 12],
+        open: false,
+        hint: 'Min liegt nie über Max. Für eine feste Zahl stellst Du beide gleich ein.',
+        extra: { range: true, minLabel: 'Min', maxLabel: 'Max', rangeSeparator: 'bis' }
+      },
+      { key: 'targetWeight', title: 'Zielgewicht', unitLabel: 'kg', min: 0, max: 500, step: 0.5, value: null, open: false, extra: { emptyLabel: 'Kein Ziel' } },
+      // Empty value: the wheels start at the default, "Fertig" without a move keeps it empty
+      { key: 'planRest', title: 'Pause', unitLabel: 's', min: 0, max: 600, step: 15, value: null, open: false, hint: 'Ohne Bewegung bleibt der Standard (90 s).', extra: { emptyLabel: 'Standard', emptyStart: 90 } }
     ])
+    // Plays the app's row texts: range "8–12", empty value as the empty action, e.g. "Kein Ziel"
+    const display = ({ value, unitLabel, extra }) => {
+      if (value === null) {
+        return extra.emptyLabel
+      }
+      return `${Array.isArray(value) ? value.map(formatNumber).join('–') : formatNumber(value)} ${unitLabel}`
+    }
     const log = reactive([])
     const restOptions = [30, 45, 60, 90, 120, 180]
     const restSeconds = ref(90)
 
-    return { pickers, log, restOptions, restSeconds, formatNumber }
+    return { pickers, log, restOptions, restSeconds, display }
   }
 })
 </script>

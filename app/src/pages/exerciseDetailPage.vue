@@ -36,9 +36,15 @@
         :label="t('exercises.detail.more')"
         :actions="[{ key: 'delete', label: t('exercises.detail.delete'), icon: icons.action.delete, tone: 'negative' }]"
         test-id="exercise-menu"
-        @select="confirmOpen = true"
+        @select="selectDelete"
       />
     </template>
+    <ui-notice-banner
+      v-if="inUseNotice"
+      tone="warning"
+      :title="t('unsent.reasons.EXERCISE_IN_USE')"
+      data-test="exercise-in-use"
+    />
     <ui-card
       :title="t('exercises.detail.muscleGroups')"
       test-id="exercise-muscles"
@@ -118,10 +124,11 @@ import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import {
   UiActionButton, UiActionMenu, UiAppPage, UiCard, UiConfirmDialog, UiEmptyState, UiIconButton, UiListGroup, UiListRow,
-  UiMuscleMap, UiStatusBadge, icons
+  UiMuscleMap, UiNoticeBanner, UiStatusBadge, icons
 } from '@schwarzentracker/ui-kit'
 import { copyExercise, deleteExercise, getExercise, setFavorite } from '../exercises/exerciseStore.js'
 import { lastSyncedAt } from '../offline/sync.js'
+import { planIdsUsingExercise } from '../plans/planStore.js'
 import ExerciseFields from '../components/exercises/exerciseFields.vue'
 import ExerciseExecution from '../components/exercises/exerciseExecution.vue'
 import { muscleLabels } from '../components/exercises/exerciseOptions.js'
@@ -140,6 +147,7 @@ export default defineComponent({
     UiListGroup,
     UiListRow,
     UiMuscleMap,
+    UiNoticeBanner,
     UiStatusBadge,
     ExerciseFields,
     ExerciseExecution
@@ -156,6 +164,7 @@ export default defineComponent({
     const exercise = ref(undefined)
     const source = ref(null)
     const confirmOpen = ref(false)
+    const inUseNotice = ref(false)
 
     let copying = false
 
@@ -195,6 +204,14 @@ export default defineComponent({
       router.replace(`/exercises/${created.id}`)
     }
 
+    // An exercise in an own plan is not deleted (#13); checked on the tap, because the plans may have changed since the
+    // opening; the server also refuses it with EXERCISE_IN_USE
+    const selectDelete = async () => {
+      const inUse = (await planIdsUsingExercise(props.id)).length > 0
+      inUseNotice.value = inUse
+      confirmOpen.value = !inUse
+    }
+
     const remove = async () => {
       await deleteExercise(exercise.value)
       backToList()
@@ -202,7 +219,7 @@ export default defineComponent({
 
     const openVideo = () => window.open(exercise.value.videoUrl, '_blank')
 
-    return { t, icons, exercise, confirmOpen, subtitle, muscleValues, muscleLabels, back, backToList, copy, remove, openVideo, setFavorite }
+    return { t, icons, exercise, confirmOpen, inUseNotice, subtitle, muscleValues, muscleLabels, back, backToList, copy, selectDelete, remove, openVideo, setFavorite }
   }
 })
 </script>

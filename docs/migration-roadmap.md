@@ -53,8 +53,14 @@ Nicht übernehmen: BRALE-Schriften und -Farben, App-ID und Development-Team aus 
 | Vertrags-Header | Jede `/api`-Anfrage außer den öffentlichen und `/api/dev/*` sendet `X-App-Contract: 1`; fehlend 400, veraltet 426. Das alte `frontend/` läuft gegen diesen Server nicht mehr |
 | Sichtbarkeit Übungen | Ein Nutzer sieht nur System-Übungen und seine eigenen; der Snapshot liefert genau diese (Owner 2026-12-07) |
 | Übungs-Varianten und -Bilder | Entfernt samt Modellen, Endpunkten und UI; die Video-URL bleibt (Owner 2026-12-07) |
-| Löschen verwendeter Übungen | Steckt eine eigene Übung in einem Plan, lehnt der Server das Löschen mit `409 EXERCISE_IN_USE` ab; die App zeigt den Eintrag als „Nicht übertragen“ mit Grund. Ab Etappe 4 verhindert die App das Löschen schon lokal (Owner 2026-12-07) |
+| Löschen verwendeter Übungen | Steckt eine eigene Übung in einem Plan oder im Workout-Verlauf, lehnt der Server das Löschen mit `409 EXERCISE_IN_USE` ab; die App zeigt den Eintrag als „Nicht übertragen“ mit Grund. Seit Etappe 4 verhindert die App das Löschen einer Übung aus einem eigenen Plan schon lokal (Owner 2026-12-07, Etappe 4 #15) |
 | Nicht übertragene Einträge | Eigene Seite `/unsent` mit Einträgen je Domäne („Erneut senden“, „Verwerfen“), Zähler am Menü-Knopf und im Seitenmenü, Hinweis-Banner auf Domänen-Listen (Owner 2026-12-07, Mockup UI-07 V2) |
+| Sichtbarkeit Pläne | Ein Nutzer sieht nur System-Pläne und seine eigenen; der Snapshot liefert genau diese, fremde Pläne antworten `404` (Owner 2026-12-07, Etappe 4 #1) |
+| Satz-Ziele | Nur gleichförmig in `PlanExercise` (Sätze, Wiederholungsbereich, Zielgewicht, Pause); `PlanExerciseSet` ist entfernt (Owner 2026-12-07, Etappe 4 #2) |
+| Workouts und Pläne | Workouts sind vom Bestand eines Plans entkoppelt: `Workout.planId` und `WorkoutSet.planExerciseId` sind optional mit `onDelete: SetNull`, `WorkoutSet.exerciseId` zeigt direkt auf die Übung. Plan und Plan-Übung lassen sich löschen, Verlauf und Statistik bleiben (Owner 2026-12-07, Etappe 4 #3) |
+| Plan-Übungen | Eigene Geräte-UUID statt Adressierung über `exerciseId`; dieselbe Übung darf mehrfach in einem Plan stehen (Owner 2026-12-07, Etappe 4 #4) |
+| Sortieren | Sortiermodus mit Griff (`UiSortableList`, Ziehen im Kit), Reihenfolge als Zustand `PUT /api/plans/:id/exercise-order` (Owner 2026-12-07, Etappe 4 #8, #9) |
+| Entwicklungs-DB Etappe 4 | Für das neue Schema (`WorkoutSet.exerciseId` Pflicht, `PlanExerciseSet` entfernt) wird die Entwicklungs-DB zurückgesetzt statt befüllt (Owner 2026-12-07, ND-1) |
 
 Offen:
 
@@ -68,7 +74,7 @@ Offen:
 | 1 | UI Kit | umgesetzt und reviewt (Branch `etappe-0`, alle Etappen in einem PR, Plan `.ai/features/etappe-1-ui-kit.md`) |
 | 2 | App-Gerüst und Offline-Kern | umgesetzt und reviewt (Branch `etappe-0`, Plan `.ai/features/etappe-2-app-geruest.md`) |
 | 3 | Übungen | umgesetzt, Review ausstehend (Branch `etappe-0`, Plan `.ai/features/etappe-3-uebungen.md`) |
-| 4 | Trainingspläne | offen |
+| 4 | Trainingspläne | umgesetzt, Review ausstehend (Branch `etappe-0`, Plan `.ai/features/etappe-4-trainingsplaene.md`) |
 | 5 | Workouts | offen |
 | 6 | Statistiken | offen |
 | 7 | Abschluss | offen |
@@ -126,15 +132,29 @@ Ergebnis (2026-12-07): Backend mit Snapshot `GET /api/exercises/snapshot` (Syste
 - Im iOS-Simulator geprüft (2026-12-07): Liste, Suche, Filter, Favorit, Kopieren, Bearbeiten, Anlegen, Löschen, 409 mit „Nicht übertragen“ und Verwerfen. Offline/online nur durch Tests abgedeckt. Abweichungen zu den Mockups S-1 bis S-4 behoben: Seitenaktionen von `UiAppPage` stehen in der Kopfzeile von `UiAppFrame` (Zurück ersetzt das Menü), `UiIconButton active`, `UiActionMenu variant`; Details im Etappen-Plan.
 - Lokaler Start: belegt Docker-MinIO Port 9001, `PORT=9101 npm run mobile:ios` nutzen.
 
-Hinweise für Etappe 4:
-- Die Übungsauswahl für Pläne liest die lokale Tabelle `exercises` über `listExercises()`.
-- Plan-Muskel-Diagramm mit `UiMuscleMap` und Balken-Legende (Mockup UI-06 V1); die Einheiten-Beschriftung der Legende (`legendUnitLabel`) kommt erst dann ins Kit.
-- Sobald Pläne lokal liegen, verhindert die App das Löschen einer in einem Plan verwendeten Übung schon lokal; `409 EXERCISE_IN_USE` bleibt als Server-Regel.
-- Bekannte Lücke (Review Etappe 3, F-15): `addExercise` in `srv/services/plans.js` prüft nur die Existenz der Übung, nicht ihre Sichtbarkeit. Mit bekannter UUID kann ein Nutzer eine fremde eigene Übung in seinen Plan legen; danach blockiert `409 EXERCISE_IN_USE` das Löschen durch den Besitzer. In Etappe 4 beheben (`addExercise` prüft Sichtbarkeit über `visibleWhere`).
+Hinweise für Etappe 4 (alle erledigt in Etappe 4):
+- Die Übungsauswahl für Pläne liest die lokale Tabelle `exercises` über `listExercises()`. Erledigt.
+- Plan-Muskel-Diagramm mit `UiMuscleMap` und Balken-Legende (Mockup UI-06 V1); die Einheiten-Beschriftung der Legende (`legendUnitLabel`) kommt erst dann ins Kit. Erledigt (`legend="bars"`, `legendUnitLabel`).
+- Sobald Pläne lokal liegen, verhindert die App das Löschen einer in einem Plan verwendeten Übung schon lokal; `409 EXERCISE_IN_USE` bleibt als Server-Regel. Erledigt (lokale Lösch-Sperre mit Hinweis in der Übungsdetailseite).
+- Bekannte Lücke (Review Etappe 3, F-15): `addExercise` in `srv/services/plans.js` prüft nur die Existenz der Übung, nicht ihre Sichtbarkeit. Behoben: Anlegen von Plan und Plan-Übung prüft die Sichtbarkeit über `visibleWhere` (`422 INVALID_OPTION`).
 
 ### 4 Trainingspläne
 
 Bestand: Bibliothek und eigene Pläne, Übungen mit Sätzen, Wiederholungen, Gewicht, Pause und A/B-Tag, Sortieren, Kopieren, Favoriten. Datenmodell bereinigen: Satz-Ziele sind heute in `PlanExercise` und `PlanExerciseSet` doppelt gespeichert.
+
+Ergebnis (2026-12-07): Backend mit Snapshot `GET /api/plans/snapshot` (System + eigene, Plan-Übungen eingebettet), idempotentem Create mit Geräte-UUID für Plan und Plan-Übung (Kopieren = Create mit vollständigen Plan-Übungen), `PUT /api/plans/:id/favorite`, `PUT /api/plans/:id/exercise-order`, Plan-Übungen unter `/api/plans/:id/exercises/:planExerciseId`, Sichtbarkeitsprüfung der Übungen (F-15); Listen-, Detail-, Copy- und alte Favoriten-/Reorder-Endpunkte sowie `PlanExerciseSet` sind entfernt, `srv/services/plans.js` braucht keine `max-lines`-Ausnahme mehr. Workouts sind vom Plan entkoppelt (`WorkoutSet.exerciseId`, `SetNull`), `409 EXERCISE_IN_USE` gilt auch bei Workout-Verlauf. Kit mit `UiSortableList`, `UiToast`/`useUiToast`, Balken-Legende in `UiMuscleMap`, Bereichsmodus und leerem Wert in `UiNumberPickerSheet`, `UiListRow number`, `UiFieldRow muted`, `UiActionButton pill`. App mit SQLite-Migration v3 (`plans`, `planExercises`), Domänen-Modul `app/src/plans/planStore.js` (Regel „gehaltener Plan“ für Domänen mit Kind-Datensätzen), Seiten Liste, Detail, Plan-Übung und Sortiermodus (`/plans/:id/order`) sowie lokaler Lösch-Sperre für Übungen in eigenen Plänen. Regeln in `app-guidance.md` und `crud-operations.md`. Für den Owner:
+- Entwicklungs-DB zurücksetzen (ND-1): `npm run db:reset`; danach legt der Server-Start die Dev-Nutzer, System-Übungen und -Pläne neu an.
+- Simulator-Durchlauf und Reviews folgen; Stand und Findings im Etappen-Plan unter „Umsetzungsstand“.
+
+Hinweise für Etappe 5:
+- Workout-Sätze liefern `exercise` statt `planExercise.exercise`; `Workout.planId` und `WorkoutSet.planExerciseId` können `null` sein, `Workout.planName` bleibt die Anzeige-Quelle (#24).
+- Bestleistungen eines Workouts ohne Plan bleiben leer, weil sie über `planExerciseId` verglichen werden; neu über `exerciseId` klären (#26).
+- `PlanExerciseProgressSet` hängt weiter an der Plan-Übung und gehört fachlich zu Workouts; Zuordnung prüfen.
+- `ExerciseNote` und `ExerciseNoteHistory` auf Überschneidung prüfen (siehe Abschnitt 5).
+- Die `max-lines`-Ausnahme für `srv/services/workouts.js` in `.eslintrc.gate.js` auflösen.
+- Workouts liegen dann lokal: die lokale Lösch-Sperre für Übungen um den Workout-Verlauf erweitern.
+- Index auf `WorkoutSet.exerciseId` (Statistik, Lösch-Prüfung) beim nächsten Schema-Schritt ergänzen (Review Etappe 4 P-12).
+- Kit-Backlog: Auto-Scroll beim Ziehen in `UiSortableList` (P-10); Pause im Picker als m:ss statt Sekunden (R-05).
 
 ### 5 Workouts
 
@@ -146,6 +166,6 @@ Bestand: Workouts pro Woche, Übungs-Trend mit Top-Satz und e1RM, Muskelgruppen-
 
 ### 7 Abschluss
 
-- Bestandsdatenmigration aus dem Produktiv-Backup, das der Owner bereitstellt.
+- Bestandsdatenmigration aus dem Produktiv-Backup, das der Owner bereitstellt. Etappe 4: `WorkoutSet.exerciseId` (Pflicht) zweistufig befüllen (Spalte optional anlegen, aus `planExercise.exerciseId` füllen, dann Pflicht), `PlanExerciseSet` erst danach entfernen.
 - Altes `frontend/` und alle verbliebenen Altlasten löschen.
 - Deployment-Strategie.

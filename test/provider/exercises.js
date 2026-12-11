@@ -79,9 +79,9 @@ describe('Exercise API Contract Tests', () => {
 
   describe('Error Response Structure', () => {
     it('should return the error contract for EXERCISE_IN_USE', async () => {
-      const plan = await POST('/plans', { name: 'Provider Plan' })
+      const plan = await POST('/plans', { id: randomUUID(), name: 'Provider Plan' })
       expect(plan.status).to.equal(201)
-      const planExercise = await POST(`/plans/${plan.data.id}/exercises`, { exerciseId: createdExerciseId, sets: 3 })
+      const planExercise = await POST(`/plans/${plan.data.id}/exercises`, { id: randomUUID(), exerciseId: createdExerciseId, sortOrder: 0, sets: 3 })
       expect(planExercise.status).to.equal(201)
       const result = await DELETE(`/exercises/${createdExerciseId}`)
       expect(result.status).to.equal(409)

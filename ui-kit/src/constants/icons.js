@@ -15,7 +15,10 @@ export const icons = {
     play: 'mdi-play',
     pause: 'mdi-pause',
     skip: 'mdi-skip-next',
-    tap: 'mdi-gesture-tap'
+    tap: 'mdi-gesture-tap',
+    reorder: 'mdi-drag-horizontal-variant',
+    undo: 'mdi-undo-variant',
+    view: 'mdi-eye-outline'
   },
   navigation: {
     back: 'mdi-arrow-left',
@@ -49,7 +52,9 @@ export const icons = {
     duration: 'mdi-timer-outline',
     sort: 'mdi-sort',
     sortAscending: 'mdi-arrow-up',
-    sortDescending: 'mdi-arrow-down'
+    sortDescending: 'mdi-arrow-down',
+    note: 'mdi-note-text-outline',
+    description: 'mdi-text-box-outline'
   },
   form: {
     search: 'mdi-magnify',
@@ -65,7 +70,11 @@ export const icons = {
     cable: 'mdi-arrow-collapse-horizontal',
     category: 'mdi-shape-outline',
     equipment: 'mdi-dumbbell',
-    rest: 'mdi-timer-outline'
+    rest: 'mdi-timer-outline',
+    sets: 'mdi-layers-outline',
+    reps: 'mdi-repeat',
+    weight: 'mdi-weight-kilogram',
+    day: 'mdi-calendar-week'
   },
   richText: {
     bold: 'mdi-format-bold',

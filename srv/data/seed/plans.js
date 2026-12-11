@@ -162,21 +162,6 @@ const upsertPlanTranslations = async (planId, translations) => {
   )
 }
 
-const buildPlanSetsData = (sets, minReps, maxReps, targetWeight) => {
-  const planSets = []
-
-  for (let i = 1; i <= sets; i += 1) {
-    planSets.push({
-      setNumber: i,
-      targetWeight,
-      targetMinReps: minReps,
-      targetMaxReps: maxReps
-    })
-  }
-
-  return planSets
-}
-
 const updatePlan = async (existing, planData) => {
   const updated = await prisma.trainingPlan.update({
     where: { id: existing.id },
@@ -208,10 +193,7 @@ const buildPlanExerciseData = (ex, index) => ({
   minReps: ex.minReps,
   maxReps: ex.maxReps,
   restSeconds: ex.restSeconds,
-  targetWeight: ex.targetWeight,
-  planSets: {
-    create: buildPlanSetsData(ex.sets, ex.minReps, ex.maxReps, ex.targetWeight)
-  }
+  targetWeight: ex.targetWeight
 })
 
 const createPlan = async (planData) => {

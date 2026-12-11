@@ -40,6 +40,21 @@ describe('UiListRow', () => {
     expect(wrapper.find('[data-test="bench-chevron"]').classes()).toContain(icons.navigation.chevronRight)
   })
 
+  it('shows the number in the icon field instead of an icon', () => {
+    const wrapper = mountRow({ number: 2, icon: icons.tracker.exercise, testId: 'plan-exercise' })
+
+    expect(wrapper.classes()).toContain('ui-list-row--icon')
+    expect(wrapper.find('[data-test="plan-exercise-number"]').text()).toBe('2')
+    expect(wrapper.find('.ui-list-row__icon .q-icon').exists()).toBe(false)
+  })
+
+  it('dims the value with valueMuted', () => {
+    const wrapper = mountRow({ value: 'Standard · 1:30', valueMuted: true })
+
+    expect(wrapper.find('[data-test="ui-list-row-value"]').classes()).toContain('ui-list-row__value--muted')
+    expect(mountRow({ value: '4' }).find('[data-test="ui-list-row-value"]').classes()).not.toContain('ui-list-row__value--muted')
+  })
+
   it('renders a description line and a badge next to the label', () => {
     const wrapper = mountRow(
       { description: 'Brust, Trizeps · Langhantel · Verbund' },
@@ -48,6 +63,17 @@ describe('UiListRow', () => {
 
     expect(wrapper.find('[data-test="ui-list-row-description"]').text()).toBe('Brust, Trizeps · Langhantel · Verbund')
     expect(wrapper.find('.ui-list-row__heading [data-test="own"]').exists()).toBe(true)
+  })
+
+  it('cuts the description off by default and wraps it with wrap', () => {
+    const description = 'Zwei Oberkörper-Tage im Wechsel: A schwer, B mit mehr Wiederholungen.'
+
+    expect(mountRow({ description }).find('[data-test="ui-list-row-description"]').classes()).not.toContain('ui-list-row__description--wrap')
+
+    const wrapper = mountRow({ label: 'Beschreibung', description, wrap: true })
+
+    expect(wrapper.find('[data-test="ui-list-row-description"]').classes()).toContain('ui-list-row__description--wrap')
+    expect(wrapper.find('[data-test="ui-list-row-description"]').text()).toBe(description)
   })
 
   it('renders a wrapping note line in the negative tone', () => {
@@ -80,10 +106,16 @@ describe('UiListRow', () => {
     expect(wrapper.attributes('aria-current')).toBe('true')
   })
 
-  it('applies the negative tone', () => {
-    const wrapper = mountRow({ tone: 'negative' })
+  it('applies the negative and the accent tone', () => {
+    expect(mountRow({ tone: 'negative' }).classes()).toContain('ui-list-row--negative')
+    expect(mountRow({ label: 'Übung hinzufügen', icon: icons.action.add, tone: 'accent', chevron: true }).classes()).toContain('ui-list-row--accent')
+  })
 
-    expect(wrapper.classes()).toContain('ui-list-row--negative')
+  it('accepts only default, accent and negative as tone', () => {
+    const { validator } = UiListRow.props.tone
+
+    expect(['default', 'accent', 'negative'].map(validator)).toEqual([true, true, true])
+    expect(validator('positive')).toBe(false)
   })
 
   it('renders a router link when to is set and navigates on click', async () => {

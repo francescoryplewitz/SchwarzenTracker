@@ -19,17 +19,21 @@ describe('Offline database', () => {
     expect(await openDatabase()).toBe(await openDatabase())
   })
 
-  it('applies the migrations up to version 2', async () => {
+  it('applies the migrations up to version 3', async () => {
     const [{ user_version: version }] = await queryRows('PRAGMA user_version')
 
-    expect(version).toBe(2)
-    expect(await columnsOf('outbox')).toEqual(['id', 'seq', 'kind', 'entityId', 'payload', 'state', 'errorStatus', 'createdAt', 'errorCode'])
+    expect(version).toBe(3)
+    expect(await columnsOf('outbox')).toEqual(['id', 'seq', 'kind', 'entityId', 'payload', 'state', 'errorStatus', 'createdAt', 'errorCode', 'parentId'])
     expect(await columnsOf('kv')).toEqual(['key', 'value', 'updatedAt'])
     expect(await columnsOf('exercises')).toEqual([
       'id', 'name', 'description', 'category', 'equipment', 'videoUrl', 'recommendedRestSeconds',
       'isSystem', 'isFavorite', 'forkedFromId', 'createdById', 'updatedAt'
     ])
     expect(await columnsOf('exerciseMuscleGroups')).toEqual(['exerciseId', 'muscleGroup'])
+    expect(await columnsOf('plans')).toEqual(['id', 'name', 'description', 'isSystem', 'isFavorite', 'createdById', 'updatedAt'])
+    expect(await columnsOf('planExercises')).toEqual([
+      'id', 'planId', 'exerciseId', 'dayType', 'sortOrder', 'sets', 'minReps', 'maxReps', 'targetWeight', 'restSeconds', 'notes', 'updatedAt'
+    ])
   })
 
   it('reads the rows a statement wrote', async () => {

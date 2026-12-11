@@ -11,15 +11,10 @@ const getRequestLocale = (req) => {
   return normalizeLocale(req.session?.user?.locale)
 }
 
-const getCopySuffix = (locale) => {
-  return locale === 'de' ? 'Kopie' : 'Copy'
-}
-
 module.exports = {
   supportedLocales,
   defaultLocale,
   isSupportedLocale,
   normalizeLocale,
-  getRequestLocale,
-  getCopySuffix
+  getRequestLocale
 }

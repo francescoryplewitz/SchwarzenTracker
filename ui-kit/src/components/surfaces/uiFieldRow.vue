@@ -3,7 +3,10 @@
   <ui-list-row
     :label="label"
     :icon="icon"
+    :description="description"
+    :wrap="wrap"
     :value="value"
+    :value-muted="muted"
     :chevron="editable"
     :clickable="editable"
     :test-id="testId"
@@ -34,7 +37,13 @@ export default defineComponent({
   props: {
     label: { type: String, required: true },
     icon: { type: String, default: undefined },
+    // Second line below the label, e.g. the text of a description field
+    description: { type: String, default: undefined },
+    // Description wraps over several lines instead of the ellipsis
+    wrap: { type: Boolean, default: false },
     value: { type: [String, Number], default: undefined },
+    // Dimmed value, e.g. "Standard · 1:30" while no own value is set
+    muted: { type: Boolean, default: false },
     editable: { type: Boolean, default: false },
     // Required with editable
     sheetTitle: { type: String, default: undefined },

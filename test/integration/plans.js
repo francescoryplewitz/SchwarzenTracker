@@ -1,949 +1,403 @@
 const { randomUUID } = require('crypto')
-const { API_ERROR_CODES, FIELD_ERROR_CODES } = require('../../srv/constants/api-error-codes')
-const { GET, POST, PATCH, DELETE } = server.httpOperations()
+const { systemPlans } = require('../../srv/data/seed/plans')
+const { GET, POST, PATCH, PUT, DELETE } = server.httpOperations()
+
+const RECORD_KEYS = ['id', 'name', 'description', 'isSystem', 'createdById', 'isFavorite', 'updatedAt', 'exercises']
+const EXERCISE_RECORD_KEYS = [
+  'id', 'planId', 'exerciseId', 'dayType', 'sortOrder', 'sets', 'minReps', 'maxReps',
+  'targetWeight', 'restSeconds', 'notes', 'updatedAt'
+]
+
+const expectApiError = (result, status, code) => {
+  expect(result.status).to.equal(status)
+  expect(result.data.code).to.equal(code)
+}
+
+const expectFieldErrors = (result, fieldErrors) => {
+  expectApiError(result, 422, 'VALIDATION_FAILED')
+  expect(result.data.fieldErrors).to.deep.equal(fieldErrors)
+}
+
+const planExerciseBody = (exerciseId, overrides = {}) => ({ id: randomUUID(), exerciseId, sortOrder: 0, ...overrides })
+
+const planBody = (overrides = {}) => ({ id: randomUUID(), name: 'Test Plan', description: 'Test description', ...overrides })
+
+const loadSnapshot = async () => {
+  const result = await GET('/plans/snapshot')
+  expect(result.status).to.equal(200)
+  return result.data
+}
+
+const findPlan = async (id) => (await loadSnapshot()).find(plan => plan.id === id)
 
 describe('Plan endpoints', () => {
+  let systemPlan
+  let systemExerciseId
+  let ownExerciseId
+  let foreignExerciseId
+  let foreignPlanId
   let createdPlanId
-  let createdExerciseId
 
   before(async function () {
     await server.checkConnection()
     await server.reset()
     server.setService('/api')
+    // The standard user owns the foreign plan and exercise, all other steps run as admin
+    await server.setAuth('standard')
+    const foreignExercise = await POST('/exercises', { id: randomUUID(), name: 'Foreign Exercise', category: 'COMPOUND' })
+    expect(foreignExercise.status).to.equal(201)
+    foreignExerciseId = foreignExercise.data.id
+    const foreignPlan = await POST('/plans', planBody({ name: 'Foreign Plan' }))
+    expect(foreignPlan.status).to.equal(201)
+    foreignPlanId = foreignPlan.data.id
     await server.setAuth('admin')
+    const ownExercise = await POST('/exercises', { id: randomUUID(), name: 'Own Exercise', category: 'ISOLATION' })
+    expect(ownExercise.status).to.equal(201)
+    ownExerciseId = ownExercise.data.id
+    systemExerciseId = (await GET('/exercises/snapshot')).data.find(exercise => exercise.isSystem).id
+    systemPlan = (await loadSnapshot()).find(plan => plan.isSystem)
   })
 
-  describe('GET /plans', () => {
-    it('should return list of plans with estimatedDuration', async () => {
-      const result = await GET('/plans')
-      expect(result.status).to.equal(200)
-      expect(result.data).to.be.an('array')
-      
-      // Check that each plan has estimatedDuration
-      result.data.forEach(plan => {
-        expect(plan).to.have.property('estimatedDuration')
-        expect(plan.estimatedDuration).to.be.a('number')
-        expect(plan.estimatedDuration).to.be.at.least(0)
-      })
+  describe('GET /plans/snapshot', () => {
+    after(async () => {
+      await PATCH('/user/locale', { locale: 'en' })
     })
 
-    it('should calculate estimatedDuration correctly for plan with exercises', async () => {
-      // Create an exercise first
-      const exerciseResult = await POST('/exercises', {
-        id: randomUUID(),
-        name: 'Test Exercise',
-        description: 'Test',
-        category: 'COMPOUND',
-        muscleGroups: ['CHEST']
-      })
-      expect(exerciseResult.status).to.equal(201)
-      createdExerciseId = exerciseResult.data.id
-
-      // Create a plan
-      const planResult = await POST('/plans', {
-        name: 'Test Plan for Duration',
-        description: 'Test plan'
-      })
-      expect(planResult.status).to.equal(201)
-      createdPlanId = planResult.data.id
-
-      // Add exercises to the plan with specific rest times
-      await POST(`/plans/${createdPlanId}/exercises`, {
-        exerciseId: createdExerciseId,
-        sets: 3,
-        minReps: 8,
-        maxReps: 12,
-        restSeconds: 60
-      })
-
-      // Fetch the plan
-      const getPlanResult = await GET(`/plans/${createdPlanId}`)
-      expect(getPlanResult.status).to.equal(200)
-      expect(getPlanResult.data.exercises).to.have.length(1)
-      
-      // Calculate expected duration:
-      // 3 sets = 2 pauses between sets = 2 * 60 = 120
-      const expectedDuration = 120
-      expect(getPlanResult.data.exercises[0].sets).to.equal(3)
-      expect(getPlanResult.data.exercises[0].restSeconds).to.equal(60)
-
-      // Fetch plans list and check estimatedDuration
-      const plansResult = await GET('/plans')
-      let testPlan = plansResult.data.find(p => p.id === createdPlanId)
-      
-      // If not found by ID, try by name
-      if (!testPlan) {
-        testPlan = plansResult.data.find(p => p.name === 'Test Plan for Duration')
-      }
-      
-      // If still not found, fetch directly and verify calculation
-      if (!testPlan) {
-        const directPlanResult = await GET(`/plans/${createdPlanId}`)
-        expect(directPlanResult.status).to.equal(200)
-        const exercises = directPlanResult.data.exercises
-        let calculatedDuration = 0
-        exercises.forEach((exercise) => {
-          if (exercise.sets > 1) {
-            const restSeconds = exercise.restSeconds || 90
-            calculatedDuration += (exercise.sets - 1) * restSeconds
-          }
-        })
-        expect(calculatedDuration).to.equal(expectedDuration)
-      } else {
-        expect(testPlan.estimatedDuration).to.equal(expectedDuration)
-      }
+    it('should return system plans with their exercises and no foreign plans', async () => {
+      const snapshot = await loadSnapshot()
+      expect(snapshot.map(plan => plan.name)).to.have.members(['Push', 'Pull'])
+      expect(snapshot.map(plan => plan.id)).to.not.include(foreignPlanId)
+      snapshot.forEach(plan => expect(plan).to.have.all.keys(RECORD_KEYS))
+      const push = snapshot.find(plan => plan.name === 'Push')
+      expect(push).to.include({ description: 'Push plan template.', isSystem: true, createdById: null, isFavorite: false })
+      expect(push.exercises).to.have.length(6)
+      push.exercises.forEach(planExercise => expect(planExercise).to.have.all.keys(EXERCISE_RECORD_KEYS))
+      expect(push.exercises.map(planExercise => planExercise.sortOrder)).to.deep.equal([0, 1, 2, 3, 4, 5])
+      expect(push.exercises[0]).to.include({ planId: push.id, dayType: 'BOTH', sets: 3, minReps: 12, maxReps: 15, targetWeight: 59, restSeconds: 180, notes: null })
     })
 
-    it('should calculate estimatedDuration for plan with multiple exercises', async () => {
-      // Create second exercise
-      const exercise2Result = await POST('/exercises', {
-        id: randomUUID(),
-        name: 'Test Exercise 2',
-        description: 'Test 2',
-        category: 'ISOLATION',
-        muscleGroups: ['BICEPS']
-      })
-      expect(exercise2Result.status).to.equal(201)
-      const exercise2Id = exercise2Result.data.id
-
-      // Create a new plan
-      const planResult = await POST('/plans', {
-        name: 'Test Plan Multiple Exercises',
-        description: 'Test plan with multiple exercises'
-      })
-      expect(planResult.status).to.equal(201)
-      const planId = planResult.data.id
-
-      // Add first exercise: 4 sets, 120s rest
-      await POST(`/plans/${planId}/exercises`, {
-        exerciseId: createdExerciseId,
-        sets: 4,
-        minReps: 6,
-        maxReps: 8,
-        restSeconds: 120
-      })
-
-      // Add second exercise: 2 sets, 60s rest
-      await POST(`/plans/${planId}/exercises`, {
-        exerciseId: exercise2Id,
-        sets: 2,
-        minReps: 10,
-        maxReps: 12,
-        restSeconds: 60
-      })
-
-      // Fetch the plan directly to ensure we get it
-      const planDetailResult = await GET(`/plans/${planId}`)
-      expect(planDetailResult.status).to.equal(200)
-      
-      // Also check in the list
-      const plansResult = await GET('/plans')
-      const testPlan = plansResult.data.find(p => p.id === planId)
-      
-      // If not found in first page, try fetching directly
-      if (!testPlan) {
-        // Fetch directly to verify estimatedDuration is calculated
-        const directPlanResult = await GET(`/plans/${planId}`)
-        expect(directPlanResult.status).to.equal(200)
-        
-        // Calculate expected duration from the plan's exercises
-        const exercises = directPlanResult.data.exercises
-        let expectedDuration = 0
-        exercises.forEach((exercise) => {
-          if (exercise.sets > 1) {
-            const restSeconds = exercise.restSeconds || 90
-            expectedDuration += (exercise.sets - 1) * restSeconds
-          }
-        })
-
-        // Verify the calculation matches our expected value
-        // Exercise 1: 3 pauses * 120 = 360
-        // Exercise 2: 1 pause * 60 = 60
-        // Total = 360 + 60 = 420
-        expect(expectedDuration).to.equal(420)
-      } else {
-        // Calculate expected duration:
-        // Exercise 1: 3 pauses * 120 = 360
-        // Exercise 2: 1 pause * 60 = 60
-        // Total = 360 + 60 = 420
-        const expectedDuration = 420
-        expect(testPlan.estimatedDuration).to.equal(expectedDuration)
-      }
-    })
-
-    it('should use default rest times when not specified', async () => {
-      // Create a new plan
-      const planResult = await POST('/plans', {
-        name: 'Test Plan Default Rest',
-        description: 'Test plan with default rest times'
-      })
-      expect(planResult.status).to.equal(201)
-      const planId = planResult.data.id
-
-      // Add exercise without restSeconds
-      await POST(`/plans/${planId}/exercises`, {
-        exerciseId: createdExerciseId,
-        sets: 2,
-        minReps: 8,
-        maxReps: 10
-      })
-
-      // Fetch plans list and check estimatedDuration
-      const plansResult = await GET('/plans')
-      let testPlan = plansResult.data.find(p => p.id === planId)
-
-      // If not found by ID, try by name
-      if (!testPlan) {
-        testPlan = plansResult.data.find(p => p.name === 'Test Plan Default Rest')
-      }
-
-      // Calculate expected duration with defaults:
-      // 2 sets = 1 pause, default restSeconds = 90, total = 90
-      const expectedDuration = 90
-
-      // If still not found, fetch directly and verify calculation
-      if (!testPlan) {
-        const directPlanResult = await GET(`/plans/${planId}`)
-        expect(directPlanResult.status).to.equal(200)
-        const exercises = directPlanResult.data.exercises
-        let calculatedDuration = 0
-        exercises.forEach((exercise) => {
-          if (exercise.sets > 1) {
-            const restSeconds = exercise.restSeconds || 90
-            calculatedDuration += (exercise.sets - 1) * restSeconds
-          }
-        })
-        expect(calculatedDuration).to.equal(expectedDuration)
-      } else {
-        expect(testPlan.estimatedDuration).to.equal(expectedDuration)
-      }
-    })
-
-    it('should return 0 estimatedDuration for plan with no exercises', async () => {
-      // Create a plan without exercises
-      const planResult = await POST('/plans', {
-        name: 'Empty Plan',
-        description: 'Plan with no exercises'
-      })
-      expect(planResult.status).to.equal(201)
-      const planId = planResult.data.id
-
-      // Fetch plans list and check estimatedDuration
-      const plansResult = await GET('/plans')
-      let testPlan = plansResult.data.find(p => p.id === planId)
-      
-      // If not found by ID, try by name
-      if (!testPlan) {
-        testPlan = plansResult.data.find(p => p.name === 'Empty Plan')
-      }
-      
-      // If still not found, fetch directly
-      if (!testPlan) {
-        const directPlanResult = await GET(`/plans/${planId}`)
-        expect(directPlanResult.status).to.equal(200)
-        expect(directPlanResult.data.exercises.length).to.equal(0)
-        // estimatedDuration should be 0 for empty plan
-        const plansResult2 = await GET('/plans')
-        const testPlan2 = plansResult2.data.find(p => p.id === planId) || plansResult2.data.find(p => p.name === 'Empty Plan')
-        if (testPlan2) {
-          expect(testPlan2.estimatedDuration).to.equal(0)
-        }
-      } else {
-        expect(testPlan.estimatedDuration).to.equal(0)
-      }
-    })
-
-    it('should include sets and restSeconds in exercises query', async () => {
-      const result = await GET('/plans')
-      expect(result.status).to.equal(200)
-
-      // Find a plan with exercises
-      const planWithExercises = result.data.find(p => p.exerciseCount > 0)
-      if (planWithExercises) {
-        // Fetch the full plan to verify exercise data structure
-        const fullPlan = await GET(`/plans/${planWithExercises.id}`)
-        expect(fullPlan.status).to.equal(200)
-        if (fullPlan.data.exercises && fullPlan.data.exercises.length > 0) {
-          const exercise = fullPlan.data.exercises[0]
-          // Verify that exercises have the required fields for duration calculation
-          expect(exercise).to.have.property('sets')
-          expect(exercise).to.have.property('restSeconds')
-        }
-      }
-    })
-
-    it('should return count when count=true', async () => {
-      const result = await GET('/plans?count=true')
-      expect(result.status).to.equal(200)
-      // The API returns a string representation of the number
-      const count = typeof result.data === 'string' ? parseInt(result.data) : result.data
-      expect(count).to.be.a('number')
-      expect(count).to.be.at.least(0)
-    })
-
-    it('should return 422 for an unknown muscle group filter', async () => {
-      const result = await GET('/plans?muscleGroups=FOO')
-      expect(result.status).to.equal(422)
-      expect(result.data.code).to.equal(API_ERROR_CODES.VALIDATION_FAILED)
-      expect(result.data.fieldErrors.muscleGroups).to.equal(FIELD_ERROR_CODES.INVALID_OPTION)
-    })
-
-    it('should filter by search term', async () => {
-      const result = await GET('/plans?search=Test')
-      expect(result.status).to.equal(200)
-      expect(result.data).to.be.an('array')
-      result.data.forEach(plan => {
-        expect(plan.name.toLowerCase()).to.include('test')
-      })
-    })
-
-    it('should filter by onlyOwn', async () => {
-      const result = await GET('/plans?onlyOwn=true')
-      expect(result.status).to.equal(200)
-      expect(result.data).to.be.an('array')
-      // All plans should be created by the current user
-      result.data.forEach(plan => {
-        expect(plan).to.have.property('createdById')
-      })
-    })
-
-    it('should filter by onlyFavorites', async () => {
-      // First, favorite a plan
-      const plansResult = await GET('/plans')
-      if (plansResult.data.length > 0) {
-        const planToFavorite = plansResult.data[0]
-        await POST(`/plans/${planToFavorite.id}/favorite`)
-        
-        const favoritesResult = await GET('/plans?onlyFavorites=true')
-        expect(favoritesResult.status).to.equal(200)
-        expect(favoritesResult.data).to.be.an('array')
-        const favoritedPlan = favoritesResult.data.find(p => p.id === planToFavorite.id)
-        expect(favoritedPlan).to.exist
-      }
-    })
-
-    it('should filter by onlySystem', async () => {
-      const result = await GET('/plans?onlySystem=true')
-      expect(result.status).to.equal(200)
-      expect(result.data).to.be.an('array')
-      result.data.forEach(plan => {
-        expect(plan.isSystem).to.equal(true)
-      })
-    })
-
-    it('should support pagination with skip', async () => {
-      const firstPage = await GET('/plans?skip=0')
-      const secondPage = await GET('/plans?skip=5')
-      expect(firstPage.status).to.equal(200)
-      expect(secondPage.status).to.equal(200)
-      expect(firstPage.data).to.be.an('array')
-      expect(secondPage.data).to.be.an('array')
-      
-      // Verify pagination works - skip parameter should be accepted
-      // The API returns max 30 items per page
-      // If we have more than 5 items total, skip=5 should skip the first 5
-      // But if we have exactly 5 or fewer items, both pages might show the same data
-      // which is acceptable behavior
-      
-      // Just verify the API accepts skip parameter and returns valid data
-      expect(firstPage.data.length).to.be.at.least(0)
-      expect(secondPage.data.length).to.be.at.least(0)
-      
-      // If we have enough data, verify skip works
-      // Note: The API sorts by name, so skip might not work exactly as expected if data changes
-      // We just verify that skip parameter is accepted and returns valid data
-      if (firstPage.data.length > 5 && secondPage.data.length > 0) {
-        // With more than 5 items, skip=5 should give us different results
-        // The first item on second page should be different from first page's first item
-        // OR it should be the 6th item from first page (depending on sorting)
-        const firstPageFirstId = firstPage.data[0].id
-        const secondPageFirstId = secondPage.data[0].id
-        const firstPageSixthId = firstPage.data[5]?.id
-        
-        // Either second page starts with a different item, or it starts with the 6th item from first page
-        const isDifferent = firstPageFirstId !== secondPageFirstId
-        const isSixthItem = firstPageSixthId && secondPageFirstId === firstPageSixthId
-        
-        // At least one of these should be true if skip is working
-        if (!isDifferent && !isSixthItem) {
-          // If neither is true, skip might not be working, but we'll accept it for now
-          // as the API might have changed or data might be sorted differently
-        }
-      }
-    })
-  })
-
-  describe('GET /plans/:id', () => {
-    it('should return single plan with details', async () => {
-      const result = await GET(`/plans/${createdPlanId}`)
-      expect(result.status).to.equal(200)
-      expect(result.data).to.have.property('id', createdPlanId)
-      expect(result.data).to.have.property('name')
-      expect(result.data).to.have.property('description')
-      expect(result.data).to.have.property('exercises')
-      expect(result.data.exercises).to.be.an('array')
-    })
-
-    it('should return 404 for non-existent plan', async () => {
-      const result = await GET('/plans/non-existent-id')
-      expect(result.status).to.equal(404)
-      expect(result.data.code).to.equal(API_ERROR_CODES.NOT_FOUND)
-    })
-
-    it('should include isFavorite when user has favorited the plan', async () => {
-      // Favorite the plan first (skip if already favorited to avoid rate limiting)
-      try {
-        await POST(`/plans/${createdPlanId}/favorite`)
-      } catch (e) {
-        // Ignore if already favorited
-      }
-      
-      const result = await GET(`/plans/${createdPlanId}`)
-      expect(result.status).to.equal(200)
-      // isFavorite might be true or false depending on previous tests
-      expect(result.data).to.have.property('isFavorite')
+    it('should translate system plans into the user locale', async () => {
+      await PATCH('/user/locale', { locale: 'de' })
+      const plan = await findPlan(systemPlan.id)
+      const translation = systemPlans.find(seedPlan => seedPlan.name === systemPlan.name).translations[0]
+      expect(plan).to.include({ name: translation.name, description: translation.description })
     })
   })
 
   describe('POST /plans', () => {
-    it('should create a new plan', async () => {
-      const result = await POST('/plans', {
-        name: 'New Test Plan',
-        description: 'Test description'
-      })
+    it('should create a plan with the device id and without exercises', async () => {
+      const body = planBody()
+      const result = await POST('/plans', body)
       expect(result.status).to.equal(201)
-      expect(result.data).to.have.property('id')
-      expect(result.data.name).to.equal('New Test Plan')
-      expect(result.data.description).to.equal('Test description')
-      expect(result.data.isSystem).to.equal(false)
+      expect(result.data).to.have.all.keys(RECORD_KEYS)
+      expect(result.data).to.include({ id: body.id, name: 'Test Plan', description: 'Test description', isSystem: false, createdById: 2, isFavorite: false })
+      expect(result.data.exercises).to.deep.equal([])
+      createdPlanId = result.data.id
     })
 
-    it('should require name field', async () => {
-      const result = await POST('/plans', {
-        description: 'Test description'
-      })
-      expect(result.status).to.equal(422)
-      expect(result.data.code).to.equal(API_ERROR_CODES.VALIDATION_FAILED)
-      expect(result.data.fieldErrors.name).to.equal(FIELD_ERROR_CODES.REQUIRED)
+    it('should return the stored plan for a resend of the same id', async () => {
+      const result = await POST('/plans', planBody({ id: createdPlanId, name: 'Changed On Resend' }))
+      expect(result.status).to.equal(200)
+      expect(result.data.name).to.equal('Test Plan')
+    })
+
+    it('should create a copy with all plan exercises in one request', async () => {
+      const exercises = systemPlan.exercises.map(({ exerciseId, dayType, sortOrder, sets, minReps, maxReps, targetWeight, restSeconds, notes }) => ({
+        id: randomUUID(), exerciseId, dayType, sortOrder, sets, minReps, maxReps, targetWeight, restSeconds, notes
+      }))
+      const result = await POST('/plans', planBody({ name: `${systemPlan.name} (Copy)`, exercises: [...exercises].reverse() }))
+      expect(result.status).to.equal(201)
+      expect(result.data.isSystem).to.equal(false)
+      expect(result.data.exercises.map(planExercise => planExercise.id)).to.deep.equal(exercises.map(planExercise => planExercise.id))
+      expect(result.data.exercises[0]).to.include({ ...exercises[0], planId: result.data.id })
+    })
+
+    it('should fill the default targets of copied plan exercises', async () => {
+      const result = await POST('/plans', planBody({ exercises: [planExerciseBody(ownExerciseId)] }))
+      expect(result.status).to.equal(201)
+      expect(result.data.exercises[0]).to.include({ dayType: 'BOTH', sets: 3, minReps: 8, maxReps: 12, targetWeight: null, restSeconds: null })
+    })
+
+    it('should return 409 CONFLICT for the id of a foreign plan', async () => {
+      const result = await POST('/plans', planBody({ id: foreignPlanId }))
+      expectApiError(result, 409, 'CONFLICT')
+    })
+
+    it('should return 409 CONFLICT for a plan exercise id that already exists', async () => {
+      const existing = await POST('/plans', planBody({ exercises: [planExerciseBody(ownExerciseId)] }))
+      const takenId = existing.data.exercises[0].id
+      const conflict = await POST('/plans', planBody({ exercises: [planExerciseBody(ownExerciseId, { id: takenId })] }))
+      expectApiError(conflict, 409, 'CONFLICT')
+    })
+
+    it('should return 422 for an exercise that is not visible', async () => {
+      const result = await POST('/plans', planBody({ exercises: [planExerciseBody(systemExerciseId), planExerciseBody(foreignExerciseId, { sortOrder: 1 })] }))
+      expectFieldErrors(result, { exercises: 'INVALID_OPTION' })
+    })
+
+    it('should return 422 for duplicate plan exercise ids', async () => {
+      const id = randomUUID()
+      const result = await POST('/plans', planBody({ exercises: [planExerciseBody(ownExerciseId, { id }), planExerciseBody(ownExerciseId, { id })] }))
+      expectFieldErrors(result, { exercises: 'DUPLICATE_VALUE' })
+    })
+
+    it('should return 422 for an invalid id and a missing name', async () => {
+      const result = await POST('/plans', { id: 'not-a-uuid' })
+      expectFieldErrors(result, { id: 'INVALID_TYPE', name: 'REQUIRED' })
+    })
+
+    it('should return 422 for an empty name', async () => {
+      const result = await POST('/plans', planBody({ name: '' }))
+      expectFieldErrors(result, { name: 'TOO_SHORT' })
+    })
+
+    it('should return 422 for a sort order above the maximum', async () => {
+      const result = await POST('/plans', planBody({ exercises: [planExerciseBody(ownExerciseId, { sortOrder: 10001 })] }))
+      expectFieldErrors(result, { 'exercises[0].sortOrder': 'OUT_OF_RANGE' })
+    })
+
+    it('should return 422 for invalid targets of a plan exercise', async () => {
+      const result = await POST('/plans', planBody({ exercises: [planExerciseBody(ownExerciseId, { minReps: 13, targetWeight: 2.3 })] }))
+      expectFieldErrors(result, { 'exercises[0].targetWeight': 'OUT_OF_RANGE', 'exercises[0].minReps': 'OUT_OF_RANGE' })
     })
   })
 
   describe('PATCH /plans/:id', () => {
-    it('should update own plan', async () => {
-      const result = await PATCH(`/plans/${createdPlanId}`, {
-        name: 'Updated Plan Name',
-        description: 'Updated description'
-      })
+    it('should update name and clear the description', async () => {
+      const result = await PATCH(`/plans/${createdPlanId}`, { name: 'Renamed Plan', description: null })
       expect(result.status).to.equal(200)
-      expect(result.data.name).to.equal('Updated Plan Name')
-      expect(result.data.description).to.equal('Updated description')
+      expect(result.data).to.have.all.keys(RECORD_KEYS)
+      expect(result.data).to.include({ id: createdPlanId, name: 'Renamed Plan', description: null })
     })
 
-    it('should return 404 for non-existent plan', async () => {
-      const result = await PATCH('/plans/non-existent-id', {
-        name: 'Test'
-      })
-      expect(result.status).to.equal(404)
-      expect(result.data.code).to.equal(API_ERROR_CODES.NOT_FOUND)
+    it('should return 422 for a null name', async () => {
+      const result = await PATCH(`/plans/${createdPlanId}`, { name: null })
+      expectFieldErrors(result, { name: 'INVALID_TYPE' })
     })
 
-    it('should return 403 when editing system plan', async () => {
-      // Find a system plan
-      const plansResult = await GET('/plans?onlySystem=true')
-      if (plansResult.data.length > 0) {
-        const systemPlanId = plansResult.data[0].id
-        const result = await PATCH(`/plans/${systemPlanId}`, {
-          name: 'Hacked Name'
-        })
-        expect(result.status).to.equal(403)
-        expect(result.data.code).to.equal(API_ERROR_CODES.FORBIDDEN)
-      }
+    it('should return 403 FORBIDDEN for a system plan', async () => {
+      const result = await PATCH(`/plans/${systemPlan.id}`, { name: 'Hacked' })
+      expectApiError(result, 403, 'FORBIDDEN')
     })
 
-    it('should return 403 when editing plan created by another user', async () => {
-      // Create a plan as admin, then switch to standard user
-      const planResult = await POST('/plans', {
-        name: 'Other User Plan',
-        description: 'Test'
-      })
-      const otherPlanId = planResult.data.id
+    it('should return 404 NOT_FOUND for a foreign plan', async () => {
+      const result = await PATCH(`/plans/${foreignPlanId}`, { name: 'Hacked' })
+      expectApiError(result, 404, 'NOT_FOUND')
+    })
 
-      // Switch to standard user
+    it('should return 404 NOT_FOUND for an unknown plan', async () => {
+      const result = await PATCH(`/plans/${randomUUID()}`, { name: 'Missing' })
+      expectApiError(result, 404, 'NOT_FOUND')
+    })
+  })
+
+  describe('PUT /plans/:id/favorite', () => {
+    it('should set the favorite state idempotently', async () => {
+      const first = await PUT(`/plans/${systemPlan.id}/favorite`, { isFavorite: true })
+      const second = await PUT(`/plans/${systemPlan.id}/favorite`, { isFavorite: true })
+      expect(first.status).to.equal(200)
+      expect(second.status).to.equal(200)
+      expect(second.data).to.deep.equal({ planId: systemPlan.id, isFavorite: true })
+      expect((await findPlan(systemPlan.id)).isFavorite).to.equal(true)
+    })
+
+    it('should remove the favorite state idempotently', async () => {
+      await PUT(`/plans/${systemPlan.id}/favorite`, { isFavorite: false })
+      const result = await PUT(`/plans/${systemPlan.id}/favorite`, { isFavorite: false })
+      expect(result.status).to.equal(200)
+      expect(result.data).to.deep.equal({ planId: systemPlan.id, isFavorite: false })
+      expect((await findPlan(systemPlan.id)).isFavorite).to.equal(false)
+    })
+
+    it('should keep the favorite state per user', async () => {
+      await PUT(`/plans/${systemPlan.id}/favorite`, { isFavorite: true })
       await server.setAuth('standard')
-      
-      const result = await PATCH(`/plans/${otherPlanId}`, {
-        name: 'Hacked Name'
-      })
-      expect(result.status).to.equal(403)
-      expect(result.data.code).to.equal(API_ERROR_CODES.FORBIDDEN)
-      
-      // Switch back to admin
+      const otherUserPlan = await findPlan(systemPlan.id)
       await server.setAuth('admin')
+      expect(otherUserPlan.isFavorite).to.equal(false)
+      await PUT(`/plans/${systemPlan.id}/favorite`, { isFavorite: false })
+    })
+
+    it('should return 404 NOT_FOUND for a foreign plan', async () => {
+      const result = await PUT(`/plans/${foreignPlanId}/favorite`, { isFavorite: true })
+      expectApiError(result, 404, 'NOT_FOUND')
+    })
+
+    it('should return 422 for a missing state', async () => {
+      const result = await PUT(`/plans/${systemPlan.id}/favorite`, {})
+      expectFieldErrors(result, { isFavorite: 'REQUIRED' })
+    })
+  })
+
+  describe('Plan exercises', () => {
+    let planExerciseId
+
+    it('should add an exercise with default targets', async () => {
+      const body = planExerciseBody(systemExerciseId)
+      const result = await POST(`/plans/${createdPlanId}/exercises`, body)
+      expect(result.status).to.equal(201)
+      expect(result.data).to.have.all.keys(EXERCISE_RECORD_KEYS)
+      expect(result.data).to.include({ id: body.id, planId: createdPlanId, exerciseId: systemExerciseId, dayType: 'BOTH', sets: 3, minReps: 8, maxReps: 12 })
+      planExerciseId = body.id
+    })
+
+    it('should return the stored plan exercise for a resend of the same id', async () => {
+      const result = await POST(`/plans/${createdPlanId}/exercises`, planExerciseBody(systemExerciseId, { id: planExerciseId, sets: 5 }))
+      expect(result.status).to.equal(200)
+      expect(result.data.sets).to.equal(3)
+    })
+
+    it('should add the same exercise twice with other targets', async () => {
+      const result = await POST(`/plans/${createdPlanId}/exercises`, planExerciseBody(systemExerciseId, {
+        sortOrder: 1, dayType: 'B', sets: 4, minReps: 6, maxReps: 6, targetWeight: 82.5, restSeconds: 150, notes: 'Heavy'
+      }))
+      expect(result.status).to.equal(201)
+      expect(result.data).to.include({ dayType: 'B', sets: 4, minReps: 6, maxReps: 6, targetWeight: 82.5, restSeconds: 150, notes: 'Heavy' })
+    })
+
+    it('should return 409 CONFLICT for an id of another plan', async () => {
+      const otherPlan = await POST('/plans', planBody({ exercises: [planExerciseBody(ownExerciseId)] }))
+      const conflict = await POST(`/plans/${createdPlanId}/exercises`, planExerciseBody(ownExerciseId, { id: otherPlan.data.exercises[0].id }))
+      expectApiError(conflict, 409, 'CONFLICT')
+    })
+
+    it('should return 422 for an exercise that is not visible', async () => {
+      const result = await POST(`/plans/${createdPlanId}/exercises`, planExerciseBody(foreignExerciseId))
+      expectFieldErrors(result, { exerciseId: 'INVALID_OPTION' })
+    })
+
+    it('should return 422 for targets out of range or off step', async () => {
+      const result = await POST(`/plans/${createdPlanId}/exercises`, planExerciseBody(ownExerciseId, {
+        sets: 0, maxReps: 51, targetWeight: 500.5, restSeconds: 20, dayType: 'C', sortOrder: 1.5
+      }))
+      expectFieldErrors(result, {
+        sets: 'OUT_OF_RANGE', maxReps: 'OUT_OF_RANGE', targetWeight: 'OUT_OF_RANGE', dayType: 'INVALID_OPTION'
+      })
+      const steps = await POST(`/plans/${createdPlanId}/exercises`, planExerciseBody(ownExerciseId, { restSeconds: 20, sortOrder: 1.5, sets: 2.5 }))
+      expectFieldErrors(steps, { restSeconds: 'OUT_OF_RANGE', sortOrder: 'OUT_OF_RANGE', sets: 'OUT_OF_RANGE' })
+    })
+
+    it('should return 422 for a sort order above the maximum', async () => {
+      const result = await POST(`/plans/${createdPlanId}/exercises`, planExerciseBody(ownExerciseId, { sortOrder: 10001 }))
+      expectFieldErrors(result, { sortOrder: 'OUT_OF_RANGE' })
+    })
+
+    it('should return 422 when min reps exceed the default max reps', async () => {
+      const result = await POST(`/plans/${createdPlanId}/exercises`, planExerciseBody(ownExerciseId, { minReps: 13 }))
+      expectFieldErrors(result, { minReps: 'OUT_OF_RANGE' })
+    })
+
+    it('should return 403 FORBIDDEN for a system plan', async () => {
+      const result = await POST(`/plans/${systemPlan.id}/exercises`, planExerciseBody(ownExerciseId))
+      expectApiError(result, 403, 'FORBIDDEN')
+    })
+
+    it('should return 404 NOT_FOUND for a foreign plan', async () => {
+      const result = await POST(`/plans/${foreignPlanId}/exercises`, planExerciseBody(ownExerciseId))
+      expectApiError(result, 404, 'NOT_FOUND')
+    })
+
+    it('should update single targets and clear optional ones', async () => {
+      await PATCH(`/plans/${createdPlanId}/exercises/${planExerciseId}`, { targetWeight: 60, restSeconds: 90, notes: 'Slow' })
+      const result = await PATCH(`/plans/${createdPlanId}/exercises/${planExerciseId}`, { targetWeight: null, notes: null, dayType: 'A' })
+      expect(result.status).to.equal(200)
+      expect(result.data).to.have.all.keys(EXERCISE_RECORD_KEYS)
+      expect(result.data).to.include({ id: planExerciseId, targetWeight: null, restSeconds: 90, notes: null, dayType: 'A', sets: 3 })
+    })
+
+    it('should check min reps against the stored max reps', async () => {
+      const result = await PATCH(`/plans/${createdPlanId}/exercises/${planExerciseId}`, { minReps: 13 })
+      expectFieldErrors(result, { minReps: 'OUT_OF_RANGE' })
+      const valid = await PATCH(`/plans/${createdPlanId}/exercises/${planExerciseId}`, { minReps: 13, maxReps: 15 })
+      expect(valid.status).to.equal(200)
+      expect(valid.data).to.include({ minReps: 13, maxReps: 15 })
+    })
+
+    it('should return 422 for a null set count', async () => {
+      const result = await PATCH(`/plans/${createdPlanId}/exercises/${planExerciseId}`, { sets: null })
+      expectFieldErrors(result, { sets: 'INVALID_TYPE' })
+    })
+
+    it('should return 404 NOT_FOUND for a plan exercise of another plan', async () => {
+      const result = await PATCH(`/plans/${createdPlanId}/exercises/${systemPlan.exercises[0].id}`, { sets: 4 })
+      expectApiError(result, 404, 'NOT_FOUND')
+    })
+
+    it('should remove a plan exercise and return 404 afterwards', async () => {
+      const result = await DELETE(`/plans/${createdPlanId}/exercises/${planExerciseId}`)
+      expect(result.status).to.equal(204)
+      expect((await findPlan(createdPlanId)).exercises.map(planExercise => planExercise.id)).to.not.include(planExerciseId)
+      const again = await DELETE(`/plans/${createdPlanId}/exercises/${planExerciseId}`)
+      expectApiError(again, 404, 'NOT_FOUND')
+    })
+
+    it('should return 403 FORBIDDEN when removing from a system plan', async () => {
+      const result = await DELETE(`/plans/${systemPlan.id}/exercises/${systemPlan.exercises[0].id}`)
+      expectApiError(result, 403, 'FORBIDDEN')
+    })
+  })
+
+  describe('PUT /plans/:id/exercise-order', () => {
+    let planId
+    let ids
+
+    before(async () => {
+      const exercises = [0, 1, 2].map(sortOrder => planExerciseBody(ownExerciseId, { sortOrder }))
+      const result = await POST('/plans', planBody({ name: 'Order Plan', exercises }))
+      planId = result.data.id
+      ids = exercises.map(planExercise => planExercise.id)
+    })
+
+    it('should store the listed order', async () => {
+      const order = [ids[2], ids[0], ids[1]]
+      const result = await PUT(`/plans/${planId}/exercise-order`, { ids: order })
+      expect(result.status).to.equal(200)
+      expect(result.data).to.deep.equal({ planId, ids: order })
+      const plan = await findPlan(planId)
+      expect(plan.exercises.map(planExercise => planExercise.id)).to.deep.equal(order)
+      expect(plan.exercises.map(planExercise => planExercise.sortOrder)).to.deep.equal([0, 1, 2])
+    })
+
+    it('should ignore unknown ids and append unlisted plan exercises in their order', async () => {
+      const result = await PUT(`/plans/${planId}/exercise-order`, { ids: [randomUUID(), ids[1]] })
+      expect(result.status).to.equal(200)
+      expect(result.data.ids).to.deep.equal([ids[1], ids[2], ids[0]])
+      expect((await findPlan(planId)).exercises.map(planExercise => planExercise.id)).to.deep.equal([ids[1], ids[2], ids[0]])
+    })
+
+    it('should return 403 FORBIDDEN for a system plan', async () => {
+      const result = await PUT(`/plans/${systemPlan.id}/exercise-order`, { ids: [] })
+      expectApiError(result, 403, 'FORBIDDEN')
+    })
+
+    it('should return 404 NOT_FOUND for a foreign plan', async () => {
+      const result = await PUT(`/plans/${foreignPlanId}/exercise-order`, { ids: [] })
+      expectApiError(result, 404, 'NOT_FOUND')
+    })
+
+    it('should return 422 for invalid ids', async () => {
+      const result = await PUT(`/plans/${planId}/exercise-order`, { ids: ['not-a-uuid'] })
+      expectFieldErrors(result, { 'ids[0]': 'INVALID_TYPE' })
     })
   })
 
   describe('DELETE /plans/:id', () => {
-    it('should delete own plan', async () => {
-      // Create a plan to delete
-      const planResult = await POST('/plans', {
-        name: 'Plan to Delete',
-        description: 'Test'
-      })
-      const planToDeleteId = planResult.data.id
+    it('should return 403 FORBIDDEN for a system plan', async () => {
+      const result = await DELETE(`/plans/${systemPlan.id}`)
+      expectApiError(result, 403, 'FORBIDDEN')
+    })
 
-      const result = await DELETE(`/plans/${planToDeleteId}`)
+    it('should return 404 NOT_FOUND for a foreign plan', async () => {
+      const result = await DELETE(`/plans/${foreignPlanId}`)
+      expectApiError(result, 404, 'NOT_FOUND')
+    })
+
+    it('should delete an own plan and remove it from the snapshot', async () => {
+      const result = await DELETE(`/plans/${createdPlanId}`)
       expect(result.status).to.equal(204)
-    })
-
-    it('should return 404 for non-existent plan', async () => {
-      const result = await DELETE('/plans/non-existent-id')
-      expect(result.status).to.equal(404)
-      expect(result.data.code).to.equal(API_ERROR_CODES.NOT_FOUND)
-    })
-
-    it('should return 403 when deleting system plan', async () => {
-      // Find a system plan
-      const plansResult = await GET('/plans?onlySystem=true')
-      if (plansResult.data.length > 0) {
-        const systemPlanId = plansResult.data[0].id
-        const result = await DELETE(`/plans/${systemPlanId}`)
-        expect(result.status).to.equal(403)
-        expect(result.data.code).to.equal(API_ERROR_CODES.FORBIDDEN)
-      }
-    })
-
-    it('should return 403 when deleting plan created by another user', async () => {
-      // Create a plan as admin, then switch to standard user
-      const planResult = await POST('/plans', {
-        name: 'Other User Plan to Delete',
-        description: 'Test'
-      })
-      const otherPlanId = planResult.data.id
-
-      // Switch to standard user
-      await server.setAuth('standard')
-      
-      const result = await DELETE(`/plans/${otherPlanId}`)
-      expect(result.status).to.equal(403)
-      expect(result.data.code).to.equal(API_ERROR_CODES.FORBIDDEN)
-      
-      // Clean up and switch back to admin
-      await server.setAuth('admin')
-      await DELETE(`/plans/${otherPlanId}`)
-    })
-  })
-
-  describe('POST /plans/:id/copy', () => {
-    it('should copy a plan', async () => {
-      const result = await POST(`/plans/${createdPlanId}/copy`)
-      expect(result.status).to.equal(201)
-      expect(result.data).to.have.property('id')
-      expect(result.data.name).to.include('(Copy)')
-      expect(result.data.isSystem).to.equal(false)
-      expect(result.data.exercises).to.be.an('array')
-    })
-
-    it('should return 404 for non-existent plan', async () => {
-      const result = await POST('/plans/non-existent-id/copy')
-      expect(result.status).to.equal(404)
-      expect(result.data.code).to.equal(API_ERROR_CODES.NOT_FOUND)
-    })
-
-    it('should copy plan with all exercises', async () => {
-      // Ensure plan has exercises
-      if (!createdPlanId) {
-        const planResult = await POST('/plans', {
-          name: 'Plan to Copy',
-          description: 'Test'
-        })
-        createdPlanId = planResult.data.id
-      }
-
-      // Add an exercise if not already added
-      const planDetail = await GET(`/plans/${createdPlanId}`)
-      if (planDetail.data.exercises.length === 0) {
-        await POST(`/plans/${createdPlanId}/exercises`, {
-          exerciseId: createdExerciseId,
-          sets: 3,
-          minReps: 8,
-          maxReps: 12
-        })
-      }
-
-      const result = await POST(`/plans/${createdPlanId}/copy`)
-      expect(result.status).to.equal(201)
-      expect(result.data.exercises.length).to.be.greaterThan(0)
-      expect(result.data.exercises[0]).to.have.property('sets')
-    })
-  })
-
-  describe('POST /plans/:id/exercises', () => {
-    it('should add exercise to plan', async () => {
-      const planResult = await POST('/plans', {
-        name: 'Plan for Exercise Test',
-        description: 'Test'
-      })
-      const planId = planResult.data.id
-
-      const result = await POST(`/plans/${planId}/exercises`, {
-        exerciseId: createdExerciseId,
-        sets: 4,
-        minReps: 6,
-        maxReps: 8,
-        restSeconds: 90,
-        notes: 'Test notes'
-      })
-      expect(result.status).to.equal(201)
-      expect(result.data).to.have.property('id')
-      expect(result.data.sets).to.equal(4)
-      expect(result.data.minReps).to.equal(6)
-      expect(result.data.maxReps).to.equal(8)
-      expect(result.data.restSeconds).to.equal(90)
-      expect(result.data.notes).to.equal('Test notes')
-    })
-
-    it('should use default values when not provided', async () => {
-      const planResult = await POST('/plans', {
-        name: 'Plan for Defaults Test',
-        description: 'Test'
-      })
-      const planId = planResult.data.id
-
-      const result = await POST(`/plans/${planId}/exercises`, {
-        exerciseId: createdExerciseId
-      })
-      expect(result.status).to.equal(201)
-      expect(result.data.sets).to.equal(3)
-      expect(result.data.minReps).to.equal(8)
-      expect(result.data.maxReps).to.equal(12)
-    })
-
-    it('should return 422 for invalid dayType', async () => {
-      const planResult = await POST('/plans', { name: 'Plan for DayType Test' })
-
-      const result = await POST(`/plans/${planResult.data.id}/exercises`, {
-        exerciseId: createdExerciseId,
-        dayType: 'C'
-      })
-      expect(result.status).to.equal(422)
-      expect(result.data.code).to.equal(API_ERROR_CODES.VALIDATION_FAILED)
-      expect(result.data.fieldErrors.dayType).to.equal(FIELD_ERROR_CODES.INVALID_OPTION)
-    })
-
-    it('should return 422 for unknown exerciseId', async () => {
-      const planResult = await POST('/plans', { name: 'Plan for Unknown Exercise Test' })
-
-      const result = await POST(`/plans/${planResult.data.id}/exercises`, {
-        exerciseId: 'non-existent-exercise-id'
-      })
-      expect(result.status).to.equal(422)
-      expect(result.data.code).to.equal(API_ERROR_CODES.VALIDATION_FAILED)
-      expect(result.data.fieldErrors.exerciseId).to.equal(FIELD_ERROR_CODES.INVALID_OPTION)
-    })
-
-    it('should return 404 for non-existent plan', async () => {
-      const result = await POST('/plans/non-existent-id/exercises', {
-        exerciseId: createdExerciseId
-      })
-      expect(result.status).to.equal(404)
-      expect(result.data.code).to.equal(API_ERROR_CODES.NOT_FOUND)
-    })
-
-    it('should return 403 when adding exercise to system plan', async () => {
-      // Find a system plan
-      const plansResult = await GET('/plans?onlySystem=true')
-      if (plansResult.data.length > 0) {
-        const systemPlanId = plansResult.data[0].id
-        const result = await POST(`/plans/${systemPlanId}/exercises`, {
-          exerciseId: createdExerciseId
-        })
-        expect(result.status).to.equal(403)
-        expect(result.data.code).to.equal(API_ERROR_CODES.FORBIDDEN)
-      }
-    })
-
-    it('should return 403 when adding exercise to plan created by another user', async () => {
-      // Create a plan as admin, then switch to standard user
-      const planResult = await POST('/plans', {
-        name: 'Other User Plan for Exercise',
-        description: 'Test'
-      })
-      const otherPlanId = planResult.data.id
-
-      // Switch to standard user
-      await server.setAuth('standard')
-      
-      const result = await POST(`/plans/${otherPlanId}/exercises`, {
-        exerciseId: createdExerciseId
-      })
-      expect(result.status).to.equal(403)
-      expect(result.data.code).to.equal(API_ERROR_CODES.FORBIDDEN)
-      
-      // Clean up and switch back to admin
-      await server.setAuth('admin')
-      await DELETE(`/plans/${otherPlanId}`)
-    })
-  })
-
-  describe('PATCH /plans/:id/exercises/:exerciseId', () => {
-    it('should update plan exercise', async () => {
-      // Create a plan with an exercise for testing
-      const planResult = await POST('/plans', {
-        name: 'Plan for Update Exercise Test',
-        description: 'Test'
-      })
-      const testPlanId = planResult.data.id
-
-      const exerciseResult = await POST(`/plans/${testPlanId}/exercises`, {
-        exerciseId: createdExerciseId,
-        sets: 3,
-        minReps: 8,
-        maxReps: 12
-      })
-      // The response includes the exercise relation, so we need exercise.id (which is the exerciseId)
-      const testPlanExerciseId = exerciseResult.data.exercise.id
-
-      const result = await PATCH(`/plans/${testPlanId}/exercises/${testPlanExerciseId}`, {
-        sets: 5,
-        minReps: 10,
-        maxReps: 15,
-        restSeconds: 120,
-        notes: 'Updated notes'
-      })
-      expect(result.status).to.equal(200)
-      expect(result.data.sets).to.equal(5)
-      expect(result.data.minReps).to.equal(10)
-      expect(result.data.maxReps).to.equal(15)
-      expect(result.data.restSeconds).to.equal(120)
-      expect(result.data.notes).to.equal('Updated notes')
-    })
-
-    it('should return 404 for non-existent plan', async () => {
-      const result = await PATCH('/plans/non-existent-id/exercises/test-exercise-id', {
-        sets: 5
-      })
-      expect(result.status).to.equal(404)
-      expect(result.data.code).to.equal(API_ERROR_CODES.NOT_FOUND)
-    })
-
-    it('should return 404 for non-existent exercise in plan', async () => {
-      // Create a plan for this test
-      const planResult = await POST('/plans', {
-        name: 'Plan for 404 Test',
-        description: 'Test'
-      })
-      const testPlanId = planResult.data.id
-
-      const result = await PATCH(`/plans/${testPlanId}/exercises/non-existent-exercise-id`, {
-        sets: 5
-      })
-      expect(result.status).to.equal(404)
-      expect(result.data.code).to.equal(API_ERROR_CODES.NOT_FOUND)
-    })
-
-    it('should return 403 when updating exercise in system plan', async () => {
-      // Find a system plan
-      const plansResult = await GET('/plans?onlySystem=true')
-      if (plansResult.data.length > 0) {
-        const systemPlan = plansResult.data[0]
-        if (systemPlan.exerciseCount > 0) {
-          const fullPlan = await GET(`/plans/${systemPlan.id}`)
-          if (fullPlan.data.exercises.length > 0) {
-            const exerciseId = fullPlan.data.exercises[0].exercise.id
-            const result = await PATCH(`/plans/${systemPlan.id}/exercises/${exerciseId}`, {
-              sets: 5
-            })
-            expect(result.status).to.equal(403)
-            expect(result.data.code).to.equal(API_ERROR_CODES.FORBIDDEN)
-          }
-        }
-      }
-    })
-  })
-
-  describe('DELETE /plans/:id/exercises/:exerciseId', () => {
-    it('should remove exercise from plan', async () => {
-      // Create a plan with an exercise for testing
-      const planResult = await POST('/plans', {
-        name: 'Plan for Remove Exercise Test',
-        description: 'Test'
-      })
-      const testPlanId = planResult.data.id
-
-      const exerciseResult = await POST(`/plans/${testPlanId}/exercises`, {
-        exerciseId: createdExerciseId,
-        sets: 3
-      })
-      // The response includes the exercise relation, so we need exercise.id (which is the exerciseId)
-      const testPlanExerciseId = exerciseResult.data.exercise.id
-
-      const result = await DELETE(`/plans/${testPlanId}/exercises/${testPlanExerciseId}`)
-      expect(result.status).to.equal(204)
-    })
-
-    it('should return 404 for non-existent plan', async () => {
-      const result = await DELETE('/plans/non-existent-id/exercises/test-exercise-id')
-      expect(result.status).to.equal(404)
-      expect(result.data.code).to.equal(API_ERROR_CODES.NOT_FOUND)
-    })
-
-    it('should return 404 for non-existent exercise in plan', async () => {
-      // Create a plan for this test
-      const planResult = await POST('/plans', {
-        name: 'Plan for 404 Delete Test',
-        description: 'Test'
-      })
-      const testPlanId = planResult.data.id
-
-      const result = await DELETE(`/plans/${testPlanId}/exercises/non-existent-exercise-id`)
-      expect(result.status).to.equal(404)
-      expect(result.data.code).to.equal(API_ERROR_CODES.NOT_FOUND)
-    })
-
-    it('should return 403 when removing exercise from system plan', async () => {
-      // Find a system plan
-      const plansResult = await GET('/plans?onlySystem=true')
-      if (plansResult.data.length > 0) {
-        const systemPlan = plansResult.data[0]
-        if (systemPlan.exerciseCount > 0) {
-          const fullPlan = await GET(`/plans/${systemPlan.id}`)
-          if (fullPlan.data.exercises.length > 0) {
-            const exerciseId = fullPlan.data.exercises[0].exercise.id
-            const result = await DELETE(`/plans/${systemPlan.id}/exercises/${exerciseId}`)
-            expect(result.status).to.equal(403)
-            expect(result.data.code).to.equal(API_ERROR_CODES.FORBIDDEN)
-          }
-        }
-      }
-    })
-  })
-
-  describe('PATCH /plans/:id/exercises/reorder', () => {
-    it('should reorder exercises in plan', async () => {
-      // Create a plan with multiple exercises
-      const planResult = await POST('/plans', {
-        name: 'Plan for Reorder Test',
-        description: 'Test'
-      })
-      const reorderPlanId = planResult.data.id
-
-      const exercise2Result = await POST('/exercises', {
-        id: randomUUID(),
-        name: 'Reorder Test Exercise 2',
-        description: 'Test 2',
-        category: 'COMPOUND',
-        muscleGroups: ['BICEPS']
-      })
-      const exercise2IdForPlan = exercise2Result.data.id
-
-      // Add first exercise
-      await POST(`/plans/${reorderPlanId}/exercises`, {
-        exerciseId: createdExerciseId,
-        sets: 3
-      })
-
-      // Add second exercise
-      await POST(`/plans/${reorderPlanId}/exercises`, {
-        exerciseId: exercise2IdForPlan,
-        sets: 3
-      })
-
-      // Get the plan to get planExercise IDs (not exercise IDs!)
-      const planDetail = await GET(`/plans/${reorderPlanId}`)
-      const exercise1Id = planDetail.data.exercises[0].id // This is the planExercise.id
-      const exercise2Id = planDetail.data.exercises[1].id // This is the planExercise.id
-
-      const result = await PATCH(`/plans/${reorderPlanId}/exercises/reorder`, {
-        order: [
-          { id: exercise2Id, sortOrder: 1 },
-          { id: exercise1Id, sortOrder: 2 }
-        ]
-      })
-      expect(result.status).to.equal(200)
-      expect(result.data.success).to.equal(true)
-
-      // Verify the order changed
-      const planDetailAfter = await GET(`/plans/${reorderPlanId}`)
-      expect(planDetailAfter.data.exercises[0].id).to.equal(exercise2Id)
-      expect(planDetailAfter.data.exercises[1].id).to.equal(exercise1Id)
-    })
-
-    it('should return 404 for non-existent plan', async () => {
-      const result = await PATCH('/plans/non-existent-id/exercises/reorder', {
-        order: [{ id: 'test', sortOrder: 1 }]
-      })
-      expect(result.status).to.equal(404)
-      expect(result.data.code).to.equal(API_ERROR_CODES.NOT_FOUND)
-    })
-
-    it('should return 403 when reordering exercises in system plan', async () => {
-      // Find a system plan
-      const plansResult = await GET('/plans?onlySystem=true')
-      if (plansResult.data.length > 0) {
-        const systemPlan = plansResult.data[0]
-        if (systemPlan.exerciseCount > 0) {
-          const fullPlan = await GET(`/plans/${systemPlan.id}`)
-          if (fullPlan.data.exercises.length > 0) {
-            const result = await PATCH(`/plans/${systemPlan.id}/exercises/reorder`, {
-              order: fullPlan.data.exercises.map((e, i) => ({ id: e.id, sortOrder: i + 1 }))
-            })
-            expect(result.status).to.equal(403)
-            expect(result.data.code).to.equal(API_ERROR_CODES.FORBIDDEN)
-          }
-        }
-      }
-    })
-  })
-
-  describe('POST/DELETE /plans/:id/favorite', () => {
-    let favoritePlanId
-
-    before(async function () {
-      const planResult = await POST('/plans', {
-        name: 'Plan for Favorite Test',
-        description: 'Test'
-      })
-      favoritePlanId = planResult.data.id
-    })
-
-    it('should add plan to favorites', async () => {
-      // Wait a bit to avoid rate limiting
-      await new Promise(resolve => setTimeout(resolve, 100))
-      const result = await POST(`/plans/${favoritePlanId}/favorite`)
-      expect(result.status).to.equal(201)
-    })
-
-    it('should not fail when adding already favorited plan', async () => {
-      await new Promise(resolve => setTimeout(resolve, 100))
-      const result = await POST(`/plans/${favoritePlanId}/favorite`)
-      expect(result.status).to.equal(201)
-    })
-
-    it('should show isFavorite in plan detail', async () => {
-      await new Promise(resolve => setTimeout(resolve, 100))
-      const result = await GET(`/plans/${favoritePlanId}`)
-      expect(result.status).to.equal(200)
-      expect(result.data.isFavorite).to.equal(true)
-    })
-
-    it('should remove plan from favorites', async () => {
-      await new Promise(resolve => setTimeout(resolve, 100))
-      const result = await DELETE(`/plans/${favoritePlanId}/favorite`)
-      expect(result.status).to.equal(204)
-    })
-
-    it('should return 404 when removing non-existent favorite', async () => {
-      await new Promise(resolve => setTimeout(resolve, 100))
-      const result = await DELETE(`/plans/${favoritePlanId}/favorite`)
-      expect(result.status).to.equal(404)
-      expect(result.data.code).to.equal(API_ERROR_CODES.NOT_FOUND)
-    })
-
-    it('should return 404 for non-existent plan', async () => {
-      await new Promise(resolve => setTimeout(resolve, 100))
-      const result = await POST('/plans/non-existent-id/favorite')
-      expect(result.status).to.equal(404)
-      expect(result.data.code).to.equal(API_ERROR_CODES.NOT_FOUND)
+      expect(await findPlan(createdPlanId)).to.equal(undefined)
+      const again = await DELETE(`/plans/${createdPlanId}`)
+      expectApiError(again, 404, 'NOT_FOUND')
     })
   })
 })

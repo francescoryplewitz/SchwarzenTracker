@@ -1,6 +1,7 @@
 <template>
   <div
     class="ui-search-bar ui-glass--liquid"
+    :class="{ 'ui-search-bar--plain': !filterLabel }"
     :data-test="testId"
   >
     <q-icon
@@ -18,6 +19,7 @@
       @input="$emit('update:modelValue', $event.target.value)"
     >
     <ui-icon-button
+      v-if="filterLabel"
       class="ui-search-bar__filter"
       :label="filterLabel"
       :icon="icons.form.filter"
@@ -41,7 +43,8 @@ export default defineComponent({
   props: {
     modelValue: { type: String, default: '' },
     placeholder: { type: String, required: true },
-    filterLabel: { type: String, required: true },
+    // Without it the bar has no filter button
+    filterLabel: { type: String, default: undefined },
     filterCount: { type: Number, default: 0 },
     testId: { type: String, default: 'ui-search-bar' }
   },
@@ -64,6 +67,11 @@ export default defineComponent({
   border-radius: var(--ui-radius-pill);
   color: var(--ui-text-muted);
   font-family: var(--ui-font-family);
+}
+
+// Without the filter button the input keeps the same inset on both sides
+.ui-search-bar--plain {
+  padding-right: var(--ui-space-4);
 }
 
 .ui-search-bar__icon {

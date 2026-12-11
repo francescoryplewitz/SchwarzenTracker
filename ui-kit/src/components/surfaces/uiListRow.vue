@@ -3,13 +3,18 @@
     :clickable="clickable"
     :to="to"
     class="ui-list-row"
-    :class="[`ui-list-row--${tone}`, { 'ui-list-row--icon': icon, 'ui-list-row--selected': selected }]"
+    :class="[`ui-list-row--${tone}`, { 'ui-list-row--icon': icon || number !== undefined, 'ui-list-row--selected': selected }]"
     :aria-current="selected ? 'true' : undefined"
     :data-test="testId"
     @click="$emit('click', $event)"
   >
     <span
-      v-if="icon"
+      v-if="number !== undefined"
+      class="ui-list-row__icon ui-list-row__number ui-num"
+      :data-test="`${testId}-number`"
+    >{{ number }}</span>
+    <span
+      v-else-if="icon"
       class="ui-list-row__icon"
     >
       <q-icon :name="icon" />
@@ -25,6 +30,7 @@
       <span
         v-if="description"
         class="ui-list-row__description"
+        :class="{ 'ui-list-row__description--wrap': wrap }"
         :data-test="`${testId}-description`"
       >{{ description }}</span>
       <span
@@ -36,6 +42,7 @@
     <span
       v-if="value !== undefined"
       class="ui-list-row__value ui-num"
+      :class="{ 'ui-list-row__value--muted': valueMuted }"
       :data-test="`${testId}-value`"
     >{{ value }}</span>
     <slot name="end" />
@@ -58,11 +65,17 @@ export default defineComponent({
   props: {
     label: { type: String, required: true },
     icon: { type: String, default: undefined },
+    // Position in the icon field instead of an icon, e.g. the order of a plan exercise
+    number: { type: Number, default: undefined },
     // Second, muted text line below the label, cut off with an ellipsis
     description: { type: String, default: undefined },
+    // Description wraps over several lines instead of the ellipsis, e.g. a plan description
+    wrap: { type: Boolean, default: false },
     // Third line in the negative tone that wraps, e.g. why an entry failed
     note: { type: String, default: undefined },
     value: { type: [String, Number], default: undefined },
+    // Dims the value further, e.g. a default that applies while no own value is set
+    valueMuted: { type: Boolean, default: false },
     chevron: { type: Boolean, default: false },
     selected: { type: Boolean, default: false },
     // Display-only rows (e.g. read-only values) are no button and take no focus
@@ -71,7 +84,7 @@ export default defineComponent({
     tone: {
       type: String,
       default: 'default',
-      validator: value => ['default', 'negative'].includes(value)
+      validator: value => ['default', 'accent', 'negative'].includes(value)
     },
     testId: { type: String, default: 'ui-list-row' }
   },
@@ -143,6 +156,11 @@ export default defineComponent({
   font-size: var(--ui-font-13);
 }
 
+.ui-list-row__description--wrap {
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
 .ui-list-row__note {
   color: var(--ui-negative);
   font-size: var(--ui-font-13);
@@ -156,6 +174,15 @@ export default defineComponent({
   font-size: var(--ui-font-14);
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.ui-list-row__number {
+  color: var(--ui-text);
+  font-size: var(--ui-font-13);
+}
+
+.ui-list-row__value--muted {
+  opacity: 0.75;
 }
 
 .ui-list-row__chevron {
@@ -181,6 +208,16 @@ export default defineComponent({
 
   .ui-list-row__icon,
   .ui-list-row__chevron {
+    color: var(--ui-accent-text);
+  }
+}
+
+// Call to action, e.g. "Übung hinzufügen" below a list
+.q-item.ui-list-row--accent {
+  color: var(--ui-accent-text);
+
+  .ui-list-row__icon {
+    background: var(--ui-accent-soft);
     color: var(--ui-accent-text);
   }
 }

@@ -78,6 +78,7 @@ model Exercise {
   exerciseNotes ExerciseNote[]
   exerciseNoteHistories ExerciseNoteHistory[]
   planExercises PlanExercise[]
+  workoutSets   WorkoutSet[]
 }
 
 model ExerciseNote {
@@ -229,14 +230,13 @@ model PlanExercise {
   restSeconds  Int?
   notes        String?  @db.Text
 
-  planSets     PlanExerciseSet[]
   progressSets PlanExerciseProgressSet[]
   workoutSets  WorkoutSet[]
 
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 
-  @@unique([planId, exerciseId])
+  @@index([planId])
 }
 
 model PlanExerciseProgressSet {
@@ -256,22 +256,6 @@ model PlanExerciseProgressSet {
   @@unique([userId, planExerciseId, setNumber])
 }
 
-model PlanExerciseSet {
-  id             String   @id @default(cuid())
-  planExerciseId String
-  planExercise   PlanExercise @relation(fields: [planExerciseId], references: [id], onDelete: Cascade)
-
-  setNumber      Int
-  targetWeight   Float?
-  targetMinReps  Int
-  targetMaxReps  Int
-
-  createdAt      DateTime @default(now())
-  updatedAt      DateTime @updatedAt
-
-  @@unique([planExerciseId, setNumber])
-}
-
 model UserPlanFavorite {
   userId    Int
   planId    String
@@ -289,8 +273,8 @@ model UserPlanFavorite {
 
 model Workout {
   id            String        @id @default(cuid())
-  planId        String
-  plan          TrainingPlan  @relation(fields: [planId], references: [id])
+  planId        String?
+  plan          TrainingPlan? @relation(fields: [planId], references: [id], onDelete: SetNull)
   userId        Int
   user          User          @relation(fields: [userId], references: [id])
 
@@ -313,8 +297,10 @@ model WorkoutSet {
   workoutId       String
   workout         Workout      @relation(fields: [workoutId], references: [id], onDelete: Cascade)
 
-  planExerciseId  String
-  planExercise    PlanExercise @relation(fields: [planExerciseId], references: [id])
+  planExerciseId  String?
+  planExercise    PlanExercise? @relation(fields: [planExerciseId], references: [id], onDelete: SetNull)
+  exerciseId      String
+  exercise        Exercise     @relation(fields: [exerciseId], references: [id])
 
   setNumber       Int          // 1, 2, 3...
 

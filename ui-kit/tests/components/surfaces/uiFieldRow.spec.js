@@ -53,6 +53,32 @@ describe('UiFieldRow', () => {
 
       expect(sheet()).toBe(null)
     })
+
+    it('dims the value when muted', () => {
+      expect(mountRow().find('[data-test="ui-field-row-value"]').classes()).not.toContain('ui-list-row__value--muted')
+
+      const wrapper = mountRow({ value: 'Standard · 1:30', muted: true })
+
+      expect(wrapper.find('[data-test="ui-field-row-value"]').classes()).toContain('ui-list-row__value--muted')
+      expect(wrapper.find('[data-test="ui-field-row-value"]').text()).toBe('Standard · 1:30')
+    })
+  })
+
+  describe('Description', () => {
+    it('shows the description as second line and passes wrap on', () => {
+      const description = 'Zwei Oberkörper-Tage im Wechsel: A schwer, B mit mehr Wiederholungen.'
+      const wrapper = mountEditable({ label: 'Beschreibung', value: undefined, description, wrap: true })
+
+      expect(wrapper.find('[data-test="ui-field-row-label"]').text()).toBe('Beschreibung')
+      expect(wrapper.find('[data-test="ui-field-row-description"]').text()).toBe(description)
+      expect(wrapper.find('[data-test="ui-field-row-description"]').classes()).toContain('ui-list-row__description--wrap')
+      expect(wrapper.find('[data-test="ui-field-row-value"]').exists()).toBe(false)
+      expect(wrapper.find('[data-test="ui-field-row-chevron"]').exists()).toBe(true)
+    })
+
+    it('renders no description without one', () => {
+      expect(mountRow().find('[data-test="ui-field-row-description"]').exists()).toBe(false)
+    })
   })
 
   describe('Editable', () => {

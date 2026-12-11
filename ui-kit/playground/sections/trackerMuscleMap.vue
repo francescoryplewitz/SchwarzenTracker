@@ -29,6 +29,10 @@
         front-label="Vorne"
         back-label="Hinten"
         show-legend
+        legend="bars"
+        legend-title="Sätze je Muskelgruppe"
+        legend-unit-label="Sätze"
+        untrained-label="Nicht trainiert"
         test-id="plan-map"
       />
     </div>

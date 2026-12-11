@@ -22,6 +22,10 @@ const exerciseBody = (overrides = {}) => ({
   ...overrides
 })
 
+const planBody = (name) => ({ id: randomUUID(), name })
+
+const planExerciseBody = (exerciseId) => ({ id: randomUUID(), exerciseId, sortOrder: 0, sets: 3, minReps: 8, maxReps: 12 })
+
 const loadSnapshot = async () => {
   const result = await GET('/exercises/snapshot')
   expect(result.status).to.equal(200)
@@ -351,9 +355,23 @@ describe('Exercise endpoints', () => {
   describe('DELETE /exercises/:id', () => {
     it('should return 409 EXERCISE_IN_USE for an exercise used in a plan', async () => {
       const exercise = await POST('/exercises', exerciseBody({ name: 'Planned Exercise' }))
-      const plan = await POST('/plans', { name: 'Exercise In Use Plan', description: 'Test' })
-      const planExercise = await POST(`/plans/${plan.data.id}/exercises`, { exerciseId: exercise.data.id, sets: 3, minReps: 8, maxReps: 12 })
+      const plan = await POST('/plans', planBody('Exercise In Use Plan'))
+      const planExercise = await POST(`/plans/${plan.data.id}/exercises`, planExerciseBody(exercise.data.id))
       expect(planExercise.status).to.equal(201)
+
+      const result = await DELETE(`/exercises/${exercise.data.id}`)
+      expectApiError(result, 409, 'EXERCISE_IN_USE')
+    })
+
+    it('should return 409 EXERCISE_IN_USE for an exercise with workout history but no plan', async () => {
+      const exercise = await POST('/exercises', exerciseBody({ name: 'Trained Exercise' }))
+      const plan = await POST('/plans', planBody('Workout History Plan'))
+      await POST(`/plans/${plan.data.id}/exercises`, planExerciseBody(exercise.data.id))
+      const workout = await POST('/workouts', { planId: plan.data.id })
+      expect(workout.status).to.equal(201)
+      await PATCH(`/workouts/${workout.data.id}`, { action: 'complete', forceComplete: true })
+      const deletedPlan = await DELETE(`/plans/${plan.data.id}`)
+      expect(deletedPlan.status).to.equal(204)
 
       const result = await DELETE(`/exercises/${exercise.data.id}`)
       expectApiError(result, 409, 'EXERCISE_IN_USE')

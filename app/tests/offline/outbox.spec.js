@@ -47,7 +47,7 @@ async function testSender (entry) {
   await afterSend(entry)
 }
 
-['itemCreate', 'itemPatch', 'itemDelete'].forEach(kind => registerSender(kind, testSender))
+['itemCreate', 'itemPatch', 'itemDelete', 'partCreate'].forEach(kind => registerSender(kind, testSender))
 
 const sentLabels = () => sent.map(request => request.label)
 const storedEntries = () => queryRows('SELECT kind, entityId, payload, state, errorStatus, errorCode FROM outbox ORDER BY seq')
@@ -94,6 +94,28 @@ describe('Offline outbox', () => {
         { kind: 'itemPatch', payload: { name: 'A' } },
         { kind: 'itemDelete', payload: {} },
         { kind: 'itemPatch', payload: { name: 'B' } }
+      ])
+    })
+
+    it('stores the parent of a child entry and null without one', async () => {
+      await enqueue({ kind: 'itemCreate', entityId: 'a', payload: {} })
+      await enqueue({ kind: 'partCreate', entityId: 'p', parentId: 'a', payload: {} })
+
+      expect((await listEntries()).map(({ entityId, parentId }) => ({ entityId, parentId }))).toEqual([
+        { entityId: 'a', parentId: null },
+        { entityId: 'p', parentId: 'a' }
+      ])
+    })
+
+    it('does not merge a patch across a later entry of a child', async () => {
+      await enqueue({ kind: 'itemPatch', entityId: 'a', payload: { order: [1] } })
+      await enqueue({ kind: 'partCreate', entityId: 'p', parentId: 'a', payload: {} })
+      await enqueue({ kind: 'itemPatch', entityId: 'a', payload: { order: [2] } })
+
+      expect((await listEntries()).map(({ kind, payload }) => ({ kind, payload }))).toEqual([
+        { kind: 'itemPatch', payload: { order: [1] } },
+        { kind: 'partCreate', payload: {} },
+        { kind: 'itemPatch', payload: { order: [2] } }
       ])
     })
 
@@ -172,6 +194,57 @@ describe('Offline outbox', () => {
       await flushOutbox()
 
       expect(sentLabels()).toEqual(['itemCreate a', 'itemCreate b', 'itemCreate a', 'itemPatch a'])
+      expect(await hasUnsentEntries()).toBe(false)
+    })
+
+    it('holds back the children of an entity after 503 for this run and sends them with the next one', async () => {
+      statuses = { 'itemCreate a': 503 }
+      await enqueue({ kind: 'itemCreate', entityId: 'a', payload: {} })
+      await enqueue({ kind: 'partCreate', entityId: 'p', parentId: 'a', payload: {} })
+      await enqueue({ kind: 'partCreate', entityId: 'q', parentId: 'b', payload: {} })
+
+      await flushOutbox()
+
+      expect(sentLabels()).toEqual(['itemCreate a', 'partCreate q'])
+
+      statuses = {}
+      await flushOutbox()
+
+      expect(sentLabels()).toEqual(['itemCreate a', 'partCreate q', 'itemCreate a', 'partCreate p'])
+    })
+
+    it('holds back the parent and its other children after 503 of a child for this run', async () => {
+      statuses = { 'partCreate p': 503 }
+      await enqueue({ kind: 'partCreate', entityId: 'p', parentId: 'a', payload: {} })
+      await enqueue({ kind: 'itemPatch', entityId: 'a', payload: { order: ['p'] } })
+      await enqueue({ kind: 'partCreate', entityId: 'q', parentId: 'a', payload: {} })
+      await enqueue({ kind: 'itemCreate', entityId: 'b', payload: {} })
+
+      await flushOutbox()
+
+      expect(sentLabels()).toEqual(['partCreate p', 'itemCreate b'])
+
+      statuses = {}
+      await flushOutbox()
+
+      expect(sentLabels()).toEqual(['partCreate p', 'itemCreate b', 'partCreate p', 'itemPatch a', 'partCreate q'])
+    })
+
+    it('lets the children of an entity with a failed entry wait until it is retried', async () => {
+      statuses = { 'itemCreate a': 422 }
+      await enqueue({ kind: 'itemCreate', entityId: 'a', payload: {} })
+      await enqueue({ kind: 'partCreate', entityId: 'p', parentId: 'a', payload: {} })
+
+      await flushOutbox()
+
+      expect(sentLabels()).toEqual(['itemCreate a'])
+      expect(await hasSendableEntries()).toBe(false)
+
+      statuses = {}
+      await retryEntries([(await listEntries())[0].id])
+      await flushOutbox()
+
+      expect(sentLabels()).toEqual(['itemCreate a', 'itemCreate a', 'partCreate p'])
       expect(await hasUnsentEntries()).toBe(false)
     })
 

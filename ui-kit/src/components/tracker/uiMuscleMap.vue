@@ -57,20 +57,65 @@
         </figcaption>
       </figure>
     </div>
-    <ul
-      v-if="showLegend && legend.length > 0"
-      class="ui-muscle-map__legend"
-      :data-test="`${testId}-legend`"
-    >
-      <li
-        v-for="key in legend"
-        :key="key"
-        class="ui-muscle-map__legend-item"
-        :data-test="`${testId}-legend-${key}`"
+    <template v-if="showLegend">
+      <ul
+        v-if="legend === 'dots' && activeKeys.length > 0"
+        class="ui-muscle-map__legend"
+        :data-test="`${testId}-legend`"
       >
-        {{ labels[key] }}
-      </li>
-    </ul>
+        <li
+          v-for="key in activeKeys"
+          :key="key"
+          class="ui-muscle-map__legend-item"
+          :data-test="`${testId}-legend-${key}`"
+        >
+          {{ labels[key] }}
+        </li>
+      </ul>
+      <div
+        v-if="legend === 'bars' && activeKeys.length > 0"
+        class="ui-muscle-map__bars"
+        :data-test="`${testId}-legend`"
+      >
+        <div
+          v-if="legendTitle"
+          class="ui-eyebrow ui-muscle-map__bars-title"
+          :data-test="`${testId}-legend-title`"
+        >
+          {{ legendTitle }}
+        </div>
+        <ul class="ui-muscle-map__bars-list">
+          <li
+            v-for="key in activeKeys"
+            :key="key"
+            class="ui-muscle-map__bar-row"
+            :data-test="`${testId}-legend-${key}`"
+          >
+            <span class="ui-muscle-map__bar-label">{{ labels[key] }}</span>
+            <span
+              class="ui-muscle-map__bar"
+              aria-hidden="true"
+            >
+              <span
+                class="ui-muscle-map__bar-fill"
+                :style="{ width: `${intensity(key) * 100}%` }"
+                :data-test="`${testId}-legend-${key}-bar`"
+              />
+            </span>
+            <span class="ui-muscle-map__bar-value ui-num">
+              {{ valueOf(key) }}<span class="ui-muscle-map__bar-unit">{{ ` ${legendUnitLabel}` }}</span>
+            </span>
+          </li>
+        </ul>
+      </div>
+      <p
+        v-if="untrainedLabel && untrainedKeys.length > 0"
+        class="ui-muscle-map__untrained"
+        :data-test="`${testId}-untrained`"
+      >
+        {{ untrainedLabel }}: {{ untrainedKeys.map(key => labels[key]).join(', ') }}
+      </p>
+    </template>
   </div>
 </template>
 
@@ -95,6 +140,17 @@ export default defineComponent({
     selected: { type: String, default: null },
     interactive: { type: Boolean, default: false },
     showLegend: { type: Boolean, default: false },
+    // dots: names of the active muscles; bars: name, bar relative to the largest value and the value
+    legend: {
+      type: String,
+      default: 'dots',
+      validator: value => ['dots', 'bars'].includes(value)
+    },
+    // Texts of the bar legend: eyebrow above the bars, unit after each value (screen readers only)
+    legendTitle: { type: String, default: undefined },
+    legendUnitLabel: { type: String, default: undefined },
+    // Prefix of the line listing the muscles without value, e.g. "Nicht trainiert"
+    untrainedLabel: { type: String, default: undefined },
     testId: { type: String, default: 'ui-muscle-map' }
   },
 
@@ -110,9 +166,11 @@ export default defineComponent({
     const valueOf = key => props.values[key] ?? 0
     const intensity = key => (maxValue.value > 0 ? valueOf(key) / maxValue.value : 0)
 
-    const legend = computed(() => Object.keys(props.values)
+    const activeKeys = computed(() => Object.keys(props.values)
       .filter(key => valueOf(key) > 0)
       .sort((first, second) => valueOf(second) - valueOf(first)))
+
+    const untrainedKeys = computed(() => Object.keys(props.labels).filter(key => valueOf(key) === 0))
 
     const muscleClasses = key => ({
       'ui-muscle-map__muscle--active': valueOf(key) > 0,
@@ -139,7 +197,7 @@ export default defineComponent({
       }
     }
 
-    return { silhouettePaths, views, intensity, legend, muscleClasses, muscleAttributes, select }
+    return { silhouettePaths, views, valueOf, intensity, activeKeys, untrainedKeys, muscleClasses, muscleAttributes, select }
   }
 })
 </script>
@@ -226,5 +284,68 @@ export default defineComponent({
     background: var(--ui-accent);
     box-shadow: 0 0 6px color-mix(in srgb, var(--ui-accent) 70%, transparent);
   }
+}
+
+.ui-muscle-map__bars-title {
+  margin: var(--ui-space-4) 0 var(--ui-space-2);
+  color: var(--ui-text-muted);
+}
+
+.ui-muscle-map__bars-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ui-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ui-muscle-map__bar-row {
+  display: grid;
+  grid-template-columns: 96px 1fr 28px;
+  align-items: center;
+  gap: 10px;
+  color: var(--ui-text);
+  font-size: var(--ui-font-13);
+}
+
+.ui-muscle-map__bar-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ui-muscle-map__bar {
+  height: 6px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--ui-surface-raised);
+}
+
+.ui-muscle-map__bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--ui-accent);
+}
+
+.ui-muscle-map__bar-value {
+  text-align: right;
+}
+
+// The unit is read out but not shown, the bar title names it
+.ui-muscle-map__bar-unit {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.ui-muscle-map__untrained {
+  margin: var(--ui-space-2) 0 0;
+  color: var(--ui-text-muted);
+  font-size: var(--ui-font-12);
 }
 </style>

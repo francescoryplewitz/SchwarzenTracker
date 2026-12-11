@@ -16,7 +16,9 @@ const Host = defineComponent({
   components: { UiNumberPickerSheet },
   props: {
     config: { type: Object, required: true },
-    hint: { type: String, default: undefined }
+    hint: { type: String, default: undefined },
+    // Optional picker props such as emptyLabel or range
+    extra: { type: Object, default: () => ({}) }
   },
   emits: ['update:modelValue', 'commit'],
   setup (props) {
@@ -35,6 +37,7 @@ const Host = defineComponent({
       :max="config.max"
       :step="config.step"
       :hint="hint"
+      v-bind="extra"
       done-label="Fertig"
       close-label="Schließen"
       direct-input-hint="Wert direkt eingeben"
@@ -47,7 +50,7 @@ const Host = defineComponent({
 })
 
 const openPicker = async (config, options = {}) => {
-  const { wrapper, locale } = mountWithQuasar(Host, { attachTo: document.body, props: { config, hint: options.hint }, locale: options.locale })
+  const { wrapper, locale } = mountWithQuasar(Host, { attachTo: document.body, props: { config, hint: options.hint, extra: options.extra }, locale: options.locale })
   await wrapper.find('[data-test="host-open"]').trigger('click')
   await vi.waitFor(() => expect(query('[data-test="ui-number-picker-sheet"]')).not.toBe(null))
   return { wrapper, locale }
@@ -261,6 +264,158 @@ describe('UiNumberPickerSheet', () => {
       await wrapper.find('[data-test="host-open"]').trigger('click')
       await vi.waitFor(() => expect(query('[data-test="ui-number-picker-sheet-display"]')).not.toBe(null))
       expect(displayText()).toBe('82,5 kg')
+    })
+  })
+
+  describe('Empty value', () => {
+    const emptyLabel = { emptyLabel: 'Kein Ziel' }
+
+    it('renders no footer action without emptyLabel', async () => {
+      await openPicker(weight)
+
+      expect(query('[data-test="ui-number-picker-sheet-empty"]')).toBe(null)
+    })
+
+    it('commits null from the footer action and closes', async () => {
+      const { wrapper } = await openPicker(weight, { extra: emptyLabel })
+
+      expect(query('[data-test="ui-number-picker-sheet-footer"] [data-test="ui-number-picker-sheet-empty"]').textContent.trim()).toBe('Kein Ziel')
+      await click(wrapper, '[data-test="ui-number-picker-sheet-empty"]')
+
+      expect(wrapper.emitted('update:modelValue')).toEqual([[null]])
+      expect(wrapper.emitted('commit')).toEqual([[]])
+      expect(wrapper.find('[data-test="host-value"]').text()).toBe('')
+      expect(wrapper.find('[data-test="host-open-state"]').text()).toBe('false')
+    })
+
+    it('starts the wheels at min for null and commits the chosen value on done', async () => {
+      const { wrapper } = await openPicker({ ...reps, min: 1, value: null }, { extra: emptyLabel })
+
+      expect(displayText()).toBe('1 Wdh.')
+      await keydown(wrapper, '[data-test="ui-number-picker-sheet-wheel"]', 'ArrowDown')
+      await click(wrapper, '[data-test="ui-number-picker-sheet-done"]')
+
+      expect(wrapper.emitted('update:modelValue')).toEqual([[2]])
+    })
+
+    it('closes without emitting when done is tapped on null without moving the wheels', async () => {
+      const { wrapper } = await openPicker({ ...reps, min: 1, value: null }, { extra: emptyLabel })
+
+      await click(wrapper, '[data-test="ui-number-picker-sheet-done"]')
+
+      expect(wrapper.emitted('update:modelValue')).toBeUndefined()
+      expect(wrapper.emitted('commit')).toBeUndefined()
+      expect(wrapper.find('[data-test="host-value"]').text()).toBe('')
+      expect(wrapper.find('[data-test="host-open-state"]').text()).toBe('false')
+    })
+
+    it('starts the wheels at emptyStart for null and commits it after a typed value', async () => {
+      const { wrapper } = await openPicker({ ...reps, min: 1, value: null }, { extra: { ...emptyLabel, emptyStart: 10 } })
+
+      expect(displayText()).toBe('10 Wdh.')
+      expect(selected('wheel')).toBe('10')
+      await typeValue(wrapper, '10')
+      await click(wrapper, '[data-test="ui-number-picker-sheet-done"]')
+
+      expect(wrapper.emitted('update:modelValue')).toEqual([[10]])
+      expect(wrapper.emitted('commit')).toEqual([[]])
+    })
+
+    it('forgets a move after closing without done', async () => {
+      const { wrapper } = await openPicker({ ...reps, value: null }, { extra: { ...emptyLabel, emptyStart: 5 } })
+
+      await keydown(wrapper, '[data-test="ui-number-picker-sheet-wheel"]', 'ArrowDown')
+      window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', keyCode: 27 }))
+      window.dispatchEvent(new KeyboardEvent('keyup', { key: 'Escape', keyCode: 27 }))
+      await vi.waitFor(() => expect(wrapper.find('[data-test="host-open-state"]').text()).toBe('false'))
+      await wrapper.find('[data-test="host-open"]').trigger('click')
+      await vi.waitFor(() => expect(query('[data-test="ui-number-picker-sheet-display"]')).not.toBe(null))
+
+      expect(displayText()).toBe('5 Wdh.')
+      await click(wrapper, '[data-test="ui-number-picker-sheet-done"]')
+
+      expect(wrapper.emitted('update:modelValue')).toBeUndefined()
+      expect(wrapper.emitted('commit')).toBeUndefined()
+    })
+
+    it('commits without update when the value is already empty', async () => {
+      const { wrapper } = await openPicker({ ...reps, value: null }, { extra: emptyLabel })
+
+      await click(wrapper, '[data-test="ui-number-picker-sheet-empty"]')
+
+      expect(wrapper.emitted('update:modelValue')).toBeUndefined()
+      expect(wrapper.emitted('commit')).toEqual([[]])
+    })
+  })
+
+  describe('Range', () => {
+    const range = { range: true, minLabel: 'Min', maxLabel: 'Max', rangeSeparator: 'bis' }
+    const repRange = { ...reps, min: 1, value: [8, 12] }
+    const rangeText = () => Array.from(query('[data-test="ui-number-picker-sheet-display"]').children).map(part => part.textContent).join(' ')
+
+    it('shows both values, headings and two named wheels without direct input', async () => {
+      await openPicker(repRange, { extra: range })
+
+      expect(rangeText()).toBe('8 – 12 Wdh.')
+      expect(query('[data-test="ui-number-picker-sheet-display"]').tagName).toBe('DIV')
+      expect(queryAll('.ui-number-picker-sheet__heads span').map(head => head.textContent.trim())).toEqual(['Min', 'Max'])
+      expect(queryAll('.ui-wheel').map(item => item.getAttribute('aria-label'))).toEqual(['Min', 'Max'])
+      expect(query('.ui-number-picker-sheet__range-separator').textContent).toBe('bis')
+      expect(selected('min')).toBe('8')
+      expect(selected('max')).toBe('12')
+      expect(query('.ui-number-picker-sheet__band-unit')).toBe(null)
+    })
+
+    it('pulls max along when min turns above it and min when max turns below it', async () => {
+      const { wrapper } = await openPicker({ ...repRange, value: [10, 11] }, { extra: range })
+
+      await keydown(wrapper, '[data-test="ui-number-picker-sheet-min"]', 'ArrowDown')
+      await keydown(wrapper, '[data-test="ui-number-picker-sheet-min"]', 'ArrowDown')
+      expect(rangeText()).toBe('12 – 12 Wdh.')
+
+      await keydown(wrapper, '[data-test="ui-number-picker-sheet-max"]', 'ArrowUp')
+      await keydown(wrapper, '[data-test="ui-number-picker-sheet-max"]', 'ArrowUp')
+      expect(rangeText()).toBe('10 – 10 Wdh.')
+
+      await keydown(wrapper, '[data-test="ui-number-picker-sheet-max"]', 'ArrowDown')
+      expect(rangeText()).toBe('10 – 11 Wdh.')
+      expect(wrapper.emitted('update:modelValue')).toBeUndefined()
+    })
+
+    it('commits [min, max] only on done', async () => {
+      const { wrapper } = await openPicker(repRange, { extra: range })
+
+      await keydown(wrapper, '[data-test="ui-number-picker-sheet-min"]', 'ArrowUp')
+      await click(wrapper, '[data-test="ui-number-picker-sheet-done"]')
+
+      expect(wrapper.emitted('update:modelValue')).toEqual([[[7, 12]]])
+      expect(wrapper.emitted('commit')).toEqual([[]])
+      expect(wrapper.find('[data-test="host-value"]').text()).toBe('[\n  7,\n  12\n]')
+    })
+
+    it('discards moved wheels when closed without done', async () => {
+      const { wrapper } = await openPicker(repRange, { extra: range })
+
+      await keydown(wrapper, '[data-test="ui-number-picker-sheet-min"]', 'ArrowUp')
+      window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', keyCode: 27 }))
+      window.dispatchEvent(new KeyboardEvent('keyup', { key: 'Escape', keyCode: 27 }))
+      await vi.waitFor(() => expect(wrapper.find('[data-test="host-open-state"]').text()).toBe('false'))
+
+      expect(wrapper.emitted('update:modelValue')).toBeUndefined()
+      expect(wrapper.emitted('commit')).toBeUndefined()
+
+      await wrapper.find('[data-test="host-open"]').trigger('click')
+      await vi.waitFor(() => expect(query('[data-test="ui-number-picker-sheet-display"]')).not.toBe(null))
+      expect(rangeText()).toBe('8 – 12 Wdh.')
+    })
+
+    it('commits without update when the range is unchanged', async () => {
+      const { wrapper } = await openPicker(repRange, { extra: range })
+
+      await click(wrapper, '[data-test="ui-number-picker-sheet-done"]')
+
+      expect(wrapper.emitted('update:modelValue')).toBeUndefined()
+      expect(wrapper.emitted('commit')).toEqual([[]])
     })
   })
 

@@ -6,14 +6,17 @@ import { icons } from '@schwarzentracker/ui-kit'
 import { server } from '../setup/server.js'
 import { apiUrl } from '../setup/handlers/session.js'
 import exerciseSnapshot from '../fixtures/exerciseSnapshot.json'
+import planSnapshot from '../fixtures/planSnapshot.json'
 import { createAppRouter } from '../../src/router.js'
 import '../../src/session/currentUser.js'
 import { listEntries } from '../../src/offline/outbox.js'
 import { stopSync, syncNow } from '../../src/offline/sync.js'
 import { getExercise } from '../../src/exercises/exerciseStore.js'
+import { addPlanExercise, getPlan } from '../../src/plans/planStore.js'
 import { mountWithQuasar } from '../setup/mountWithQuasar.js'
 
 const [systemExercise, ownExercise] = exerciseSnapshot
+const [systemPlan, , emptyPlan] = planSnapshot
 
 // Rendered through the router view, so the router passes the id and replaces the page on leaving.
 // Without a list before it the page is a deep link without app history.
@@ -32,6 +35,19 @@ const mountPage = async (id, { fromList = false } = {}) => {
 
 const title = wrapper => wrapper.find('[data-test="ui-app-page-header-title"]').text()
 const subtitle = wrapper => wrapper.find('[data-test="ui-app-page-header-subtitle"]').text()
+// The own plan of the snapshot contains the own exercise; without it no own plan uses the exercise
+async function syncWithoutOwnPlan () {
+  server.use(http.get(apiUrl('/plans/snapshot'), () => HttpResponse.json([systemPlan, emptyPlan])))
+  await syncNow()
+}
+
+const selectDelete = async wrapper => {
+  await wrapper.find('[data-test="exercise-menu-trigger"]').trigger('click')
+  await flushPromises()
+  document.querySelector('[data-test="exercise-menu-item-delete"]').click()
+  await flushPromises()
+}
+
 const outboxEntries = async () => (await listEntries()).map(({ kind, entityId, payload }) => ({ kind, entityId, payload }))
 
 beforeEach(async () => {
@@ -153,12 +169,11 @@ describe('ExerciseDetailPage', () => {
     })
 
     it('deletes the exercise after the confirmation and returns to the list', async () => {
+      await syncWithoutOwnPlan()
       const { wrapper, router } = await mountPage(ownExercise.id)
 
-      await wrapper.find('[data-test="exercise-menu-trigger"]').trigger('click')
-      await flushPromises()
-      document.querySelector('[data-test="exercise-menu-item-delete"]').click()
-      await flushPromises()
+      await selectDelete(wrapper)
+      expect(wrapper.find('[data-test="exercise-in-use"]').exists()).toBe(false)
       expect(document.querySelector('[data-test="ui-confirm-dialog-message"]').textContent).toContain('„Kurzhantel-Curls“ wird gelöscht.')
       document.querySelector('[data-test="ui-confirm-dialog-confirm"]').click()
       await flushPromises()
@@ -169,17 +184,40 @@ describe('ExerciseDetailPage', () => {
     })
 
     it('keeps the exercise when the deletion is cancelled', async () => {
+      await syncWithoutOwnPlan()
       const { wrapper, router } = await mountPage(ownExercise.id)
 
-      await wrapper.find('[data-test="exercise-menu-trigger"]').trigger('click')
-      await flushPromises()
-      document.querySelector('[data-test="exercise-menu-item-delete"]').click()
-      await flushPromises()
+      await selectDelete(wrapper)
       document.querySelector('[data-test="ui-confirm-dialog-cancel"]').click()
       await flushPromises()
 
       expect(router.currentRoute.value.path).toBe(`/exercises/${ownExercise.id}`)
       expect(await outboxEntries()).toEqual([])
+    })
+
+    it('shows the hint instead of the confirmation when an own plan uses the exercise', async () => {
+      const { wrapper, router } = await mountPage(ownExercise.id)
+
+      await selectDelete(wrapper)
+
+      expect(wrapper.find('[data-test="exercise-in-use"]').text()).toBe('Die Übung wird in einem Trainingsplan verwendet.')
+      expect(document.querySelector('[data-test="ui-confirm-dialog"]')).toBe(null)
+      expect(router.currentRoute.value.path).toBe(`/exercises/${ownExercise.id}`)
+      expect(await getExercise(ownExercise.id)).not.toBe(null)
+      expect(await outboxEntries()).toEqual([])
+    })
+  })
+
+  describe('Delete lock', () => {
+    it('checks the plans on the tap, not on the opening', async () => {
+      await syncWithoutOwnPlan()
+      const { wrapper } = await mountPage(ownExercise.id)
+
+      await addPlanExercise(await getPlan(emptyPlan.id), await getExercise(ownExercise.id))
+      await selectDelete(wrapper)
+
+      expect(wrapper.find('[data-test="exercise-in-use"]').exists()).toBe(true)
+      expect(document.querySelector('[data-test="ui-confirm-dialog"]')).toBe(null)
     })
   })
 

@@ -89,6 +89,58 @@ describe('UiMuscleMap', () => {
     })
   })
 
+  describe('Bar legend', () => {
+    const planValues = { CHEST: 10, BACK: 6, BICEPS: 3, ABS: 0 }
+    const barProps = { values: planValues, showLegend: true, legend: 'bars', legendTitle: 'Sätze je Muskelgruppe', legendUnitLabel: 'Sätze', untrainedLabel: 'Nicht trainiert' }
+    const barWidth = (wrapper, key) => wrapper.find(`[data-test="ui-muscle-map-legend-${key}-bar"]`).attributes('style')
+
+    it('lists the active muscles with value and unit, largest first, under the title', () => {
+      const wrapper = mountMap(barProps)
+
+      expect(wrapper.find('[data-test="ui-muscle-map-legend-title"]').text()).toBe('Sätze je Muskelgruppe')
+      expect(wrapper.findAll('.ui-muscle-map__bar-row').map(row => row.findAll(':scope > span').map(part => part.text()).join(' | '))).toEqual(['Brust |  | 10 Sätze', 'Rücken |  | 6 Sätze', 'Bizeps |  | 3 Sätze'])
+      expect(wrapper.find('.ui-muscle-map__legend-item').exists()).toBe(false)
+    })
+
+    it('sizes each bar relative to the largest value', () => {
+      const wrapper = mountMap(barProps)
+
+      expect(barWidth(wrapper, 'CHEST')).toContain('width: 100%')
+      expect(barWidth(wrapper, 'BACK')).toContain('width: 60%')
+      expect(barWidth(wrapper, 'BICEPS')).toContain('width: 30%')
+    })
+
+    it('names the untrained muscles in label order', () => {
+      const wrapper = mountMap(barProps)
+
+      expect(wrapper.find('[data-test="ui-muscle-map-untrained"]').text())
+        .toBe('Nicht trainiert: Schultern, Trizeps, Unterarme, Bauch, Seitliche Bauchmuskeln, Quadrizeps, Beinbeuger, Gesäß, Waden')
+    })
+
+    it('renders neither title nor untrained line without their texts or when every muscle is trained', () => {
+      const allTrained = Object.fromEntries(Object.keys(labels).map(key => [key, 2]))
+      const wrapper = mountMap({ values: allTrained, showLegend: true, legend: 'bars', untrainedLabel: 'Nicht trainiert' })
+
+      expect(wrapper.find('[data-test="ui-muscle-map-legend-title"]').exists()).toBe(false)
+      expect(wrapper.find('[data-test="ui-muscle-map-untrained"]').exists()).toBe(false)
+      expect(mountMap({ ...barProps, untrainedLabel: undefined }).find('[data-test="ui-muscle-map-untrained"]').exists()).toBe(false)
+    })
+
+    it('renders neither title nor bars without values', () => {
+      const wrapper = mountMap({ ...barProps, values: { CHEST: 0 } })
+
+      expect(wrapper.find('[data-test="ui-muscle-map-legend"]').exists()).toBe(false)
+      expect(wrapper.find('[data-test="ui-muscle-map-legend-title"]').exists()).toBe(false)
+    })
+
+    it('accepts only dots and bars', () => {
+      const { validator } = UiMuscleMap.props.legend
+
+      expect(['dots', 'bars'].map(validator)).toEqual([true, true])
+      expect(validator('pie')).toBe(false)
+    })
+  })
+
   describe('Selection', () => {
     it('marks the selected muscle', () => {
       const wrapper = mountMap({ selected: 'BACK' })

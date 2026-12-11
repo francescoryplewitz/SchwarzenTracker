@@ -62,6 +62,13 @@
         @click="selectedExercise = exercise.label"
       />
       <ui-list-row
+        label="Übung hinzufügen"
+        :icon="icons.action.add"
+        tone="accent"
+        chevron
+        @click="lastEvent = 'Übung hinzufügen'"
+      />
+      <ui-list-row
         label="Übung löschen"
         :icon="icons.action.delete"
         tone="negative"
