@@ -50,9 +50,9 @@
         :key="bar.key"
       >
         <rect
-          :x="bar.x - BAR_WIDTH / 2"
+          :x="bar.x - bar.width / 2"
           :y="BOTTOM - bar.height"
-          :width="BAR_WIDTH"
+          :width="bar.width"
           :height="bar.height"
           rx="4"
           class="ui-bar-chart__bar"
@@ -68,6 +68,7 @@
           data-test="ui-bar-chart-value"
         >{{ formatNumber(bar.value) }}</text>
         <text
+          v-if="bar.labeled"
           :x="bar.x"
           :y="HEIGHT - 4"
           text-anchor="middle"
@@ -82,6 +83,7 @@
 <script>
 import { computed, defineComponent } from 'vue'
 import { useUiFormat } from '../../composables/useUiFormat.js'
+import { labelStep } from './chartMath.js'
 
 const WIDTH = 320
 const HEIGHT = 146
@@ -111,11 +113,18 @@ export default defineComponent({
 
     const barItems = computed(() => {
       const slot = (WIDTH - 2 * SIDE) / props.bars.length
+      // Narrower bars and every n-th label keep many weeks legible; the labels count from the highlighted bar,
+      // so its label always shows without a neighbour
+      const width = Math.min(BAR_WIDTH, slot * 0.6)
+      const step = labelStep(props.bars.length, 8)
+      const anchor = Math.max(props.bars.findIndex(bar => bar.key === props.highlightKey), 0)
       return props.bars.map((bar, index) => {
         const highlighted = bar.key === props.highlightKey
         return {
           ...bar,
           highlighted,
+          labeled: Math.abs(index - anchor) % step === 0,
+          width,
           x: SIDE + slot * (index + 0.5),
           height: heightOf(bar.value),
           classes: {
@@ -128,7 +137,7 @@ export default defineComponent({
 
     const goalLine = computed(() => (props.goal === null ? null : { y: BOTTOM - heightOf(props.goal) }))
 
-    return { WIDTH, HEIGHT, SIDE, BOTTOM, BAR_WIDTH, barItems, goalLine, formatNumber }
+    return { WIDTH, HEIGHT, SIDE, BOTTOM, barItems, goalLine, formatNumber }
   }
 })
 </script>

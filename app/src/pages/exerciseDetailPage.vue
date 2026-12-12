@@ -102,6 +102,15 @@
         @click="notesOpen = true"
       />
     </ui-list-group>
+    <ui-list-group v-if="trained">
+      <ui-list-row
+        :label="t('exercises.detail.progress')"
+        :icon="icons.navigation.statistics"
+        chevron
+        test-id="exercise-progress"
+        @click="openProgress"
+      />
+    </ui-list-group>
     <ui-list-group v-if="exercise.videoUrl">
       <ui-list-row
         :label="t('exercises.detail.video')"
@@ -161,7 +170,7 @@ import {
 import { copyExercise, deleteExercise, getExercise, setFavorite } from '../exercises/exerciseStore.js'
 import { lastSyncedAt } from '../offline/sync.js'
 import { planIdsUsingExercise } from '../plans/planStore.js'
-import { workoutIdsUsingExercise } from '../workouts/workoutStore.js'
+import { trainedExerciseIds, workoutIdsUsingExercise } from '../workouts/workoutStore.js'
 import ExerciseFields from '../components/exercises/exerciseFields.vue'
 import ExerciseExecution from '../components/exercises/exerciseExecution.vue'
 import ExerciseNotesSheet from '../components/exercises/exerciseNotesSheet.vue'
@@ -202,12 +211,14 @@ export default defineComponent({
     const confirmOpen = ref(false)
     const inUseNotice = ref(false)
     const notesOpen = ref(false)
+    const trained = ref(false)
 
     let copying = false
 
     const load = async () => {
       exercise.value = await getExercise(props.id)
       source.value = exercise.value?.forkedFromId ? await getExercise(exercise.value.forkedFromId) : null
+      trained.value = (await trainedExerciseIds()).includes(props.id)
     }
 
     // The copy opens on the same page
@@ -256,9 +267,11 @@ export default defineComponent({
       backToList()
     }
 
+    const openProgress = () => router.push({ path: '/statistics', query: { exercise: props.id } })
+
     const openVideo = () => window.open(exercise.value.videoUrl, '_blank')
 
-    return { t, icons, exercise, confirmOpen, inUseNotice, notesOpen, subtitle, latestNote, muscleValues, noteDateText, muscleLabels, back, backToList, copy, selectDelete, remove, openVideo, setFavorite }
+    return { t, icons, exercise, confirmOpen, inUseNotice, notesOpen, trained, openProgress, subtitle, latestNote, muscleValues, noteDateText, muscleLabels, back, backToList, copy, selectDelete, remove, openVideo, setFavorite }
   }
 })
 </script>

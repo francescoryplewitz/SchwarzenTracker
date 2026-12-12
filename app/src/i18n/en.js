@@ -1,4 +1,5 @@
 import workoutTexts from './workoutEn.js'
+import statisticsTexts from './statisticsEn.js'
 
 export default {
   nav: {
@@ -104,13 +105,6 @@ export default {
       404: 'The entry no longer exists.',
       unknown: 'The change could not be processed.',
       generic: 'The server rejected the change.'
-    }
-  },
-  placeholder: {
-    comingSoon: 'Coming soon',
-    statistics: {
-      title: 'Statistics',
-      description: 'You will see your progress here soon.'
     }
   },
   training: {
@@ -233,6 +227,7 @@ export default {
       executionEmpty: 'No steps described yet',
       executionHint: 'One step per line',
       video: 'Watch video',
+      progress: 'Progress',
       missingTitle: 'Exercise not found',
       missingDescription: 'The exercise was deleted or no longer exists.',
       backToList: 'To the exercise list'
@@ -435,6 +430,7 @@ export default {
     STRETCHING: 'Stretching'
   },
   ...workoutTexts,
+  ...statisticsTexts,
   restTimer: {
     notificationTitle: 'Rest is over',
     notificationBody: 'Time for set {number} · {exercise}'

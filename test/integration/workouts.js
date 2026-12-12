@@ -292,24 +292,6 @@ describe('Workout endpoints', () => {
     })
   })
 
-  describe('Statistics', () => {
-    it('should not count open sets of a completed workout', async () => {
-      const ownExerciseId = (await POST('/exercises', { id: randomUUID(), name: 'Stats Exercise', category: 'COMPOUND' })).data.id
-      const completedAt = new Date().toISOString()
-      const result = await POST('/workouts', workoutBody([
-        setBody(ownExerciseId, { weight: 50, reps: 10, completedAt }),
-        setBody(ownExerciseId, { setNumber: 2, sortOrder: 1, weight: 100, reps: 10 })
-      ], { status: 'COMPLETED', startedAt: completedAt, completedAt }))
-      expect(result.status).to.equal(201)
-
-      const trend = await GET(`/stats/exercise-trend?exerciseId=${ownExerciseId}`)
-      expect(trend.status).to.equal(200)
-      expect(trend.data.selectedExerciseId).to.equal(ownExerciseId)
-      expect(trend.data.points).to.have.length(1)
-      expect(trend.data.points[0]).to.include({ topSetWeight: 50, topSetReps: 10 })
-    })
-  })
-
   describe('DELETE /workouts/:id', () => {
     it('should return 404 for a workout of another user', async () => {
       const result = await DELETE(`/workouts/${foreignWorkoutId}`)

@@ -13,6 +13,10 @@
 // completedSetsOfExercises(exerciseIds, before)
 //                                             completed sets of the exercises in completed workouts that ended before the ISO
 //                                             timestamp, newest workout first, then in set order (prefill #2, records #29)
+// completedSetsSince(since)                   completed sets of completed workouts that ended at or after the ISO timestamp, with
+//                                             workoutCompletedAt, oldest workout first, then in set order (statistics)
+// completedWorkoutsSince(since)               completed workouts without sets that ended at or after the ISO timestamp, oldest first
+// trainedExerciseIds()                        ids of the exercises with a completed set in a completed workout, latest trained first
 // failedWorkoutIds()                          Set of the workout ids with a failed entry of the workout or one of its sets
 // workoutIdsUsingExercise(exerciseId)         ids of the workouts with a set of the exercise (delete lock #19)
 // startWorkout(plan, dayType)                 new running workout with the sets of the day of the plan (getPlan record), returns it
@@ -103,6 +107,24 @@ export function completedSetsOfExercises (exerciseIds, before) {
     WHERE workouts.status = ? AND workouts.completedAt < ? AND workoutSets.completedAt IS NOT NULL
     AND workoutSets.exerciseId IN (${placeholders(exerciseIds)})
     ORDER BY workouts.completedAt DESC, workoutSets.sortOrder, workoutSets.id`, [WORKOUT_STATUSES.completed, before, ...exerciseIds])
+}
+
+export function completedSetsSince (since) {
+  return queryRows(`SELECT workoutSets.*, workouts.completedAt AS workoutCompletedAt
+    FROM workoutSets JOIN workouts ON workouts.id = workoutSets.workoutId
+    WHERE workouts.status = ? AND workouts.completedAt >= ? AND workoutSets.completedAt IS NOT NULL
+    ORDER BY workouts.completedAt, workoutSets.sortOrder, workoutSets.id`, [WORKOUT_STATUSES.completed, since])
+}
+
+export function completedWorkoutsSince (since) {
+  return queryRows('SELECT * FROM workouts WHERE status = ? AND completedAt >= ? ORDER BY completedAt', [WORKOUT_STATUSES.completed, since])
+}
+
+export async function trainedExerciseIds () {
+  const rows = await queryRows(`SELECT workoutSets.exerciseId FROM workoutSets JOIN workouts ON workouts.id = workoutSets.workoutId
+    WHERE workouts.status = ? AND workoutSets.completedAt IS NOT NULL
+    GROUP BY workoutSets.exerciseId ORDER BY MAX(workouts.completedAt) DESC`, [WORKOUT_STATUSES.completed])
+  return rows.map(row => row.exerciseId)
 }
 
 export async function failedWorkoutIds () {

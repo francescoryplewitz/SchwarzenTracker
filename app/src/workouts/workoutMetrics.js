@@ -13,6 +13,8 @@
 // openSets(sets)                                     sets without completedAt in their order
 // nextOpenSet(sets)                                  first open set, null when all are done
 // setProgress(sets)                                  { done, total }
+// isBetter(set, best)                                true when the set beats the best one: higher weight, at the same weight
+//                                                    more reps (records #29, statistics top set)
 // personalRecords(sets, history)                     [{ exerciseId, setId, type: 'WEIGHT' | 'REPS', weight, reps, delta }] (#5, #29)
 import { restSecondsOf } from '../plans/planMetrics.js'
 import { WORKOUT_SET_LIMITS } from './workoutOptions.js'
@@ -93,7 +95,7 @@ export const workoutVolume = sets => completedSets(sets).reduce((sum, set) => su
 export const setProgress = sets => ({ done: completedSets(sets).length, total: sets.length })
 
 // Highest weight, at the same weight more reps; sets without weight or reps do not count
-const isBetter = (set, best) => best == null || set.weight > best.weight || (set.weight === best.weight && set.reps > best.reps)
+export const isBetter = (set, best) => best == null || set.weight > best.weight || (set.weight === best.weight && set.reps > best.reps)
 
 function bestSetsByExercise (sets) {
   const best = new Map()

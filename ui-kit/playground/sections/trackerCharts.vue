@@ -69,6 +69,23 @@
       />
     </div>
 
+    <div class="tracker-charts-section__card">
+      <div class="tracker-charts-section__title">
+        Workouts pro Woche · 6 Monate
+      </div>
+      <div class="tracker-charts-section__sub">
+        24 Wochen, jede 4. Beschriftung plus aktuelle Woche
+      </div>
+      <ui-bar-chart
+        :bars="halfYearBars"
+        highlight-key="w50"
+        :goal="4"
+        goal-label="Ziel 4"
+        empty-text="Noch keine Workouts"
+        aria-label="Workouts pro Woche der letzten 24 Wochen, Ziel 4"
+      />
+    </div>
+
     <div class="ui-eyebrow tracker-charts-section__caption">
       Leere Zustände
     </div>
@@ -118,6 +135,9 @@ const bars = [
   { key: 'w47', label: 'Diese', value: 3 }
 ]
 
+const halfYearBars = [2, 3, 4, 3, 5, 4, 2, 3, 4, 4, 5, 3, 1, 3, 4, 5, 4, 3, 4, 2, 3, 4, 5, 3]
+  .map((value, index) => ({ key: `w${(index + 26) % 52 + 1}`, label: `KW ${(index + 26) % 52 + 1}`, value }))
+
 export default defineComponent({
   name: 'TrackerChartsSection',
   title: 'Timer & Diagramme',
@@ -150,7 +170,7 @@ export default defineComponent({
     }, 1000)
     onBeforeUnmount(() => clearInterval(tick))
 
-    return { weeks, series, bars, formatNumber, total, remaining, running, lastEvent, selectedIndex, restart, adjust }
+    return { weeks, series, bars, halfYearBars, formatNumber, total, remaining, running, lastEvent, selectedIndex, restart, adjust }
   }
 })
 </script>

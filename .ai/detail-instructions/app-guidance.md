@@ -27,8 +27,9 @@ app/
 │   ├── plans/            # planStore.js (domain module with child records), planMetrics.js (duration, sets per muscle group)
 │   ├── workouts/         # workoutStore.js (domain module with child records: sets), workoutMetrics.js (device logic),
 │   │                     # workoutOptions.js (limits, statuses), restTimer.js (rest timer, section 9)
-│   ├── components/       # app components per domain (components/exercises/, components/plans/, components/workouts/), unsentNotice.vue
-│   ├── i18n/             # de.js, en.js, index.js, domain split files (workoutDe.js, workoutEn.js, section 7)
+│   ├── statistics/       # statisticsMetrics.js (device logic of the statistics page, no own table)
+│   ├── components/       # app components per domain (components/exercises/, components/plans/, components/workouts/, components/statistics/), unsentNotice.vue
+│   ├── i18n/             # de.js, en.js, index.js, domain split files (workoutDe.js, statisticsDe.js and their En files, section 7)
 │   └── pages/
 └── tests/                # specs, setup, mocks/capacitor, fixtures
 ```
@@ -159,6 +160,14 @@ Since Etappe 5 exercises are a domain with child records as well (`src/exercises
 - Kinds: `workoutCreate` (full body with all sets), `workoutPatch`, `workoutDelete` with the workout as entity; `workoutSetPatch` (`weight`, `reps`, `completedAt`) with the set as entity and the workout as `parentId`. A held workout (open entry of the workout or one of its sets) keeps its rows in the pull.
 - Sets reference the exercise domain (`exerciseId`) and attach the local `exercise` when reading (`null` when it is not stored). Unlike plan exercises, the pull keeps such sets: they are history, the pages show "Unbekannte Übung".
 - History reads: `listWorkouts()` (with `setsDone`, `setsTotal`), `getActiveWorkout()`, `lastCompletedWorkoutOfPlan(planId)`, `completedSetsOfExercises(exerciseIds, before)` (input for prefill and records; only completed sets of `COMPLETED` workouts count), `workoutIdsUsingExercise(exerciseId)` (local delete lock of exercises together with `planIdsUsingExercise`).
+
+### Statistics
+
+Statistics are computed on the device from the local history; there is no server endpoint and no own table.
+
+- Reads in `workoutStore.js`: `completedSetsSince(since)` (with `workoutCompletedAt`), `completedWorkoutsSince(since)`, `trainedExerciseIds()`; `since` is the ISO timestamp of local midnight of the first week. Only completed sets of `COMPLETED` workouts count.
+- Device logic as pure functions in `src/statistics/statisticsMetrics.js`: local weeks from Monday (`weekStarts`, `weekOf`, `isoWeekNumber`), workouts, volume and sets of a muscle group per week, sets per muscle group (a set counts for every muscle group of its exercise), top set and e1RM per workout (`exerciseTrend`, top set by `isBetter` of `workoutMetrics.js`).
+- `/statistics` (`statisticsPage.vue`) loads on mount, on range change and after every sync and passes the rows to `components/statistics/`; `?exercise=<id>` opens the trend of that exercise ("Fortschritt" on the exercise detail page). The choices on the page are not stored.
 
 ### Unsent entries ("Nicht übertragen")
 

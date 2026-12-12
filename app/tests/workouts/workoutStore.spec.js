@@ -17,8 +17,8 @@ import { labelEntry } from '../../src/outbox/entryLabels.js'
 import { getPlan } from '../../src/plans/planStore.js'
 import { suggestedDayType } from '../../src/workouts/workoutMetrics.js'
 import {
-  completedSetsOfExercises, deleteWorkout, failedWorkoutIds, finishWorkout, getActiveWorkout, getWorkout, lastCompletedWorkoutOfPlan,
-  listWorkouts, patchWorkoutSet, pauseWorkout, resumeWorkout, startWorkout, workoutIdsUsingExercise
+  completedSetsOfExercises, completedSetsSince, completedWorkoutsSince, deleteWorkout, failedWorkoutIds, finishWorkout, getActiveWorkout, getWorkout, lastCompletedWorkoutOfPlan,
+  listWorkouts, patchWorkoutSet, pauseWorkout, resumeWorkout, startWorkout, trainedExerciseIds, workoutIdsUsingExercise
 } from '../../src/workouts/workoutStore.js'
 
 const [abandonedPush, completedUpperA, completedWithoutPlan] = workoutSnapshot
@@ -118,6 +118,39 @@ describe('Workout store', () => {
       expect(ids(await completedSetsOfExercises([benchPress.id, curls.id], startTime))).toEqual(ids([upperOne, upperTwo, upperThree, oldCurls, oldBench]))
       expect(ids(await completedSetsOfExercises([benchPress.id], completedUpperA.startedAt))).toEqual([oldBench.id])
       expect(await completedSetsOfExercises([legExtension.id], startTime)).toEqual([])
+    })
+
+    it('reads the completed sets of completed workouts that ended since a time with the workout completion, oldest first', async () => {
+      const [upperOne, upperTwo, upperThree] = completedUpperA.sets
+      const [oldCurls, oldBench] = completedWithoutPlan.sets
+      const withCompletion = workout => set => ({ ...set, workoutCompletedAt: workout.completedAt })
+      const oneMsLater = timestamp => new Date(new Date(timestamp).getTime() + 1).toISOString()
+
+      // The open set of the completed workout and the sets of the abandoned one do not count
+      expect(await completedSetsSince('2026-11-01T00:00:00.000Z')).toEqual([
+        ...[oldCurls, oldBench].map(withCompletion(completedWithoutPlan)),
+        ...[upperOne, upperTwo, upperThree].map(withCompletion(completedUpperA))
+      ])
+      expect((await completedSetsSince(completedUpperA.completedAt)).map(set => set.id)).toEqual([upperOne.id, upperTwo.id, upperThree.id])
+      expect(await completedSetsSince(oneMsLater(completedUpperA.completedAt))).toEqual([])
+    })
+
+    it('reads the completed workouts that ended since a time, oldest first', async () => {
+      expect(await completedWorkoutsSince('2026-11-01T00:00:00.000Z')).toEqual([withoutSets(completedWithoutPlan), withoutSets(completedUpperA)])
+      expect(await completedWorkoutsSince(completedUpperA.completedAt)).toEqual([withoutSets(completedUpperA)])
+    })
+
+    it('lists the exercises with a completed set in a completed workout, latest trained first', async () => {
+      // Leg extension has a completed set only in the abandoned workout
+      expect(await trainedExerciseIds()).toEqual([benchPress.id, curls.id])
+    })
+
+    it('leaves the completed sets of a running workout out of the statistics', async () => {
+      const workout = await startOwnPlan('A')
+      await patchWorkoutSet(workout.sets[0], { completedAt: minutesAfterStart(5).toISOString() })
+
+      expect((await completedSetsSince(completedUpperA.completedAt)).map(set => set.workoutId)).not.toContain(workout.id)
+      expect(await completedWorkoutsSince(completedUpperA.completedAt)).toEqual([withoutSets(completedUpperA)])
     })
 
     it('has no active workout without a running one', async () => {

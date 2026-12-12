@@ -1,6 +1,6 @@
 # Migrations-Roadmap
 
-Stand: 2026-12-11
+Stand: 2026-12-12
 
 Ziel: SchwarzenTracker wird eine Mobile-only-App auf Capacitor-Basis mit eigenem UI Kit. Das bestehende Web-Frontend wird nicht weiterentwickelt und am Ende gelöscht. Bestandsdaten werden einmalig am Schluss aus dem Produktiv-Backup migriert, bis dahin gibt es keine Rücksicht auf Abwärtskompatibilität.
 
@@ -67,6 +67,7 @@ Nicht übernehmen: BRALE-Schriften und -Farben, App-ID und Development-Team aus 
 | Ausführungs-Feedback | Ein Wert je Nutzer und Übung in der Übungs-Domäne (`executionFeedback` im Snapshot, `PUT /api/exercises/:id/execution-feedback`) (Owner 2026-12-11, Etappe 5 #4, #26) |
 | Bestleistungen | Je Übung gegen alle früheren abgeschlossenen Workouts (bestes Gewicht, bei gleichem Gewicht mehr Wdh.), auf dem Gerät gerechnet (Owner 2026-12-11, Etappe 5 #5, #29) |
 | Pausentimer | Lokale Benachrichtigung (`@capacitor/local-notifications`) und Vibration (`@capacitor/haptics`) beim Ablauf; Android ungefähr geplant (Owner 2026-12-12, ND-1) (Owner 2026-12-11, Etappe 5 #6) |
+| Statistiken | Auf dem Gerät aus dem lokalen Verlauf gerechnet, die Endpunkte `/api/stats/*` sind entfernt. Bereiche Training (Ø pro Woche, Workouts, Volumen pro Woche), Übungen (Top-Satz und e1RM je Workout) und Muskelgruppen (abgeschlossene Sätze pro Woche; der frühere Muskelgruppen-Index ist entfernt); Einstieg „Fortschritt“ aus der Übungsdetailseite (Owner 2026-12-12, Etappe 6 #2–#4) |
 | Entwicklungs-DB Etappe 5 | Für das neue Schema (Notizen, ohne `PlanExerciseProgressSet`, `startedAt` ohne Default, Indizes) wird die Entwicklungs-DB zurückgesetzt statt befüllt (Owner 2026-12-11, Etappe 5 #21) |
 
 Offen:
@@ -83,7 +84,7 @@ Offen:
 | 3 | Übungen | umgesetzt und reviewt (Branch `etappe-0`, Plan `.ai/features/etappe-3-uebungen.md`) |
 | 4 | Trainingspläne | umgesetzt und reviewt (Branch `etappe-0`, Plan `.ai/features/etappe-4-trainingsplaene.md`) |
 | 5 | Workouts | umgesetzt und reviewt (Branch `etappe-0`, Plan `.ai/features/etappe-5-workouts.md`) |
-| 6 | Statistiken | offen |
+| 6 | Statistiken | umgesetzt (Branch `etappe-0`, Plan `.ai/features/etappe-6-statistiken.md`) |
 | 7 | Abschluss | offen |
 
 ### 0 Fundament
@@ -182,6 +183,12 @@ Hinweise für Etappe 6:
 ### 6 Statistiken
 
 Bestand: Workouts pro Woche, Übungs-Trend mit Top-Satz und e1RM, Muskelgruppen-Index. Backend-Tests fehlen heute vollständig.
+
+Ergebnis (2026-12-12): Statistik rechnet das Gerät aus `workouts` und `workoutSets` (`app/src/statistics/statisticsMetrics.js`, Abfragen `completedSetsSince`, `completedWorkoutsSince`, `trainedExerciseIds` in `workoutStore.js`); `srv/services/stats.js` und `srv/routes/stats.js` sind entfernt. Seite `/statistics` mit den Bereichen Training, Übungen und Muskelgruppen und Zeitraum 8/12/24 Wochen (lokale Wochen ab Montag); Zeile „Fortschritt“ in der Übungsdetailseite öffnet `/statistics?exercise=<id>`. Platzhalter-Seite entfernt. Kit: `UiBarChart` passt Balkenbreite und Beschriftung an viele Balken an. Kein Schema-Schritt, kein Datenbank-Reset. Stand und Annahmen im Etappen-Plan.
+
+Hinweise für Etappe 7:
+- Kit-Backlog unverändert: Auto-Scroll in `UiSortableList` (P-10), schwebender Slot für `UiTimerPill`, Badges in der Kopfzeile.
+- Der Workout-Snapshot hat keine Grenze und wächst mit dem Verlauf; Statistiken lesen nur den gewählten Zeitraum.
 
 ### 7 Abschluss
 

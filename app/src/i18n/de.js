@@ -1,4 +1,5 @@
 import workoutTexts from './workoutDe.js'
+import statisticsTexts from './statisticsDe.js'
 
 export default {
   nav: {
@@ -104,13 +105,6 @@ export default {
       404: 'Der Eintrag existiert nicht mehr.',
       unknown: 'Die Änderung konnte nicht verarbeitet werden.',
       generic: 'Der Server hat die Änderung abgelehnt.'
-    }
-  },
-  placeholder: {
-    comingSoon: 'Kommt bald',
-    statistics: {
-      title: 'Statistik',
-      description: 'Hier siehst Du bald Deine Fortschritte.'
     }
   },
   training: {
@@ -233,6 +227,7 @@ export default {
       executionEmpty: 'Noch keine Schritte beschrieben',
       executionHint: 'Ein Schritt pro Zeile',
       video: 'Video ansehen',
+      progress: 'Fortschritt',
       missingTitle: 'Übung nicht gefunden',
       missingDescription: 'Die Übung wurde gelöscht oder ist nicht mehr vorhanden.',
       backToList: 'Zur Übungsliste'
@@ -435,6 +430,7 @@ export default {
     STRETCHING: 'Dehnen'
   },
   ...workoutTexts,
+  ...statisticsTexts,
   restTimer: {
     notificationTitle: 'Pause vorbei',
     notificationBody: 'Zeit für Satz {number} · {exercise}'

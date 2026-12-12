@@ -281,6 +281,24 @@ describe('ExerciseDetailPage', () => {
     })
   })
 
+  describe('Progress', () => {
+    it('opens the trend of an exercise with completed sets in the statistics', async () => {
+      const { wrapper, router } = await mountPage(systemExercise.id)
+
+      await wrapper.find('[data-test="exercise-progress"]').trigger('click')
+      await flushPromises()
+
+      expect(router.currentRoute.value.fullPath).toBe(`/statistics?exercise=${systemExercise.id}`)
+    })
+
+    it('hides the progress of an exercise without completed sets', async () => {
+      // Its only set is open and belongs to the abandoned workout
+      const { wrapper } = await mountPage(exerciseSnapshot[2].id)
+
+      expect(wrapper.find('[data-test="exercise-progress"]').exists()).toBe(false)
+    })
+  })
+
   describe('Missing exercise', () => {
     it('shows an exercise of a deep link once the next sync brings it', async () => {
       const newExercise = { ...ownExercise, id: 'new-exercise', name: 'Ausfallschritte' }

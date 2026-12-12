@@ -1,7 +1,6 @@
 import { createRouter, createWebHashHistory } from 'vue-router'
 import { getValue } from './offline/kvStore.js'
 import { syncBlocked } from './offline/sync.js'
-import PlaceholderPage from './pages/placeholderPage.vue'
 import DevLoginPage from './pages/devLoginPage.vue'
 import ProfilePage from './pages/profilePage.vue'
 import ExercisesPage from './pages/exercisesPage.vue'
@@ -12,6 +11,7 @@ import PlanDetailPage from './pages/planDetailPage.vue'
 import PlanExercisePage from './pages/planExercisePage.vue'
 import TrainingPage from './pages/trainingPage.vue'
 import WorkoutPage from './pages/workoutPage.vue'
+import StatisticsPage from './pages/statisticsPage.vue'
 
 export const routes = [
   { path: '/', redirect: '/training' },
@@ -34,7 +34,7 @@ export const routes = [
   },
   { path: '/plans/:planId/exercises/:planExerciseId', name: 'planExercise', component: PlanExercisePage, props: true, meta: { section: 'plans' } },
   { path: '/unsent', name: 'unsent', component: UnsentEntriesPage, meta: { hideNav: true } },
-  { path: '/statistics', name: 'statistics', component: PlaceholderPage, props: { section: 'statistics' } }
+  { path: '/statistics', name: 'statistics', component: StatisticsPage }
 ]
 
 // Without a stored user or after the server session ended only the login is reachable;
