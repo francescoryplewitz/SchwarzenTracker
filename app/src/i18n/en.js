@@ -1,3 +1,5 @@
+import workoutTexts from './workoutEn.js'
+
 export default {
   nav: {
     training: 'Training',
@@ -67,13 +69,18 @@ export default {
     emptyDescription: 'Changes the server rejected appear here.',
     domains: {
       exercises: 'Exercises',
-      plans: 'Plans'
+      plans: 'Plans',
+      workouts: 'Training'
     },
     actions: {
       exerciseCreate: 'Exercise created',
       exercisePatch: 'Exercise changed',
       exerciseDelete: 'Exercise deleted',
       exerciseFavoritePatch: 'Favorite changed',
+      exerciseFeedbackPatch: 'Feedback changed',
+      exerciseNoteCreate: 'Note added',
+      exerciseNotePatch: 'Note changed',
+      exerciseNoteDelete: 'Note deleted',
       planCreate: 'Plan created',
       planPatch: 'Plan changed',
       planDelete: 'Plan deleted',
@@ -81,10 +88,17 @@ export default {
       planOrderPatch: 'Order changed',
       planExerciseCreate: 'Exercise added',
       planExercisePatch: 'Targets changed',
-      planExerciseDelete: 'Exercise removed'
+      planExerciseDelete: 'Exercise removed',
+      workoutCreate: 'Workout started',
+      workoutPatch: 'Workout changed',
+      workoutDelete: 'Workout deleted',
+      workoutSetPatch: 'Set changed'
+    },
+    titles: {
+      workoutSet: '{exercise} · Set {number}'
     },
     reasons: {
-      EXERCISE_IN_USE: 'The exercise is used in a training plan.',
+      EXERCISE_IN_USE: 'The exercise is used in a plan or in your workout history.',
       422: 'The input was rejected.',
       403: 'You are not allowed to do this.',
       404: 'The entry no longer exists.',
@@ -94,13 +108,60 @@ export default {
   },
   placeholder: {
     comingSoon: 'Coming soon',
-    training: {
-      title: 'Training',
-      description: 'You will start your training here soon.'
-    },
     statistics: {
       title: 'Statistics',
       description: 'You will see your progress here soon.'
+    }
+  },
+  training: {
+    title: 'Training',
+    count: '{n} workout | {n} workouts',
+    start: 'Start workout',
+    startPlan: 'Start {name}',
+    startFromPlan: 'Start workout',
+    quickStart: 'Quick start',
+    lastUsed: 'Last: {date}',
+    lastUsedDay: 'Last: {day} on {date}',
+    active: {
+      running: 'Running',
+      paused: 'Paused',
+      started: 'started {time}',
+      sets: 'sets',
+      next: 'Up next: {exercise} · set {number} of {total}',
+      pausedSince: 'Clock stopped since {time}',
+      resume: 'Resume'
+    },
+    history: {
+      title: 'History',
+      all: 'All',
+      completed: 'Completed',
+      abandoned: 'Abandoned',
+      unsent: 'Not sent',
+      thisWeek: 'This week',
+      lastWeek: 'Last week',
+      month: '{month} · {n} workout | {month} · {n} workouts',
+      today: 'Today',
+      yesterday: 'Yesterday',
+      minutes: '{n} min',
+      hours: '{time} h',
+      sets: '{done}/{total} sets',
+      noResultsTitle: 'No workouts',
+      noResultsDescription: 'There are no workouts for this filter yet.'
+    },
+    empty: {
+      title: 'No workouts yet',
+      description: 'Start your first workout with a plan. Your history will show up here.'
+    },
+    startSheet: {
+      title: 'Start workout',
+      close: 'Close',
+      plans: 'Plan',
+      day: 'Day',
+      suggested: '{day} · Suggested',
+      submit: 'Start',
+      runningTitle: 'A workout is already running',
+      runningDescription: '“{name}” is still running. Resume it or finish it before you start a new one.',
+      resume: 'Resume'
     }
   },
   exercises: {
@@ -278,7 +339,7 @@ export default {
       weightUnit: 'kg',
       noTarget: 'No target',
       rest: 'Rest',
-      seconds: 'Seconds',
+      restUnit: 'min',
       restDefault: 'Default',
       restDefaultValue: 'Default · {time}',
       day: 'Training day',
@@ -294,6 +355,48 @@ export default {
       missingTitle: 'Exercise not found',
       missingDescription: 'The exercise is no longer part of this plan.',
       backToPlan: 'To the plan'
+    }
+  },
+  summary: {
+    status: {
+      COMPLETED: 'Completed',
+      ABANDONED: 'Abandoned'
+    },
+    abandonedHint: 'Completed sets stay saved, open ones do not count.',
+    records: {
+      title: 'One new personal record | {count} new personal records',
+      subtitle: 'Strong – better than in all your previous workouts.',
+      badge: 'New',
+      weight: '{weight} kg · previously {previous} kg',
+      reps: '{reps} reps at {weight} kg · previously {previous} reps',
+      weightDelta: '+{delta} kg',
+      repsDelta: '+{delta} reps'
+    },
+    tiles: {
+      duration: 'Duration',
+      durationHint: 'without breaks',
+      sets: 'Sets',
+      volume: 'Volume',
+      exercises: 'Exercises',
+      records: 'Records'
+    },
+    units: {
+      kg: 'kg',
+      reps: 'reps'
+    },
+    exercises: 'Exercises · {count}',
+    missed: 'not done',
+    record: 'Record',
+    feedback: {
+      POSITIVE: 'Feedback clean, change to problematic',
+      NEGATIVE: 'Feedback problematic, change to clean'
+    },
+    done: 'Done',
+    delete: {
+      title: 'Delete workout?',
+      message: 'The workout will be deleted permanently.',
+      confirm: 'Delete',
+      cancel: 'Cancel'
     }
   },
   dayTypes: {
@@ -330,6 +433,11 @@ export default {
     ISOLATION: 'Isolation',
     CARDIO: 'Cardio',
     STRETCHING: 'Stretching'
+  },
+  ...workoutTexts,
+  restTimer: {
+    notificationTitle: 'Rest is over',
+    notificationBody: 'Time for set {number} · {exercise}'
   },
   errors: {
     AUTHENTICATION_REQUIRED: 'Please sign in.',

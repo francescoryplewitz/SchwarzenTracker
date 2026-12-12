@@ -5,7 +5,6 @@ import { setValue } from '../../src/offline/kvStore.js'
 import {
   discardEntries,
   enqueue,
-  entityIdsWithOutbox,
   flushOutbox,
   hasSendableEntries,
   hasUnsentEntries,
@@ -346,16 +345,6 @@ describe('Offline outbox', () => {
   })
 
   describe('Queries', () => {
-    it('lists the entities with entries of the given kinds', async () => {
-      await enqueue({ kind: 'itemCreate', entityId: 'a', payload: {} })
-      await enqueue({ kind: 'itemPatch', entityId: 'a', payload: { name: 'A' } })
-      await enqueue({ kind: 'itemPatch', entityId: 'b', payload: { name: 'B' } })
-      await enqueue({ kind: 'itemDelete', entityId: 'c', payload: {} })
-
-      expect((await entityIdsWithOutbox(['itemCreate', 'itemPatch'])).sort()).toEqual(['a', 'b'])
-      expect(await entityIdsWithOutbox(['otherPatch'])).toEqual([])
-    })
-
     it('reports sendable entries only for entities without a failed entry', async () => {
       statuses = { 'itemCreate a': 422 }
       await enqueue({ kind: 'itemCreate', entityId: 'a', payload: {} })

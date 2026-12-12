@@ -3,7 +3,7 @@
     <ui-empty-state
       :title="t('placeholder.comingSoon')"
       :description="t(`placeholder.${section}.description`)"
-      :icon="sectionIcons[section]"
+      :icon="icons.navigation.statistics"
     />
   </ui-app-page>
 </template>
@@ -12,11 +12,6 @@
 import { defineComponent } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { UiAppPage, UiEmptyState, icons } from '@schwarzentracker/ui-kit'
-
-const sectionIcons = {
-  training: icons.navigation.training,
-  statistics: icons.navigation.statistics
-}
 
 export default defineComponent({
   name: 'PlaceholderPage',
@@ -29,7 +24,7 @@ export default defineComponent({
 
   setup () {
     const { t } = useI18n()
-    return { t, sectionIcons }
+    return { t, icons }
   }
 })
 </script>

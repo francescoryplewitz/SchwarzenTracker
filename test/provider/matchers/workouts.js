@@ -1,0 +1,47 @@
+const { WORKOUT_STATUSES, WORKOUT_DAY_TYPES } = require('../../../srv/constants/exercise-options')
+
+// Matcher functions for validating API response structure
+// Used by provider tests to ensure contract between client and server
+
+const isString = (v) => typeof v === 'string'
+const isNumber = (v) => typeof v === 'number'
+const isOptionalString = (v) => v === null || typeof v === 'string'
+const isOptionalNumber = (v) => v === null || typeof v === 'number'
+
+// Matcher for a workout set record (part of the workout record and set patch response)
+const workoutSetRecordMatcher = {
+  id: isString,
+  workoutId: isString,
+  planExerciseId: isOptionalString,
+  exerciseId: isString,
+  setNumber: isNumber,
+  sortOrder: isNumber,
+  weight: isOptionalNumber,
+  reps: isOptionalNumber,
+  targetWeight: isOptionalNumber,
+  targetMinReps: isNumber,
+  targetMaxReps: isNumber,
+  restSeconds: isNumber,
+  completedAt: isOptionalString,
+  updatedAt: isString
+}
+
+// Matcher for a workout record (snapshot, create and patch responses), sets are checked separately
+const workoutRecordMatcher = {
+  id: isString,
+  planId: isOptionalString,
+  planName: isString,
+  dayType: (v) => v === null || WORKOUT_DAY_TYPES.includes(v),
+  status: (v) => WORKOUT_STATUSES.includes(v),
+  startedAt: isString,
+  completedAt: isOptionalString,
+  pausedAt: isOptionalString,
+  totalPausedMs: isNumber,
+  updatedAt: isString,
+  sets: Array.isArray
+}
+
+module.exports = {
+  workoutRecordMatcher,
+  workoutSetRecordMatcher
+}

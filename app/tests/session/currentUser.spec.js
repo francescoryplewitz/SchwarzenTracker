@@ -12,6 +12,8 @@ import { lastSyncedAt, syncBlocked, syncNow } from '../../src/offline/sync.js'
 import {
   changeLocale, currentUser, fullName, loadDevUsers, loginAs, logout, refreshCurrentUser, startSession
 } from '../../src/session/currentUser.js'
+import { restState, startRest } from '../../src/workouts/restTimer.js'
+import { scheduledNotifications } from '../mocks/capacitor/localNotifications.js'
 
 const storedUser = { ...currentUserFixture, firstName: 'Gespeichert', locale: 'en' }
 
@@ -114,6 +116,16 @@ describe('currentUser session', () => {
       expect(currentUser.value).toBe(null)
       expect(await getValue('me')).toBe(null)
       expect(await hasUnsentEntries()).toBe(false)
+    })
+
+    it('ends a running rest with its notification', async () => {
+      await setValue('me', storedUser)
+      await startRest({ workoutId: 'workout-1', setId: 'set-1', seconds: 90, title: 'Pause vorbei', body: 'Satz 2' })
+
+      await logout()
+
+      expect(restState.value).toBe(null)
+      expect(scheduledNotifications()).toEqual([])
     })
 
     it('waits for a running sync, so its user is not stored after the logout', async () => {

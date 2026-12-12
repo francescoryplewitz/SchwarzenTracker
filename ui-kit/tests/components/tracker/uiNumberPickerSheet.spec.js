@@ -348,6 +348,54 @@ describe('UiNumberPickerSheet', () => {
     })
   })
 
+  describe('Duration format', () => {
+    const rest = { title: 'Pause', unitLabel: 'min', min: 0, max: 600, step: 15, value: 90 }
+    const duration = { format: 'duration' }
+
+    it('shows the value and the wheel rows as m:ss', async () => {
+      await openPicker(rest, { extra: duration })
+
+      expect(displayText()).toBe('1:30 min')
+      expect(selected('wheel')).toBe('1:30')
+      expect(queryAll('[data-test="ui-number-picker-sheet-wheel-row"]').map(row => row.textContent.trim())).toEqual(['0:45', '1:00', '1:15', '1:30', '1:45', '2:00', '2:15'])
+    })
+
+    it('takes m:ss in the direct input with a text keyboard and commits seconds', async () => {
+      const { wrapper } = await openPicker(rest, { extra: duration })
+
+      await click(wrapper, '[data-test="ui-number-picker-sheet-display"]')
+      const input = query('[data-test="ui-number-picker-sheet-input"]')
+      expect(input.value).toBe('1:30')
+      expect(input.getAttribute('inputmode')).toBe('text')
+      input.value = '2:10'
+      input.dispatchEvent(new Event('input'))
+      input.blur()
+      await tick(wrapper)
+      expect(displayText()).toBe('2:15 min')
+
+      await click(wrapper, '[data-test="ui-number-picker-sheet-done"]')
+
+      expect(wrapper.emitted('update:modelValue')).toEqual([[135]])
+    })
+
+    it('reads a plain number as seconds and keeps the value for invalid m:ss', async () => {
+      const { wrapper } = await openPicker(rest, { extra: duration })
+
+      await typeValue(wrapper, '45')
+      expect(displayText()).toBe('0:45 min')
+
+      await typeValue(wrapper, 'x:10')
+      expect(displayText()).toBe('0:45 min')
+    })
+
+    it('accepts only number and duration as format', () => {
+      const { validator } = UiNumberPickerSheet.props.format
+
+      expect(['number', 'duration'].map(validator)).toEqual([true, true])
+      expect(validator('time')).toBe(false)
+    })
+  })
+
   describe('Range', () => {
     const range = { range: true, minLabel: 'Min', maxLabel: 'Max', rangeSeparator: 'bis' }
     const repRange = { ...reps, min: 1, value: [8, 12] }

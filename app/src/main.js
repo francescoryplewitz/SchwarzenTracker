@@ -9,9 +9,11 @@ import AppRoot from './appRoot.vue'
 import { router } from './router.js'
 import { i18n, kitLocale } from './i18n/index.js'
 import { startSession } from './session/currentUser.js'
+import { restoreRest } from './workouts/restTimer.js'
 // Domain modules register their outbox senders and pulls before the first sync
 import './exercises/exerciseStore.js'
 import './plans/planStore.js'
+import './workouts/workoutStore.js'
 
 createApp(AppRoot)
   .use(Quasar, { plugins: { Dark }, iconSet, config: { dark: true } })
@@ -20,5 +22,7 @@ createApp(AppRoot)
   .use(router)
   .mount('#app')
 
+// A rest that ran before the app was closed continues
+restoreRest().catch(error => console.error('Rest restore failed', error))
 // Shows the stored user, then wires the sync triggers and runs the first sync
 startSession().catch(error => console.error('Session start failed', error))

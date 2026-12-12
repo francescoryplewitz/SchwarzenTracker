@@ -81,5 +81,50 @@ export const migrations = [
       // Parent record of a child write (e.g. the plan of a plan exercise); the flush holds the child behind its parent
       'ALTER TABLE outbox ADD COLUMN parentId TEXT'
     ]
+  },
+  {
+    toVersion: 4,
+    statements: [
+      // Workouts of the user (snapshot of GET /api/workouts/snapshot); planName keeps the name when the plan is gone
+      `CREATE TABLE workouts (
+        id TEXT PRIMARY KEY NOT NULL,
+        planId TEXT,
+        planName TEXT NOT NULL,
+        dayType TEXT,
+        status TEXT NOT NULL,
+        startedAt TEXT NOT NULL,
+        completedAt TEXT,
+        pausedAt TEXT,
+        totalPausedMs INTEGER NOT NULL,
+        updatedAt TEXT NOT NULL
+      )`,
+      // Sets of a workout in their order; exerciseId stays when the exercise is gone (history)
+      `CREATE TABLE workoutSets (
+        id TEXT PRIMARY KEY NOT NULL,
+        workoutId TEXT NOT NULL,
+        planExerciseId TEXT,
+        exerciseId TEXT NOT NULL,
+        setNumber INTEGER NOT NULL,
+        sortOrder INTEGER NOT NULL,
+        weight REAL,
+        reps INTEGER,
+        targetWeight REAL,
+        targetMinReps INTEGER NOT NULL,
+        targetMaxReps INTEGER NOT NULL,
+        restSeconds INTEGER NOT NULL,
+        completedAt TEXT,
+        updatedAt TEXT NOT NULL
+      )`,
+      // Notes of the user per exercise (history, newest first by createdAt)
+      `CREATE TABLE exerciseNotes (
+        id TEXT PRIMARY KEY NOT NULL,
+        exerciseId TEXT NOT NULL,
+        note TEXT NOT NULL,
+        createdAt TEXT NOT NULL,
+        updatedAt TEXT NOT NULL
+      )`,
+      // Execution feedback of the user per exercise (POSITIVE or NEGATIVE)
+      'ALTER TABLE exercises ADD COLUMN executionFeedback TEXT'
+    ]
   }
 ]

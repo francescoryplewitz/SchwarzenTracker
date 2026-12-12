@@ -137,7 +137,7 @@ describe('PlanExerciseTargets', () => {
       await mountTargets(ownPlan.id, ownCurls.id)
 
       await click('[data-test="plan-exercise-rest"]')
-      expect(text('[data-test="plan-exercise-rest-picker-display"]')).toContain('90')
+      expect(text('[data-test="plan-exercise-rest-picker-display"]')).toBe('1:30min')
       await click('[data-test="plan-exercise-rest-picker-done"]')
       expect(await patches()).toEqual([])
 

@@ -8,5 +8,7 @@
   "exerciseValidationFailed": { "code": "VALIDATION_FAILED", "message": "Validation failed", "fieldErrors": { "forkedFromId": "NOT_FOUND" } },
   "planNotFound": { "code": "NOT_FOUND", "message": "Plan not found" },
   "planExerciseNotFound": { "code": "NOT_FOUND", "message": "Plan exercise not found" },
-  "planExerciseValidationFailed": { "code": "VALIDATION_FAILED", "message": "Validation failed", "fieldErrors": { "minReps": "OUT_OF_RANGE" } }
+  "planExerciseValidationFailed": { "code": "VALIDATION_FAILED", "message": "Validation failed", "fieldErrors": { "minReps": "OUT_OF_RANGE" } },
+  "workoutNotFound": { "code": "NOT_FOUND", "message": "Workout not found" },
+  "workoutSetValidationFailed": { "code": "VALIDATION_FAILED", "message": "Validation failed", "fieldErrors": { "weight": "OUT_OF_RANGE" } }
 }

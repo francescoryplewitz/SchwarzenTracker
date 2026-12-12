@@ -2,8 +2,8 @@
 //
 // registerMeLoader(async () => me)    the session layer injects how the current user is loaded (offline never imports the API client);
 //                                     the sync stores the result in kv 'me'
-// registerPull(domain, async ({ entityIdsWithOutbox }) => {})
-//                                     replaces the stored snapshot of a domain; rows of entityIdsWithOutbox(kinds) must be kept (device wins)
+// registerPull(domain, async () => {})
+//                                     replaces the stored snapshot of a domain; rows with open outbox entries must be kept (device wins)
 // syncNow()                           one run; calls during a run share one following run; rejects with the error of the run;
 //                                     allows runs again after stopSync (login)
 // startSync()                         app start wires the triggers (reconnect, resume, outbox change) and allows runs
@@ -12,7 +12,7 @@
 import { ref } from 'vue'
 import { clearAll } from './database.js'
 import { getValue, setValue } from './kvStore.js'
-import { entityIdsWithOutbox, flushOutbox, hasSendableEntries, onOutboxChange } from './outbox.js'
+import { flushOutbox, hasSendableEntries, onOutboxChange } from './outbox.js'
 import { isOnline, onReconnect, onResume, startConnectivity } from './connectivity.js'
 
 export const isSyncing = ref(false)
@@ -52,7 +52,7 @@ async function syncUser () {
 
 async function runPulls () {
   for (const pull of pulls.values()) {
-    await pull({ entityIdsWithOutbox })
+    await pull()
   }
 }
 

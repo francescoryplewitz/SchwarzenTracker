@@ -47,6 +47,7 @@
           :icon="button.icon"
           :variant="button.variant"
           :count="button.count"
+          :tone="button.tone"
         />
         <span>{{ button.caption }}</span>
       </div>
@@ -157,7 +158,9 @@ const iconButtons = [
   { label: 'Bearbeiten', caption: 'Einfach', icon: icons.action.edit, variant: 'plain' },
   { label: 'Hinzufügen', caption: 'Getönt', icon: icons.action.add, variant: 'tint' },
   { label: 'Timer', caption: 'Kontur', icon: icons.data.duration, variant: 'outline' },
-  { label: 'Filter', caption: 'Zähler', icon: icons.form.filter, variant: 'plain', count: 2 }
+  { label: 'Filter', caption: 'Zähler', icon: icons.form.filter, variant: 'plain', count: 2 },
+  { label: 'Feedback: Sauber', caption: 'Positiv', icon: icons.tracker.feedbackClean, variant: 'plain', tone: 'positive' },
+  { label: 'Feedback: Problematisch', caption: 'Warnung', icon: icons.tracker.feedbackIssue, variant: 'plain', tone: 'warning' }
 ]
 
 const badges = [

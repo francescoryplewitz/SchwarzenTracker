@@ -25,7 +25,6 @@ model User {
   exerciseFavorites UserExerciseFavorite[]
   exerciseExecutionFeedbacks UserExerciseExecutionFeedback[]
   exerciseNotes     ExerciseNote[]
-  exerciseNoteHistories ExerciseNoteHistory[]
 
   // Plan relations
   createdPlans   TrainingPlan[]
@@ -33,9 +32,6 @@ model User {
 
   // Workout relations
   workouts       Workout[]
-
-  // Progress relations
-  planExerciseProgressSets PlanExerciseProgressSet[]
 }
 
 // ============================================
@@ -76,25 +72,12 @@ model Exercise {
   userFavorites UserExerciseFavorite[]
   userExecutionFeedbacks UserExerciseExecutionFeedback[]
   exerciseNotes ExerciseNote[]
-  exerciseNoteHistories ExerciseNoteHistory[]
   planExercises PlanExercise[]
   workoutSets   WorkoutSet[]
 }
 
+// Every note of a user on an exercise, the device sends id and createdAt
 model ExerciseNote {
-  id         String   @id @default(cuid())
-  userId     Int
-  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  exerciseId String
-  exercise   Exercise @relation(fields: [exerciseId], references: [id], onDelete: Cascade)
-  note       String   @db.Text
-  createdAt  DateTime @default(now())
-  updatedAt  DateTime @updatedAt
-
-  @@unique([userId, exerciseId])
-}
-
-model ExerciseNoteHistory {
   id         String   @id @default(cuid())
   userId     Int
   user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
@@ -230,30 +213,12 @@ model PlanExercise {
   restSeconds  Int?
   notes        String?  @db.Text
 
-  progressSets PlanExerciseProgressSet[]
   workoutSets  WorkoutSet[]
 
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 
   @@index([planId])
-}
-
-model PlanExerciseProgressSet {
-  id             String   @id @default(cuid())
-  userId         Int
-  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  planExerciseId String
-  planExercise   PlanExercise @relation(fields: [planExerciseId], references: [id], onDelete: Cascade)
-
-  setNumber      Int
-  weight         Float?
-  reps           Int
-
-  createdAt      DateTime @default(now())
-  updatedAt      DateTime @updatedAt
-
-  @@unique([userId, planExerciseId, setNumber])
 }
 
 model UserPlanFavorite {
@@ -281,7 +246,7 @@ model Workout {
   planName      String        // Snapshot des Plannamens
   dayType       WorkoutDayType?
   status        WorkoutStatus @default(IN_PROGRESS)
-  startedAt     DateTime      @default(now())
+  startedAt     DateTime
   completedAt   DateTime?
   pausedAt      DateTime?     // Wann pausiert (null wenn läuft)
   totalPausedMs Int           @default(0) // Akkumulierte Pausenzeit
@@ -290,6 +255,8 @@ model Workout {
 
   createdAt     DateTime      @default(now())
   updatedAt     DateTime      @updatedAt
+
+  @@index([userId])
 }
 
 model WorkoutSet {
@@ -312,13 +279,16 @@ model WorkoutSet {
   targetWeight    Float?
   targetMinReps   Int
   targetMaxReps   Int
-  restSeconds     Int?
+  restSeconds     Int
 
   completedAt     DateTime?
   sortOrder       Int          @default(0)
 
   createdAt       DateTime     @default(now())
   updatedAt       DateTime     @updatedAt
+
+  @@index([workoutId])
+  @@index([exerciseId])
 }
 
 enum WorkoutStatus {

@@ -5,6 +5,7 @@ import { api } from '../api/client.js'
 import { i18n, setLocale } from '../i18n/index.js'
 import { clearAll } from '../offline/database.js'
 import { getValue, setValue } from '../offline/kvStore.js'
+import { clearRest } from '../workouts/restTimer.js'
 import { lastSyncedAt, registerMeLoader, startSync, stopSync, syncNow } from '../offline/sync.js'
 
 export const currentUser = ref(null)
@@ -53,6 +54,7 @@ export async function loginAs (user) {
 export async function logout () {
   await api.post('/dev/logout')
   await stopSync()
+  await clearRest()
   await clearAll()
   currentUser.value = null
 }

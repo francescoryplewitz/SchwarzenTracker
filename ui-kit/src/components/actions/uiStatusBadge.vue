@@ -1,9 +1,16 @@
 <template>
   <span
     class="ui-status-badge"
-    :class="[`ui-status-badge--${tone}`, { 'ui-status-badge--dot': dot }]"
+    :class="[`ui-status-badge--${tone}`, { 'ui-status-badge--dot': dot && !icon }]"
     data-test="ui-status-badge"
-  >{{ label }}</span>
+  >
+    <q-icon
+      v-if="icon"
+      class="ui-status-badge__icon"
+      :name="icon"
+      data-test="ui-status-badge-icon"
+    />{{ label }}
+  </span>
 </template>
 
 <script>
@@ -14,13 +21,16 @@ export default defineComponent({
 
   props: {
     label: { type: String, required: true },
+    // accent: mint pill for a gain, e.g. "+2,5 kg" on a record
     tone: {
       type: String,
       default: 'neutral',
-      validator: value => ['positive', 'warning', 'negative', 'info', 'neutral'].includes(value)
+      validator: value => ['positive', 'warning', 'negative', 'info', 'accent', 'neutral'].includes(value)
     },
     // Compact badges like "Eigene" go without the dot
-    dot: { type: Boolean, default: true }
+    dot: { type: Boolean, default: true },
+    // Icon before the label, replaces the dot
+    icon: { type: String, default: undefined }
   }
 })
 </script>
@@ -46,11 +56,20 @@ export default defineComponent({
   background: currentColor;
 }
 
+.ui-status-badge__icon {
+  font-size: 14px;
+}
+
 @each $tone in positive, warning, negative, info {
   .ui-status-badge--#{$tone} {
     background: var(--ui-#{$tone}-soft);
     color: var(--ui-#{$tone});
   }
+}
+
+.ui-status-badge--accent {
+  background: var(--ui-accent-soft);
+  color: var(--ui-accent-text);
 }
 
 .ui-status-badge--neutral {

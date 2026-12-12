@@ -84,7 +84,7 @@ describe('UnsentEntriesPage', () => {
     expect(wrapper.find('[data-test="unsent-group-exercises"]').text()).toContain('Übungen')
     expect(rowTexts(wrapper, patchEntry.id)).toEqual(['Schrägbank', 'Übung geändert', 'Dafür fehlt Dir die Berechtigung.'])
     expect(rowTexts(wrapper, deleteEntry.id))
-      .toEqual([ownExercise.name, 'Übung gelöscht', 'Die Übung wird in einem Trainingsplan verwendet.'])
+      .toEqual([ownExercise.name, 'Übung gelöscht', 'Die Übung wird in einem Plan oder in Deinem Trainingsverlauf verwendet.'])
     expect(wrapper.find(`[data-test="unsent-entry-${patchEntry.id}"]`).html()).toContain(icons.action.edit)
     expect(wrapper.find(`[data-test="unsent-entry-${deleteEntry.id}"]`).html()).toContain(icons.action.delete)
   })

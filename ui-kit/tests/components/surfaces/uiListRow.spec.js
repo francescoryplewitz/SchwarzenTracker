@@ -111,6 +111,26 @@ describe('UiListRow', () => {
     expect(mountRow({ label: 'Übung hinzufügen', icon: icons.action.add, tone: 'accent', chevron: true }).classes()).toContain('ui-list-row--accent')
   })
 
+  it.each(['positive', 'negative', 'warning'])('colors only the icon field with iconTone %s', (iconTone) => {
+    const wrapper = mountRow({ icon: icons.status.positive, iconTone })
+
+    expect(wrapper.find('[data-test="ui-list-row-icon"]').classes()).toContain(`ui-list-row__icon--${iconTone}`)
+    expect(wrapper.classes()).toContain('ui-list-row--default')
+  })
+
+  it('renders the icon field without a tone by default', () => {
+    const wrapper = mountRow({ icon: icons.tracker.workout })
+
+    expect(wrapper.find('[data-test="ui-list-row-icon"]').classes()).toEqual(['ui-list-row__icon'])
+  })
+
+  it('accepts only positive, negative and warning as iconTone', () => {
+    const { validator } = UiListRow.props.iconTone
+
+    expect(['positive', 'negative', 'warning'].map(validator)).toEqual([true, true, true])
+    expect(validator('accent')).toBe(false)
+  })
+
   it('accepts only default, accent and negative as tone', () => {
     const { validator } = UiListRow.props.tone
 

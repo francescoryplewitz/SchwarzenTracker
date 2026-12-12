@@ -7,6 +7,7 @@ import { server } from '../setup/server.js'
 import { apiUrl } from '../setup/handlers/session.js'
 import exerciseSnapshot from '../fixtures/exerciseSnapshot.json'
 import planSnapshot from '../fixtures/planSnapshot.json'
+import workoutSnapshot from '../fixtures/workoutSnapshot.json'
 import { createAppRouter } from '../../src/router.js'
 import '../../src/session/currentUser.js'
 import { listEntries } from '../../src/offline/outbox.js'
@@ -17,6 +18,7 @@ import { mountWithQuasar } from '../setup/mountWithQuasar.js'
 
 const [systemExercise, ownExercise] = exerciseSnapshot
 const [systemPlan, , emptyPlan] = planSnapshot
+const [abandonedPush, completedUpperA] = workoutSnapshot
 
 // Rendered through the router view, so the router passes the id and replaces the page on leaving.
 // Without a list before it the page is a deep link without app history.
@@ -35,9 +37,13 @@ const mountPage = async (id, { fromList = false } = {}) => {
 
 const title = wrapper => wrapper.find('[data-test="ui-app-page-header-title"]').text()
 const subtitle = wrapper => wrapper.find('[data-test="ui-app-page-header-subtitle"]').text()
-// The own plan of the snapshot contains the own exercise; without it no own plan uses the exercise
-async function syncWithoutOwnPlan () {
-  server.use(http.get(apiUrl('/plans/snapshot'), () => HttpResponse.json([systemPlan, emptyPlan])))
+// The own plan and the last workout of the snapshots contain the own exercise; without them nothing uses it
+const withoutOwnPlan = () => server.use(http.get(apiUrl('/plans/snapshot'), () => HttpResponse.json([systemPlan, emptyPlan])))
+const withoutOwnExerciseWorkout = () => server.use(http.get(apiUrl('/workouts/snapshot'), () => HttpResponse.json([abandonedPush, completedUpperA])))
+
+async function syncWithoutUse () {
+  withoutOwnPlan()
+  withoutOwnExerciseWorkout()
   await syncNow()
 }
 
@@ -169,7 +175,7 @@ describe('ExerciseDetailPage', () => {
     })
 
     it('deletes the exercise after the confirmation and returns to the list', async () => {
-      await syncWithoutOwnPlan()
+      await syncWithoutUse()
       const { wrapper, router } = await mountPage(ownExercise.id)
 
       await selectDelete(wrapper)
@@ -184,7 +190,7 @@ describe('ExerciseDetailPage', () => {
     })
 
     it('keeps the exercise when the deletion is cancelled', async () => {
-      await syncWithoutOwnPlan()
+      await syncWithoutUse()
       const { wrapper, router } = await mountPage(ownExercise.id)
 
       await selectDelete(wrapper)
@@ -196,11 +202,13 @@ describe('ExerciseDetailPage', () => {
     })
 
     it('shows the hint instead of the confirmation when an own plan uses the exercise', async () => {
+      withoutOwnExerciseWorkout()
+      await syncNow()
       const { wrapper, router } = await mountPage(ownExercise.id)
 
       await selectDelete(wrapper)
 
-      expect(wrapper.find('[data-test="exercise-in-use"]').text()).toBe('Die Übung wird in einem Trainingsplan verwendet.')
+      expect(wrapper.find('[data-test="exercise-in-use"]').text()).toBe('Die Übung wird in einem Plan oder in Deinem Trainingsverlauf verwendet.')
       expect(document.querySelector('[data-test="ui-confirm-dialog"]')).toBe(null)
       expect(router.currentRoute.value.path).toBe(`/exercises/${ownExercise.id}`)
       expect(await getExercise(ownExercise.id)).not.toBe(null)
@@ -210,7 +218,7 @@ describe('ExerciseDetailPage', () => {
 
   describe('Delete lock', () => {
     it('checks the plans on the tap, not on the opening', async () => {
-      await syncWithoutOwnPlan()
+      await syncWithoutUse()
       const { wrapper } = await mountPage(ownExercise.id)
 
       await addPlanExercise(await getPlan(emptyPlan.id), await getExercise(ownExercise.id))
@@ -218,6 +226,58 @@ describe('ExerciseDetailPage', () => {
 
       expect(wrapper.find('[data-test="exercise-in-use"]').exists()).toBe(true)
       expect(document.querySelector('[data-test="ui-confirm-dialog"]')).toBe(null)
+    })
+
+    it('names the workout history in the hint when only the history uses the exercise', async () => {
+      withoutOwnPlan()
+      await syncNow()
+      const { wrapper } = await mountPage(ownExercise.id)
+
+      await selectDelete(wrapper)
+
+      expect(wrapper.find('[data-test="exercise-in-use"]').text()).toBe('Die Übung wird in einem Plan oder in Deinem Trainingsverlauf verwendet.')
+      expect(document.querySelector('[data-test="ui-confirm-dialog"]')).toBe(null)
+      expect(await outboxEntries()).toEqual([])
+    })
+  })
+
+  describe('Notes', () => {
+    const [newestNote] = systemExercise.notes
+
+    beforeEach(() => {
+      vi.useFakeTimers({ toFake: ['Date'] })
+      vi.setSystemTime(new Date('2026-12-11T12:00:00.000Z'))
+    })
+
+    afterEach(() => {
+      vi.useRealTimers()
+    })
+
+    it('shows the newest note with its relative date', async () => {
+      const { wrapper } = await mountPage(systemExercise.id)
+
+      expect(wrapper.find('[data-test="exercise-latest-note-label"]').text()).toBe('vor 5 Tagen')
+      expect(wrapper.find('[data-test="exercise-latest-note-description"]').text()).toBe(newestNote.note)
+      expect(wrapper.find('[data-test="exercise-notes-open-label"]').text()).toBe('Alle Notizen')
+      expect(wrapper.find('[data-test="exercise-notes-empty"]').exists()).toBe(false)
+    })
+
+    it('shows the empty line and the add row without notes', async () => {
+      const { wrapper } = await mountPage(ownExercise.id)
+
+      expect(wrapper.find('[data-test="exercise-notes-empty-label"]').text()).toBe('Noch keine Notiz')
+      expect(wrapper.find('[data-test="exercise-notes-open-label"]').text()).toBe('Notiz hinzufügen')
+      expect(wrapper.find('[data-test="exercise-latest-note"]').exists()).toBe(false)
+    })
+
+    it('opens the notes sheet with the history', async () => {
+      const { wrapper } = await mountPage(systemExercise.id)
+
+      await wrapper.find('[data-test="exercise-notes-open"]').trigger('click')
+      await flushPromises()
+
+      expect(document.querySelector('[data-test="exercise-notes-title"]').textContent).toBe(`Notizen · ${systemExercise.name}`)
+      expect(document.querySelectorAll('[data-test^="exercise-note-"][data-test$="-description"]')).toHaveLength(systemExercise.notes.length)
     })
   })
 

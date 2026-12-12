@@ -1,6 +1,6 @@
 # Migrations-Roadmap
 
-Stand: 2026-12-07
+Stand: 2026-12-11
 
 Ziel: SchwarzenTracker wird eine Mobile-only-App auf Capacitor-Basis mit eigenem UI Kit. Das bestehende Web-Frontend wird nicht weiterentwickelt und am Ende gelöscht. Bestandsdaten werden einmalig am Schluss aus dem Produktiv-Backup migriert, bis dahin gibt es keine Rücksicht auf Abwärtskompatibilität.
 
@@ -61,6 +61,13 @@ Nicht übernehmen: BRALE-Schriften und -Farben, App-ID und Development-Team aus 
 | Plan-Übungen | Eigene Geräte-UUID statt Adressierung über `exerciseId`; dieselbe Übung darf mehrfach in einem Plan stehen (Owner 2026-12-07, Etappe 4 #4) |
 | Sortieren | Sortiermodus mit Griff (`UiSortableList`, Ziehen im Kit), Reihenfolge als Zustand `PUT /api/plans/:id/exercise-order` (Owner 2026-12-07, Etappe 4 #8, #9) |
 | Entwicklungs-DB Etappe 4 | Für das neue Schema (`WorkoutSet.exerciseId` Pflicht, `PlanExerciseSet` entfernt) wird die Entwicklungs-DB zurückgesetzt statt befüllt (Owner 2026-12-07, ND-1) |
+| Workouts offline | Das Gerät rechnet den ganzen Ablauf (Sätze, Vorbelegung, Zeitstempel, Pausenzeit, Bestleistungen) und vergibt alle IDs; der Server speichert Zustand und Geräte-Zeitstempel als Feld-PATCHes und prüft nur Form, Besitz und Sichtbarkeit. Keine Aktions-Endpunkte mehr (Owner 2026-12-11, Etappe 5 #1) |
+| Vorbelegung | Auf dem Gerät aus dem Verlauf: gleicher Satz der gleichen Plan-Übung im letzten abgeschlossenen Workout, sonst der gleichen Übung, sonst das Ziel; `PlanExerciseProgressSet` ist entfernt (Owner 2026-12-11, Etappe 5 #2) |
+| Notizen | Eine Tabelle `ExerciseNote` (frühere Historie) in der Übungs-Domäne, Kind-Datensätze unter `/api/exercises/:id/notes`, im Übungs-Snapshot eingebettet; die Kopie der neuesten Notiz ist entfernt (Owner 2026-12-11, Etappe 5 #3) |
+| Ausführungs-Feedback | Ein Wert je Nutzer und Übung in der Übungs-Domäne (`executionFeedback` im Snapshot, `PUT /api/exercises/:id/execution-feedback`) (Owner 2026-12-11, Etappe 5 #4, #26) |
+| Bestleistungen | Je Übung gegen alle früheren abgeschlossenen Workouts (bestes Gewicht, bei gleichem Gewicht mehr Wdh.), auf dem Gerät gerechnet (Owner 2026-12-11, Etappe 5 #5, #29) |
+| Pausentimer | Lokale Benachrichtigung (`@capacitor/local-notifications`) und Vibration (`@capacitor/haptics`) beim Ablauf; Android ungefähr geplant (Owner 2026-12-12, ND-1) (Owner 2026-12-11, Etappe 5 #6) |
+| Entwicklungs-DB Etappe 5 | Für das neue Schema (Notizen, ohne `PlanExerciseProgressSet`, `startedAt` ohne Default, Indizes) wird die Entwicklungs-DB zurückgesetzt statt befüllt (Owner 2026-12-11, Etappe 5 #21) |
 
 Offen:
 
@@ -73,9 +80,9 @@ Offen:
 | 0 | Fundament | in Review (Branch `etappe-0`) |
 | 1 | UI Kit | umgesetzt und reviewt (Branch `etappe-0`, alle Etappen in einem PR, Plan `.ai/features/etappe-1-ui-kit.md`) |
 | 2 | App-Gerüst und Offline-Kern | umgesetzt und reviewt (Branch `etappe-0`, Plan `.ai/features/etappe-2-app-geruest.md`) |
-| 3 | Übungen | umgesetzt, Review ausstehend (Branch `etappe-0`, Plan `.ai/features/etappe-3-uebungen.md`) |
-| 4 | Trainingspläne | umgesetzt, Review ausstehend (Branch `etappe-0`, Plan `.ai/features/etappe-4-trainingsplaene.md`) |
-| 5 | Workouts | offen |
+| 3 | Übungen | umgesetzt und reviewt (Branch `etappe-0`, Plan `.ai/features/etappe-3-uebungen.md`) |
+| 4 | Trainingspläne | umgesetzt und reviewt (Branch `etappe-0`, Plan `.ai/features/etappe-4-trainingsplaene.md`) |
+| 5 | Workouts | umgesetzt und reviewt (Branch `etappe-0`, Plan `.ai/features/etappe-5-workouts.md`) |
 | 6 | Statistiken | offen |
 | 7 | Abschluss | offen |
 
@@ -146,19 +153,31 @@ Ergebnis (2026-12-07): Backend mit Snapshot `GET /api/plans/snapshot` (System + 
 - Entwicklungs-DB zurücksetzen (ND-1): `npm run db:reset`; danach legt der Server-Start die Dev-Nutzer, System-Übungen und -Pläne neu an.
 - Simulator-Durchlauf und Reviews folgen; Stand und Findings im Etappen-Plan unter „Umsetzungsstand“.
 
-Hinweise für Etappe 5:
-- Workout-Sätze liefern `exercise` statt `planExercise.exercise`; `Workout.planId` und `WorkoutSet.planExerciseId` können `null` sein, `Workout.planName` bleibt die Anzeige-Quelle (#24).
-- Bestleistungen eines Workouts ohne Plan bleiben leer, weil sie über `planExerciseId` verglichen werden; neu über `exerciseId` klären (#26).
-- `PlanExerciseProgressSet` hängt weiter an der Plan-Übung und gehört fachlich zu Workouts; Zuordnung prüfen.
-- `ExerciseNote` und `ExerciseNoteHistory` auf Überschneidung prüfen (siehe Abschnitt 5).
-- Die `max-lines`-Ausnahme für `srv/services/workouts.js` in `.eslintrc.gate.js` auflösen.
-- Workouts liegen dann lokal: die lokale Lösch-Sperre für Übungen um den Workout-Verlauf erweitern.
-- Index auf `WorkoutSet.exerciseId` (Statistik, Lösch-Prüfung) beim nächsten Schema-Schritt ergänzen (Review Etappe 4 P-12).
-- Kit-Backlog: Auto-Scroll beim Ziehen in `UiSortableList` (P-10); Pause im Picker als m:ss statt Sekunden (R-05).
+Hinweise für Etappe 5 (erledigt in Etappe 5 bis auf P-10):
+- Workout-Sätze liefern `exercise` statt `planExercise.exercise`; `Workout.planId` und `WorkoutSet.planExerciseId` können `null` sein, `Workout.planName` bleibt die Anzeige-Quelle (#24). Erledigt (`planName` als Kopie, gelöschter Plan bzw. entfernte Plan-Übung → `null`).
+- Bestleistungen eines Workouts ohne Plan bleiben leer, weil sie über `planExerciseId` verglichen werden; neu über `exerciseId` klären (#26). Erledigt (je Übung gegen alle früheren Workouts, auf dem Gerät).
+- `PlanExerciseProgressSet` hängt weiter an der Plan-Übung und gehört fachlich zu Workouts; Zuordnung prüfen. Erledigt (entfernt, Vorbelegung aus dem Verlauf).
+- `ExerciseNote` und `ExerciseNoteHistory` auf Überschneidung prüfen (siehe Abschnitt 5). Erledigt (eine Tabelle `ExerciseNote`).
+- Die `max-lines`-Ausnahme für `srv/services/workouts.js` in `.eslintrc.gate.js` auflösen. Erledigt (keine `max-lines`-Ausnahme mehr).
+- Workouts liegen dann lokal: die lokale Lösch-Sperre für Übungen um den Workout-Verlauf erweitern. Erledigt (`workoutIdsUsingExercise`).
+- Index auf `WorkoutSet.exerciseId` (Statistik, Lösch-Prüfung) beim nächsten Schema-Schritt ergänzen (Review Etappe 4 P-12). Erledigt.
+- Kit-Backlog: Auto-Scroll beim Ziehen in `UiSortableList` (P-10); Pause im Picker als m:ss statt Sekunden (R-05). R-05 erledigt (`UiNumberPickerSheet format="duration"`), P-10 nicht in Etappe 5 (Owner #20), bleibt im Backlog.
 
 ### 5 Workouts
 
 Bestand: Start mit A/B-Vorschlag, Sätze mit Vorbelegung, Gewichts- und Wiederholungsauswahl, Pausentimer, Pause und Fortsetzen, Abbruch, Notizen mit Historie, Ausführungs-Feedback, Zusammenfassung mit Bestleistungen, Historie. Datenmodell prüfen: `ExerciseNote` und `ExerciseNoteHistory` überschneiden sich.
+
+Ergebnis (2026-12-11): Backend mit Snapshot `GET /api/workouts/snapshot` (nur eigene, Sätze eingebettet), idempotentem Create mit Geräte-UUID samt allen Sätzen, Feld-PATCHes für Workout (`status`, `pausedAt`, `totalPausedMs`, `completedAt`) und Satz (`weight`, `reps`, `completedAt`) mit Geräte-Zeitstempeln (Validierungstyp `TIMESTAMP`), `DELETE`; fremdes Workout `404`, gelöschter Plan bzw. entfernte Plan-Übung → `null` (#27). Listen-, Detail-, Active-, Start-Options-, Aktions-, `/complete`- und Feedback-Endpunkte der Workouts sowie die alten Notiz-Endpunkte sind entfernt; `srv/services/workouts.js` braucht keine `max-lines`-Ausnahme mehr (es gibt keine mehr). Übungs-Domäne mit Notizen (`/api/exercises/:id/notes`) und Feedback (`PUT …/execution-feedback`) im Snapshot. Schema: `PlanExerciseProgressSet` und die alte `ExerciseNote` entfernt, `ExerciseNoteHistory` heißt `ExerciseNote`, Indizes auf `Workout.userId`, `WorkoutSet.workoutId` und `WorkoutSet.exerciseId`. Kit mit `UiSetRow`, `UiSetLegend`, `UiWorkoutStatusCard`, `UiDurationDisplay`, `UiStatTile`, `UiStatGrid` und Erweiterungen (`UiCard highlight`, `UiStatusBadge` Ton `accent` und `icon`, `UiListRow iconTone`, `UiConfirmDialog` Slot und `stacked`, `UiIconButton tone`, `UiNumberPickerSheet format="duration"` (R-05), Tracker-Icons). App mit SQLite-Migration v4 (`workouts`, `workoutSets`, `exerciseNotes`, `exercises.executionFeedback`), Domänen-Modul `app/src/workouts/workoutStore.js` mit Gerätelogik in `workoutMetrics.js`, Pausentimer `restTimer.js` mit lokaler Benachrichtigung und Vibration, Notizen und Feedback in `exerciseStore.js`, Seiten Training (`/training`: laufendes Workout, Schnellstart, Verlauf mit Filter, Start-Sheet mit Tag-Vorschlag, Start auch aus dem Plan-Detail), aktives Workout und Zusammenfassung/Detail (`/training/workouts/:id`) sowie Notizen und erweiterter Lösch-Sperre in der Übungsdetailseite. Regeln in `app-guidance.md` und `crud-operations.md`, Stand und Abweichungen im Etappen-Plan unter „Umsetzungsstand“. Für den Owner:
+- Entwicklungs-DB zurücksetzen (#21): `npm run db:reset`; danach legt der Server-Start die Dev-Nutzer, System-Übungen und -Pläne neu an.
+- Neue Capacitor-Plugins: `npm ci` in `app/`.
+- ND-1 entschieden (Owner 2026-12-12): Android-Benachrichtigung des Pausentimers bleibt ungefähr. ND-2 entschieden: „eingetragen“ gilt je Seitenbesuch.
+- Verifikation, Simulator-Durchlauf und Reviews folgen.
+
+Hinweise für Etappe 6:
+- Die Statistik-Endpunkte (`srv/services/stats.js`) rechnen weiter auf dem Server und gehen nur online. Etappe 6 entscheidet, ob Statistiken auf dem Gerät aus dem lokalen Workout-Verlauf (`workouts`, `workoutSets`) gerechnet werden, wie schon Bestleistungen und Volumen.
+- Offene Sätze (`completedAt = null`) zählen nirgends: nicht für Volumen, Bestleistung, Vorbelegung und Statistik.
+- `UserExerciseExecutionFeedback` hält nur den letzten Wert je Nutzer und Übung; einen Feedback-Verlauf für Statistiken gibt es nicht.
+- Kit-Lücken aus Etappe 5, falls noch offen: schwebender unterer Slot für `UiTimerPill` (heute fest unten positioniert in der App), Platz für Badges in der Kopfzeile (Tag- und Status-Badges stehen im Seiteninhalt).
 
 ### 6 Statistiken
 

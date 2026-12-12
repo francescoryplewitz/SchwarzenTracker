@@ -74,7 +74,11 @@ export const icons = {
     sets: 'mdi-layers-outline',
     reps: 'mdi-repeat',
     weight: 'mdi-weight-kilogram',
-    day: 'mdi-calendar-week'
+    day: 'mdi-calendar-week',
+    feedbackClean: 'mdi-thumb-up-outline',
+    feedbackIssue: 'mdi-thumb-down-outline',
+    record: 'mdi-trophy-outline',
+    finish: 'mdi-flag-checkered'
   },
   richText: {
     bold: 'mdi-format-bold',

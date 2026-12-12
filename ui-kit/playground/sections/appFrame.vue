@@ -22,6 +22,17 @@
             :title="currentItem.label"
             subtitle="Zurück und Aktionen von UiAppPage stehen in der Kopfzeile, Zurück ersetzt das Menü"
           >
+            <template #badges>
+              <ui-status-badge
+                label="Tag A"
+                tone="info"
+                :dot="false"
+              />
+              <ui-status-badge
+                label="Läuft"
+                tone="positive"
+              />
+            </template>
             <template #start>
               <ui-icon-button
                 label="Zurück"
@@ -44,6 +55,13 @@
                 chevron
               />
             </ui-list-group>
+            <template #floating>
+              <ui-timer-pill
+                :remaining-seconds="108"
+                :total-seconds="150"
+                label="Pause"
+              />
+            </template>
           </ui-app-page>
 
           <template #bottom>
@@ -64,6 +82,7 @@ import { icons } from '../../src/constants/icons.js'
 import { UiIconButton, UiStatusBadge } from '../../src/components/actions/index.js'
 import { UiNavPill } from '../../src/components/navigation/index.js'
 import { UiAppFrame, UiAppPage, UiListGroup, UiListRow } from '../../src/components/surfaces/index.js'
+import { UiTimerPill } from '../../src/components/tracker/index.js'
 
 const navItems = [
   { value: 'training', label: 'Training', icon: icons.navigation.training },
@@ -77,7 +96,7 @@ const rows = Array.from({ length: 12 }, (value, index) => index + 1)
 export default defineComponent({
   name: 'AppFrameSection',
   title: 'App-Rahmen',
-  components: { UiAppFrame, UiAppPage, UiIconButton, UiListGroup, UiListRow, UiNavPill, UiStatusBadge },
+  components: { UiAppFrame, UiAppPage, UiIconButton, UiListGroup, UiListRow, UiNavPill, UiStatusBadge, UiTimerPill },
   setup () {
     const page = ref('training')
     const currentItem = computed(() => navItems.find(item => item.value === page.value))

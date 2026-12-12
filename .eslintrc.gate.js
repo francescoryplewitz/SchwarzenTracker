@@ -29,13 +29,6 @@ module.exports = {
       rules: {
         'no-console': 'off'
       }
-    },
-    {
-      // Temporary exception until Etappe 5 splits this service
-      files: ['srv/services/workouts.js'],
-      rules: {
-        'max-lines': 'off'
-      }
     }
   ]
 }

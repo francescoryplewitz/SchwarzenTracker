@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { formatFraction, fractionValues, integerValues, isValidStep, snapValue, splitValue, stepDigits, stepValues } from '../../../src/components/tracker/pickerValues.js'
+import { formatFraction, fractionValues, integerValues, isValidStep, parseDuration, snapValue, splitValue, stepDigits, stepValues } from '../../../src/components/tracker/pickerValues.js'
 
 describe('pickerValues', () => {
   it('accepts steps of 1 or more and fractions that divide 1', () => {
@@ -44,5 +44,9 @@ describe('pickerValues', () => {
     expect(formatFraction(0, 0.25)).toBe('00')
     expect(formatFraction(0.25, 0.25)).toBe('25')
     expect(formatFraction(0.5, 0.5)).toBe('5')
+  })
+  it('parses m:ss into seconds and gives NaN for other text', () => {
+    expect(['1:30', '0:45', '2: 05', '3:'].map(parseDuration)).toEqual([90, 45, 125, 180])
+    expect(parseDuration('a:10')).toBeNaN()
   })
 })

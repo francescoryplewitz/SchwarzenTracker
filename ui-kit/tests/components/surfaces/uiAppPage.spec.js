@@ -19,6 +19,33 @@ describe('UiAppPage', () => {
     expect(wrapper.find('[data-test="ui-app-page-header-start"]').exists()).toBe(false)
     expect(wrapper.find('[data-test="ui-app-page-header-end"]').exists()).toBe(false)
     expect(wrapper.find('[data-test="content"]').text()).toBe('Inhalt')
+    expect(wrapper.find('[data-test="ui-app-page-header-badges"]').exists()).toBe(false)
+    expect(wrapper.find('[data-test="ui-app-page-floating"]').exists()).toBe(false)
+  })
+
+  it('renders the badges directly under the title', () => {
+    const wrapper = mountPage({ testId: 'workout' }, {
+      badges: '<span data-test="day">Tag A</span><span data-test="state">Läuft</span>'
+    })
+
+    const badges = wrapper.find('[data-test="workout-header-badges"]')
+    expect(wrapper.find('[data-test="workout-header-title"]').element.nextElementSibling).toBe(badges.element)
+    expect(badges.findAll('span').map(badge => badge.text())).toEqual(['Tag A', 'Läuft'])
+  })
+
+  it('renders the floating slot after the content', () => {
+    const wrapper = mountPage({ testId: 'workout' }, {
+      floating: '<button data-test="timer">Pause 01:48</button>'
+    })
+
+    const floating = wrapper.find('[data-test="workout-floating"]')
+    expect(floating.find('[data-test="timer"]').exists()).toBe(true)
+    expect(wrapper.find('main').element.lastElementChild).toBe(floating.element)
+  })
+
+  it('keeps the floating slot sticky above the frame bottom inset and lets touches through around it', () => {
+    expect(pageSource).toMatch(/position: sticky;\s+bottom: var\(--ui-app-frame-bottom-inset/)
+    expect(pageSource).toMatch(/pointer-events: none;\s+> \* {\s+pointer-events: auto;/)
   })
 
   it('renders the subtitle and places actions at the header end', () => {

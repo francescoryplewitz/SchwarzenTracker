@@ -23,6 +23,7 @@ describe('UiCard', () => {
     expect(wrapper.element.tagName).toBe('DIV')
     expect(wrapper.find('[data-test="ui-card-title"]').text()).toBe('Push Day A')
     expect(wrapper.classes()).not.toContain('ui-card--accent')
+    expect(wrapper.classes()).not.toContain('ui-card--highlight')
     expect(wrapper.find('[data-test="ui-card-meta"]').exists()).toBe(false)
     expect(wrapper.find('[data-test="ui-card-footer"]').exists()).toBe(false)
   })
@@ -31,6 +32,12 @@ describe('UiCard', () => {
     const wrapper = mountCard({ accent: true })
 
     expect(wrapper.classes()).toContain('ui-card--accent')
+  })
+
+  it('shows the mint highlight', () => {
+    const wrapper = mountCard({ highlight: true })
+
+    expect(wrapper.classes()).toContain('ui-card--highlight')
   })
 
   it('renders badge, meta, default and footer slots', () => {

@@ -84,7 +84,7 @@ export default defineComponent({
   title: 'Gewicht & Wiederholungen',
   components: { UiNumberPickerSheet, UiTimerPill, UiWheel },
   setup () {
-    const { formatNumber } = useUiFormat()
+    const { formatNumber, formatDuration } = useUiFormat()
     const pickers = reactive([
       { key: 'weight', title: 'Gewicht', unitLabel: 'kg', min: 0, max: 300, step: 0.25, value: 82.5, open: false, hint: 'Tippe auf den Wert, um ihn direkt einzugeben' },
       { key: 'reps', title: 'Wiederholungen', unitLabel: 'Wdh.', min: 0, max: 50, step: 1, value: 8, open: false, hint: 'Letztes Mal: 6 Wdh. mit 82,5 kg' },
@@ -102,12 +102,17 @@ export default defineComponent({
       },
       { key: 'targetWeight', title: 'Zielgewicht', unitLabel: 'kg', min: 0, max: 500, step: 0.5, value: null, open: false, extra: { emptyLabel: 'Kein Ziel' } },
       // Empty value: the wheels start at the default, "Fertig" without a move keeps it empty
-      { key: 'planRest', title: 'Pause', unitLabel: 's', min: 0, max: 600, step: 15, value: null, open: false, hint: 'Ohne Bewegung bleibt der Standard (90 s).', extra: { emptyLabel: 'Standard', emptyStart: 90 } }
+      { key: 'planRest', title: 'Pause', unitLabel: 'min', min: 0, max: 600, step: 15, value: null, open: false, hint: 'Ohne Bewegung bleibt der Standard (1:30).', extra: { emptyLabel: 'Standard', emptyStart: 90, format: 'duration' } },
+      // format duration: seconds in the model, m:ss on wheel, display and direct input
+      { key: 'rest', title: 'Satzpause', unitLabel: 'min', min: 0, max: 600, step: 15, value: 150, open: false, hint: 'Direkt eingeben als 2:30 oder 150', extra: { format: 'duration' } }
     ])
     // Plays the app's row texts: range "8–12", empty value as the empty action, e.g. "Kein Ziel"
     const display = ({ value, unitLabel, extra }) => {
       if (value === null) {
         return extra.emptyLabel
+      }
+      if (extra?.format === 'duration') {
+        return `${formatDuration(value)} ${unitLabel}`
       }
       return `${Array.isArray(value) ? value.map(formatNumber).join('–') : formatNumber(value)} ${unitLabel}`
     }

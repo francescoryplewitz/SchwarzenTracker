@@ -23,10 +23,12 @@ app/
 │   ├── session/          # currentUser.js, useLogout.js
 │   ├── offline/          # database, migrations, kvStore, outbox, sync, connectivity
 │   ├── outbox/           # entryLabels, unsentEntries (UI side of failed entries)
-│   ├── exercises/        # exerciseStore.js (domain module, section 6)
+│   ├── exercises/        # exerciseStore.js (domain module with child records: notes; feedback state, section 6)
 │   ├── plans/            # planStore.js (domain module with child records), planMetrics.js (duration, sets per muscle group)
-│   ├── components/       # app components per domain (components/exercises/, components/plans/), unsentNotice.vue
-│   ├── i18n/             # de.js, en.js, index.js
+│   ├── workouts/         # workoutStore.js (domain module with child records: sets), workoutMetrics.js (device logic),
+│   │                     # workoutOptions.js (limits, statuses), restTimer.js (rest timer, section 9)
+│   ├── components/       # app components per domain (components/exercises/, components/plans/, components/workouts/), unsentNotice.vue
+│   ├── i18n/             # de.js, en.js, index.js, domain split files (workoutDe.js, workoutEn.js, section 7)
 │   └── pages/
 └── tests/                # specs, setup, mocks/capacitor, fixtures
 ```
@@ -37,13 +39,13 @@ app/
 
 ## 2. Boot
 
-`src/main.js` follows `ui-kit/ai-instructions/init.md`: Quasar with `Dark` (dark by default) and the `mdi-v7` icon set, Quasar CSS before the kit styles, `createUiKit({ locale: kitLocale })`, i18n, router. There are no boot files. Modules that register outbox senders and pulls are imported from `main.js`, never only from a lazily loaded page: the first sync runs before any page opens.
+`src/main.js` follows `ui-kit/ai-instructions/init.md`: Quasar with `Dark` (dark by default) and the `mdi-v7` icon set, Quasar CSS before the kit styles, `createUiKit({ locale: kitLocale })`, i18n, router. There are no boot files. Modules that register outbox senders and pulls are imported from `main.js`, never only from a lazily loaded page: the first sync runs before any page opens. The import order is the pull order (exercises, plans, workouts): a referencing domain is pulled after the referenced one. `main.js` also calls `restoreRest()` (section 9) before `startSession()`, so a running rest continues after an app restart.
 
 ## 3. Frame
 
 - `appRoot.vue` owns the frame with `UiAppFrame`: connectivity and sync state (`UiStatusBadge` "Offline" / "Wird aktualisiert …") in the head, `UiNavPill` (Training, Pläne, Übungen, Statistik) in the `bottom` slot, `UiSideMenu` with Profil and Abmelden.
 - The frame is always rendered (it owns the top and bottom safe areas). On public routes (`/login`) and before the first navigation the `start`, `center` and `bottom` slots stay empty: no menu, no status, no pill.
-- Every page is wrapped in `UiAppPage` (`title` required, optional `subtitle`, `start` slot for the back button on sub pages, `actions` slot). Both slots appear in the frame header row; a `start` slot replaces the menu button there. Pages never build their own header and never set safe-area padding themselves.
+- Every page is wrapped in `UiAppPage` (`title` required, optional `subtitle`, `start` slot for the back button on sub pages, `actions` slot). Both slots appear in the frame header row; a `start` slot replaces the menu button there. Badges of the page (e.g. day and status of the running workout) go into the `badges` slot under the title, elements floating above the bottom edge (e.g. the rest `UiTimerPill`) into the `floating` slot. Pages never build their own header or fixed bottom elements and never set safe-area padding themselves.
 - Pages that need the full height (e.g. the unsent entries page, the plan sort mode `/plans/:id/order`) set `meta: { hideNav: true }` on their route; `appRoot.vue` then hides the nav pill. A mode of a page that hides the pill is its own route, not a page state.
 - Toasts: `appRoot.vue` places one `UiToast` in the default slot of `UiAppFrame`; pages and components call `useUiToast().show({ message, actionLabel, onAction, ... })` (e.g. "Rückgängig" in the plan sort mode) and never render their own toast.
 - Fixed elements outside the frame respect `env(safe-area-inset-*)`.
@@ -62,7 +64,7 @@ app/
 
 - Development and test only: the dev login page lists `GET /api/dev/users`, a selection sends `POST /api/dev/config { userId, roles }`, then `syncNow()` and routes to `/training`.
 - `GET /api/user/current` is "me". `src/session/currentUser.js` registers it with `registerMeLoader(fn)`; the loader only returns me, the sync stores it under the `kv` key `'me'` (`getValue`/`setValue` in `src/offline/kvStore.js`). The session reads me from there and sets the locale. `appRoot.vue` reacts to `syncBlocked` (`'auth'` → login, `'update'` → update notice). The router guard sends every non-public route to `/login` while kv `'me'` is missing or `syncBlocked` is `'auth'`.
-- Logout: warn when `hasUnsentEntries()`, then `POST /api/dev/logout`, `await stopSync()`, `clearAll()`, route to `/login`.
+- Logout: warn when `hasUnsentEntries()`, then `POST /api/dev/logout`, `await stopSync()`, `clearRest()` (ends a running rest and cancels its notification), `clearAll()`, route to `/login`.
 - The real login (PKCE, secure token storage) comes later; until then only simulator and emulator are supported (section 9).
 
 ## 6. Offline core
@@ -72,7 +74,7 @@ The whole app works offline. The device holds a full copy of the user's data per
 ### Reads
 
 - All reads come from SQLite (`queryRows(sql, params)` in `src/offline/database.js`). Pages load from the local store on mount, never with a GET request, and show the stored state offline.
-- Each domain registers one pull with `registerPull(domain, fn)`. The pull calls the domain's snapshot endpoint (`GET /api/<domain>/snapshot`, `crud-operations.md`) and replaces the domain table, except rows with open outbox entries (`entityIdsWithOutbox(kinds)`).
+- Each domain registers one pull with `registerPull(domain, fn)`. The pull calls the domain's snapshot endpoint (`GET /api/<domain>/snapshot`, `crud-operations.md`) and replaces the domain table, except rows with open outbox entries (the domain queries the `outbox` table for its kinds, e.g. `heldExerciseIds()`).
 
 ### Writes
 
@@ -111,7 +113,7 @@ The whole app works offline. The device holds a full copy of the user's data per
 ### Database and migrations
 
 - `openDatabase()`, `queryRows`, `runStatement(sql, params)`, `runStatements(list)`, `clearAll()` in `src/offline/database.js`.
-- Migrations in `src/offline/migrations.js` are an append-only list `{ toVersion, statements }`. Never edit or reorder a released migration; add a new version. v1 creates `outbox` and `kv`; v2 creates `exercises` and `exerciseMuscleGroups` and adds `outbox.errorCode`; v3 creates `plans` and `planExercises` and adds `outbox.parentId`.
+- Migrations in `src/offline/migrations.js` are an append-only list `{ toVersion, statements }`. Never edit or reorder a released migration; add a new version. v1 creates `outbox` and `kv`; v2 creates `exercises` and `exerciseMuscleGroups` and adds `outbox.errorCode`; v3 creates `plans` and `planExercises` and adds `outbox.parentId`; v4 creates `workouts`, `workoutSets` and `exerciseNotes` and adds `exercises.executionFeedback`.
 - Domain tables arrive with their domain stage (Etappe 3 onwards); model fields as columns, not as JSON blobs. Lists of a record get their own table (e.g. `exerciseMuscleGroups`).
 
 ### Domain module
@@ -122,7 +124,7 @@ One module per domain owns its tables, writes, senders, pull and entry labels. R
 - Writes: change the local rows (one `runStatements` transaction), mutate the record the page holds, then `enqueue`. Creates generate the UUID and send the full body; patches send only the committed fields; the delete payload carries only what the label needs (`{ name }`, the row is gone).
 - Kinds: `<domain>Create`, `<domain>Patch`, `<domain>Delete`, and `<domain><X>Patch` for a separate state with its own endpoint (e.g. `exerciseFavoritePatch` → `PUT /favorite`). The `Patch` suffix makes repeated writes merge.
 - Senders: one per kind. Create, patch and the state patch (e.g. favorite) store the server record in the row only while the sent entry, with unchanged payload, is the only outbox entry of the entity; a later write (or one merged during the send) keeps its device values until it is sent itself. A row deleted on the device meanwhile stays deleted. The delete sender treats `404` as done (the record is gone, e.g. the answer of an earlier send was lost).
-- Pull: load the snapshot, `entityIdsWithOutbox(<all kinds of the domain>)`, then in one transaction delete all rows except those ids and insert the snapshot records except those ids (device wins, a locally deleted record is not inserted again).
+- Pull: load the snapshot, the ids with open outbox entries of all kinds of the domain (`SELECT DISTINCT entityId FROM outbox WHERE kind IN (...)`), then in one transaction delete all rows except those ids and insert the snapshot records except those ids (device wins, a locally deleted record is not inserted again).
 - Labels: `registerEntryLabel(kind, async entry => ({ domain, title, action, icon }))` in `src/outbox/entryLabels.js` for every kind; `title` is the record name (from the row, after a delete from the newest outbox entry of the entity that carries the name), `action` an i18n key (`unsent.actions.<kind>`), `icon` the kit icon of the write. The generic page knows no domain kinds.
 - Import the module from `main.js` (section 2).
 
@@ -140,6 +142,24 @@ A domain whose records own child records with their own id and endpoints (plan �
 - Children with a local reference to another domain (plan exercise → exercise) attach the local record of that domain when reading (`exercise`). The pull of the referencing domain runs after the pull of the referenced one (module import order) and removes, in its transaction, local children whose referenced record is not stored (e.g. its create was discarded) together with their outbox entries.
 - Known limit: a child does not wait for the create of the referenced record of another domain (`planExerciseCreate` does not wait for `exerciseCreate` of the same exercise). When that create is held or failed, the child create may fail (`4xx`); "Erneut senden" sends it again once the referenced record exists.
 
+### Exercises: notes and feedback
+
+Since Etappe 5 exercises are a domain with child records as well (`src/exercises/exerciseStore.js`).
+
+- Notes are child records of the exercise (table `exerciseNotes`, embedded as `notes` in the snapshot, newest first): `exerciseNoteCreate`, `exerciseNotePatch`, `exerciseNoteDelete` with the note as entity and the exercise as `parentId` → `/api/exercises/:id/notes[/:noteId]`. `addExerciseNote` sets `createdAt` on the device (ISO), so "vor 3 Tagen" reads the same offline and online.
+- Execution feedback is a state of the exercise per user (`exercises.executionFeedback`, `'POSITIVE' | 'NEGATIVE' | null`): `setExecutionFeedback` → `exerciseFeedbackPatch { feedback }` → `PUT /api/exercises/:id/execution-feedback`.
+- Held exercise, sender and delete rules follow "Domains with child records": an exercise is held while it or one of its notes has an open entry; `deleteExercise` deletes its notes and drops their open entries.
+
+### Workouts
+
+`src/workouts/workoutStore.js` is a domain with child records (workout → sets, tables `workouts`, `workoutSets`). The device runs the whole workout; the server only stores the values it gets.
+
+- Device logic lives as pure functions in `src/workouts/workoutMetrics.js`: sets of a new workout from the plan day with prefill from the history (`buildWorkoutSets`: same set of the same plan exercise in the last completed workout, else of the same exercise, else the targets; 0 is a value), day suggestion A/B (`suggestedDayType`), duration without pauses (`workoutDurationMs`, `formatDuration`), volume, open sets, next set, progress and personal records per exercise against all earlier completed workouts (`personalRecords`). Pages never compute these themselves.
+- Timestamps come from the device clock as ISO UTC: `startWorkout` sets `startedAt`, `pauseWorkout` sets `pausedAt`, `resumeWorkout` adds the pause to `totalPausedMs`, `finishWorkout(workout, 'COMPLETED' | 'ABANDONED')` sets `completedAt` and counts a running pause. Status and time fields go out as values in `workoutPatch`; there are no action requests.
+- Kinds: `workoutCreate` (full body with all sets), `workoutPatch`, `workoutDelete` with the workout as entity; `workoutSetPatch` (`weight`, `reps`, `completedAt`) with the set as entity and the workout as `parentId`. A held workout (open entry of the workout or one of its sets) keeps its rows in the pull.
+- Sets reference the exercise domain (`exerciseId`) and attach the local `exercise` when reading (`null` when it is not stored). Unlike plan exercises, the pull keeps such sets: they are history, the pages show "Unbekannte Übung".
+- History reads: `listWorkouts()` (with `setsDone`, `setsTotal`), `getActiveWorkout()`, `lastCompletedWorkoutOfPlan(planId)`, `completedSetsOfExercises(exerciseIds, before)` (input for prefill and records; only completed sets of `COMPLETED` workouts count), `workoutIdsUsingExercise(exerciseId)` (local delete lock of exercises together with `planIdsUsingExercise`).
+
 ### Unsent entries ("Nicht übertragen")
 
 - `src/outbox/unsentEntries.js`: `failedCount` (ref, refreshed at start, after every sync run and after every outbox change, e.g. a patch merged into a failed entry offline), `loadFailedEntries()` (failed entries with their label), `failureTextKey(entry)` → `unsent.reasons.<CODE | status | unknown | generic>`. Domain codes with their own reason (e.g. `EXERCISE_IN_USE`) are listed there; add new ones together with the i18n text.
@@ -151,12 +171,13 @@ A domain whose records own child records with their own id and endpoints (plan �
 - `vue-i18n` with `de` and `en` in `src/i18n/`; German is the fallback. Start language is the device language, then the user profile (`PATCH /api/user/locale`).
 - `setLocale(locale)` switches the app and the kit locale together.
 - Every user text lives in both files. German uses "Du", never "Sie".
+- When `de.js`/`en.js` would exceed 500 lines, a domain moves its sections into split files `<domain>De.js` / `<domain>En.js` (e.g. `workoutDe.js` with `workout` and `notes`), which `de.js`/`en.js` import and spread into their export (`...workoutTexts`). Keys stay the same; both languages split the same sections.
 - Error codes map to `errors.<CODE>` (section 4).
 
 ## 8. Tests
 
 - Vitest with jsdom, specs in `app/tests/`, run `npm run test:frontend` (single spec: `npm run test:frontend -- <spec>`); with coverage thresholds `npm run test:frontend:coverage`. Details: `frontend-tests-guidance.md`.
-- Capacitor plugins are faked in `app/tests/mocks/capacitor/`: SQLite over `node:sqlite` (Node 22), Network (online/offline) and App (resume). Never mock the offline core; seed and inspect it through its functions.
+- Capacitor plugins are faked in `app/tests/mocks/capacitor/`: SQLite over `node:sqlite` (Node 22), Network (online/offline), App (resume), LocalNotifications (permission, scheduled notifications) and Haptics. Never mock the offline core; seed and inspect it through its functions.
 - HTTP is mocked with MSW: handlers in `app/tests/setup/handlers/*.js`, answers from `app/tests/fixtures`. Unhandled requests fail.
 - Fixtures come from the local server; each mocked endpoint has a provider test with a matcher in `test/provider/matchers` (`npm run test:provider`).
 
@@ -167,5 +188,9 @@ A domain whose records own child records with their own id and endpoints (plan �
 - Simulator/emulator with live reload: `npm run mobile:ios` / `npm run mobile:android` (`scripts/run-mobile.js`: dev server, one build, `CAP_SERVER_URL`, `npx cap run <platform>`; Android additionally `adb reverse` for the dev server and backend ports). Extra arguments go to `cap run`, e.g. `npm run mobile:ios -- --target <id>`.
 - Real devices on the local network are not supported until the real login (the `sameSite: lax` session cookie needs `localhost`).
 - Production bundle: `APP_API_URL=https://… npm run build:mobile`.
-- After adding, removing or updating a Capacitor plugin run `npx cap sync` in `app/` and commit the changes in `app/ios` and `app/android` together with `package.json` and `package-lock.json`.
+- After adding, removing or updating a Capacitor plugin run `npx cap sync` in `app/` and commit the changes in `app/ios` and `app/android` together with `package.json` and `package-lock.json`. After pulling such a change run `npm ci` in `app/`.
+- Rest timer (`src/workouts/restTimer.js`): one rest at a time, stored under the `kv` key `'restTimer'` (`{ workoutId, setId, endsAt, totalSeconds, pausedRemaining, notification }`), so it survives an app restart; `restoreRest()` at boot continues it. Functions: `startRest` (a rest of 0 s does not start), `adjustRest(±15)` (reaching 0 s left ends the rest like `clearRest`), `pauseRest`/`resumeRest`, `skipRest` (= `clearRest`). `clearRest()` runs on logout, when the workout is paused and when it is finished or abandoned.
+- Native plugins of the rest timer:
+  - `@capacitor/local-notifications`: the first rest asks for the permission; denied → no notification, only vibration and the in-app timer. The notification is scheduled for the end of the rest and rescheduled or cancelled on every change (±, pause, skip, end). It shows only in the background (`foreground: false`; iOS shows nothing in the foreground). Android schedules inexact (`isExactNotification: false`), so it may arrive late (Doze); the owner decided to keep it inexact (ND-1, 2026-12-12).
+  - `@capacitor/haptics`: vibrates when the rest ends while the app is open; a rest that ended long ago (app in the background or closed) ends without vibration.
 - CI builds the web bundle (`mobile-web-build`) and, on changes in `app/` or `ui-kit/`, the native projects without signing (`mobile-native-build`: iOS simulator build on macOS, Android `assembleDebug`).

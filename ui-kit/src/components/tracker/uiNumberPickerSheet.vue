@@ -29,7 +29,7 @@
         v-model="text"
         class="ui-number-picker-sheet__input ui-num"
         type="text"
-        inputmode="decimal"
+        :inputmode="format === 'duration' ? 'text' : 'decimal'"
         :placeholder="directInputHint"
         :aria-label="directInputHint"
         :data-test="`${testId}-input`"
@@ -168,7 +168,7 @@ import { uiLocaleKey } from '../../plugin.js'
 import UiActionButton from '../actions/uiActionButton.vue'
 import UiSheet from '../surfaces/uiSheet.vue'
 import UiWheel from './uiWheel.vue'
-import { formatFraction, fractionValues, integerValues, isValidStep, snapValue, splitValue, stepDigits, stepValues } from './pickerValues.js'
+import { formatFraction, fractionValues, integerValues, isValidStep, parseDuration, snapValue, splitValue, stepDigits, stepValues } from './pickerValues.js'
 
 export default defineComponent({
   name: 'UiNumberPickerSheet',
@@ -198,6 +198,12 @@ export default defineComponent({
     emptyLabel: { type: String, default: undefined },
     // Two coupled wheels for [min, max] with min <= max; only for step >= 1, no direct input
     range: { type: Boolean, default: false },
+    // duration: the value is seconds, shown as m:ss; direct input takes m:ss or seconds (backlog R-05)
+    format: {
+      type: String,
+      default: 'number',
+      validator: value => ['number', 'duration'].includes(value)
+    },
     // Required with range: wheel names and column headings, text between the wheels
     minLabel: { type: String, default: undefined },
     maxLabel: { type: String, default: undefined },
@@ -209,7 +215,7 @@ export default defineComponent({
 
   setup (props, { emit }) {
     const locale = inject(uiLocaleKey)
-    const { parseNumber } = useUiFormat()
+    const { parseNumber, formatDuration } = useUiFormat()
     const input = useTemplateRef('input')
     const snap = value => snapValue(value, props)
     const snapModel = () => {
@@ -233,10 +239,16 @@ export default defineComponent({
     const singleValues = computed(() => stepValues(props))
 
     // No digit grouping, so the direct input parses the text back to the same number
-    const formatValue = number => new Intl.NumberFormat(locale.value, {
-      useGrouping: false,
-      maximumFractionDigits: stepDigits(props.step)
-    }).format(number)
+    const formatValue = number => props.format === 'duration'
+      ? formatDuration(number)
+      : new Intl.NumberFormat(locale.value, {
+        useGrouping: false,
+        maximumFractionDigits: stepDigits(props.step)
+      }).format(number)
+
+    const parseText = () => props.format === 'duration' && text.value.includes(':')
+      ? parseDuration(text.value)
+      : parseNumber(text.value)
 
     const decimalSeparator = computed(() => new Intl.NumberFormat(locale.value)
       .formatToParts(1.5)
@@ -259,7 +271,7 @@ export default defineComponent({
     }
 
     const applyText = () => {
-      const parsed = parseNumber(text.value)
+      const parsed = parseText()
       if (parsed !== null && !Number.isNaN(parsed)) {
         value.value = snap(parsed)
         touched.value = true

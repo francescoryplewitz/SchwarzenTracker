@@ -29,7 +29,18 @@
       >
         {{ message }}
       </p>
-      <div class="ui-confirm-dialog__actions">
+      <div
+        v-if="$slots.default"
+        class="ui-confirm-dialog__content"
+        :data-test="`${testId}-content`"
+      >
+        <slot />
+      </div>
+      <div
+        class="ui-confirm-dialog__actions"
+        :class="{ 'ui-confirm-dialog__actions--stacked': stacked }"
+        :data-test="`${testId}-actions`"
+      >
         <ui-action-button
           :label="cancelLabel"
           tone="secondary"
@@ -68,6 +79,8 @@ export default defineComponent({
       validator: value => ['negative', 'primary'].includes(value)
     },
     icon: { type: String, required: true },
+    // Actions below each other, confirm on top (long labels like "Trotzdem beenden")
+    stacked: { type: Boolean, default: false },
     testId: { type: String, default: 'ui-confirm-dialog' }
   },
 
@@ -144,6 +157,11 @@ export default defineComponent({
   line-height: 20px;
 }
 
+.ui-confirm-dialog__content {
+  margin-top: var(--ui-space-3);
+  text-align: left;
+}
+
 .ui-confirm-dialog__actions {
   display: flex;
   gap: var(--ui-space-3);
@@ -158,5 +176,9 @@ export default defineComponent({
     background: var(--ui-negative);
     color: var(--ui-on-tone);
   }
+}
+
+.ui-confirm-dialog__actions--stacked {
+  flex-direction: column-reverse;
 }
 </style>

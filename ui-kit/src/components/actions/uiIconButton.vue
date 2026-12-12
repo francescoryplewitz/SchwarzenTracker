@@ -3,7 +3,7 @@
     round
     unelevated
     class="ui-icon-button"
-    :class="[`ui-icon-button--${variant}`, { 'ui-glass--liquid': variant === 'glass', 'ui-icon-button--active': active }]"
+    :class="[`ui-icon-button--${variant}`, tone && `ui-icon-button--tone-${tone}`, { 'ui-glass--liquid': variant === 'glass', 'ui-icon-button--active': active }]"
     :icon="icon"
     :aria-label="label"
     data-test="ui-icon-button"
@@ -38,7 +38,13 @@ export default defineComponent({
       validator: value => ['plain', 'tint', 'outline', 'glass'].includes(value)
     },
     count: { type: Number, default: 0 },
-    active: { type: Boolean, default: false }
+    active: { type: Boolean, default: false },
+    // Status color on a soft round background, e.g. the tappable execution feedback
+    tone: {
+      type: String,
+      default: undefined,
+      validator: value => ['positive', 'warning', 'negative'].includes(value)
+    }
   },
 
   emits: ['click']
@@ -76,6 +82,13 @@ export default defineComponent({
 // Toggled on state, e.g. a set favorite star
 .q-btn.ui-icon-button--active {
   color: var(--ui-accent);
+}
+
+@each $tone in positive, warning, negative {
+  .q-btn.ui-icon-button--tone-#{$tone} {
+    background: var(--ui-#{$tone}-soft);
+    color: var(--ui-#{$tone});
+  }
 }
 
 .ui-icon-button__count.q-badge {

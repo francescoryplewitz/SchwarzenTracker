@@ -1,7 +1,7 @@
 const { validate } = require('../server/input-validation')
 const { authorize } = require('../server/authentication/authorization')
 const { USER_ROLES } = require('../constants/user-roles')
-const { MUSCLE_GROUPS, EXERCISE_CATEGORIES, EQUIPMENT } = require('../constants/exercise-options')
+const { MUSCLE_GROUPS, EXERCISE_CATEGORIES, EQUIPMENT, EXECUTION_FEEDBACKS } = require('../constants/exercise-options')
 const service = require('../services/exercises')
 
 const exerciseFields = {
@@ -33,13 +33,19 @@ module.exports = (app) => {
     isFavorite: { type: 'BOOLEAN', required: true }
   }), service.setFavorite)
 
-  app.get('/api/exercises/:id/note-history', authorize([USER_ROLES.USER]), service.getExerciseNoteHistory)
+  app.put('/api/exercises/:id/execution-feedback', authorize([USER_ROLES.USER]), validate({
+    feedback: { type: 'STRING', required: true, values: EXECUTION_FEEDBACKS }
+  }), service.setExecutionFeedback)
 
-  app.post('/api/exercises/:id/note', authorize([USER_ROLES.USER]), validate({
-    note: { type: 'STRING', required: true }
-  }), service.createExerciseNote)
+  app.post('/api/exercises/:id/notes', authorize([USER_ROLES.USER]), validate({
+    id: { type: 'UUID', required: true },
+    note: { type: 'STRING', required: true },
+    createdAt: { type: 'TIMESTAMP', required: true }
+  }), service.createNote)
 
-  app.patch('/api/exercises/:id/note/:noteId', authorize([USER_ROLES.USER]), validate({
+  app.patch('/api/exercises/:id/notes/:noteId', authorize([USER_ROLES.USER]), validate({
     note: { type: 'STRING', required: true }
-  }), service.updateExerciseNote)
+  }), service.updateNote)
+
+  app.delete('/api/exercises/:id/notes/:noteId', authorize([USER_ROLES.USER]), service.deleteNote)
 }

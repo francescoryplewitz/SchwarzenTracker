@@ -2,6 +2,8 @@ const { randomUUID } = require('crypto')
 const {
   exerciseRecordMatcher,
   exerciseFavoriteMatcher,
+  exerciseFeedbackMatcher,
+  exerciseNoteMatcher,
   apiErrorMatcher,
   validationErrorMatcher,
   validateAgainstMatcher
@@ -35,6 +37,17 @@ describe('Exercise API Contract Tests', () => {
       expect(result.status).to.equal(200)
       expect(result.data).to.be.an('array').that.is.not.empty
       result.data.forEach(exercise => expectMatch(exercise, exerciseRecordMatcher))
+    })
+
+    it('should embed notes and execution feedback of the user', async () => {
+      await POST(`/exercises/${systemExerciseId}/notes`, { id: randomUUID(), note: 'Snapshot note', createdAt: new Date().toISOString() })
+      await PUT(`/exercises/${systemExerciseId}/execution-feedback`, { feedback: 'POSITIVE' })
+      const result = await GET('/exercises/snapshot')
+      const exercise = result.data.find(record => record.id === systemExerciseId)
+      expectMatch(exercise, exerciseRecordMatcher)
+      expect(exercise.executionFeedback).to.equal('POSITIVE')
+      expect(exercise.notes).to.have.length(1)
+      expectMatch(exercise.notes[0], exerciseNoteMatcher)
     })
   })
 
@@ -74,6 +87,36 @@ describe('Exercise API Contract Tests', () => {
       const result = await PUT(`/exercises/${systemExerciseId}/favorite`, { isFavorite: true })
       expect(result.status).to.equal(200)
       expectMatch(result.data, exerciseFavoriteMatcher)
+    })
+  })
+
+  describe('PUT /exercises/:id/execution-feedback', () => {
+    it('should return the execution feedback state', async () => {
+      const result = await PUT(`/exercises/${systemExerciseId}/execution-feedback`, { feedback: 'NEGATIVE' })
+      expect(result.status).to.equal(200)
+      expectMatch(result.data, exerciseFeedbackMatcher)
+    })
+  })
+
+  describe('/exercises/:id/notes', () => {
+    let noteId
+
+    it('should return the created note record', async () => {
+      const result = await POST(`/exercises/${systemExerciseId}/notes`, { id: randomUUID(), note: 'Provider note', createdAt: new Date().toISOString() })
+      expect(result.status).to.equal(201)
+      expectMatch(result.data, exerciseNoteMatcher)
+      noteId = result.data.id
+    })
+
+    it('should return the updated note record', async () => {
+      const result = await PATCH(`/exercises/${systemExerciseId}/notes/${noteId}`, { note: 'Updated provider note' })
+      expect(result.status).to.equal(200)
+      expectMatch(result.data, exerciseNoteMatcher)
+    })
+
+    it('should delete the note without body', async () => {
+      const result = await DELETE(`/exercises/${systemExerciseId}/notes/${noteId}`)
+      expect(result.status).to.equal(204)
     })
   })
 

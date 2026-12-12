@@ -15,6 +15,13 @@ describe('UiPageHeader', () => {
     expect(wrapper.find('.ui-page-header__bar').exists()).toBe(false)
     expect(wrapper.find('[data-test="ui-page-header-eyebrow"]').exists()).toBe(false)
     expect(wrapper.find('[data-test="ui-page-header-subtitle"]').exists()).toBe(false)
+    expect(wrapper.find('[data-test="ui-page-header-badges"]').exists()).toBe(false)
+  })
+
+  it('renders the badges slot under the title', () => {
+    const wrapper = mountHeader({}, { badges: '<span data-test="day">Tag A</span>' })
+
+    expect(wrapper.find('[data-test="ui-page-header-badges"] [data-test="day"]').text()).toBe('Tag A')
   })
 
   it('renders eyebrow and subtitle', () => {

@@ -26,8 +26,8 @@ const deleteSender = vi.fn(async () => {})
 // Server snapshot of the test domain; the pull replaces the stored rows except those with outbox entries
 let serverItems = []
 
-async function pullItems ({ entityIdsWithOutbox }) {
-  const keep = await entityIdsWithOutbox(['itemPatch'])
+async function pullItems () {
+  const keep = (await queryRows("SELECT DISTINCT entityId FROM outbox WHERE kind = 'itemPatch'")).map(row => row.entityId)
   const placeholders = keep.map(() => '?').join(', ')
   await runStatement(`DELETE FROM testItems WHERE id NOT IN (${placeholders})`, keep)
   for (const item of serverItems.filter(item => !keep.includes(item.id))) {

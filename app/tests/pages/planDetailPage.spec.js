@@ -281,4 +281,22 @@ describe('PlanDetailPage', () => {
       expect(router.currentRoute.value.path).toBe('/plans')
     })
   })
+
+  describe('Start workout', () => {
+    it('opens the start sheet with the plan preselected and starts the workout', async () => {
+      const { wrapper, router } = await mountPage(`/plans/${ownPlan.id}`)
+
+      await wrapper.find('[data-test="plan-start-workout"]').trigger('click')
+      await flushPromises()
+
+      expect(query(`[data-test="start-workout-plan-${ownPlan.id}"]`).getAttribute('aria-current')).toBe('true')
+      expect(query('[data-test="start-workout-day-B"]').getAttribute('aria-pressed')).toBe('true')
+
+      await click('[data-test="start-workout-submit"]')
+
+      const [entry] = (await listEntries()).filter(item => item.kind === 'workoutCreate')
+      expect(entry.payload).toMatchObject({ planId: ownPlan.id, dayType: 'B' })
+      expect(router.currentRoute.value.path).toBe(`/training/workouts/${entry.entityId}`)
+    })
+  })
 })

@@ -34,7 +34,6 @@ const resetEntities = async () => {
       prisma.workoutSet.deleteMany(),
       prisma.workout.deleteMany(),
       // Plans (PlanExercise references Exercise and TrainingPlan)
-      prisma.planExerciseProgressSet.deleteMany(),
       prisma.planExercise.deleteMany(),
       prisma.userPlanFavorite.deleteMany(),
       prisma.trainingPlanTranslation.deleteMany(),
@@ -43,7 +42,6 @@ const resetEntities = async () => {
       prisma.userExerciseFavorite.deleteMany(),
       prisma.userExerciseExecutionFeedback.deleteMany(),
       prisma.exerciseNote.deleteMany(),
-      prisma.exerciseNoteHistory.deleteMany(),
       prisma.exerciseTranslation.deleteMany(),
       prisma.exercise.deleteMany()
     ])

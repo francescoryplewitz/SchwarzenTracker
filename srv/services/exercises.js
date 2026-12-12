@@ -20,7 +20,23 @@ const recordInclude = (req) => ({
   userFavorites: {
     where: { userId: req.session.user.id },
     select: { userId: true }
+  },
+  userExecutionFeedbacks: {
+    where: { userId: req.session.user.id },
+    select: { feedback: true }
+  },
+  exerciseNotes: {
+    where: { userId: req.session.user.id },
+    orderBy: { createdAt: 'desc' }
   }
+})
+
+const toExerciseNoteRecord = (note) => ({
+  id: note.id,
+  exerciseId: note.exerciseId,
+  note: note.note,
+  createdAt: note.createdAt,
+  updatedAt: note.updatedAt
 })
 
 // Only system exercises have translations, own exercises keep their stored name and description
@@ -39,6 +55,8 @@ const toExerciseRecord = (exercise) => {
     forkedFromId: exercise.forkedFromId,
     createdById: exercise.createdById,
     isFavorite: exercise.userFavorites.length > 0,
+    executionFeedback: exercise.userExecutionFeedbacks[0]?.feedback ?? null,
+    notes: exercise.exerciseNotes.map(toExerciseNoteRecord),
     updatedAt: exercise.updatedAt
   }
 }
@@ -187,170 +205,104 @@ const setFavorite = async (req, res, next) => {
   }
 }
 
-const getExerciseNoteHistory = async (req, res, next) => {
+const setExecutionFeedback = async (req, res, next) => {
   const { id } = req.params
+  const { feedback } = req.body
   const userId = req.session.user.id
 
   try {
-    const exercise = await prisma.exercise.findUnique({
-      where: { id },
-      select: { id: true }
-    })
-
-    if (!exercise) {
-      LOG.info(`Exercise ${id} not found for note history`)
+    if (!(await isVisibleExercise(id, userId))) {
+      LOG.info(`Exercise ${id} not visible for user ${userId}`)
       return sendNotFoundError(res, 'Exercise not found')
     }
 
-    const notes = await prisma.exerciseNoteHistory.findMany({
-      where: { userId, exerciseId: id },
-      orderBy: { createdAt: 'desc' },
-      select: {
-        id: true,
-        note: true,
-        createdAt: true,
-        updatedAt: true
-      }
+    await prisma.userExerciseExecutionFeedback.upsert({
+      where: { userId_exerciseId: { userId, exerciseId: id } },
+      update: { feedback },
+      create: { userId, exerciseId: id, feedback }
     })
-
-    LOG.info(`Loaded ${notes.length} note history entries for exercise ${id} by user ${userId}`)
-    return res.status(200).send({
-      exerciseId: id,
-      notes
-    })
+    LOG.info(`User ${userId} set execution feedback of exercise ${id} to ${feedback}`)
+    return res.status(200).send({ exerciseId: id, feedback })
   } catch (e) {
     return next(e)
   }
 }
 
-const createExerciseNote = async (req, res, next) => {
-  const { id } = req.params
-  const userId = req.session.user.id
-  const trimmedNote = req.body.note.trim()
+const blankNoteError = (res, { note }) => {
+  if (note.trim()) return false
+  sendValidationError(res, { note: FIELD_ERROR_CODES.REQUIRED })
+  return true
+}
 
-  if (!trimmedNote) return sendValidationError(res, { note: FIELD_ERROR_CODES.REQUIRED })
+const createNote = async (req, res, next) => {
+  const { id } = req.params
+  const { id: noteId, note, createdAt } = req.body
+  const userId = req.session.user.id
+
+  if (blankNoteError(res, req.body)) return
 
   try {
-    const exercise = await prisma.exercise.findUnique({
-      where: { id },
-      select: { id: true }
-    })
-
-    if (!exercise) {
-      LOG.info(`Exercise ${id} not found for note creation`)
+    if (!(await isVisibleExercise(id, userId))) {
+      LOG.info(`Exercise ${id} not visible for user ${userId}`)
       return sendNotFoundError(res, 'Exercise not found')
     }
 
-    const createdNote = await prisma.$transaction(async (tx) => {
-      const historyEntry = await tx.exerciseNoteHistory.create({
-        data: {
-          userId,
-          exerciseId: id,
-          note: trimmedNote
-        }
-      })
+    const existing = await prisma.exerciseNote.findUnique({ where: { id: noteId } })
 
-      const latestNote = await tx.exerciseNote.upsert({
-        where: { userId_exerciseId: { userId, exerciseId: id } },
-        update: { note: trimmedNote },
-        create: { userId, exerciseId: id, note: trimmedNote },
-        select: {
-          updatedAt: true
-        }
-      })
+    if (existing && (existing.userId !== userId || existing.exerciseId !== id)) {
+      LOG.info(`Note id ${noteId} already belongs to another user or exercise`)
+      return sendConflictError(res, 'Note id already exists')
+    }
 
-      return {
-        historyEntry,
-        latestNoteCreatedAt: latestNote.updatedAt
-      }
+    if (existing) {
+      LOG.info(`Note ${noteId} already created on exercise ${id} by user ${userId}`)
+      return res.status(200).send(toExerciseNoteRecord(existing))
+    }
+
+    const created = await prisma.exerciseNote.create({
+      data: { id: noteId, note, createdAt: new Date(createdAt), userId, exerciseId: id }
     })
-
-    LOG.info(`Created note history entry ${createdNote.historyEntry.id} for exercise ${id} by user ${userId}`)
-    return res.status(201).send({
-      exerciseId: id,
-      latestNote: createdNote.historyEntry.note,
-      latestNoteCreatedAt: createdNote.latestNoteCreatedAt,
-      note: createdNote.historyEntry
-    })
+    LOG.info(`Created note ${noteId} on exercise ${id} by user ${userId}`)
+    return res.status(201).send(toExerciseNoteRecord(created))
   } catch (e) {
     return next(e)
   }
 }
 
-const updateExerciseNote = async (req, res, next) => {
-  const { id, noteId } = req.params
-  const userId = req.session.user.id
-  const trimmedNote = req.body.note.trim()
+const ownNoteWhere = (req) => ({ id: req.params.noteId, exerciseId: req.params.id, userId: req.session.user.id })
 
-  if (!trimmedNote) return sendValidationError(res, { note: FIELD_ERROR_CODES.REQUIRED })
+const updateNote = async (req, res, next) => {
+  const { noteId } = req.params
+
+  if (blankNoteError(res, req.body)) return
 
   try {
-    const exercise = await prisma.exercise.findUnique({
-      where: { id },
-      select: { id: true }
-    })
-
-    if (!exercise) {
-      LOG.info(`Exercise ${id} not found for note update`)
-      return sendNotFoundError(res, 'Exercise not found')
-    }
-
-    const existingNote = await prisma.exerciseNoteHistory.findFirst({
-      where: {
-        id: noteId,
-        userId,
-        exerciseId: id
-      },
-      select: { id: true }
-    })
-
-    if (!existingNote) {
-      LOG.info(`Note ${noteId} not found for exercise ${id} by user ${userId}`)
+    const { count } = await prisma.exerciseNote.updateMany({ where: ownNoteWhere(req), data: { note: req.body.note } })
+    if (count === 0) {
+      LOG.info(`Note ${noteId} not found for user ${req.session.user.id}`)
       return sendNotFoundError(res, 'Note not found')
     }
 
-    const updateResult = await prisma.$transaction(async (tx) => {
-      const updatedNote = await tx.exerciseNoteHistory.update({
-        where: { id: noteId },
-        data: { note: trimmedNote },
-        select: {
-          id: true,
-          note: true,
-          createdAt: true,
-          updatedAt: true
-        }
-      })
+    const note = await prisma.exerciseNote.findUnique({ where: { id: noteId } })
+    LOG.info(`Updated note ${noteId}`)
+    return res.status(200).send(toExerciseNoteRecord(note))
+  } catch (e) {
+    return next(e)
+  }
+}
 
-      const latestNote = await tx.exerciseNoteHistory.findFirst({
-        where: { userId, exerciseId: id },
-        orderBy: { createdAt: 'desc' },
-        select: { id: true }
-      })
+const deleteNote = async (req, res, next) => {
+  const { noteId } = req.params
 
-      const isLatest = latestNote.id === noteId
-      let latestNoteCreatedAt = null
-      if (isLatest) {
-        const latestNote = await tx.exerciseNote.upsert({
-          where: { userId_exerciseId: { userId, exerciseId: id } },
-          update: { note: trimmedNote },
-          create: { userId, exerciseId: id, note: trimmedNote },
-          select: {
-            updatedAt: true
-          }
-        })
-        latestNoteCreatedAt = latestNote.updatedAt
-      }
+  try {
+    const { count } = await prisma.exerciseNote.deleteMany({ where: ownNoteWhere(req) })
+    if (count === 0) {
+      LOG.info(`Note ${noteId} not found for user ${req.session.user.id}`)
+      return sendNotFoundError(res, 'Note not found')
+    }
 
-      return { updatedNote, isLatest, latestNoteCreatedAt }
-    })
-
-    LOG.info(`Updated note ${noteId} for exercise ${id} by user ${userId}`)
-    return res.status(200).send({
-      exerciseId: id,
-      latestNote: updateResult.isLatest ? updateResult.updatedNote.note : null,
-      latestNoteCreatedAt: updateResult.latestNoteCreatedAt,
-      note: updateResult.updatedNote
-    })
+    LOG.info(`Deleted note ${noteId}`)
+    return res.status(204).send()
   } catch (e) {
     return next(e)
   }
@@ -363,7 +315,8 @@ module.exports = {
   updateExercise,
   deleteExercise,
   setFavorite,
-  getExerciseNoteHistory,
-  createExerciseNote,
-  updateExerciseNote
+  setExecutionFeedback,
+  createNote,
+  updateNote,
+  deleteNote
 }

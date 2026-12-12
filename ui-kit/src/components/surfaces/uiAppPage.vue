@@ -20,6 +20,12 @@
       >
         <slot name="actions" />
       </template>
+      <template
+        v-if="$slots.badges"
+        #badges
+      >
+        <slot name="badges" />
+      </template>
     </ui-page-header>
     <template v-if="frame">
       <teleport
@@ -36,6 +42,13 @@
       </teleport>
     </template>
     <slot />
+    <div
+      v-if="$slots.floating"
+      class="ui-app-page__floating"
+      :data-test="`${testId}-floating`"
+    >
+      <slot name="floating" />
+    </div>
   </main>
 </template>
 
@@ -54,6 +67,8 @@ export default defineComponent({
     testId: { type: String, default: 'ui-app-page' }
   },
 
+  // The floating slot sticks above the bottom edge (frame inset: safe area and nav pill) and keeps
+  // its own height in the flow, so it never covers the last entry.
   // Inside UiAppFrame the start and actions slots go into the frame header row,
   // standalone (playground, specs) they stay in the page header bar
   setup (props, { slots }) {
@@ -79,5 +94,21 @@ export default defineComponent({
     calc(env(safe-area-inset-right) + var(--ui-space-4))
     var(--ui-space-6)
     calc(env(safe-area-inset-left) + var(--ui-space-4));
+}
+
+// Only the slotted content takes touches, the rest of the row lets them through
+.ui-app-page__floating {
+  position: sticky;
+  bottom: var(--ui-app-frame-bottom-inset, var(--ui-space-3));
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--ui-space-2);
+  pointer-events: none;
+
+  > * {
+    pointer-events: auto;
+  }
 }
 </style>

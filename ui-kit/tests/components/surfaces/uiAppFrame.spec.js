@@ -86,4 +86,9 @@ describe('UiAppFrame', () => {
     expect(ruleBody('\\.ui-app-frame--header \\.ui-app-frame__page')).toContain('padding-top: calc(env(safe-area-inset-top)')
     expect(ruleBody('\\.ui-app-frame--bottom \\.ui-app-frame__page')).toContain('padding-bottom: calc(env(safe-area-inset-bottom)')
   })
+
+  it('sets the bottom inset for floating page content above the safe area and, when used, above the pill', () => {
+    expect(ruleBody('\\.ui-app-frame')).toContain('--ui-app-frame-bottom-inset: calc(env(safe-area-inset-bottom) + var(--ui-space-3));')
+    expect(ruleBody('\\.ui-app-frame--bottom')).toContain('--ui-app-frame-bottom-inset: calc(env(safe-area-inset-bottom) + var(--ui-space-3) + 64px + var(--ui-space-3));')
+  })
 })

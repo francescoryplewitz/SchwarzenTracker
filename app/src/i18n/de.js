@@ -1,3 +1,5 @@
+import workoutTexts from './workoutDe.js'
+
 export default {
   nav: {
     training: 'Training',
@@ -67,13 +69,18 @@ export default {
     emptyDescription: 'Hier erscheinen Änderungen, die der Server abgelehnt hat.',
     domains: {
       exercises: 'Übungen',
-      plans: 'Pläne'
+      plans: 'Pläne',
+      workouts: 'Training'
     },
     actions: {
       exerciseCreate: 'Übung angelegt',
       exercisePatch: 'Übung geändert',
       exerciseDelete: 'Übung gelöscht',
       exerciseFavoritePatch: 'Favorit geändert',
+      exerciseFeedbackPatch: 'Feedback geändert',
+      exerciseNoteCreate: 'Notiz hinzugefügt',
+      exerciseNotePatch: 'Notiz geändert',
+      exerciseNoteDelete: 'Notiz gelöscht',
       planCreate: 'Plan angelegt',
       planPatch: 'Plan geändert',
       planDelete: 'Plan gelöscht',
@@ -81,10 +88,17 @@ export default {
       planOrderPatch: 'Reihenfolge geändert',
       planExerciseCreate: 'Übung hinzugefügt',
       planExercisePatch: 'Ziele geändert',
-      planExerciseDelete: 'Übung entfernt'
+      planExerciseDelete: 'Übung entfernt',
+      workoutCreate: 'Workout gestartet',
+      workoutPatch: 'Workout geändert',
+      workoutDelete: 'Workout gelöscht',
+      workoutSetPatch: 'Satz geändert'
+    },
+    titles: {
+      workoutSet: '{exercise} · Satz {number}'
     },
     reasons: {
-      EXERCISE_IN_USE: 'Die Übung wird in einem Trainingsplan verwendet.',
+      EXERCISE_IN_USE: 'Die Übung wird in einem Plan oder in Deinem Trainingsverlauf verwendet.',
       422: 'Die Eingaben wurden abgelehnt.',
       403: 'Dafür fehlt Dir die Berechtigung.',
       404: 'Der Eintrag existiert nicht mehr.',
@@ -94,13 +108,60 @@ export default {
   },
   placeholder: {
     comingSoon: 'Kommt bald',
-    training: {
-      title: 'Training',
-      description: 'Hier startest Du bald Dein Training.'
-    },
     statistics: {
       title: 'Statistik',
       description: 'Hier siehst Du bald Deine Fortschritte.'
+    }
+  },
+  training: {
+    title: 'Training',
+    count: '{n} Training | {n} Trainings',
+    start: 'Training starten',
+    startPlan: '{name} starten',
+    startFromPlan: 'Workout starten',
+    quickStart: 'Schnellstart',
+    lastUsed: 'Zuletzt am {date}',
+    lastUsedDay: 'Zuletzt: {day} am {date}',
+    active: {
+      running: 'Läuft',
+      paused: 'Pausiert',
+      started: 'gestartet {time} Uhr',
+      sets: 'Sätze',
+      next: 'Als Nächstes: {exercise} · Satz {number} von {total}',
+      pausedSince: 'Uhr angehalten seit {time} Uhr',
+      resume: 'Fortsetzen'
+    },
+    history: {
+      title: 'Verlauf',
+      all: 'Alle',
+      completed: 'Abgeschlossen',
+      abandoned: 'Abgebrochen',
+      unsent: 'Nicht übertragen',
+      thisWeek: 'Diese Woche',
+      lastWeek: 'Letzte Woche',
+      month: '{month} · {n} Training | {month} · {n} Trainings',
+      today: 'Heute',
+      yesterday: 'Gestern',
+      minutes: '{n} min',
+      hours: '{time} h',
+      sets: '{done}/{total} Sätze',
+      noResultsTitle: 'Keine Trainings',
+      noResultsDescription: 'Für diesen Filter gibt es noch keine Trainings.'
+    },
+    empty: {
+      title: 'Noch keine Trainings',
+      description: 'Starte Dein erstes Training mit einem Plan. Danach findest Du hier Deinen Verlauf.'
+    },
+    startSheet: {
+      title: 'Training starten',
+      close: 'Schließen',
+      plans: 'Plan',
+      day: 'Tag',
+      suggested: '{day} · Vorschlag',
+      submit: 'Starten',
+      runningTitle: 'Es läuft schon ein Training',
+      runningDescription: '„{name}“ läuft noch. Setze es fort oder beende es, bevor Du ein neues startest.',
+      resume: 'Fortsetzen'
     }
   },
   exercises: {
@@ -278,7 +339,7 @@ export default {
       weightUnit: 'kg',
       noTarget: 'Kein Ziel',
       rest: 'Pause',
-      seconds: 'Sekunden',
+      restUnit: 'min',
       restDefault: 'Standard',
       restDefaultValue: 'Standard · {time}',
       day: 'Trainingstag',
@@ -294,6 +355,48 @@ export default {
       missingTitle: 'Übung nicht gefunden',
       missingDescription: 'Die Übung ist nicht mehr in diesem Plan.',
       backToPlan: 'Zum Plan'
+    }
+  },
+  summary: {
+    status: {
+      COMPLETED: 'Abgeschlossen',
+      ABANDONED: 'Abgebrochen'
+    },
+    abandonedHint: 'Erledigte Sätze bleiben gespeichert, offene zählen nicht.',
+    records: {
+      title: 'Eine neue Bestleistung | {count} neue Bestleistungen',
+      subtitle: 'Stark – besser als in allen bisherigen Workouts.',
+      badge: 'Neu',
+      weight: '{weight} kg · bisher {previous} kg',
+      reps: '{reps} Wdh. bei {weight} kg · bisher {previous} Wdh.',
+      weightDelta: '+{delta} kg',
+      repsDelta: '+{delta} Wdh.'
+    },
+    tiles: {
+      duration: 'Dauer',
+      durationHint: 'ohne Pausen',
+      sets: 'Sätze',
+      volume: 'Volumen',
+      exercises: 'Übungen',
+      records: 'Bestleistungen'
+    },
+    units: {
+      kg: 'kg',
+      reps: 'Wdh.'
+    },
+    exercises: 'Übungen · {count}',
+    missed: 'nicht erledigt',
+    record: 'Bestleistung',
+    feedback: {
+      POSITIVE: 'Feedback Sauber, auf Problematisch ändern',
+      NEGATIVE: 'Feedback Problematisch, auf Sauber ändern'
+    },
+    done: 'Fertig',
+    delete: {
+      title: 'Workout löschen?',
+      message: 'Das Workout wird endgültig gelöscht.',
+      confirm: 'Löschen',
+      cancel: 'Abbrechen'
     }
   },
   dayTypes: {
@@ -330,6 +433,11 @@ export default {
     ISOLATION: 'Isolation',
     CARDIO: 'Cardio',
     STRETCHING: 'Dehnen'
+  },
+  ...workoutTexts,
+  restTimer: {
+    notificationTitle: 'Pause vorbei',
+    notificationBody: 'Zeit für Satz {number} · {exercise}'
   },
   errors: {
     AUTHENTICATION_REQUIRED: 'Bitte melde Dich an.',

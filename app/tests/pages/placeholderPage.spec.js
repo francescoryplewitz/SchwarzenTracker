@@ -5,28 +5,23 @@ import PlaceholderPage from '../../src/pages/placeholderPage.vue'
 import { mountWithQuasar } from '../setup/mountWithQuasar.js'
 import { setLocale } from '../../src/i18n/index.js'
 
-const sections = [
-  { section: 'training', title: 'Training', icon: icons.navigation.training },
-  { section: 'statistics', title: 'Statistik', icon: icons.navigation.statistics }
-]
-
 describe('PlaceholderPage', () => {
-  it.each(sections)('shows the $section title with a coming soon state', ({ section, title, icon }) => {
-    const { wrapper } = mountWithQuasar(PlaceholderPage, { props: { section } })
+  it('shows the statistics title with a coming soon state and its icon', () => {
+    const { wrapper } = mountWithQuasar(PlaceholderPage, { props: { section: 'statistics' } })
 
-    expect(wrapper.find('[data-test="ui-app-page-header-title"]').text()).toBe(title)
+    expect(wrapper.find('[data-test="ui-app-page-header-title"]').text()).toBe('Statistik')
     expect(wrapper.find('[data-test="ui-empty-state"]').text()).toContain('Kommt bald')
-    expect(wrapper.find(`[data-test="ui-empty-state"] .${icon}`).exists()).toBe(true)
+    expect(wrapper.find(`[data-test="ui-empty-state"] .${icons.navigation.statistics}`).exists()).toBe(true)
   })
 
   it('switches the texts when the language changes', async () => {
-    const { wrapper, locale } = mountWithQuasar(PlaceholderPage, { props: { section: 'training' } })
+    const { wrapper, locale } = mountWithQuasar(PlaceholderPage, { props: { section: 'statistics' } })
 
     setLocale('en')
     await nextTick()
 
-    expect(wrapper.find('[data-test="ui-app-page-header-title"]').text()).toBe('Training')
-    expect(wrapper.find('[data-test="ui-empty-state"]').text()).toContain('You will start your training here soon.')
+    expect(wrapper.find('[data-test="ui-app-page-header-title"]').text()).toBe('Statistics')
+    expect(wrapper.find('[data-test="ui-empty-state"]').text()).toContain('You will see your progress here soon.')
     expect(locale.value).toBe('en-US')
     expect(document.documentElement.lang).toBe('en')
   })

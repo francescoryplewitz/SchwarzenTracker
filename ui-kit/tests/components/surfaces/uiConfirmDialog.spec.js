@@ -6,9 +6,10 @@ import { mountWithQuasar } from '../../setup/mountWithQuasar.js'
 
 const query = selector => document.body.querySelector(selector)
 
-const mountDialog = async (props) => {
+const mountDialog = async (props, slots) => {
   const { wrapper } = mountWithQuasar(UiConfirmDialog, {
     attachTo: document.body,
+    slots,
     props: {
       modelValue: true,
       title: 'Übung löschen?',
@@ -39,6 +40,22 @@ describe('UiConfirmDialog', () => {
     expect(cancel.classList).toContain('ui-action-button--secondary')
     expect(confirm.textContent).toContain('Löschen')
     expect(confirm.classList).toContain('ui-action-button--negative')
+  })
+
+  it('renders no content and side by side actions by default', async () => {
+    await mountDialog()
+
+    expect(query('[data-test="ui-confirm-dialog-content"]')).toBe(null)
+    expect(query('[data-test="ui-confirm-dialog-actions"]').classList).not.toContain('ui-confirm-dialog__actions--stacked')
+  })
+
+  it('renders the default slot below the message and stacks the actions', async () => {
+    await mountDialog({ stacked: true, tone: 'primary' }, { default: '<ul data-test="open-sets"><li>Seitheben · Satz 3</li></ul>' })
+
+    const content = query('[data-test="ui-confirm-dialog-content"]')
+    expect(content.previousElementSibling).toBe(query('[data-test="ui-confirm-dialog-message"]'))
+    expect(content.querySelector('[data-test="open-sets"]').textContent).toBe('Seitheben · Satz 3')
+    expect(query('[data-test="ui-confirm-dialog-actions"]').classList).toContain('ui-confirm-dialog__actions--stacked')
   })
 
   it('uses the primary tone for icon and confirm button', async () => {

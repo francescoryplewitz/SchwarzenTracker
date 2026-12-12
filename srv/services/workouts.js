@@ -1,904 +1,194 @@
 const prisma = require('../data/prisma')
 const LOG = new Logger('WORKOUTS')
-const { getRequestLocale } = require('../common/locale')
+const { FIELD_ERROR_CODES } = require('../constants/api-error-codes')
+const { WORKOUT_SET_LIMITS, WORKOUT_LIMITS } = require('../constants/workout-options')
+const { visibleWhere } = require('./exercises')
 const {
-  sendInvalidRequestError,
   sendValidationError,
-  sendForbiddenError,
   sendNotFoundError,
   sendConflictError
 } = require('../server/api-errors')
-const { FIELD_ERROR_CODES } = require('../constants/api-error-codes')
-const { PLAN_DAY_TYPES } = require('../constants/plan-options')
-const WORKOUT_DAY_TYPES = ['A', 'B']
-const EXERCISE_EXECUTION_FEEDBACKS = ['POSITIVE', 'NEGATIVE']
-const ACTIVE_WORKOUT_STATUSES = ['IN_PROGRESS', 'PAUSED']
-const ACTION_ALLOWED_STATUSES = {
-  pause: ['IN_PROGRESS'],
-  resume: ['PAUSED'],
-  complete: ACTIVE_WORKOUT_STATUSES,
-  abandon: ACTIVE_WORKOUT_STATUSES
-}
 
-const buildExerciseInclude = (locale, userId) => ({
-  translations: {
-    where: { locale },
-    select: { name: true, description: true }
-  },
-  exerciseNotes: {
-    where: { userId },
-    select: { note: true, updatedAt: true }
-  }
+const DATE_FIELDS = ['startedAt', 'completedAt', 'pausedAt']
+
+const recordInclude = { sets: { orderBy: [{ sortOrder: 'asc' }, { id: 'asc' }] } }
+
+const toWorkoutSetRecord = (set) => ({
+  id: set.id,
+  workoutId: set.workoutId,
+  planExerciseId: set.planExerciseId,
+  exerciseId: set.exerciseId,
+  setNumber: set.setNumber,
+  sortOrder: set.sortOrder,
+  weight: set.weight,
+  reps: set.reps,
+  targetWeight: set.targetWeight,
+  targetMinReps: set.targetMinReps,
+  targetMaxReps: set.targetMaxReps,
+  restSeconds: set.restSeconds,
+  completedAt: set.completedAt,
+  updatedAt: set.updatedAt
 })
 
-const applyExerciseTranslations = (exercise, feedbackMap) => {
-  const translation = exercise.translations[0]
-  if (exercise.isSystem && translation) {
-    exercise.name = translation.name
-    exercise.description = translation.description
-  }
-  delete exercise.translations
+const toWorkoutRecord = (workout) => ({
+  id: workout.id,
+  planId: workout.planId,
+  planName: workout.planName,
+  dayType: workout.dayType,
+  status: workout.status,
+  startedAt: workout.startedAt,
+  completedAt: workout.completedAt,
+  pausedAt: workout.pausedAt,
+  totalPausedMs: workout.totalPausedMs,
+  updatedAt: workout.updatedAt,
+  sets: workout.sets.map(toWorkoutSetRecord)
+})
 
-  const latestNote = exercise.exerciseNotes[0]
-  exercise.userNote = latestNote?.note || null
-  exercise.userNoteCreatedAt = latestNote?.updatedAt || null
-  exercise.lastExecutionFeedback = feedbackMap[exercise.id] || null
-  delete exercise.exerciseNotes
+// The device sends ISO timestamps, the database needs dates
+const withDates = (fields) => Object.fromEntries(Object.entries(fields).map(([key, value]) =>
+  [key, DATE_FIELDS.includes(key) && value !== null ? new Date(value) : value]
+))
+
+// Ranges and types are checked by the input validation, steps and min <= max here
+const stepErrors = (fields, limits, prefix = '') => {
+  const errors = {}
+  for (const [key, { step }] of Object.entries(limits)) {
+    if (fields[key] != null && fields[key] % step !== 0) errors[`${prefix}${key}`] = FIELD_ERROR_CODES.OUT_OF_RANGE
+  }
+  if (fields.targetMinReps > fields.targetMaxReps) errors[`${prefix}targetMinReps`] = FIELD_ERROR_CODES.OUT_OF_RANGE
+  return errors
 }
 
-const applyWorkoutTranslations = (workout, feedbackMap) => {
-  for (const set of workout.sets) {
-    applyExerciseTranslations(set.exercise, feedbackMap)
-  }
+const workoutBodyErrors = (body) => {
+  const ids = body.sets.map(set => set.id)
+  const errors = body.sets.reduce((all, set, index) => ({
+    ...all,
+    ...stepErrors(set, WORKOUT_SET_LIMITS, `sets[${index}].`)
+  }), stepErrors(body, WORKOUT_LIMITS))
+  if (new Set(ids).size !== ids.length) errors.sets = FIELD_ERROR_CODES.DUPLICATE_VALUE
+  return errors
 }
 
-const buildPreviousMaxes = (sets) => {
-  const maxes = new Map()
+const hasErrors = (errors) => Object.keys(errors).length > 0
 
-  for (const set of sets) {
-    if (!maxes.has(set.planExerciseId)) {
-      maxes.set(set.planExerciseId, { maxWeight: null, maxReps: null })
-    }
-    const entry = maxes.get(set.planExerciseId)
-    if (set.weight !== null && (entry.maxWeight === null || set.weight > entry.maxWeight)) {
-      entry.maxWeight = set.weight
-    }
-    if (set.reps !== null && (entry.maxReps === null || set.reps > entry.maxReps)) {
-      entry.maxReps = set.reps
-    }
-  }
-
-  return maxes
+const allExercisesVisible = async (sets, userId) => {
+  const exerciseIds = new Set(sets.map(set => set.exerciseId))
+  const visible = await prisma.exercise.count({ where: { id: { in: [...exerciseIds] }, ...visibleWhere(userId) } })
+  return visible === exerciseIds.size
 }
 
-const buildCurrentMaxes = (sets) => {
-  const maxes = new Map()
-
-  for (const set of sets) {
-    if (!set.completedAt || !set.planExerciseId) continue
-    if (!maxes.has(set.planExerciseId)) {
-      maxes.set(set.planExerciseId, {
-        maxWeight: null,
-        maxReps: null,
-        exerciseId: set.exercise.id,
-        exerciseName: set.exercise.name
-      })
-    }
-    const entry = maxes.get(set.planExerciseId)
-    if (set.weight !== null && (entry.maxWeight === null || set.weight > entry.maxWeight)) {
-      entry.maxWeight = set.weight
-    }
-    if (set.reps !== null && (entry.maxReps === null || set.reps > entry.maxReps)) {
-      entry.maxReps = set.reps
-    }
-  }
-
-  return maxes
+const findPlan = (planId) => {
+  return prisma.trainingPlan.findUnique({ where: { id: planId }, select: { id: true, isSystem: true, createdById: true } })
 }
 
-const buildPersonalRecords = (currentSets, previousSets) => {
-  const previousMaxes = buildPreviousMaxes(previousSets)
-  const currentMaxes = buildCurrentMaxes(currentSets)
-  const records = []
-
-  for (const [planExerciseId, current] of currentMaxes.entries()) {
-    const previous = previousMaxes.get(planExerciseId)
-    if (!previous) continue
-
-    const weightDelta = current.maxWeight !== null && previous.maxWeight !== null
-      ? current.maxWeight - previous.maxWeight
-      : null
-    const repsDelta = current.maxReps !== null && previous.maxReps !== null
-      ? current.maxReps - previous.maxReps
-      : null
-
-    if (weightDelta > 0) {
-      records.push({
-        planExerciseId,
-        exerciseId: current.exerciseId,
-        exerciseName: current.exerciseName,
-        type: 'WEIGHT',
-        delta: weightDelta,
-        currentValue: current.maxWeight,
-        previousValue: previous.maxWeight
-      })
-      continue
-    }
-
-    if (repsDelta > 0) {
-      records.push({
-        planExerciseId,
-        exerciseId: current.exerciseId,
-        exerciseName: current.exerciseName,
-        type: 'REPS',
-        delta: repsDelta,
-        currentValue: current.maxReps,
-        previousValue: previous.maxReps
-      })
-    }
-  }
-
-  return records
+// Device wins: a plan exercise that is no longer in the stored plan is saved as null (#27)
+const withExistingPlanExercises = async (sets, planId) => {
+  const planExercises = planId
+    ? await prisma.planExercise.findMany({ where: { planId, id: { in: sets.map(set => set.planExerciseId).filter(Boolean) } }, select: { id: true } })
+    : []
+  const kept = new Set(planExercises.map(planExercise => planExercise.id))
+  return sets.map(set => withDates({ ...set, planExerciseId: kept.has(set.planExerciseId) ? set.planExerciseId : null }))
 }
 
-const getPersonalRecords = async (db, workout) => {
-  if (workout.status !== 'COMPLETED') return []
-
-  const previousWorkout = await db.workout.findFirst({
-    where: {
-      userId: workout.userId,
-      planId: workout.planId,
-      status: 'COMPLETED',
-      completedAt: { not: null, lt: workout.completedAt },
-      id: { not: workout.id }
-    },
-    orderBy: { completedAt: 'desc' }
-  })
-
-  if (!previousWorkout) return []
-
-  const previousSets = await db.workoutSet.findMany({
-    where: {
-      workoutId: previousWorkout.id,
-      completedAt: { not: null }
-    },
-    select: {
-      planExerciseId: true,
-      weight: true,
-      reps: true
-    }
-  })
-
-  return buildPersonalRecords(workout.sets, previousSets)
+const hasTakenSetIds = async (sets) => {
+  return await prisma.workoutSet.count({ where: { id: { in: sets.map(set => set.id) } } }) > 0
 }
 
-const collectWorkoutExerciseIds = (workout) => {
-  const exerciseIds = []
-  const seenExerciseIds = new Set()
-
-  for (const set of workout.sets) {
-    const exerciseId = set.exerciseId
-    if (seenExerciseIds.has(exerciseId)) continue
-    seenExerciseIds.add(exerciseId)
-    exerciseIds.push(exerciseId)
-  }
-
-  return exerciseIds
-}
-
-const getExerciseExecutionFeedbackMap = async (userId, exerciseIds) => {
-  if (exerciseIds.length === 0) {
-    return {}
-  }
-
-  const feedbackEntries = await prisma.userExerciseExecutionFeedback.findMany({
-    where: {
-      userId,
-      exerciseId: { in: exerciseIds }
-    },
-    select: {
-      exerciseId: true,
-      feedback: true
-    }
-  })
-
-  const feedbackMap = {}
-  for (const entry of feedbackEntries) {
-    feedbackMap[entry.exerciseId] = entry.feedback
-  }
-
-  return feedbackMap
-}
-
-const buildWorkoutWhere = (req) => {
-  const { status } = req.query
+const getWorkoutSnapshot = async (req, res, next) => {
   const userId = req.session.user.id
-  const where = { userId }
 
-  if (status) {
-    where.status = status
+  try {
+    const workouts = await prisma.workout.findMany({ where: { userId }, include: recordInclude, orderBy: { startedAt: 'desc' } })
+    LOG.info(`Loaded workout snapshot with ${workouts.length} workouts for user ${userId}`)
+    return res.status(200).send(workouts.map(toWorkoutRecord))
+  } catch (e) {
+    return next(e)
   }
-
-  return where
 }
 
-const buildWorkoutQuery = (req) => {
-  const { skip } = req.query
-  const where = buildWorkoutWhere(req)
+// Sends the answer for an id that already exists and returns true, a resend of the owner gets the stored record
+const answeredExistingWorkout = async (res, id, userId) => {
+  const existing = await prisma.workout.findUnique({ where: { id }, include: recordInclude })
+  if (!existing) return false
 
-  return {
-    where,
-    orderBy: { startedAt: 'desc' },
-    take: 30,
-    skip: isNaN(parseInt(skip)) || parseInt(skip) < 0 ? 0 : parseInt(skip),
-    include: {
-      sets: {
-        select: { id: true, completedAt: true }
-      }
+  if (existing.userId !== userId) {
+    LOG.info(`Workout id ${id} already belongs to another user`)
+    sendConflictError(res, 'Workout id already exists')
+    return true
+  }
+
+  LOG.info(`Workout ${id} already created by user ${userId}`)
+  res.status(200).send(toWorkoutRecord(existing))
+  return true
+}
+
+// No server rule on a single running workout, offline creates may arrive late (#8)
+const createWorkout = async (req, res, next) => {
+  const { id, planId, sets } = req.body
+  const userId = req.session.user.id
+  const errors = workoutBodyErrors(req.body)
+
+  if (hasErrors(errors)) return sendValidationError(res, errors)
+
+  try {
+    if (await answeredExistingWorkout(res, id, userId)) return
+
+    if (!(await allExercisesVisible(sets, userId))) {
+      LOG.info(`Workout ${id} references exercises not visible for user ${userId}`)
+      return sendValidationError(res, { sets: FIELD_ERROR_CODES.INVALID_OPTION })
     }
-  }
-}
 
-const calculateDuration = (workout) => {
-  const start = new Date(workout.startedAt).getTime()
-  const end = workout.completedAt
-    ? new Date(workout.completedAt).getTime()
-    : Date.now()
-  const paused = workout.totalPausedMs || 0
-
-  if (workout.pausedAt) {
-    const pauseStart = new Date(workout.pausedAt).getTime()
-    return end - start - paused - (Date.now() - pauseStart)
-  }
-
-  return end - start - paused
-}
-
-const hasDaySpecificExercises = (planExercises) => {
-  for (const exercise of planExercises) {
-    if (exercise.dayType && exercise.dayType !== 'BOTH') {
-      return true
+    // Device wins: a deleted plan is saved as null, an existing plan must be visible (#27)
+    const plan = planId ? await findPlan(planId) : null
+    if (plan && !plan.isSystem && plan.createdById !== userId) {
+      LOG.info(`Plan ${planId} of workout ${id} not visible for user ${userId}`)
+      return sendValidationError(res, { planId: FIELD_ERROR_CODES.INVALID_OPTION })
     }
+
+    if (await hasTakenSetIds(sets)) {
+      LOG.info(`Set ids of the new workout ${id} already exist`)
+      return sendConflictError(res, 'Workout set id already exists')
+    }
+
+    const storedPlanId = plan ? plan.id : null
+    const workout = await prisma.workout.create({
+      data: {
+        ...withDates(req.body),
+        planId: storedPlanId,
+        userId,
+        sets: { create: await withExistingPlanExercises(sets, storedPlanId) }
+      },
+      include: recordInclude
+    })
+    LOG.info(`Created workout ${id} with ${sets.length} sets for user ${userId}`)
+    return res.status(201).send(toWorkoutRecord(workout))
+  } catch (e) {
+    return next(e)
   }
+}
+
+// Workouts of other users are not visible (404)
+const ownWorkoutExists = async (res, id, userId) => {
+  if (await prisma.workout.count({ where: { id, userId } }) > 0) return true
+  LOG.info(`Workout ${id} not found for user ${userId}`)
+  sendNotFoundError(res, 'Workout not found')
   return false
 }
 
-const getSuggestedDayType = (lastCompletedWorkout) => {
-  if (!lastCompletedWorkout) return 'A'
-  return lastCompletedWorkout.dayType === 'A' ? 'B' : 'A'
-}
-
-const isPlanExerciseEnabledForDay = (planExercise, dayType) => {
-  if (planExercise.dayType === 'BOTH') return true
-  return planExercise.dayType === dayType
-}
-
-const buildSetExerciseInclude = (locale, userId) => ({
-  exercise: {
-    include: buildExerciseInclude(locale, userId)
-  }
-})
-
-const buildWorkoutSetsInclude = (locale, userId) => ({
-  sets: {
-    orderBy: { sortOrder: 'asc' },
-    include: buildSetExerciseInclude(locale, userId)
-  }
-})
-
-const sendWorkoutAccessError = (res, workout, id, userId, verb) => {
-  if (!workout) {
-    LOG.info(`Workout ${id} not found`)
-    return sendNotFoundError(res, 'Workout not found')
-  }
-
-  if (workout.userId !== userId) {
-    LOG.info(`User ${userId} not authorized to ${verb} workout ${id}`)
-    return sendForbiddenError(res, `You can only ${verb} your own workouts`)
-  }
-
-  return null
-}
-
-const sendPlanAccessError = (res, plan, planId, userId) => {
-  if (!plan) {
-    LOG.info(`Plan ${planId} not found`)
-    return sendNotFoundError(res, 'Training plan not found')
-  }
-
-  if (plan.createdById !== userId && !plan.isSystem) {
-    LOG.info(`User ${userId} not authorized to use plan ${planId}`)
-    return sendForbiddenError(res, 'You can only use your own plans or system plans')
-  }
-
-  return null
-}
-
-const mapWorkoutListEntry = (w) => ({
-  id: w.id,
-  planId: w.planId,
-  planName: w.planName,
-  dayType: w.dayType,
-  status: w.status,
-  startedAt: w.startedAt,
-  completedAt: w.completedAt,
-  duration: calculateDuration(w),
-  setsCompleted: w.sets.filter(s => s.completedAt).length,
-  totalSets: w.sets.length
-})
-
-const getWorkouts = async (req, res, next) => {
-  const { count } = req.query
-
-  try {
-    if (count) {
-      const where = buildWorkoutWhere(req)
-      const total = await prisma.workout.count({ where })
-      LOG.info(`Counted ${total} workouts`)
-      return res.status(200).send(`${total}`)
-    }
-
-    const query = buildWorkoutQuery(req)
-    const workouts = await prisma.workout.findMany(query)
-    const result = workouts.map(mapWorkoutListEntry)
-
-    LOG.info(`Fetched ${result.length} workouts`)
-    return res.status(200).send(result)
-  } catch (e) {
-    return next(e)
-  }
-}
-
-const getActiveWorkout = async (req, res, next) => {
-  const userId = req.session.user.id
-  const locale = getRequestLocale(req)
-
-  try {
-    const workout = await prisma.workout.findFirst({
-      where: {
-        userId,
-        status: { in: ACTIVE_WORKOUT_STATUSES }
-      },
-      include: buildWorkoutSetsInclude(locale, userId)
-    })
-
-    if (!workout) {
-      LOG.info(`No active workout for user ${userId}`)
-      return res.status(200).send(null)
-    }
-
-    const feedbackMap = await getExerciseExecutionFeedbackMap(userId, collectWorkoutExerciseIds(workout))
-    applyWorkoutTranslations(workout, feedbackMap)
-    LOG.info(`Found active workout ${workout.id}`)
-    return res.status(200).send(workout)
-  } catch (e) {
-    return next(e)
-  }
-}
-
-const findLastCompletedWorkout = (userId, planId) => {
-  return prisma.workout.findFirst({
-    where: {
-      userId,
-      planId,
-      status: 'COMPLETED'
-    },
-    orderBy: { completedAt: 'desc' },
-    select: {
-      id: true,
-      dayType: true,
-      completedAt: true
-    }
-  })
-}
-
-const getWorkoutStartOptions = async (req, res, next) => {
-  const userId = req.session.user.id
-  const { planId } = req.query
-
-  try {
-    const plan = await prisma.trainingPlan.findUnique({
-      where: { id: planId },
-      include: {
-        exercises: {
-          select: {
-            id: true,
-            dayType: true
-          }
-        }
-      }
-    })
-
-    const planAccessError = sendPlanAccessError(res, plan, planId, userId)
-    if (planAccessError) return planAccessError
-
-    const splitDaysEnabled = hasDaySpecificExercises(plan.exercises)
-    if (!splitDaysEnabled) {
-      return res.status(200).send({
-        splitDaysEnabled: false,
-        lastCompletedWorkout: null,
-        suggestedDayType: 'A'
-      })
-    }
-
-    const lastCompletedWorkout = await findLastCompletedWorkout(userId, planId)
-
-    return res.status(200).send({
-      splitDaysEnabled: true,
-      lastCompletedWorkout,
-      suggestedDayType: getSuggestedDayType(lastCompletedWorkout)
-    })
-  } catch (e) {
-    return next(e)
-  }
-}
-
-const getWorkout = async (req, res, next) => {
+// No transition check, the device wins
+const updateWorkout = async (req, res, next) => {
   const { id } = req.params
   const userId = req.session.user.id
-  const locale = getRequestLocale(req)
+  const errors = stepErrors(req.body, WORKOUT_LIMITS)
+
+  if (hasErrors(errors)) return sendValidationError(res, errors)
 
   try {
-    const workout = await prisma.workout.findUnique({
-      where: { id },
-      include: buildWorkoutSetsInclude(locale, userId)
-    })
-
-    const accessError = sendWorkoutAccessError(res, workout, id, userId, 'view')
-    if (accessError) return accessError
-
-    const feedbackMap = await getExerciseExecutionFeedbackMap(userId, collectWorkoutExerciseIds(workout))
-    applyWorkoutTranslations(workout, feedbackMap)
-    workout.personalRecords = await getPersonalRecords(prisma, workout)
-    LOG.info(`Fetched workout ${id}`)
-    return res.status(200).send(workout)
-  } catch (e) {
-    return next(e)
-  }
-}
-
-const findPlanForWorkout = (planId, userId, locale) => {
-  return prisma.trainingPlan.findUnique({
-    where: { id: planId },
-    include: {
-      translations: {
-        where: { locale },
-        select: { name: true, description: true }
-      },
-      exercises: {
-        orderBy: [{ sortOrder: 'asc' }, { id: 'asc' }],
-        include: {
-          exercise: {
-            include: {
-              translations: {
-                where: { locale },
-                select: { name: true, description: true }
-              }
-            }
-          },
-          progressSets: {
-            where: { userId },
-            orderBy: { setNumber: 'asc' }
-          }
-        }
-      }
-    }
-  })
-}
-
-const sendDayTypeError = (res, plan, dayType, splitDaysEnabled) => {
-  if (dayType && !WORKOUT_DAY_TYPES.includes(dayType)) {
-    return sendValidationError(res, { dayType: FIELD_ERROR_CODES.INVALID_OPTION })
-  }
-
-  if (plan.exercises.some(planExercise => !PLAN_DAY_TYPES.includes(planExercise.dayType))) {
-    return sendInvalidRequestError(res, 'Plan has an invalid day type configuration')
-  }
-
-  if (splitDaysEnabled && !dayType) {
-    return sendValidationError(res, { dayType: FIELD_ERROR_CODES.REQUIRED })
-  }
-
-  return null
-}
-
-const buildProgressMap = (progressSets) => {
-  const progressMap = {}
-  for (const progressSet of progressSets) {
-    progressMap[progressSet.setNumber] = progressSet
-  }
-  return progressMap
-}
-
-const buildWorkoutSetsData = (activeExercises) => {
-  const setsData = []
-  let sortOrder = 0
-
-  for (const planExercise of activeExercises) {
-    const progressMap = buildProgressMap(planExercise.progressSets)
-
-    for (let setNumber = 1; setNumber <= planExercise.sets; setNumber++) {
-      const progressSet = progressMap[setNumber]
-      setsData.push({
-        planExerciseId: planExercise.id,
-        exerciseId: planExercise.exerciseId,
-        setNumber,
-        targetWeight: planExercise.targetWeight,
-        targetMinReps: planExercise.minReps,
-        targetMaxReps: planExercise.maxReps,
-        weight: progressSet ? progressSet.weight : null,
-        reps: progressSet ? progressSet.reps : null,
-        restSeconds: planExercise.restSeconds ?? planExercise.exercise.recommendedRestSeconds ?? 90,
-        sortOrder: sortOrder++
-      })
-    }
-  }
-
-  return setsData
-}
-
-const getWorkoutPlanName = (plan) => {
-  const planTranslation = plan.translations[0]
-  return plan.isSystem && planTranslation ? planTranslation.name : plan.name
-}
-
-const createWorkout = async (req, res, next) => {
-  const userId = req.session.user.id
-  const { planId, dayType } = req.body
-  const locale = getRequestLocale(req)
-
-  try {
-    const activeWorkout = await prisma.workout.findFirst({
-      where: {
-        userId,
-        status: { in: ACTIVE_WORKOUT_STATUSES }
-      }
-    })
-
-    if (activeWorkout) {
-      LOG.info(`User ${userId} already has active workout ${activeWorkout.id}`)
-      return sendInvalidRequestError(res, 'An active workout already exists')
-    }
-
-    const plan = await findPlanForWorkout(planId, userId, locale)
-
-    const planAccessError = sendPlanAccessError(res, plan, planId, userId)
-    if (planAccessError) return planAccessError
-
-    const splitDaysEnabled = hasDaySpecificExercises(plan.exercises)
-    const dayTypeError = sendDayTypeError(res, plan, dayType, splitDaysEnabled)
-    if (dayTypeError) return dayTypeError
-
-    const selectedDayType = splitDaysEnabled ? dayType : null
-    const activeExercises = splitDaysEnabled
-      ? plan.exercises.filter(planExercise => isPlanExerciseEnabledForDay(planExercise, selectedDayType))
-      : plan.exercises
-
-    if (activeExercises.length === 0) {
-      return sendInvalidRequestError(res, 'Plan has no exercises for the selected day')
-    }
-
-    const workout = await prisma.workout.create({
-      data: {
-        planId,
-        userId,
-        planName: getWorkoutPlanName(plan),
-        dayType: selectedDayType,
-        status: 'IN_PROGRESS',
-        sets: {
-          create: buildWorkoutSetsData(activeExercises)
-        }
-      },
-      include: buildWorkoutSetsInclude(locale, userId)
-    })
-
-    const feedbackMap = await getExerciseExecutionFeedbackMap(userId, collectWorkoutExerciseIds(workout))
-    applyWorkoutTranslations(workout, feedbackMap)
-    LOG.info(`Created workout ${workout.id} for user ${userId} from plan ${planId}`)
-    return res.status(201).send(workout)
-  } catch (e) {
-    return next(e)
-  }
-}
-
-const getRunningPauseMs = (workout) => {
-  return workout.pausedAt ? Date.now() - new Date(workout.pausedAt).getTime() : 0
-}
-
-const buildFinishedWorkoutData = (workout, status) => ({
-  status,
-  completedAt: new Date(),
-  pausedAt: null,
-  totalPausedMs: workout.totalPausedMs + getRunningPauseMs(workout)
-})
-
-const STATUS_UPDATE_BUILDERS = {
-  pause: () => ({
-    status: 'PAUSED',
-    pausedAt: new Date()
-  }),
-  resume: (workout) => ({
-    status: 'IN_PROGRESS',
-    pausedAt: null,
-    totalPausedMs: workout.totalPausedMs + (Date.now() - new Date(workout.pausedAt).getTime())
-  }),
-  complete: (workout) => buildFinishedWorkoutData(workout, 'COMPLETED'),
-  abandon: (workout) => buildFinishedWorkoutData(workout, 'ABANDONED')
-}
-const WORKOUT_ACTIONS = Object.keys(STATUS_UPDATE_BUILDERS)
-
-const hasOpenSets = async (workoutId) => {
-  const missingSets = await prisma.workoutSet.count({
-    where: {
-      workoutId,
-      completedAt: null
-    }
-  })
-  return missingSets > 0
-}
-
-const buildProgressSetsData = (completedSets, userId) => {
-  const planExerciseIds = []
-  const progressSetsData = []
-  let currentPlanExerciseId = null
-  let currentSetNumber = 0
-
-  for (const set of completedSets) {
-    if (set.planExerciseId !== currentPlanExerciseId) {
-      currentPlanExerciseId = set.planExerciseId
-      currentSetNumber = 0
-      planExerciseIds.push(currentPlanExerciseId)
-    }
-
-    currentSetNumber += 1
-    progressSetsData.push({
-      userId,
-      planExerciseId: currentPlanExerciseId,
-      setNumber: currentSetNumber,
-      weight: set.weight,
-      reps: set.reps
-    })
-  }
-
-  return { planExerciseIds, progressSetsData }
-}
-
-const syncProgressSets = async (tx, workoutId, userId) => {
-  const completedSets = await tx.workoutSet.findMany({
-    where: {
-      workoutId,
-      completedAt: { not: null },
-      reps: { not: null },
-      planExerciseId: { not: null }
-    },
-    orderBy: [
-      { planExerciseId: 'asc' },
-      { setNumber: 'asc' }
-    ]
-  })
-
-  const { planExerciseIds, progressSetsData } = buildProgressSetsData(completedSets, userId)
-
-  if (planExerciseIds.length > 0) {
-    await tx.planExerciseProgressSet.deleteMany({
-      where: {
-        userId,
-        planExerciseId: { in: planExerciseIds }
-      }
-    })
-  }
-
-  if (progressSetsData.length > 0) {
-    await tx.planExerciseProgressSet.createMany({ data: progressSetsData })
-  }
-}
-
-const completeWorkout = (id, updateData, forceComplete, locale, userId) => {
-  return prisma.$transaction(async (tx) => {
-    if (forceComplete) {
-      await tx.workoutSet.updateMany({
-        where: {
-          workoutId: id,
-          completedAt: null
-        },
-        data: {
-          reps: 0
-        }
-      })
-    }
-    const updatedWorkout = await tx.workout.update({
-      where: { id },
-      data: updateData,
-      include: buildWorkoutSetsInclude(locale, userId)
-    })
-
-    await syncProgressSets(tx, id, userId)
-
-    return updatedWorkout
-  })
-}
-
-const saveWorkoutStatus = (id, action, updateData, forceComplete, locale, userId) => {
-  if (action === 'complete') {
-    return completeWorkout(id, updateData, forceComplete, locale, userId)
-  }
-
-  return prisma.workout.update({
-    where: { id },
-    data: updateData,
-    include: buildWorkoutSetsInclude(locale, userId)
-  })
-}
-
-const updateWorkoutStatus = async (req, res, next) => {
-  const { id } = req.params
-  const userId = req.session.user.id
-  const { action, forceComplete } = req.body
-  const locale = getRequestLocale(req)
-
-  try {
-    const workout = await prisma.workout.findUnique({ where: { id } })
-
-    const accessError = sendWorkoutAccessError(res, workout, id, userId, 'update')
-    if (accessError) return accessError
-
-    if (!WORKOUT_ACTIONS.includes(action)) {
-      return sendValidationError(res, { action: FIELD_ERROR_CODES.INVALID_OPTION })
-    }
-
-    if (!ACTION_ALLOWED_STATUSES[action].includes(workout.status)) {
-      return sendInvalidRequestError(res, `Cannot ${action} a workout with status ${workout.status}`)
-    }
-
-    if (action === 'complete' && !forceComplete && await hasOpenSets(id)) {
-      return sendConflictError(res, 'Not all sets are completed')
-    }
-
-    const updateData = STATUS_UPDATE_BUILDERS[action](workout)
-    const updated = await saveWorkoutStatus(id, action, updateData, forceComplete, locale, userId)
-
-    const feedbackMap = await getExerciseExecutionFeedbackMap(userId, collectWorkoutExerciseIds(updated))
-    applyWorkoutTranslations(updated, feedbackMap)
-    updated.personalRecords = await getPersonalRecords(prisma, updated)
-    LOG.info(`Updated workout ${id} status to ${updated.status}`)
-    return res.status(200).send(updated)
-  } catch (e) {
-    return next(e)
-  }
-}
-
-const updateSet = async (req, res, next) => {
-  const { id, setId } = req.params
-  const userId = req.session.user.id
-  const { weight, reps } = req.body
-  const locale = getRequestLocale(req)
-
-  try {
-    const workout = await prisma.workout.findUnique({ where: { id } })
-
-    const accessError = sendWorkoutAccessError(res, workout, id, userId, 'update')
-    if (accessError) return accessError
-
-    const set = await prisma.workoutSet.findFirst({
-      where: { id: setId, workoutId: id }
-    })
-
-    if (!set) {
-      LOG.info(`Set ${setId} not found in workout ${id}`)
-      return sendNotFoundError(res, 'Set not found')
-    }
-
-    const updated = await prisma.workoutSet.update({
-      where: { id: setId },
-      data: { weight, reps },
-      include: buildSetExerciseInclude(locale, userId)
-    })
-
-    const feedbackMap = await getExerciseExecutionFeedbackMap(userId, [updated.exerciseId])
-    applyExerciseTranslations(updated.exercise, feedbackMap)
-    LOG.info(`Updated set ${setId} in workout ${id}`)
-    return res.status(200).send(updated)
-  } catch (e) {
-    return next(e)
-  }
-}
-
-const completeSet = async (req, res, next) => {
-  const { id, setId } = req.params
-  const userId = req.session.user.id
-  const locale = getRequestLocale(req)
-
-  try {
-    const workout = await prisma.workout.findUnique({
-      where: { id },
-      include: { sets: { orderBy: { sortOrder: 'asc' } } }
-    })
-
-    const accessError = sendWorkoutAccessError(res, workout, id, userId, 'update')
-    if (accessError) return accessError
-
-    const setIndex = workout.sets.findIndex(s => s.id === setId)
-    if (setIndex === -1) {
-      LOG.info(`Set ${setId} not found in workout ${id}`)
-      return sendNotFoundError(res, 'Set not found')
-    }
-
-    const set = workout.sets[setIndex]
-    if (set.completedAt) {
-      LOG.info(`Set ${setId} already completed`)
-      return sendInvalidRequestError(res, 'Set is already completed')
-    }
-
-    const updated = await prisma.workoutSet.update({
-      where: { id: setId },
-      data: { completedAt: new Date() },
-      include: buildSetExerciseInclude(locale, userId)
-    })
-
-    const feedbackMap = await getExerciseExecutionFeedbackMap(userId, [updated.exerciseId])
-    applyExerciseTranslations(updated.exercise, feedbackMap)
-
-    const nextSet = workout.sets[setIndex + 1] || null
-
-    LOG.info(`Completed set ${setId} in workout ${id}`)
-    return res.status(200).send({
-      set: updated,
-      restSeconds: updated.restSeconds ?? updated.exercise.recommendedRestSeconds ?? 90,
-      nextSetId: nextSet?.id || null
-    })
-  } catch (e) {
-    return next(e)
-  }
-}
-
-const updateExerciseExecutionFeedback = async (req, res, next) => {
-  const { id, exerciseId } = req.params
-  const userId = req.session.user.id
-  const { feedback } = req.body
-
-  if (!EXERCISE_EXECUTION_FEEDBACKS.includes(feedback)) {
-    return sendValidationError(res, { feedback: FIELD_ERROR_CODES.INVALID_OPTION })
-  }
-
-  try {
-    const workout = await prisma.workout.findUnique({ where: { id } })
-
-    const accessError = sendWorkoutAccessError(res, workout, id, userId, 'update')
-    if (accessError) return accessError
-
-    const workoutSet = await prisma.workoutSet.findFirst({
-      where: {
-        workoutId: id,
-        exerciseId
-      },
-      select: { id: true }
-    })
-
-    if (!workoutSet) {
-      LOG.info(`Exercise ${exerciseId} not found in workout ${id}`)
-      return sendNotFoundError(res, 'Exercise not found in workout')
-    }
-
-    await prisma.userExerciseExecutionFeedback.upsert({
-      where: {
-        userId_exerciseId: {
-          userId,
-          exerciseId
-        }
-      },
-      update: { feedback },
-      create: {
-        userId,
-        exerciseId,
-        feedback
-      }
-    })
-
-    LOG.info(`Updated execution feedback for exercise ${exerciseId} in workout ${id}`)
-    return res.status(200).send({
-      exerciseId,
-      feedback
-    })
+    if (!(await ownWorkoutExists(res, id, userId))) return
+
+    const workout = await prisma.workout.update({ where: { id }, data: withDates(req.body), include: recordInclude })
+    LOG.info(`Updated workout ${id} with ${Object.keys(req.body).join(', ')}`)
+    return res.status(200).send(toWorkoutRecord(workout))
   } catch (e) {
     return next(e)
   }
@@ -909,12 +199,12 @@ const deleteWorkout = async (req, res, next) => {
   const userId = req.session.user.id
 
   try {
-    const workout = await prisma.workout.findUnique({ where: { id } })
+    const { count } = await prisma.workout.deleteMany({ where: { id, userId } })
+    if (count === 0) {
+      LOG.info(`Workout ${id} not found for user ${userId}`)
+      return sendNotFoundError(res, 'Workout not found')
+    }
 
-    const accessError = sendWorkoutAccessError(res, workout, id, userId, 'delete')
-    if (accessError) return accessError
-
-    await prisma.workout.delete({ where: { id } })
     LOG.info(`Deleted workout ${id}`)
     return res.status(204).send()
   } catch (e) {
@@ -922,17 +212,32 @@ const deleteWorkout = async (req, res, next) => {
   }
 }
 
+const updateWorkoutSet = async (req, res, next) => {
+  const { id, setId } = req.params
+  const userId = req.session.user.id
+  const errors = stepErrors(req.body, WORKOUT_SET_LIMITS)
+
+  if (hasErrors(errors)) return sendValidationError(res, errors)
+
+  try {
+    const stored = await prisma.workoutSet.count({ where: { id: setId, workoutId: id, workout: { userId } } })
+    if (stored === 0) {
+      LOG.info(`Set ${setId} not found in workout ${id} of user ${userId}`)
+      return sendNotFoundError(res, 'Workout set not found')
+    }
+
+    const set = await prisma.workoutSet.update({ where: { id: setId }, data: withDates(req.body) })
+    LOG.info(`Updated set ${setId} of workout ${id} with ${Object.keys(req.body).join(', ')}`)
+    return res.status(200).send(toWorkoutSetRecord(set))
+  } catch (e) {
+    return next(e)
+  }
+}
+
 module.exports = {
-  getWorkouts,
-  getActiveWorkout,
-  getWorkoutStartOptions,
-  getWorkout,
+  getWorkoutSnapshot,
   createWorkout,
-  updateWorkoutStatus,
-  updateSet,
-  completeSet,
-  updateExerciseExecutionFeedback,
+  updateWorkout,
   deleteWorkout,
-  buildWorkoutWhere,
-  buildWorkoutQuery
+  updateWorkoutSet
 }

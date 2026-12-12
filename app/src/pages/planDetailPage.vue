@@ -56,6 +56,13 @@
         @select="selectAction"
       />
     </template>
+    <ui-action-button
+      block
+      :icon="icons.action.play"
+      :label="t('training.startFromPlan')"
+      data-test="plan-start-workout"
+      @click="startOpen = true"
+    />
     <plan-muscle-card :plan="plan" />
     <!-- New field states per plan, e.g. after opening a copy -->
     <plan-general
@@ -71,6 +78,10 @@
       v-model="pickerOpen"
       :plan="plan"
       @added="openPlanExercise"
+    />
+    <start-workout-sheet
+      v-model="startOpen"
+      :plan-id="plan.id"
     />
     <ui-confirm-dialog
       v-model="confirmOpen"
@@ -117,6 +128,7 @@ import PlanExerciseList from '../components/plans/planExerciseList.vue'
 import PlanExercisePickerSheet from '../components/plans/planExercisePickerSheet.vue'
 import PlanOrderList from '../components/plans/planOrderList.vue'
 import { planOverview } from '../components/plans/planOptions.js'
+import StartWorkoutSheet from '../components/workouts/startWorkoutSheet.vue'
 
 export default defineComponent({
   name: 'PlanDetailPage',
@@ -132,7 +144,8 @@ export default defineComponent({
     PlanGeneral,
     PlanExerciseList,
     PlanExercisePickerSheet,
-    PlanOrderList
+    PlanOrderList,
+    StartWorkoutSheet
   },
 
   props: {
@@ -148,6 +161,7 @@ export default defineComponent({
     const plan = ref(undefined)
     const confirmOpen = ref(false)
     const pickerOpen = ref(false)
+    const startOpen = ref(false)
 
     let copying = false
 
@@ -213,6 +227,7 @@ export default defineComponent({
       plan,
       confirmOpen,
       pickerOpen,
+      startOpen,
       menuActions,
       planOverview,
       back,

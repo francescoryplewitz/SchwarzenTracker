@@ -20,7 +20,9 @@ export default defineConfig({
     alias: {
       '@capacitor-community/sqlite': capacitorFake('sqlite'),
       '@capacitor/network': capacitorFake('network'),
-      '@capacitor/app': capacitorFake('app')
+      '@capacitor/app': capacitorFake('app'),
+      '@capacitor/local-notifications': capacitorFake('localNotifications'),
+      '@capacitor/haptics': capacitorFake('haptics')
     }
   },
   test: {

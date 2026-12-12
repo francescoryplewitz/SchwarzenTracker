@@ -9,6 +9,19 @@ const isArray = (v) => Array.isArray(v)
 const isOptionalString = (v) => v === null || typeof v === 'string'
 const isOptionalNumber = (v) => v === null || typeof v === 'number'
 const isOneOf = (values) => (v) => values.includes(v)
+const EXECUTION_FEEDBACKS = ['POSITIVE', 'NEGATIVE']
+
+// Matcher for a note of the user on an exercise (embedded in the exercise record and note responses)
+const exerciseNoteMatcher = {
+  id: isString,
+  exerciseId: isString,
+  note: isString,
+  createdAt: isString,
+  updatedAt: isString
+}
+
+const matchesExactly = (obj, matcher) => validateAgainstMatcher(obj, matcher).length === 0 &&
+  Object.keys(obj).length === Object.keys(matcher).length
 
 // Matcher for an exercise record (snapshot, create and patch responses)
 const exerciseRecordMatcher = {
@@ -24,6 +37,8 @@ const exerciseRecordMatcher = {
   forkedFromId: isOptionalString,
   createdById: isOptionalNumber,
   isFavorite: isBoolean,
+  executionFeedback: (v) => v === null || EXECUTION_FEEDBACKS.includes(v),
+  notes: (v) => isArray(v) && v.every(note => matchesExactly(note, exerciseNoteMatcher)),
   updatedAt: isString
 }
 
@@ -31,6 +46,12 @@ const exerciseRecordMatcher = {
 const exerciseFavoriteMatcher = {
   exerciseId: isString,
   isFavorite: isBoolean
+}
+
+// Matcher for the execution feedback state (PUT /api/exercises/:id/execution-feedback)
+const exerciseFeedbackMatcher = {
+  exerciseId: isString,
+  feedback: isOneOf(EXECUTION_FEEDBACKS)
 }
 
 // Matcher for error responses ({ code, message })
@@ -69,6 +90,8 @@ const validateAgainstMatcher = (obj, matcher, path = '') => {
 module.exports = {
   exerciseRecordMatcher,
   exerciseFavoriteMatcher,
+  exerciseFeedbackMatcher,
+  exerciseNoteMatcher,
   apiErrorMatcher,
   validationErrorMatcher,
   validateAgainstMatcher

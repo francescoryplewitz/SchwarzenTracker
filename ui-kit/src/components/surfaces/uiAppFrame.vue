@@ -79,6 +79,9 @@ export default defineComponent({
 
 <style lang="scss">
 .ui-app-frame {
+  // Distance of floating page content (UiAppPage slot floating) from the bottom edge
+  --ui-app-frame-bottom-inset: calc(env(safe-area-inset-bottom) + var(--ui-space-3));
+
   min-height: 100%;
   background: var(--ui-bg);
   color: var(--ui-text);
@@ -134,6 +137,11 @@ export default defineComponent({
 
 .ui-app-frame--header .ui-app-frame__page {
   padding-top: calc(env(safe-area-inset-top) + var(--ui-space-3) + var(--ui-touch-min) + var(--ui-space-4));
+}
+
+// Floating page content sits above the pill (64px) instead of behind it
+.ui-app-frame--bottom {
+  --ui-app-frame-bottom-inset: calc(env(safe-area-inset-bottom) + var(--ui-space-3) + 64px + var(--ui-space-3));
 }
 
 // Room for the floating pill (64px) and its offset, so the last entry stays reachable

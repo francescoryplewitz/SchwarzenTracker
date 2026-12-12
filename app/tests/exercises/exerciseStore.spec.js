@@ -12,8 +12,12 @@ import { listEntries } from '../../src/offline/outbox.js'
 import { stopSync, syncNow } from '../../src/offline/sync.js'
 import { labelEntry } from '../../src/outbox/entryLabels.js'
 import {
-  copyExercise, createExercise, deleteExercise, failedExerciseIds, getExercise, listExercises, patchExercise, setFavorite
+  addExerciseNote, copyExercise, createExercise, deleteExercise, deleteExerciseNote, failedExerciseIds, getExercise,
+  listExercises, patchExercise, patchExerciseNote, setExecutionFeedback, setFavorite
 } from '../../src/exercises/exerciseStore.js'
+
+// Stored notes of an exercise, newest first (also after the exercise is gone)
+const storedNotes = exerciseId => queryRows('SELECT * FROM exerciseNotes WHERE exerciseId = ? ORDER BY createdAt DESC, id', [exerciseId])
 
 const [systemExercise, ownExercise, otherSystemExercise] = exerciseSnapshot
 const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/
@@ -22,7 +26,7 @@ const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-
 function recordRequests (method, path, response) {
   const requests = []
   server.use(http[method](apiUrl(path), async ({ request, params }) => {
-    requests.push({ id: params.id, body: request.method === 'DELETE' ? null : await request.clone().json() })
+    requests.push({ id: params.noteId ?? params.id, body: request.method === 'DELETE' ? null : await request.clone().json() })
     return response?.()
   }))
   return requests
@@ -35,6 +39,7 @@ async function syncWithoutPull () {
 }
 
 const outboxEntries = async () => (await listEntries()).map(({ kind, entityId, payload, state }) => ({ kind, entityId, payload, state }))
+const [newestNote, olderNote] = systemExercise.notes
 const storedMuscleGroups = id => queryRows('SELECT muscleGroup FROM exerciseMuscleGroups WHERE exerciseId = ? ORDER BY rowid', [id])
 
 // Every test starts with the stored snapshot of the server and the signed-in user
@@ -86,6 +91,8 @@ describe('Exercise store', () => {
         isFavorite: false,
         forkedFromId: null,
         createdById: 1,
+        executionFeedback: null,
+        notes: [],
         updatedAt: exercise.updatedAt
       })
       expect(await outboxEntries()).toEqual([{
@@ -128,6 +135,8 @@ describe('Exercise store', () => {
         isFavorite: false,
         forkedFromId: systemExercise.id,
         createdById: 1,
+        executionFeedback: null,
+        notes: [],
         updatedAt: copy.updatedAt
       })
       expect((await listEntries())[0].payload).toMatchObject({ forkedFromId: systemExercise.id, name: systemExercise.name })
@@ -182,6 +191,21 @@ describe('Exercise store', () => {
       expect(await storedMuscleGroups(ownExercise.id)).toEqual([])
       expect(await outboxEntries()).toEqual([
         { kind: 'exerciseDelete', entityId: ownExercise.id, payload: { name: ownExercise.name }, state: 'pending' }
+      ])
+    })
+
+    it('removes the notes of the exercise and drops their open entries', async () => {
+      const exercise = await getExercise(systemExercise.id)
+      await addExerciseNote(exercise, 'Pause länger')
+      await patchExerciseNote(exercise.notes[1], 'Griff enger')
+      await setExecutionFeedback(exercise, 'NEGATIVE')
+
+      await deleteExercise(exercise)
+
+      expect(await storedNotes(systemExercise.id)).toEqual([])
+      expect(await outboxEntries()).toEqual([
+        { kind: 'exerciseFeedbackPatch', entityId: systemExercise.id, payload: { feedback: 'NEGATIVE' }, state: 'pending' },
+        { kind: 'exerciseDelete', entityId: systemExercise.id, payload: { name: systemExercise.name }, state: 'pending' }
       ])
     })
 
@@ -249,6 +273,141 @@ describe('Exercise store', () => {
     })
   })
 
+  describe('Execution feedback', () => {
+    it('reads the feedback of the snapshot', async () => {
+      expect((await getExercise(systemExercise.id)).executionFeedback).toBe('POSITIVE')
+      expect((await getExercise(ownExercise.id)).executionFeedback).toBe(null)
+    })
+
+    it('stores the feedback and merges repeated changes into one entry', async () => {
+      const exercise = await getExercise(ownExercise.id)
+
+      await setExecutionFeedback(exercise, 'POSITIVE')
+      await setExecutionFeedback(exercise, 'NEGATIVE')
+
+      expect(exercise.executionFeedback).toBe('NEGATIVE')
+      expect((await getExercise(ownExercise.id)).executionFeedback).toBe('NEGATIVE')
+      expect(await outboxEntries()).toEqual([
+        { kind: 'exerciseFeedbackPatch', entityId: ownExercise.id, payload: { feedback: 'NEGATIVE' }, state: 'pending' }
+      ])
+    })
+
+    it('sends the feedback and stores the answer of the server', async () => {
+      const requests = recordRequests('put', '/exercises/:id/execution-feedback',
+        () => HttpResponse.json({ exerciseId: systemExercise.id, feedback: 'NEGATIVE' }))
+      await setExecutionFeedback(await getExercise(systemExercise.id), 'NEGATIVE')
+
+      await syncWithoutPull()
+
+      expect(requests).toEqual([{ id: systemExercise.id, body: { feedback: 'NEGATIVE' } }])
+      expect(await listEntries()).toEqual([])
+      expect((await getExercise(systemExercise.id)).executionFeedback).toBe('NEGATIVE')
+    })
+
+    it('keeps the device feedback when the answer of an earlier patch arrives', async () => {
+      server.use(http.put(apiUrl('/exercises/:id/execution-feedback'), () => new HttpResponse(null, { status: 503 })))
+      const exercise = await getExercise(ownExercise.id)
+      await patchExercise(exercise, { name: 'Hammer-Curls' })
+      await setExecutionFeedback(exercise, 'NEGATIVE')
+
+      await syncWithoutPull()
+
+      expect(await getExercise(ownExercise.id)).toEqual(exercise)
+      expect(await outboxEntries()).toEqual([
+        { kind: 'exerciseFeedbackPatch', entityId: ownExercise.id, payload: { feedback: 'NEGATIVE' }, state: 'pending' }
+      ])
+    })
+  })
+
+  describe('Notes', () => {
+    it('reads the notes of the snapshot newest first', async () => {
+      expect(await storedNotes(systemExercise.id)).toEqual([newestNote, olderNote])
+      expect((await getExercise(systemExercise.id)).notes).toEqual([newestNote, olderNote])
+      expect(await storedNotes(ownExercise.id)).toEqual([])
+    })
+
+    it('adds a note with a device id and createdAt as child entry of the exercise', async () => {
+      const exercise = await getExercise(systemExercise.id)
+
+      const note = await addExerciseNote(exercise, 'Pause länger')
+
+      expect(note).toEqual({ id: expect.stringMatching(uuidPattern), exerciseId: systemExercise.id, note: 'Pause länger', createdAt: note.createdAt, updatedAt: note.createdAt })
+      expect(exercise.notes).toEqual([note, newestNote, olderNote])
+      expect(await storedNotes(systemExercise.id)).toEqual([note, newestNote, olderNote])
+      expect((await listEntries()).map(({ kind, entityId, parentId, payload }) => ({ kind, entityId, parentId, payload }))).toEqual([{
+        kind: 'exerciseNoteCreate', entityId: note.id, parentId: systemExercise.id, payload: { id: note.id, note: 'Pause länger', createdAt: note.createdAt }
+      }])
+    })
+
+    it('sends the new note and stores the answer of the server', async () => {
+      const requests = recordRequests('post', '/exercises/:id/notes')
+      const note = await addExerciseNote(await getExercise(systemExercise.id), 'Pause länger')
+
+      await syncWithoutPull()
+
+      expect(requests).toEqual([{ id: systemExercise.id, body: { id: note.id, note: 'Pause länger', createdAt: note.createdAt } }])
+      expect(await listEntries()).toEqual([])
+      expect((await storedNotes(systemExercise.id))[0]).toEqual({ ...note, updatedAt: serverUpdatedAt })
+    })
+
+    it('merges repeated changes of a note and sends them as one patch', async () => {
+      const requests = recordRequests('patch', '/exercises/:id/notes/:noteId')
+      const [note] = await storedNotes(systemExercise.id)
+      await patchExerciseNote(note, 'Griff enger')
+      await patchExerciseNote(note, 'Griff enger, Ellbogen tief')
+
+      expect(await outboxEntries()).toEqual([
+        { kind: 'exerciseNotePatch', entityId: newestNote.id, payload: { note: 'Griff enger, Ellbogen tief' }, state: 'pending' }
+      ])
+      expect((await storedNotes(systemExercise.id))[0]).toEqual(note)
+
+      await syncWithoutPull()
+
+      expect(requests).toEqual([{ id: newestNote.id, body: { note: 'Griff enger, Ellbogen tief' } }])
+      expect((await storedNotes(systemExercise.id))[0]).toEqual({ ...newestNote, note: 'Griff enger, Ellbogen tief', updatedAt: serverUpdatedAt })
+    })
+
+    it('keeps the device text when a later patch of a sent note create waits', async () => {
+      server.use(http.patch(apiUrl('/exercises/:id/notes/:noteId'), () => new HttpResponse(null, { status: 503 })))
+      const note = await addExerciseNote(await getExercise(systemExercise.id), 'Pause länger')
+      await patchExerciseNote(note, 'Pause viel länger')
+
+      await syncWithoutPull()
+
+      expect((await storedNotes(systemExercise.id))[0]).toEqual(note)
+      expect(await outboxEntries()).toEqual([
+        { kind: 'exerciseNotePatch', entityId: note.id, payload: { note: 'Pause viel länger' }, state: 'pending' }
+      ])
+    })
+
+    it.each([
+      ['204', () => new HttpResponse(null, { status: 204 })],
+      ['404, the note is gone already', () => HttpResponse.json(apiErrors.exerciseNotFound, { status: 404 })]
+    ])('deletes a note and treats %s as done', async (label, response) => {
+      const requests = recordRequests('delete', '/exercises/:id/notes/:noteId', response)
+      const [note] = await storedNotes(systemExercise.id)
+
+      await deleteExerciseNote(note)
+
+      expect(await storedNotes(systemExercise.id)).toEqual([olderNote])
+      expect(await outboxEntries()).toEqual([{ kind: 'exerciseNoteDelete', entityId: newestNote.id, payload: {}, state: 'pending' }])
+
+      await syncNow()
+
+      expect(requests).toEqual([{ id: newestNote.id, body: null }])
+      expect(await listEntries()).toEqual([])
+    })
+
+    it('marks the exercise when a note write failed', async () => {
+      server.use(http.post(apiUrl('/exercises/:id/notes'), () => HttpResponse.json(apiErrors.exerciseValidationFailed, { status: 422 })))
+      await addExerciseNote(await getExercise(ownExercise.id), ' ')
+
+      await syncNow()
+
+      expect(await failedExerciseIds()).toEqual(new Set([ownExercise.id]))
+    })
+  })
+
   describe('Pull', () => {
     it('replaces the stored exercises with the snapshot', async () => {
       server.use(http.get(apiUrl('/exercises/snapshot'), () => HttpResponse.json([{ ...systemExercise, name: 'Schrägbankdrücken' }])))
@@ -257,6 +416,48 @@ describe('Exercise store', () => {
 
       expect(await listExercises()).toEqual([{ ...systemExercise, name: 'Schrägbankdrücken' }])
       expect(await queryRows('SELECT exerciseId FROM exerciseMuscleGroups GROUP BY exerciseId')).toEqual([{ exerciseId: systemExercise.id }])
+    })
+
+    it('replaces the stored notes and feedback with the snapshot', async () => {
+      server.use(http.get(apiUrl('/exercises/snapshot'), () => HttpResponse.json([
+        { ...systemExercise, executionFeedback: 'NEGATIVE', notes: [olderNote] },
+        { ...ownExercise, notes: [{ ...newestNote, exerciseId: ownExercise.id }] }
+      ])))
+
+      await syncNow()
+
+      expect((await getExercise(systemExercise.id)).executionFeedback).toBe('NEGATIVE')
+      expect(await storedNotes(systemExercise.id)).toEqual([olderNote])
+      expect(await storedNotes(ownExercise.id)).toEqual([{ ...newestNote, exerciseId: ownExercise.id }])
+    })
+
+    // Each write of a note or the feedback returns the device state of the exercise the pull must keep
+    it.each([
+      ['an unsent note create', 'post', '/exercises/:id/notes', 503, async (exercise) => {
+        await addExerciseNote(exercise, 'Pause länger')
+      }],
+      ['a failed note patch', 'patch', '/exercises/:id/notes/:noteId', 422, async (exercise) => {
+        await patchExerciseNote(exercise.notes[0], 'Griff enger')
+      }],
+      ['a pending note delete', 'delete', '/exercises/:id/notes/:noteId', 503, async (exercise) => {
+        await deleteExerciseNote(exercise.notes.shift())
+      }],
+      ['a pending feedback', 'put', '/exercises/:id/execution-feedback', 503, async (exercise) => {
+        await setExecutionFeedback(exercise, 'NEGATIVE')
+      }]
+    ])('keeps the exercise and all its notes with %s', async (label, method, path, status, write) => {
+      server.use(
+        http[method](apiUrl(path), () => HttpResponse.json(apiErrors.exerciseValidationFailed, { status })),
+        http.get(apiUrl('/exercises/snapshot'), () => HttpResponse.json([{ ...systemExercise, name: 'Schrägbankdrücken', executionFeedback: null, notes: [] }]))
+      )
+      const exercise = await getExercise(systemExercise.id)
+      await write(exercise)
+
+      await syncNow()
+
+      expect(await getExercise(systemExercise.id)).toEqual(exercise)
+      expect(await getExercise(ownExercise.id)).toBe(null)
+      expect(await outboxEntries()).toHaveLength(1)
     })
 
     // Each write returns the id and the device state the pull must keep
@@ -314,6 +515,23 @@ describe('Exercise store', () => {
       expect(labels).toEqual([
         { domain: 'exercises', title: ownExercise.name, action: 'unsent.actions.exerciseFavoritePatch', icon: icons.action.favorite },
         { domain: 'exercises', title: ownExercise.name, action: 'unsent.actions.exerciseDelete', icon: icons.action.delete }
+      ])
+    })
+
+    it('labels the note and feedback entries with the name of their exercise', async () => {
+      const exercise = await getExercise(systemExercise.id)
+      await addExerciseNote(exercise, 'Pause länger')
+      await patchExerciseNote(exercise.notes[1], 'Griff enger')
+      await deleteExerciseNote(exercise.notes[2])
+      await setExecutionFeedback(exercise, 'NEGATIVE')
+
+      const labels = await Promise.all((await listEntries()).map(labelEntry))
+
+      expect(labels).toEqual([
+        { domain: 'exercises', title: systemExercise.name, action: 'unsent.actions.exerciseNoteCreate', icon: icons.data.note },
+        { domain: 'exercises', title: systemExercise.name, action: 'unsent.actions.exerciseNotePatch', icon: icons.action.edit },
+        { domain: 'exercises', title: systemExercise.name, action: 'unsent.actions.exerciseNoteDelete', icon: icons.action.delete },
+        { domain: 'exercises', title: systemExercise.name, action: 'unsent.actions.exerciseFeedbackPatch', icon: icons.tracker.feedbackClean }
       ])
     })
 

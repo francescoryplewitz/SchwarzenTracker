@@ -15,7 +15,7 @@ import { icons } from '@schwarzentracker/ui-kit'
 | `icons.status` | Badges, banners, confirm dialogs | positive, warning, warningOutline, negative, error, info, infoOutline, finished |
 | `icons.data` | Tables, empty states, metrics | trend, list, target, duration, sort, sortAscending, sortDescending, note, description |
 | `icons.form` | Inputs, search, filter | search, filter, check, date, dropdown |
-| `icons.tracker` | Training domain | workout, exercise, muscle, cable, category, equipment, rest, sets, reps, weight, day |
+| `icons.tracker` | Training domain | workout, exercise, muscle, cable, category, equipment, rest, sets, reps, weight, day, feedbackClean (thumb up), feedbackIssue (thumb down), record (trophy), finish (flag, finishing a workout) |
 | `icons.richText` | Rich-text toolbar | bold, italic, heading, bulletList, orderedList, link, unlink, table, addRow, addColumn, deleteRow, deleteColumn, deleteTable |
 
 ## Rules

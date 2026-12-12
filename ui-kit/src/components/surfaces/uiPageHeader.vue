@@ -33,6 +33,13 @@
     >
       {{ title }}
     </h1>
+    <div
+      v-if="$slots.badges"
+      class="ui-page-header__badges"
+      :data-test="`${testId}-badges`"
+    >
+      <slot name="badges" />
+    </div>
     <p
       v-if="subtitle"
       class="ui-page-header__subtitle"
@@ -90,6 +97,14 @@ export default defineComponent({
   font-weight: var(--ui-weight-light);
   line-height: 34px;
   letter-spacing: -0.01em;
+}
+
+.ui-page-header__badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ui-space-2);
+  margin-top: var(--ui-space-1);
 }
 
 .ui-page-header__subtitle {

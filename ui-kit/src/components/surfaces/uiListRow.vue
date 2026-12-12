@@ -16,6 +16,8 @@
     <span
       v-else-if="icon"
       class="ui-list-row__icon"
+      :class="iconTone && `ui-list-row__icon--${iconTone}`"
+      :data-test="`${testId}-icon`"
     >
       <q-icon :name="icon" />
     </span>
@@ -65,6 +67,12 @@ export default defineComponent({
   props: {
     label: { type: String, required: true },
     icon: { type: String, default: undefined },
+    // Colors only the icon field, e.g. the status of a past workout
+    iconTone: {
+      type: String,
+      default: undefined,
+      validator: value => ['positive', 'negative', 'warning'].includes(value)
+    },
     // Position in the icon field instead of an icon, e.g. the order of a plan exercise
     number: { type: Number, default: undefined },
     // Second, muted text line below the label, cut off with an ellipsis
@@ -120,6 +128,13 @@ export default defineComponent({
   background: color-mix(in srgb, var(--ui-text-muted) 14%, transparent);
   color: var(--ui-text-muted);
   font-size: 18px;
+}
+
+@each $tone in positive, negative, warning {
+  .ui-list-row__icon--#{$tone} {
+    background: var(--ui-#{$tone}-soft);
+    color: var(--ui-#{$tone});
+  }
 }
 
 .ui-list-row__text {

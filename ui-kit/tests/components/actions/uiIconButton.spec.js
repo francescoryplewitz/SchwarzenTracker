@@ -62,4 +62,18 @@ describe('UiIconButton', () => {
     expect(mountButton().classes()).not.toContain('ui-icon-button--active')
     expect(mountButton({ active: true }).classes()).toContain('ui-icon-button--active')
   })
+  it.each(['positive', 'warning', 'negative'])('applies the %s tone', (tone) => {
+    const button = mountButton({ icon: icons.tracker.feedbackClean, tone }).find('[data-test="ui-icon-button"]')
+
+    expect(button.classes()).toContain(`ui-icon-button--tone-${tone}`)
+  })
+
+  it('has no tone by default and accepts only positive, warning and negative', () => {
+    const button = mountButton().find('[data-test="ui-icon-button"]')
+    const { validator } = UiIconButton.props.tone
+
+    expect(button.classes().some(name => name.startsWith('ui-icon-button--tone-'))).toBe(false)
+    expect(['positive', 'warning', 'negative'].map(validator)).toEqual([true, true, true])
+    expect(validator('accent')).toBe(false)
+  })
 })

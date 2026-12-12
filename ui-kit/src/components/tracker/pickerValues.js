@@ -44,3 +44,9 @@ export const formatFraction = (fraction, step) => {
   const digits = stepDigits(step)
   return String(Math.round(fraction * 10 ** digits)).padStart(digits, '0')
 }
+
+// "1:30" → 90 seconds; anything that is no number gives NaN
+export const parseDuration = (text) => {
+  const [minutes, seconds] = text.split(':').map(part => Number(part.trim()))
+  return minutes * 60 + seconds
+}

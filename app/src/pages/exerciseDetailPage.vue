@@ -74,6 +74,34 @@
       :key="`execution-${exercise.id}`"
       :exercise="exercise"
     />
+    <ui-list-group
+      :caption="t('notes.section')"
+      test-id="exercise-notes-section"
+    >
+      <ui-list-row
+        v-if="latestNote"
+        :label="noteDateText(latestNote.createdAt)"
+        :description="latestNote.note"
+        wrap
+        :icon="icons.data.note"
+        :clickable="false"
+        test-id="exercise-latest-note"
+      />
+      <ui-list-row
+        v-else
+        :label="t('notes.empty')"
+        :icon="icons.data.note"
+        :clickable="false"
+        test-id="exercise-notes-empty"
+      />
+      <ui-list-row
+        :label="t(latestNote ? 'notes.all' : 'notes.add')"
+        :icon="latestNote ? icons.data.list : icons.action.add"
+        chevron
+        test-id="exercise-notes-open"
+        @click="notesOpen = true"
+      />
+    </ui-list-group>
     <ui-list-group v-if="exercise.videoUrl">
       <ui-list-row
         :label="t('exercises.detail.video')"
@@ -94,6 +122,10 @@
       :cancel-label="t('exercises.detail.cancel')"
       :icon="icons.action.delete"
       @confirm="remove"
+    />
+    <exercise-notes-sheet
+      v-model="notesOpen"
+      :exercise="exercise"
     />
   </ui-app-page>
   <ui-app-page
@@ -129,9 +161,12 @@ import {
 import { copyExercise, deleteExercise, getExercise, setFavorite } from '../exercises/exerciseStore.js'
 import { lastSyncedAt } from '../offline/sync.js'
 import { planIdsUsingExercise } from '../plans/planStore.js'
+import { workoutIdsUsingExercise } from '../workouts/workoutStore.js'
 import ExerciseFields from '../components/exercises/exerciseFields.vue'
 import ExerciseExecution from '../components/exercises/exerciseExecution.vue'
+import ExerciseNotesSheet from '../components/exercises/exerciseNotesSheet.vue'
 import { muscleLabels } from '../components/exercises/exerciseOptions.js'
+import { noteDateText } from '../components/exercises/exerciseNoteDate.js'
 
 export default defineComponent({
   name: 'ExerciseDetailPage',
@@ -150,7 +185,8 @@ export default defineComponent({
     UiNoticeBanner,
     UiStatusBadge,
     ExerciseFields,
-    ExerciseExecution
+    ExerciseExecution,
+    ExerciseNotesSheet
   },
 
   props: {
@@ -165,6 +201,7 @@ export default defineComponent({
     const source = ref(null)
     const confirmOpen = ref(false)
     const inUseNotice = ref(false)
+    const notesOpen = ref(false)
 
     let copying = false
 
@@ -186,6 +223,8 @@ export default defineComponent({
     const subtitle = computed(() => (source.value
       ? t('exercises.detail.copyOf', { name: source.value.name })
       : [t(`categories.${exercise.value.category}`), exercise.value.equipment && t(`equipment.${exercise.value.equipment}`)].filter(Boolean).join(' · ')))
+    // Notes are stored newest first
+    const latestNote = computed(() => exercise.value.notes[0])
     const muscleValues = computed(() => Object.fromEntries(exercise.value.muscleGroups.map(key => [key, 1])))
 
     // Replace keeps the deleted or missing exercise out of the history
@@ -204,10 +243,10 @@ export default defineComponent({
       router.replace(`/exercises/${created.id}`)
     }
 
-    // An exercise in an own plan is not deleted (#13); checked on the tap, because the plans may have changed since the
-    // opening; the server also refuses it with EXERCISE_IN_USE
+    // An exercise in an own plan (#13) or in the workout history (#19) is not deleted; checked on the tap, because plans
+    // and workouts may have changed since the opening; the server also refuses it with EXERCISE_IN_USE
     const selectDelete = async () => {
-      const inUse = (await planIdsUsingExercise(props.id)).length > 0
+      const inUse = (await planIdsUsingExercise(props.id)).length > 0 || (await workoutIdsUsingExercise(props.id)).length > 0
       inUseNotice.value = inUse
       confirmOpen.value = !inUse
     }
@@ -219,7 +258,7 @@ export default defineComponent({
 
     const openVideo = () => window.open(exercise.value.videoUrl, '_blank')
 
-    return { t, icons, exercise, confirmOpen, inUseNotice, subtitle, muscleValues, muscleLabels, back, backToList, copy, selectDelete, remove, openVideo, setFavorite }
+    return { t, icons, exercise, confirmOpen, inUseNotice, notesOpen, subtitle, latestNote, muscleValues, noteDateText, muscleLabels, back, backToList, copy, selectDelete, remove, openVideo, setFavorite }
   }
 })
 </script>

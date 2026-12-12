@@ -130,12 +130,6 @@ export async function flushOutbox () {
   }
 }
 
-// Pulls skip these entities, so the device values win until the entries are sent or discarded
-export async function entityIdsWithOutbox (kinds) {
-  const rows = await queryRows(`SELECT DISTINCT entityId FROM outbox WHERE kind IN (${placeholders(kinds)})`, kinds)
-  return rows.map(row => row.entityId)
-}
-
 export async function listEntries () {
   return (await queryRows('SELECT * FROM outbox ORDER BY seq')).map(toEntry)
 }
