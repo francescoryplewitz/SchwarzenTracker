@@ -45,14 +45,14 @@ In `.secrets.json` under `db.*`:
 |----------|-------------|-------------|
 | `log.level` | Log level (1=minimal, 2=warn+, 3=debug+) | `3` |
 
-### Secrets
+### Authentication
 
-Set per environment in `.secrets.json`. There are no hardcoded fallbacks. Production values in `.secrets.json` are placeholders and are overridden via `.secrets-private.json` (`SESSIONSECRET`, `CSRFSECRET` in `scripts/set-private-secrets.js`). Both env vars are **required for production**: `start:container` aborts with a non-zero exit code if either is missing.
+There is no login yet: no session cookie, no CSRF, no OIDC. The production identity provider is still to be decided (see `.ai/features/mobile-login.md`); until then production answers every protected request with `401 AUTHENTICATION_REQUIRED`.
 
-| Variable | Env (set-private-secrets) | Required | Description |
-|----------|---------------------------|----------|-------------|
-| `sessionSecret` | `SESSIONSECRET` | Production | Secret for signing the session cookie |
-| `csrfSecret` | `CSRFSECRET` | Production | Secret for CSRF token generation (only used in production) |
+| Variable | Description | Development / Test | Production |
+|----------|-------------|--------------------|------------|
+| `devUserId` | User id of the mock user that every request without credentials runs as. Override it locally in `.secrets-private.json`, e.g. `{ "devUserId": 3 }` to work with migrated production data. Tests (`NODE_ENV=test` only) pick another user per request with the header `x-dev-user-id` | Required (`1` in `.secrets.json`) | Not used |
+| `domain` | In development (`.secrets-private.json`): HTTPS tunnel URL of the local backend for `npm run mobile:ios:device`; the command aborts without an HTTPS URL | Optional, only for a real device | Application domain (see Server) |
 
 ---
 
@@ -66,23 +66,6 @@ Set per environment in `.secrets.json`. There are no hardcoded fallbacks. Produc
 | `port` | Server port (default: `5001`) |
 | `stage` | Environment label |
 
-### Authentication (OIDC)
-
-In `.secrets.json` under `auth.*`:
-
-| Variable | Description |
-|----------|-------------|
-| `auth.idpUrl` | OIDC Identity Provider URL (Discovery endpoint base), env `AUTH_URL` |
-| `auth.clientId` | OIDC client ID, env `AUTH_CLIENT_ID` |
-| `auth.clientSecret` | OIDC client secret, env `AUTH_CLIENT_SECRET` |
-| `auth.callbackUrl` | Callback URL after OIDC login, env `AUTH_CALLBACK_URL` |
-
-### Role Mapping
-
-| Variable | Description |
-|----------|-------------|
-| `roleMapping.USER` | External role for 'USER' |
-
 ---
 
 ## App (`app/`, Vite + Capacitor)
@@ -93,7 +76,7 @@ Build- and dev-time variables of the mobile app. They are read by `app/vite.conf
 |----------|-------------|-------------|------------|
 | `APP_API_URL` | Absolute HTTP(S) URL of the backend, baked into the bundle as `__APP_API_URL__` | Optional, default `http://localhost:5001` for `start:mobile`, `mobile:ios` and `mobile:android` | Required for `build:mobile`; the build aborts without it |
 | `CAP_SERVER_URL` | Live-reload URL of the Vite dev server loaded by the native web view (`server.url` in `capacitor.config.js`) | Set by `mobile:ios` / `mobile:android` to `http://localhost:<PORT>` | Must not be set; the app then loads the bundled `dist/` |
-| `PORT` | Port of the Vite dev server | Optional, default `9001` | Not used |
+| `PORT` | Port of the Vite dev server | Optional, default `10000` | Not used |
 | `ANDROID_HOME` | Android SDK location; `mobile:android` runs `adb` from `platform-tools` | Required for `mobile:android` | Not used |
 
 ### Native development
@@ -102,7 +85,8 @@ Build- and dev-time variables of the mobile app. They are read by `app/vite.conf
 - `npm run mobile:ios` / `npm run mobile:android` start the Vite dev server, build the bundle once, set `CAP_SERVER_URL` and run `npx cap run <platform>` in `app/`. Start the backend first (`npm run start:local`).
 - The iOS simulator shares the network of the Mac, so `localhost` reaches the dev server and the backend directly.
 - The Android emulator reaches the Mac through `adb reverse tcp:<port>` for the dev server port and the backend port; the script repeats it every 2 seconds while the emulator boots.
-- The web view and the API both run on `localhost`, so the `sameSite: lax` session cookie of the dev login works. A real device on the local network is not supported until the real login (PKCE, token storage) exists.
+- The app sends no credentials; the development backend runs every request as the mock user `devUserId`.
+- Real iPhone against the local backend: the tunnel URL gives anyone who knows it full access to the development database as the mock user, so stop the tunnel right after testing (and use an ngrok IP allowlist where possible). Open a tunnel to the backend port (`ngrok http 5001`; a paid ngrok account, because the free plan puts a warning page in front of browser requests and the web view would get HTML instead of JSON). Put the tunnel URL into `.secrets-private.json` as `"domain": "https://<name>.ngrok.app"` and run `npm run mobile:ios:device`: it builds the bundle against that URL, syncs it into the iOS project and opens Xcode. In Xcode pick the device and the signing team and press Run. The app loads the bundled `dist/`, so run the command again after code changes.
 
 ## Old frontend (`frontend/`, reference only until Etappe 7)
 

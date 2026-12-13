@@ -8,7 +8,7 @@ const normalizeLocale = (locale) => {
 }
 
 const getRequestLocale = (req) => {
-  return normalizeLocale(req.session?.user?.locale)
+  return normalizeLocale(req.user?.locale)
 }
 
 module.exports = {

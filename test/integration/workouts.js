@@ -62,13 +62,13 @@ describe('Workout endpoints', () => {
     await server.reset()
     server.setService('/api')
     // The standard user owns the foreign exercise, plan and workout, all other steps run as admin
-    await server.setAuth('standard')
+    server.setAuth('standard')
     foreignExerciseId = (await POST('/exercises', { id: randomUUID(), name: 'Foreign Exercise', category: 'COMPOUND' })).data.id
     foreignPlanId = (await POST('/plans', { id: randomUUID(), name: 'Foreign Plan' })).data.id
     const foreignWorkout = await POST('/workouts', workoutBody([setBody(foreignExerciseId)]))
     expect(foreignWorkout.status).to.equal(201)
     foreignWorkoutId = foreignWorkout.data.id
-    await server.setAuth('admin')
+    server.setAuth('admin')
     exerciseId = (await POST('/exercises', { id: randomUUID(), name: 'Own Exercise', category: 'COMPOUND' })).data.id
     systemExerciseId = (await GET('/exercises/snapshot')).data.find(exercise => exercise.isSystem).id
     planId = (await POST('/plans', { id: randomUUID(), name: 'Own Plan' })).data.id
@@ -284,9 +284,9 @@ describe('Workout endpoints', () => {
     })
 
     it('should return 404 for a set of a foreign workout', async () => {
-      await server.setAuth('standard')
+      server.setAuth('standard')
       const foreignSetId = (await loadSnapshot())[0].sets[0].id
-      await server.setAuth('admin')
+      server.setAuth('admin')
       const result = await PATCH(`/workouts/${foreignWorkoutId}/sets/${foreignSetId}`, { reps: 5 })
       expectApiError(result, 404, 'NOT_FOUND')
     })

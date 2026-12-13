@@ -37,7 +37,7 @@ Nicht übernehmen: BRALE-Schriften und -Farben, App-ID und Development-Team aus 
 | Backend | Bleibt und wird auf VELO-Stand gehoben, kein Neubau |
 | Migrationen | `custom-prisma-handler` ersetzt `prisma/migrations`. Das Entfernen von `prisma/migrations` hat der Owner am 2026-12-05 freigegeben („erlaube ich dir“). Die Freigabe gilt nur für das Entfernen des Ordners und der alten Migrationsskripte in Etappe 0, nicht für Eingriffe in die Produktiv-Datenbank |
 | Deployment | Wird später entschieden |
-| Secrets | Bleiben, wo sie sind (`.secrets.json` im Git, Kopie ins Docker-Image). Owner-Entscheidung 2026-12-05. Session- und CSRF-Secret kommen aus der Konfiguration, Produktion setzt `SESSIONSECRET` und `CSRFSECRET` |
+| Secrets | Bleiben, wo sie sind (`.secrets.json` im Git, Kopie ins Docker-Image). Owner-Entscheidung 2026-12-05. Session- und CSRF-Secret entfallen mit der zustandslosen Anmeldung (2026-12-13) |
 | API | Alle JSON-Routen unter `/api`, nur `/login`, `/callback`, `/logout` an der Wurzel. Fehler immer als `{ code, message, fieldErrors? }` mit englischer `message`, der Client übersetzt die Codes. Validierung antwortet mit 422 |
 | Seed | Beim Start nur in Entwicklung und Test. Produktion: `npm run db:seed` von Hand nach dem Deployment (nur System-Übungen und -Pläne) |
 | Prisma | Version 7 mit `@prisma/adapter-pg` und `prisma.config.js`. Override für `effect` nötig, bis Prisma eine sichere Version mitbringt |
@@ -67,6 +67,7 @@ Nicht übernehmen: BRALE-Schriften und -Farben, App-ID und Development-Team aus 
 | Ausführungs-Feedback | Ein Wert je Nutzer und Übung in der Übungs-Domäne (`executionFeedback` im Snapshot, `PUT /api/exercises/:id/execution-feedback`) (Owner 2026-12-11, Etappe 5 #4, #26) |
 | Bestleistungen | Je Übung gegen alle früheren abgeschlossenen Workouts (bestes Gewicht, bei gleichem Gewicht mehr Wdh.), auf dem Gerät gerechnet (Owner 2026-12-11, Etappe 5 #5, #29) |
 | Pausentimer | Lokale Benachrichtigung (`@capacitor/local-notifications`) und Vibration (`@capacitor/haptics`) beim Ablauf; Android ungefähr geplant (Owner 2026-12-12, ND-1) (Owner 2026-12-11, Etappe 5 #6) |
+| Anmeldung | Zustandslos wie der Dev-Weg der Sanierung-App: kein Session-Cookie, kein CSRF, kein Web-OIDC, keine Dev-Login-Seite. In development/test läuft jede Anfrage als Mock-Nutzer `devUserId` (Tests: Header `x-dev-user-id`), Produktion antwortet `401` bis zur Entscheidung über den IdP (Hydra/Kratos oder Cognito). Danach folgt der Gerätelogin mit Bearer-Token nach Sanierung. Echte Geräte: gebündelter Build gegen einen Tunnel auf das Backend (Owner 2026-12-13, `.ai/features/mobile-login.md`) |
 | Statistiken | Auf dem Gerät aus dem lokalen Verlauf gerechnet, die Endpunkte `/api/stats/*` sind entfernt. Bereiche Training (Ø pro Woche, Workouts, Volumen pro Woche), Übungen (Top-Satz und e1RM je Workout) und Muskelgruppen (abgeschlossene Sätze pro Woche; der frühere Muskelgruppen-Index ist entfernt); Einstieg „Fortschritt“ aus der Übungsdetailseite (Owner 2026-12-12, Etappe 6 #2–#4) |
 | Entwicklungs-DB Etappe 5 | Für das neue Schema (Notizen, ohne `PlanExerciseProgressSet`, `startedAt` ohne Default, Indizes) wird die Entwicklungs-DB zurückgesetzt statt befüllt (Owner 2026-12-11, Etappe 5 #21) |
 
@@ -138,7 +139,7 @@ Erste Domäne und Referenz für alle weiteren. Bestand: Bibliothek mit Suche und
 Ergebnis (2026-12-07): Backend mit Snapshot `GET /api/exercises/snapshot` (System + eigene), idempotentem Create mit Geräte-UUID (Validierungstyp `UUID`), `PUT /api/exercises/:id/favorite`, `409 EXERCISE_IN_USE`; Varianten, Bilder und die alten Listen-, Detail-, Fork- und Favoriten-Endpunkte sind entfernt. Kit mit `UiMuscleMap`, `UiFieldRow` und Erweiterungen (`UiListRow`, `UiStatusBadge`, `UiSelectField`, `UiSideMenu`, Icons). App mit SQLite-Migration v2, Domänen-Modul `app/src/exercises/exerciseStore.js` (Referenz für weitere Domänen), Seiten Liste und Detail (Suche, Filter, Anlegen, Autosave, Kopieren, Favorit, Löschen) und der Seite „Nicht übertragen“. Regeln in `app-guidance.md` und `crud-operations.md`. Für den Owner:
 - Entwicklungs-DB: `db:apply` ist gelaufen (2026-12-07).
 - Im iOS-Simulator geprüft (2026-12-07): Liste, Suche, Filter, Favorit, Kopieren, Bearbeiten, Anlegen, Löschen, 409 mit „Nicht übertragen“ und Verwerfen. Offline/online nur durch Tests abgedeckt. Abweichungen zu den Mockups S-1 bis S-4 behoben: Seitenaktionen von `UiAppPage` stehen in der Kopfzeile von `UiAppFrame` (Zurück ersetzt das Menü), `UiIconButton active`, `UiActionMenu variant`; Details im Etappen-Plan.
-- Lokaler Start: belegt Docker-MinIO Port 9001, `PORT=9101 npm run mobile:ios` nutzen.
+- Lokaler Start: Docker-MinIO belegt Port 9001, der Vite-Dev-Server läuft deshalb standardmäßig auf Port 10000 (Owner 2026-12-13).
 
 Hinweise für Etappe 4 (alle erledigt in Etappe 4):
 - Die Übungsauswahl für Pläne liest die lokale Tabelle `exercises` über `listExercises()`. Erledigt.
@@ -193,5 +194,6 @@ Hinweise für Etappe 7:
 ### 7 Abschluss
 
 - Bestandsdatenmigration aus dem Produktiv-Backup, das der Owner bereitstellt. Etappe 4: `WorkoutSet.exerciseId` (Pflicht) zweistufig befüllen (Spalte optional anlegen, aus `planExercise.exerciseId` füllen, dann Pflicht), `PlanExerciseSet` erst danach entfernen.
+  Stand (2026-12-12): `npm run db:restore:dev -- <dump> <quell-schema>` (aus Sanierung übernommen) spielt einen Dump in das konfigurierte Schema; `npm run db:migrate:legacy -- <dump> <quell-schema> [--url …]` spielt den Dump der alten App in ein Hilfsschema `legacy`, überträgt die Daten per `scripts/legacy-migration.sql` in das Zielschema (Inhalt wird ersetzt, Struktur muss bereits neu sein) und löscht `legacy` wieder. Produktivdaten liegen auf dem Pi (`milei`) im Container `database-db-1`, Datenbank `cory`, Schema `schwarzentracker-dev` (App v0.1.5). Dump vom 2026-12-12 gegen `base-test` migriert: alle Zeilenzahlen stimmen (Notizen = 12 Historie + 5 ohne Historie). `PlanExerciseSet` war identisch mit `PlanExercise`, es gehen nur die 34 `PlanExerciseProgressSet`-Zeilen (wie entschieden) verloren; Varianten und Bilder waren leer.
 - Altes `frontend/` und alle verbliebenen Altlasten löschen.
 - Deployment-Strategie.

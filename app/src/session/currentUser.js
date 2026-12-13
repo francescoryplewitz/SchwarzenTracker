@@ -1,12 +1,10 @@
-// Session of the signed-in user: "me" from the kv store, dev login and logout, profile language.
+// Session of the current user: "me" from the kv store and the profile language.
 // The sync loads me through the loader below and stores it in kv 'me'; this module only reads it.
 import { ref, watch } from 'vue'
 import { api } from '../api/client.js'
 import { i18n, setLocale } from '../i18n/index.js'
-import { clearAll } from '../offline/database.js'
 import { getValue, setValue } from '../offline/kvStore.js'
-import { clearRest } from '../workouts/restTimer.js'
-import { lastSyncedAt, registerMeLoader, startSync, stopSync, syncNow } from '../offline/sync.js'
+import { lastSyncedAt, registerMeLoader, startSync } from '../offline/sync.js'
 
 export const currentUser = ref(null)
 
@@ -35,29 +33,6 @@ export async function startSession () {
 
 // First and last name are optional in the user data
 export const fullName = user => [user.firstName, user.lastName].filter(Boolean).join(' ')
-
-export async function loadDevUsers () {
-  return (await api.get('/dev/users')).data
-}
-
-export async function loginAs (user) {
-  await api.post('/dev/config', { userId: user.id, roles: user.roles })
-  try {
-    await syncNow()
-  } finally {
-    // The run stores me before it flushes, so a run failing later must not leave the previous user on screen
-    await refreshCurrentUser()
-  }
-}
-
-// Needs the server; unsent writes are deleted with the local data
-export async function logout () {
-  await api.post('/dev/logout')
-  await stopSync()
-  await clearRest()
-  await clearAll()
-  currentUser.value = null
-}
 
 export async function changeLocale (locale) {
   // Stored at once, so an offline start uses the new language

@@ -1,4 +1,4 @@
-// Matchers for user and dev login responses
+// Matchers for user responses
 // They back the fixtures of the mobile app
 
 const isString = (v) => typeof v === 'string'
@@ -24,23 +24,6 @@ const currentUserMatcher = {
   locale: isString
 }
 
-// Matcher for one entry of GET /api/dev/users
-const devUserMatcher = {
-  id: isNumber,
-  firstName: isOptionalString,
-  lastName: isOptionalString,
-  email: isOptionalString,
-  roles: isStringArray
-}
-
-// Matcher for POST /api/dev/config
-const devConfigMatcher = {
-  userId: isNumber,
-  roles: isStringArray
-}
-
 module.exports = {
-  currentUserMatcher,
-  devUserMatcher,
-  devConfigMatcher
+  currentUserMatcher
 }

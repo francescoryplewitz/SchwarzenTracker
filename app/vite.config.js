@@ -27,7 +27,7 @@ export default defineConfig(({ command }) => ({
   },
   server: {
     host: '127.0.0.1',
-    port: Number(process.env.PORT ?? 9001),
+    port: Number(process.env.PORT ?? 10000),
     strictPort: true,
     fs: { allow: ['.', '../ui-kit'] }
   },

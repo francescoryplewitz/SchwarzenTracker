@@ -58,7 +58,7 @@ describe('errorText', () => {
 })
 
 describe('api client', () => {
-  it('sends the app contract header with the session cookie to the configured API', async () => {
+  it('sends the app contract header to the configured API', async () => {
     let request
     server.use(http.get(apiUrl('/user/current'), (info) => {
       request = info.request
@@ -68,7 +68,6 @@ describe('api client', () => {
     await api.get('/user/current')
 
     expect(request.headers.get('x-app-contract')).toBe('1')
-    expect(api.defaults.withCredentials).toBe(true)
   })
 
   it('gives up on a hanging request after 15 seconds', () => {

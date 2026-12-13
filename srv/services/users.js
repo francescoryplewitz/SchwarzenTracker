@@ -15,7 +15,7 @@ const getCurrentUser = async (req, res, next) => {
 }
 
 const updateLocale = async (req, res, next) => {
-  const userId = req.session.user.id
+  const userId = req.user.id
   const { locale } = req.body
 
   if (!isSupportedLocale(locale)) {
@@ -36,7 +36,6 @@ const updateLocale = async (req, res, next) => {
       data: { locale }
     })
 
-    req.session.user.locale = updated.locale
     LOG.info(`Updated locale for user ${userId} to ${updated.locale}`)
     return res.status(200).send(updated)
   } catch (e) {

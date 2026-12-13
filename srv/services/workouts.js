@@ -95,7 +95,7 @@ const hasTakenSetIds = async (sets) => {
 }
 
 const getWorkoutSnapshot = async (req, res, next) => {
-  const userId = req.session.user.id
+  const userId = req.user.id
 
   try {
     const workouts = await prisma.workout.findMany({ where: { userId }, include: recordInclude, orderBy: { startedAt: 'desc' } })
@@ -125,7 +125,7 @@ const answeredExistingWorkout = async (res, id, userId) => {
 // No server rule on a single running workout, offline creates may arrive late (#8)
 const createWorkout = async (req, res, next) => {
   const { id, planId, sets } = req.body
-  const userId = req.session.user.id
+  const userId = req.user.id
   const errors = workoutBodyErrors(req.body)
 
   if (hasErrors(errors)) return sendValidationError(res, errors)
@@ -178,7 +178,7 @@ const ownWorkoutExists = async (res, id, userId) => {
 // No transition check, the device wins
 const updateWorkout = async (req, res, next) => {
   const { id } = req.params
-  const userId = req.session.user.id
+  const userId = req.user.id
   const errors = stepErrors(req.body, WORKOUT_LIMITS)
 
   if (hasErrors(errors)) return sendValidationError(res, errors)
@@ -196,7 +196,7 @@ const updateWorkout = async (req, res, next) => {
 
 const deleteWorkout = async (req, res, next) => {
   const { id } = req.params
-  const userId = req.session.user.id
+  const userId = req.user.id
 
   try {
     const { count } = await prisma.workout.deleteMany({ where: { id, userId } })
@@ -214,7 +214,7 @@ const deleteWorkout = async (req, res, next) => {
 
 const updateWorkoutSet = async (req, res, next) => {
   const { id, setId } = req.params
-  const userId = req.session.user.id
+  const userId = req.user.id
   const errors = stepErrors(req.body, WORKOUT_SET_LIMITS)
 
   if (hasErrors(errors)) return sendValidationError(res, errors)

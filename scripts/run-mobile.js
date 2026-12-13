@@ -10,7 +10,7 @@ if (platform === 'android' && !process.env.ANDROID_HOME) {
   process.exit(1)
 }
 const appDir = path.join(__dirname, '..', 'app')
-const devPort = process.env.PORT ?? '9001'
+const devPort = process.env.PORT ?? '10000'
 const apiUrl = process.env.APP_API_URL ?? 'http://localhost:5001'
 const env = {
   ...process.env,

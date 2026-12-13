@@ -7,7 +7,6 @@ import {
   enqueue,
   flushOutbox,
   hasSendableEntries,
-  hasUnsentEntries,
   listEntries,
   onOutboxChange,
   registerSender,
@@ -159,7 +158,7 @@ describe('Offline outbox', () => {
 
       expect(sentLabels()).toEqual(['itemCreate a', 'itemDelete b', 'itemPatch a'])
       expect(sent[0].payload).toEqual({ name: 'A' })
-      expect(await hasUnsentEntries()).toBe(false)
+      expect(await listEntries()).toHaveLength(0)
     })
 
     it.each([
@@ -193,7 +192,7 @@ describe('Offline outbox', () => {
       await flushOutbox()
 
       expect(sentLabels()).toEqual(['itemCreate a', 'itemCreate b', 'itemCreate a', 'itemPatch a'])
-      expect(await hasUnsentEntries()).toBe(false)
+      expect(await listEntries()).toHaveLength(0)
     })
 
     it('holds back the children of an entity after 503 for this run and sends them with the next one', async () => {
@@ -244,7 +243,7 @@ describe('Offline outbox', () => {
       await flushOutbox()
 
       expect(sentLabels()).toEqual(['itemCreate a', 'itemCreate a', 'partCreate p'])
-      expect(await hasUnsentEntries()).toBe(false)
+      expect(await listEntries()).toHaveLength(0)
     })
 
     it('marks a rejected entry as failed with status and code and lets later entries of the entity wait', async () => {
@@ -300,7 +299,7 @@ describe('Offline outbox', () => {
       await flushOutbox()
 
       expect(sent.map(request => request.payload)).toEqual([{ name: 'A' }, { name: 'A', sets: 4 }])
-      expect(await hasUnsentEntries()).toBe(false)
+      expect(await listEntries()).toHaveLength(0)
     })
   })
 
@@ -329,7 +328,7 @@ describe('Offline outbox', () => {
 
       expect(listener).toHaveBeenCalledOnce()
       expect(sentLabels()).toEqual(['itemCreate a'])
-      expect(await hasUnsentEntries()).toBe(false)
+      expect(await listEntries()).toHaveLength(0)
     })
 
     it('removes discarded entries and notifies the change listener', async () => {
@@ -340,7 +339,7 @@ describe('Offline outbox', () => {
       await discardEntries([failed.id])
 
       expect(listener).toHaveBeenCalledOnce()
-      expect(await hasUnsentEntries()).toBe(false)
+      expect(await listEntries()).toHaveLength(0)
     })
   })
 
@@ -358,13 +357,13 @@ describe('Offline outbox', () => {
     })
 
     it('reports unsent entries while any entry waits or failed', async () => {
-      expect(await hasUnsentEntries()).toBe(false)
+      expect(await listEntries()).toHaveLength(0)
 
       statuses = { 'itemCreate a': 400 }
       await enqueue({ kind: 'itemCreate', entityId: 'a', payload: {} })
       await flushOutbox()
 
-      expect(await hasUnsentEntries()).toBe(true)
+      expect((await listEntries()).length).toBeGreaterThan(0)
     })
   })
 })

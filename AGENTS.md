@@ -61,8 +61,9 @@
 
 ## Backend Rules
 
-- All JSON routes live under `/api`. Only the OIDC routes `/login`, `/callback` and `/logout` stay at the root.
-- Every non-public route uses `authorize` with role constants from `srv/constants/user-roles.js`, e.g. `authorize([USER_ROLES.USER])`. Public routes: `/api/health`, `/api/version`, `/api/device`, `/api/csrf-token`, the OIDC routes and `/api/dev/*` (registered only in development/test).
+- All routes live under `/api`.
+- Every non-public route uses `authorize` with role constants from `srv/constants/user-roles.js`, e.g. `authorize([USER_ROLES.USER])`. Public routes: `/api/health`, `/api/version`, `/api/device` and `/api/dev/*` (registered only in development/test).
+- Authentication is stateless: no session, no cookies, no CSRF. In development and test every request runs as the mock user `devUserId` (tests pick a user with the header `x-dev-user-id`, read only with `NODE_ENV=test`); production has no login until the identity provider is decided.
 - Error responses always have the shape `{ code, message, fieldErrors? }`. Use the helpers in `srv/server/api-errors.js` and the codes in `srv/constants/api-error-codes.js`. Never hand-roll `{ error: ... }` or plain-text error bodies.
 - Input validation failures return `422 VALIDATION_FAILED` with `fieldErrors`.
 - Server messages and logs are English. The client maps error codes to German texts.

@@ -59,41 +59,28 @@
     :title="t('frame.menuTitle')"
     :close-label="t('frame.closeMenu')"
     :items="menuItems"
-    @select="selectMenuItem"
-  />
-  <ui-confirm-dialog
-    v-model="confirmOpen"
-    :title="t('logout.confirmTitle')"
-    :message="t('logout.confirmMessage')"
-    :confirm-label="t('logout.confirm')"
-    :cancel-label="t('logout.cancel')"
-    :icon="icons.status.warningOutline"
-    @confirm="confirmLogout"
   />
 </template>
 
 <script>
-import { computed, defineComponent, ref, watch } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
+import { computed, defineComponent, ref } from 'vue'
+import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import {
-  UiAppFrame, UiAppPage, UiConfirmDialog, UiEmptyState, UiIconButton, UiNavPill, UiSideMenu, UiStatusBadge, UiToast, icons
+  UiAppFrame, UiAppPage, UiEmptyState, UiIconButton, UiNavPill, UiSideMenu, UiStatusBadge, UiToast, icons
 } from '@schwarzentracker/ui-kit'
 import { isOnline } from './offline/connectivity.js'
 import { isSyncing, syncBlocked } from './offline/sync.js'
-import { useLogout } from './session/useLogout.js'
 import { failedCount } from './outbox/unsentEntries.js'
 
 export default defineComponent({
   name: 'AppRoot',
 
-  components: { UiAppFrame, UiAppPage, UiConfirmDialog, UiEmptyState, UiIconButton, UiNavPill, UiSideMenu, UiStatusBadge, UiToast },
+  components: { UiAppFrame, UiAppPage, UiEmptyState, UiIconButton, UiNavPill, UiSideMenu, UiStatusBadge, UiToast },
 
   setup () {
     const { t } = useI18n()
     const route = useRoute()
-    const router = useRouter()
-    const { confirmOpen, startLogout, confirmLogout } = useLogout()
     const menuOpen = ref(false)
 
     const navItems = computed(() => [
@@ -103,8 +90,8 @@ export default defineComponent({
       { value: 'statistics', label: t('nav.statistics'), icon: icons.navigation.statistics, to: '/statistics' }
     ])
 
-    // Public routes (login) and the start before the first navigation show the frame without menu, status and pill
-    const isAppRoute = computed(() => route.matched.length > 0 && !route.meta.public)
+    // Before the first navigation the frame shows no menu, status and pill
+    const isAppRoute = computed(() => route.matched.length > 0)
 
     // "Nicht übertragen" only while the server rejected changes
     const unsentItem = computed(() => failedCount.value > 0
@@ -113,25 +100,11 @@ export default defineComponent({
 
     const menuItems = computed(() => [
       ...unsentItem.value,
-      { value: 'profile', label: t('nav.profile'), icon: icons.navigation.profile, to: '/profile' },
-      { value: 'logout', label: t('profile.logout'), icon: icons.navigation.logout }
+      { value: 'profile', label: t('nav.profile'), icon: icons.navigation.profile, to: '/profile' }
     ])
 
-    const selectMenuItem = (value) => {
-      if (value === 'logout') {
-        startLogout()
-      }
-    }
-
-    // The session ended on the server; the stored data stays for the next login of the same user
-    watch(syncBlocked, (reason) => {
-      if (reason === 'auth') {
-        router.push('/login')
-      }
-    })
-
     return {
-      t, icons, route, isAppRoute, menuOpen, navItems, menuItems, failedCount, confirmOpen, isOnline, isSyncing, syncBlocked, selectMenuItem, confirmLogout
+      t, icons, route, isAppRoute, menuOpen, navItems, menuItems, failedCount, isOnline, isSyncing, syncBlocked
     }
   }
 })

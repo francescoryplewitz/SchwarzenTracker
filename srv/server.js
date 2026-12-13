@@ -10,15 +10,12 @@ const app = express()
 app.set('trust proxy', 1)
 const PORT = env.port ?? 5001
 
-const cookieParser = require('cookie-parser')
 const registerRoutes = require('./routes/index')
 const registerHeaders = require('./server/headers')
 const registerAuthentication = require('./server/authentication/index')
-const registerSession = require('./server/authentication/session')
 const registerAppContract = require('./server/app-contract')
 const registerProduction = require('./server/production')
 const { apiLimiter } = require('./server/rate-limit')
-const { doubleCsrfProtection, csrfErrorHandler } = require('./server/csrf')
 const { handleUnexpectedError, sendNotFoundError } = require('./server/api-errors')
 const dg = require('./data/data-generator')
 
@@ -43,15 +40,8 @@ const startServer = async () => {
   registerProduction(app)
   registerHeaders(app)
   app.use(apiLimiter)
-  app.use(cookieParser())
-  registerSession(app)
   registerAppContract(app)
-  await registerAuthentication(app)
-
-  if (!isDevOrTest) {
-    app.use(doubleCsrfProtection)
-    app.use(csrfErrorHandler)
-  }
+  registerAuthentication(app)
 
   registerRoutes(app)
   if (isDevOrTest) await dg.init()

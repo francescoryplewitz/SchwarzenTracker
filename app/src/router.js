@@ -1,7 +1,4 @@
 import { createRouter, createWebHashHistory } from 'vue-router'
-import { getValue } from './offline/kvStore.js'
-import { syncBlocked } from './offline/sync.js'
-import DevLoginPage from './pages/devLoginPage.vue'
 import ProfilePage from './pages/profilePage.vue'
 import ExercisesPage from './pages/exercisesPage.vue'
 import ExerciseDetailPage from './pages/exerciseDetailPage.vue'
@@ -15,7 +12,6 @@ import StatisticsPage from './pages/statisticsPage.vue'
 
 export const routes = [
   { path: '/', redirect: '/training' },
-  { path: '/login', name: 'login', component: DevLoginPage, meta: { public: true } },
   { path: '/training', name: 'training', component: TrainingPage },
   // Running workout or its summary, without the nav pill (UI-17, UI-19)
   { path: '/training/workouts/:id', name: 'workout', component: WorkoutPage, props: true, meta: { section: 'training', hideNav: true } },
@@ -37,18 +33,8 @@ export const routes = [
   { path: '/statistics', name: 'statistics', component: StatisticsPage }
 ]
 
-// Without a stored user or after the server session ended only the login is reachable;
-// offline the stored user keeps the app usable
-async function requireUser (to) {
-  if (!to.meta.public && (syncBlocked.value === 'auth' || await getValue('me') == null)) {
-    return '/login'
-  }
-}
-
 export function createAppRouter (history) {
-  const router = createRouter({ history, routes })
-  router.beforeEach(requireUser)
-  return router
+  return createRouter({ history, routes })
 }
 
 export const router = createAppRouter(createWebHashHistory())

@@ -1,35 +1,24 @@
 const prisma = require('../../data/prisma')
 const LOG = new Logger('DEV-AUTH')
 
-const toRequestUser = (dbUser, roles) => {
-  return {
-    id: dbUser.id,
-    firstName: dbUser.firstName,
-    lastName: dbUser.lastName,
-    email: dbUser.email,
-    externalId: dbUser.externalId,
-    roles,
-    locale: dbUser.locale
-  }
+const USER_SELECT = { id: true, firstName: true, lastName: true, email: true, externalId: true, roles: true, locale: true }
+
+// Only the tests pick a user per request; development always runs as the mock user, also behind a tunnel
+const requestedUserId = (req) => {
+  const header = process.env.NODE_ENV === 'test' ? req.get('x-dev-user-id') : undefined
+  return Number(header ?? env.devUserId)
 }
 
 const registerDevAuth = (app) => {
   LOG.info('Registering dev auth middleware')
 
   app.use(async (req, _res, next) => {
-    const devUser = req.session.devUser
-    if (!devUser) return next()
+    const userId = requestedUserId(req)
+    if (!Number.isInteger(userId)) return next()
 
     try {
-      const dbUser = await prisma.user.findUnique({ where: { id: devUser.userId } })
-      if (!dbUser) {
-        LOG.warn(`Dev auth: User ${devUser.userId} not found in database`)
-        return next()
-      }
-
-      req.user = toRequestUser(dbUser, devUser.roles)
-      req.session.user = req.user
-      LOG.debug(`Dev auth: User ${dbUser.id} with roles [${devUser.roles.join(', ')}]`)
+      const user = await prisma.user.findUnique({ where: { id: userId }, select: USER_SELECT })
+      if (user) req.user = user
       return next()
     } catch (e) {
       return next(e)

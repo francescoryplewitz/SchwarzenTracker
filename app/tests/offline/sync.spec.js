@@ -2,7 +2,7 @@ import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vite
 import { setNetworkConnected } from '../mocks/capacitor/network.js'
 import { queryRows, runStatement } from '../../src/offline/database.js'
 import { getValue, setValue } from '../../src/offline/kvStore.js'
-import { enqueue, hasUnsentEntries, listEntries, registerSender } from '../../src/offline/outbox.js'
+import { enqueue, listEntries, registerSender } from '../../src/offline/outbox.js'
 import { startConnectivity } from '../../src/offline/connectivity.js'
 import { isSyncing, lastSyncedAt, registerMeLoader, registerPull, stopSync, syncBlocked, syncNow } from '../../src/offline/sync.js'
 
@@ -78,7 +78,7 @@ describe('Offline sync', () => {
       expect(isSyncing.value).toBe(false)
       expect(loadMe).toHaveBeenCalledOnce()
       expect(sender).toHaveBeenCalledWith(expect.objectContaining({ entityId: 'b', payload: { name: 'Rudern' } }))
-      expect(await hasUnsentEntries()).toBe(false)
+      expect(await listEntries()).toHaveLength(0)
       expect(await storedItems()).toEqual([{ id: 'a', name: 'Bankdrücken' }])
       expect(lastSyncedAt.value).toMatch(isoPattern)
     })
@@ -100,7 +100,7 @@ describe('Offline sync', () => {
 
       expect(sender).not.toHaveBeenCalled()
       expect(await storedItems()).toEqual([])
-      expect(await hasUnsentEntries()).toBe(false)
+      expect(await listEntries()).toHaveLength(0)
       expect(await getValue('me')).toEqual({ id: 2, firstName: 'Ben' })
     })
 
@@ -149,7 +149,7 @@ describe('Offline sync', () => {
 
       await syncNow()
       expect(syncBlocked.value).toBe(null)
-      expect(await hasUnsentEntries()).toBe(false)
+      expect(await listEntries()).toHaveLength(0)
     })
 
     it('rejects without blocking when the network fails', async () => {
@@ -248,13 +248,13 @@ describe('Offline sync', () => {
       sender.mockRejectedValueOnce(httpError(503))
 
       await syncNow()
-      expect(await hasUnsentEntries()).toBe(true)
+      expect((await listEntries()).length).toBeGreaterThan(0)
 
       await vi.advanceTimersByTimeAsync(29999)
       expect(loadMe).toHaveBeenCalledOnce()
       await vi.advanceTimersByTimeAsync(1)
 
-      await vi.waitFor(async () => expect(await hasUnsentEntries()).toBe(false))
+      await vi.waitFor(async () => expect(await listEntries()).toHaveLength(0))
       expect(loadMe).toHaveBeenCalledTimes(2)
     })
 
@@ -322,7 +322,7 @@ describe('Offline sync', () => {
       await vi.advanceTimersByTimeAsync(30000)
 
       expect(loadMe).toHaveBeenCalledOnce()
-      expect(await hasUnsentEntries()).toBe(true)
+      expect((await listEntries()).length).toBeGreaterThan(0)
     })
   })
 })

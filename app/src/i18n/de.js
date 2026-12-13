@@ -21,16 +21,6 @@ export default {
     title: 'Bitte aktualisiere die App',
     description: 'Diese Version wird nicht mehr unterstützt. Installiere die neue Version, um weiterzumachen.'
   },
-  login: {
-    title: 'Anmeldung',
-    subtitle: 'Wähle einen Entwicklungsnutzer.',
-    loading: 'Nutzer werden geladen',
-    emptyTitle: 'Keine Nutzer gefunden',
-    emptyDescription: 'Auf dem Server gibt es noch keine Entwicklungsnutzer.',
-    loadFailed: 'Die Nutzer konnten nicht geladen werden.',
-    loginFailed: 'Die Anmeldung hat nicht geklappt.',
-    retry: 'Erneut versuchen'
-  },
   profile: {
     title: 'Profil',
     language: 'Sprache',
@@ -38,15 +28,7 @@ export default {
       de: 'Deutsch',
       en: 'English'
     },
-    localeFailed: 'Die Sprache konnte nicht gespeichert werden.',
-    logout: 'Abmelden',
-    logoutFailed: 'Die Abmeldung hat nicht geklappt.'
-  },
-  logout: {
-    confirmTitle: 'Abmelden?',
-    confirmMessage: 'Einige Änderungen sind noch nicht übertragen. Wenn Du Dich jetzt abmeldest, gehen sie verloren.',
-    confirm: 'Abmelden',
-    cancel: 'Abbrechen'
+    localeFailed: 'Die Sprache konnte nicht gespeichert werden.'
   },
   unsent: {
     menu: 'Nicht übertragen',

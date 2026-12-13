@@ -144,8 +144,3 @@ export async function discardEntries (ids) {
   notifyChange()
 }
 
-// True while any entry waits or failed, e.g. before a logout deletes them
-export async function hasUnsentEntries () {
-  const [row] = await queryRows('SELECT 1 FROM outbox LIMIT 1')
-  return row != null
-}

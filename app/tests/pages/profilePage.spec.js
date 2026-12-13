@@ -8,7 +8,7 @@ import apiErrors from '../fixtures/apiErrors.json'
 import currentUser from '../fixtures/currentUser.json'
 import ProfilePage from '../../src/pages/profilePage.vue'
 import { createAppRouter } from '../../src/router.js'
-import { getValue, setValue } from '../../src/offline/kvStore.js'
+import { setValue } from '../../src/offline/kvStore.js'
 import { refreshCurrentUser } from '../../src/session/currentUser.js'
 import { stopSync } from '../../src/offline/sync.js'
 import '../../src/exercises/exerciseStore.js'
@@ -20,7 +20,7 @@ const mountPage = async () => {
   await router.isReady()
   const { wrapper } = mountWithQuasar(ProfilePage, { router })
   await flushPromises()
-  return { wrapper, router }
+  return { wrapper }
 }
 
 const isSelected = (wrapper, locale) => wrapper.find(`[data-test="profile-locale-${locale}"]`).attributes('aria-current') === 'true'
@@ -36,7 +36,18 @@ afterEach(async () => {
 })
 
 describe('ProfilePage', () => {
-  it('shows name and email of the signed-in user', async () => {
+  it('shows the page without user data before the first sync', async () => {
+    await setValue('me', null)
+    await refreshCurrentUser()
+
+    const { wrapper } = await mountPage()
+
+    expect(wrapper.find('[data-test="ui-app-page-header-title"]').text()).toBe('Profil')
+    expect(wrapper.find('[data-test="profile-user-title"]').exists()).toBe(false)
+    expect(wrapper.find('[data-test="profile-locale-error"]').exists()).toBe(false)
+  })
+
+  it('shows name and email of the current user', async () => {
     const { wrapper } = await mountPage()
 
     expect(wrapper.find('[data-test="profile-user-title"]').text()).toBe('Standard User')
@@ -75,7 +86,6 @@ describe('ProfilePage', () => {
       expect(body).toEqual({ locale: 'en' })
       expect(isSelected(wrapper, 'en')).toBe(true)
       expect(wrapper.find('[data-test="ui-app-page-header-title"]').text()).toBe('Profile')
-      expect(wrapper.find('[data-test="profile-logout"]').text()).toBe('Sign out')
     })
 
     it('keeps the language and shows the error when saving fails', async () => {
@@ -100,32 +110,6 @@ describe('ProfilePage', () => {
       await flushPromises()
 
       expect(wrapper.find('[data-test="profile-locale-error"]').text()).toContain('Keine Verbindung zum Server.')
-    })
-  })
-
-  describe('Logout', () => {
-    it('signs out, deletes the local data and opens the login', async () => {
-      const { wrapper, router } = await mountPage()
-
-      await wrapper.find('[data-test="profile-logout"]').trigger('click')
-      await flushPromises()
-
-      expect(router.currentRoute.value.path).toBe('/login')
-      expect(await getValue('me')).toBe(null)
-    })
-
-    it('stays on the profile with the error when the server is not reachable', async () => {
-      server.use(http.post(apiUrl('/dev/logout'), () => HttpResponse.error()))
-      const { wrapper, router } = await mountPage()
-
-      await wrapper.find('[data-test="profile-logout"]').trigger('click')
-      await flushPromises()
-
-      const banner = wrapper.find('[data-test="profile-logout-error"]')
-      expect(banner.text()).toContain('Die Abmeldung hat nicht geklappt.')
-      expect(banner.text()).toContain('Keine Verbindung zum Server.')
-      expect(router.currentRoute.value.path).toBe('/profile')
-      expect(await getValue('me')).toEqual(currentUser)
     })
   })
 })

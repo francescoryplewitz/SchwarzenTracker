@@ -11,7 +11,7 @@ The interfaces of the API client, the session and the offline core below are def
 ```
 app/
 ├── index.html            # viewport-fit=cover for the safe areas
-├── vite.config.js        # __APP_API_URL__ (APP_API_URL), __APP_VERSION__, dev server port 9001
+├── vite.config.js        # __APP_API_URL__ (APP_API_URL), __APP_VERSION__, dev server port 10000
 ├── vitest.config.js      # Capacitor plugin fakes as aliases, coverage thresholds 80 % (src/offline/** 90 %)
 ├── capacitor.config.js   # com.schwarzentracker.app, webDir dist, server.url only with CAP_SERVER_URL
 ├── ios/  android/        # native projects, checked in (iOS with SPM)
@@ -20,7 +20,7 @@ app/
 │   ├── appRoot.vue       # app frame
 │   ├── router.js         # hash router
 │   ├── api/              # client.js, errorText.js
-│   ├── session/          # currentUser.js, useLogout.js
+│   ├── session/          # currentUser.js
 │   ├── offline/          # database, migrations, kvStore, outbox, sync, connectivity
 │   ├── outbox/           # entryLabels, unsentEntries (UI side of failed entries)
 │   ├── exercises/        # exerciseStore.js (domain module with child records: notes; feedback state, section 6)
@@ -44,8 +44,8 @@ app/
 
 ## 3. Frame
 
-- `appRoot.vue` owns the frame with `UiAppFrame`: connectivity and sync state (`UiStatusBadge` "Offline" / "Wird aktualisiert …") in the head, `UiNavPill` (Training, Pläne, Übungen, Statistik) in the `bottom` slot, `UiSideMenu` with Profil and Abmelden.
-- The frame is always rendered (it owns the top and bottom safe areas). On public routes (`/login`) and before the first navigation the `start`, `center` and `bottom` slots stay empty: no menu, no status, no pill.
+- `appRoot.vue` owns the frame with `UiAppFrame`: connectivity and sync state (`UiStatusBadge` "Offline" / "Wird aktualisiert …") in the head, `UiNavPill` (Training, Pläne, Übungen, Statistik) in the `bottom` slot, `UiSideMenu` with Profil.
+- The frame is always rendered (it owns the top and bottom safe areas). Before the first navigation the `start`, `center` and `bottom` slots stay empty: no menu, no status, no pill.
 - Every page is wrapped in `UiAppPage` (`title` required, optional `subtitle`, `start` slot for the back button on sub pages, `actions` slot). Both slots appear in the frame header row; a `start` slot replaces the menu button there. Badges of the page (e.g. day and status of the running workout) go into the `badges` slot under the title, elements floating above the bottom edge (e.g. the rest `UiTimerPill`) into the `floating` slot. Pages never build their own header or fixed bottom elements and never set safe-area padding themselves.
 - Pages that need the full height (e.g. the unsent entries page, the plan sort mode `/plans/:id/order`) set `meta: { hideNav: true }` on their route; `appRoot.vue` then hides the nav pill. A mode of a page that hides the pill is its own route, not a page state.
 - Toasts: `appRoot.vue` places one `UiToast` in the default slot of `UiAppFrame`; pages and components call `useUiToast().show({ message, actionLabel, onAction, ... })` (e.g. "Rückgängig" in the plan sort mode) and never render their own toast.
@@ -54,19 +54,17 @@ app/
 
 ## 4. API client
 
-- `src/api/client.js` is the only HTTP access: axios with the base URL `__APP_API_URL__`, `withCredentials` (session cookie `st.sid`) and the header `X-App-Contract` with the contract version on every request. Header name and version exist once here and once in `srv/constants/app-contract.js`.
+- `src/api/client.js` is the only HTTP access: axios with the base URL `__APP_API_URL__`, no credentials, and the header `X-App-Contract` with the contract version on every request. Header name and version exist once here and once in `srv/constants/app-contract.js`.
 - Only the offline core (senders, pulls, `syncNow`) and the session use the client. Pages and components never call it for domain data.
 - Status handling:
-  - `401` → session ends, route to `/login`; the sync stops with `syncBlocked = 'auth'`.
+  - `401` → the sync stops with `syncBlocked = 'auth'`; there is no login page yet, so the app keeps showing its stored data.
   - `426 APP_CONTRACT_UNSUPPORTED` → update notice "Bitte aktualisiere die App"; the sync stops with `syncBlocked = 'update'`.
 - Error texts: `errorText(error)` in `src/api/errorText.js` maps the error `code` to `errors.<CODE>` in `src/i18n`. Never show the server `message`.
 
-## 5. Dev login and session
+## 5. Session
 
-- Development and test only: the dev login page lists `GET /api/dev/users`, a selection sends `POST /api/dev/config { userId, roles }`, then `syncNow()` and routes to `/training`.
-- `GET /api/user/current` is "me". `src/session/currentUser.js` registers it with `registerMeLoader(fn)`; the loader only returns me, the sync stores it under the `kv` key `'me'` (`getValue`/`setValue` in `src/offline/kvStore.js`). The session reads me from there and sets the locale. `appRoot.vue` reacts to `syncBlocked` (`'auth'` → login, `'update'` → update notice). The router guard sends every non-public route to `/login` while kv `'me'` is missing or `syncBlocked` is `'auth'`.
-- Logout: warn when `hasUnsentEntries()`, then `POST /api/dev/logout`, `await stopSync()`, `clearRest()` (ends a running rest and cancels its notification), `clearAll()`, route to `/login`.
-- The real login (PKCE, secure token storage) comes later; until then only simulator and emulator are supported (section 9).
+- There is no login yet (Owner 2026-12-13, `.ai/features/mobile-login.md`): the app sends no credentials and the development backend runs every request as its mock user (`devUserId`). The device login with Bearer token follows the Sanierung app once the production identity provider is decided; it will replace this section.
+- `GET /api/user/current` is "me". `src/session/currentUser.js` registers it with `registerMeLoader(fn)`; the loader only returns me, the sync stores it under the `kv` key `'me'` (`getValue`/`setValue` in `src/offline/kvStore.js`). The session reads me from there and sets the locale. Before the first sync there is no me: pages work from the local store, the profile shows name and e-mail once me is stored. `appRoot.vue` shows the update notice for `syncBlocked === 'update'`.
 
 ## 6. Offline core
 
@@ -95,7 +93,7 @@ The whole app works offline. The device holds a full copy of the user's data per
 - Any error without a request (code error, SQLite error of the sender while storing the response) → mark the entry `failed` with `errorStatus` and `errorCode` `null`.
 - A `failed` entry holds back the later entries of its entity and all entries whose `parentId` is its entity until it is retried or discarded. `enqueue`, `retryEntries` and `discardEntries` notify the sync. In SQL the parent check is `parentId IS NULL OR parentId NOT IN (...)`, because `NULL NOT IN (...)` is never true.
 - Success → delete the entry only if its payload did not change while it was sent.
-- `listEntries()` and `hasUnsentEntries()` feed the UI (failed list, logout warning).
+- `listEntries()` feeds the UI (failed list).
 
 ### Conflicts: the device wins
 
@@ -107,7 +105,7 @@ The whole app works offline. The device holds a full copy of the user's data per
 - `syncNow()`: load me (when a different user was stored `clearAll()`), flush the outbox, run the registered pulls, set `lastSyncedAt`. State refs: `isSyncing`, `lastSyncedAt`, `syncBlocked` (`'auth' | 'update' | null`).
 - `startSync()` is called once at app start: it starts connectivity and wires the triggers (`onOutboxChange` for writes).
 - `onOutboxChange(listener)` holds several listeners (called after `enqueue`, `retryEntries` and `discardEntries`, not awaited): the sync sends, `unsentEntries.js` refreshes `failedCount`.
-- `await stopSync()` on logout before `clearAll()`: no new run starts (triggers, retry, queued following run), the retry timer is cleared, and it resolves after the running run ended (its error is ignored). The next `syncNow()` (login) or `startSync()` allows runs again.
+- `await stopSync()`: no new run starts (triggers, retry, queued following run), the retry timer is cleared, and it resolves after the running run ended (its error is ignored). The next `syncNow()` or `startSync()` allows runs again. Today only the specs use it to end the sync between tests; the logout of the device login will call it before `clearAll()`.
 - Triggers: app start, reconnect (`onReconnect`), resume (`onResume`), after every `enqueue` when `isOnline`. A run retries once after 30 seconds while online and not blocked when it failed for another reason than `401`/`426`, or when it leaves sendable entries (`hasSendableEntries()`: pending entries whose entity and parent have no `failed` entry). Entries waiting behind a `failed` entry never cause a retry.
 - Connectivity (`src/offline/connectivity.js`): `isOnline`, `onReconnect(fn)`, `onResume(fn)` over `@capacitor/network` and `@capacitor/app`.
 
@@ -193,12 +191,12 @@ Statistics are computed on the device from the local history; there is no server
 ## 9. Native development
 
 - Backend first: `npm run start:local`.
-- `npm run start:mobile` only serves the Vite live-reload dev server (port 9001, API `http://localhost:5001`) that the simulator or emulator loads. A plain browser cannot run the app: there is no web SQLite, so the route guard and the sync fail there.
+- `npm run start:mobile` only serves the Vite live-reload dev server (port 10000, API `http://localhost:5001`) that the simulator or emulator loads. A plain browser cannot run the app: there is no web SQLite, so the sync fails there.
 - Simulator/emulator with live reload: `npm run mobile:ios` / `npm run mobile:android` (`scripts/run-mobile.js`: dev server, one build, `CAP_SERVER_URL`, `npx cap run <platform>`; Android additionally `adb reverse` for the dev server and backend ports). Extra arguments go to `cap run`, e.g. `npm run mobile:ios -- --target <id>`.
-- Real devices on the local network are not supported until the real login (the `sameSite: lax` session cookie needs `localhost`).
+- Real device: `npm run mobile:ios:device` (`scripts/build-ios-device.js`) builds the bundle against the tunnel URL `domain` of `.secrets-private.json`, runs `npx cap sync ios` and `npx cap open ios`; Run in Xcode (`docs/ENV.md`, Native development).
 - Production bundle: `APP_API_URL=https://… npm run build:mobile`.
 - After adding, removing or updating a Capacitor plugin run `npx cap sync` in `app/` and commit the changes in `app/ios` and `app/android` together with `package.json` and `package-lock.json`. After pulling such a change run `npm ci` in `app/`.
-- Rest timer (`src/workouts/restTimer.js`): one rest at a time, stored under the `kv` key `'restTimer'` (`{ workoutId, setId, endsAt, totalSeconds, pausedRemaining, notification }`), so it survives an app restart; `restoreRest()` at boot continues it. Functions: `startRest` (a rest of 0 s does not start), `adjustRest(±15)` (reaching 0 s left ends the rest like `clearRest`), `pauseRest`/`resumeRest`, `skipRest` (= `clearRest`). `clearRest()` runs on logout, when the workout is paused and when it is finished or abandoned.
+- Rest timer (`src/workouts/restTimer.js`): one rest at a time, stored under the `kv` key `'restTimer'` (`{ workoutId, setId, endsAt, totalSeconds, pausedRemaining, notification }`), so it survives an app restart; `restoreRest()` at boot continues it. Functions: `startRest` (a rest of 0 s does not start), `adjustRest(±15)` (reaching 0 s left ends the rest like `clearRest`), `pauseRest`/`resumeRest`, `skipRest` (= `clearRest`). `clearRest()` runs when the workout is paused and when it is finished or abandoned.
 - Native plugins of the rest timer:
   - `@capacitor/local-notifications`: the first rest asks for the permission; denied → no notification, only vibration and the in-app timer. The notification is scheduled for the end of the rest and rescheduled or cancelled on every change (±, pause, skip, end). It shows only in the background (`foreground: false`; iOS shows nothing in the foreground). Android schedules inexact (`isExactNotification: false`), so it may arrive late (Doze); the owner decided to keep it inexact (ND-1, 2026-12-12).
   - `@capacitor/haptics`: vibrates when the rest ends while the app is open; a rest that ended long ago (app in the background or closed) ends without vibration.

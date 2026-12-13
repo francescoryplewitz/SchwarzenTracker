@@ -27,41 +27,25 @@
         data-test="profile-locale-error"
       />
     </template>
-    <ui-notice-banner
-      v-if="logoutError"
-      tone="negative"
-      :title="t('profile.logoutFailed')"
-      :description="logoutError"
-      data-test="profile-logout-error"
-    />
-    <ui-action-button
-      :label="t('profile.logout')"
-      tone="negative"
-      block
-      data-test="profile-logout"
-      @click="startLogout"
-    />
   </ui-app-page>
 </template>
 
 <script>
-import { defineComponent, onUnmounted, ref } from 'vue'
+import { defineComponent, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { UiActionButton, UiAppPage, UiCard, UiListGroup, UiListRow, UiNoticeBanner } from '@schwarzentracker/ui-kit'
+import { UiAppPage, UiCard, UiListGroup, UiListRow, UiNoticeBanner } from '@schwarzentracker/ui-kit'
 import { errorText } from '../api/errorText.js'
 import { locales } from '../i18n/index.js'
 import { syncNow } from '../offline/sync.js'
 import { changeLocale, currentUser, fullName } from '../session/currentUser.js'
-import { useLogout } from '../session/useLogout.js'
 
 export default defineComponent({
   name: 'ProfilePage',
 
-  components: { UiActionButton, UiAppPage, UiCard, UiListGroup, UiListRow, UiNoticeBanner },
+  components: { UiAppPage, UiCard, UiListGroup, UiListRow, UiNoticeBanner },
 
   setup () {
     const { t } = useI18n()
-    const { logoutError, startLogout } = useLogout()
     const localeError = ref(null)
 
     const selectLocale = async (locale) => {
@@ -75,12 +59,7 @@ export default defineComponent({
       }
     }
 
-    // A failed logout is only reported until the profile is left
-    onUnmounted(() => {
-      logoutError.value = null
-    })
-
-    return { t, locales, currentUser, fullName, localeError, logoutError, selectLocale, startLogout }
+    return { t, locales, currentUser, fullName, localeError, selectLocale }
   }
 })
 </script>

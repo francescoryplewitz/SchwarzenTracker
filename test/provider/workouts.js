@@ -22,7 +22,7 @@ describe('Workout API Contract Tests', () => {
     await server.checkConnection()
     await server.reset()
     server.setService('/api')
-    await server.setAuth('admin')
+    server.setAuth('admin')
   })
 
   describe('POST /workouts', () => {

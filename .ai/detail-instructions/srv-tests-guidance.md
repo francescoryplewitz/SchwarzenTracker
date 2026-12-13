@@ -82,7 +82,7 @@ describe('resource related tests', () => {
 - Error bodies follow the contract `{ code, message, fieldErrors? }` (see `srv/server/api-errors.js`, `srv/constants/api-error-codes.js`).
 - Assert the status and `code` (and `fieldErrors` keys/codes for validation). Never assert `message` text; messages are English and may change.
 - Input validation failures are `422` with code `VALIDATION_FAILED`.
-- Missing login is `401 AUTHENTICATION_REQUIRED`, missing role is `403 FORBIDDEN`, invalid CSRF token is `403 CSRF_TOKEN_INVALID`.
+- Missing login is `401 AUTHENTICATION_REQUIRED`, missing role is `403 FORBIDDEN`.
 
 ## Technologies Used
 

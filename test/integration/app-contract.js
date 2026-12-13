@@ -13,12 +13,11 @@ describe('App contract header', () => {
   before(async function () {
     await server.checkConnection()
     server.setService('/api')
-    server.resetSession()
-    await server.setAuth('standard')
+    server.setAuth('standard')
   })
 
   after(() => {
-    server.resetSession()
+    server.resetAuth()
   })
 
   it('should return 400 APP_CONTRACT_REQUIRED when the header is missing', async () => {
@@ -48,23 +47,19 @@ describe('App contract header', () => {
   })
 
   it('should check the header before authentication', async () => {
-    server.resetSession()
+    // An unknown user is unauthenticated, so the contract check must answer first
+    server.setUser(999999)
     const result = await GET('/user/current', '/api', jsonOnly)
     expectApiError(result, 400, 'APP_CONTRACT_REQUIRED')
   })
 
   describe('exempt paths', () => {
-    for (const path of ['/health', '/version', '/device', '/csrf-token', '/dev/users', '/dev/config']) {
+    for (const path of ['/health', '/version', '/device', '/dev/test/user-only']) {
       it(`should serve ${path} without header`, async () => {
         const result = await GET(path, '/api', jsonOnly)
         expect(result.status).to.equal(200)
       })
     }
-
-    it('should accept dev login without header', async () => {
-      const result = await POST('/dev/config', { userId: 1, roles: ['user'] }, '/api', jsonOnly)
-      expect(result.status).to.equal(200)
-    })
 
     it('should not check root routes outside /api', async () => {
       const result = await GET('/does-not-exist', '', jsonOnly)

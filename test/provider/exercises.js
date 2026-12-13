@@ -25,7 +25,7 @@ describe('Exercise API Contract Tests', () => {
     await server.checkConnection()
     await server.reset()
     server.setService('/api')
-    await server.setAuth('admin')
+    server.setAuth('admin')
     const snapshot = await GET('/exercises/snapshot')
     expect(snapshot.status).to.equal(200)
     systemExerciseId = snapshot.data.find(exercise => exercise.isSystem).id

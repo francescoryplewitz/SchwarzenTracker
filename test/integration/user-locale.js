@@ -5,7 +5,7 @@ describe('User locale endpoint', () => {
     await server.checkConnection()
     await server.reset()
     server.setService('/api')
-    await server.setAuth('standard')
+    server.setAuth('standard')
   })
 
   it('should update locale for the current user', async () => {

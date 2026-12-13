@@ -5,9 +5,9 @@
 // registerPull(domain, async () => {})
 //                                     replaces the stored snapshot of a domain; rows with open outbox entries must be kept (device wins)
 // syncNow()                           one run; calls during a run share one following run; rejects with the error of the run;
-//                                     allows runs again after stopSync (login)
+//                                     allows runs again after stopSync
 // startSync()                         app start wires the triggers (reconnect, resume, outbox change) and allows runs
-// await stopSync()                    logout: no new run starts (triggers, retry, queued following run) until the next
+// await stopSync()                    no new run starts (triggers, retry, queued following run) until the next
 //                                     syncNow or startSync; resolves after the running run ended, its error ignored
 import { ref } from 'vue'
 import { clearAll } from './database.js'
@@ -130,7 +130,6 @@ export async function startSync () {
   syncWhenOnline()
 }
 
-// On logout before clearAll, so no run of the previous user writes afterwards
 export async function stopSync () {
   stopped = true
   clearTimeout(retryTimer)

@@ -43,14 +43,14 @@ describe('Plan endpoints', () => {
     await server.reset()
     server.setService('/api')
     // The standard user owns the foreign plan and exercise, all other steps run as admin
-    await server.setAuth('standard')
+    server.setAuth('standard')
     const foreignExercise = await POST('/exercises', { id: randomUUID(), name: 'Foreign Exercise', category: 'COMPOUND' })
     expect(foreignExercise.status).to.equal(201)
     foreignExerciseId = foreignExercise.data.id
     const foreignPlan = await POST('/plans', planBody({ name: 'Foreign Plan' }))
     expect(foreignPlan.status).to.equal(201)
     foreignPlanId = foreignPlan.data.id
-    await server.setAuth('admin')
+    server.setAuth('admin')
     const ownExercise = await POST('/exercises', { id: randomUUID(), name: 'Own Exercise', category: 'ISOLATION' })
     expect(ownExercise.status).to.equal(201)
     ownExerciseId = ownExercise.data.id
@@ -211,9 +211,9 @@ describe('Plan endpoints', () => {
 
     it('should keep the favorite state per user', async () => {
       await PUT(`/plans/${systemPlan.id}/favorite`, { isFavorite: true })
-      await server.setAuth('standard')
+      server.setAuth('standard')
       const otherUserPlan = await findPlan(systemPlan.id)
-      await server.setAuth('admin')
+      server.setAuth('admin')
       expect(otherUserPlan.isFavorite).to.equal(false)
       await PUT(`/plans/${systemPlan.id}/favorite`, { isFavorite: false })
     })

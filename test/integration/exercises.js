@@ -46,22 +46,22 @@ describe('Exercise endpoints', () => {
     await server.reset()
     server.setService('/api')
     // The standard user owns the foreign exercise, all other steps run as admin
-    await server.setAuth('standard')
+    server.setAuth('standard')
     const foreign = await POST('/exercises', exerciseBody({ name: 'Foreign Exercise' }))
     expect(foreign.status).to.equal(201)
     foreignExerciseId = foreign.data.id
-    await server.setAuth('admin')
+    server.setAuth('admin')
     systemExercise = (await loadSnapshot()).find(exercise => exercise.isSystem)
   })
 
   describe('Authorization', () => {
     after(async () => {
-      await server.setAuth('admin')
+      server.setAuth('admin')
     })
 
     it('should return 401 AUTHENTICATION_REQUIRED for the snapshot without user', async () => {
       // Dev auth resolves no user for an unknown user id
-      await POST('/dev/config', { userId: 999999, roles: ['user'] })
+      server.setUser(999999)
       const result = await GET('/exercises/snapshot')
       expectApiError(result, 401, 'AUTHENTICATION_REQUIRED')
     })
@@ -232,9 +232,9 @@ describe('Exercise endpoints', () => {
     })
 
     it('should keep the favorite per user', async () => {
-      await server.setAuth('standard')
+      server.setAuth('standard')
       const isFavorite = await isFavoriteInSnapshot(systemExercise.id)
-      await server.setAuth('admin')
+      server.setAuth('admin')
       expect(isFavorite).to.equal(false)
     })
 
@@ -302,9 +302,9 @@ describe('Exercise endpoints', () => {
     })
 
     it('should keep the feedback per user', async () => {
-      await server.setAuth('standard')
+      server.setAuth('standard')
       const feedback = await feedbackInSnapshot(systemExercise.id)
-      await server.setAuth('admin')
+      server.setAuth('admin')
       expect(feedback).to.equal(null)
     })
 
@@ -349,9 +349,9 @@ describe('Exercise endpoints', () => {
     })
 
     it('should not show the notes to another user', async () => {
-      await server.setAuth('standard')
+      server.setAuth('standard')
       const notes = await notesInSnapshot(systemExercise.id)
-      await server.setAuth('admin')
+      server.setAuth('admin')
       expect(notes).to.deep.equal([])
     })
 
@@ -373,9 +373,9 @@ describe('Exercise endpoints', () => {
     it('should return 409 CONFLICT for a note id of another user', async () => {
       const body = noteBody()
       await POST(`/exercises/${systemExercise.id}/notes`, body)
-      await server.setAuth('standard')
+      server.setAuth('standard')
       const result = await POST(`/exercises/${systemExercise.id}/notes`, body)
-      await server.setAuth('admin')
+      server.setAuth('admin')
       expectApiError(result, 409, 'CONFLICT')
     })
 
@@ -427,10 +427,10 @@ describe('Exercise endpoints', () => {
     })
 
     it('should return 404 for a note of another user', async () => {
-      await server.setAuth('standard')
+      server.setAuth('standard')
       const patch = await PATCH(`/exercises/${createdExerciseId}/notes/${note.id}`, { note: 'Foreign change' })
       const remove = await DELETE(`/exercises/${createdExerciseId}/notes/${note.id}`)
-      await server.setAuth('admin')
+      server.setAuth('admin')
       expectApiError(patch, 404, 'NOT_FOUND')
       expectApiError(remove, 404, 'NOT_FOUND')
     })

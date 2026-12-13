@@ -11,8 +11,7 @@ import exerciseSnapshot from './fixtures/exerciseSnapshot.json'
 import AppRoot from '../src/appRoot.vue'
 import { createAppRouter } from '../src/router.js'
 import { startConnectivity } from '../src/offline/connectivity.js'
-import { getValue, setValue } from '../src/offline/kvStore.js'
-import { enqueue, hasUnsentEntries } from '../src/offline/outbox.js'
+import { setValue } from '../src/offline/kvStore.js'
 import { stopSync, syncBlocked, syncNow } from '../src/offline/sync.js'
 import { deleteExercise, getExercise } from '../src/exercises/exerciseStore.js'
 import { refreshFailedCount } from '../src/outbox/unsentEntries.js'
@@ -27,7 +26,7 @@ const mountApp = async (path) => {
   return { wrapper, router }
 }
 
-// Side menu and confirm dialog are teleported to the body
+// The side menu is teleported to the body
 const find = selector => document.querySelector(`[data-test="${selector}"]`)
 
 const click = async (selector) => {
@@ -68,16 +67,6 @@ afterEach(async () => {
 
 describe('AppRoot', () => {
   describe('Frame', () => {
-    it('shows the login in the frame without menu, status and nav pill', async () => {
-      setNetworkConnected(false)
-      const { wrapper } = await mountApp('/login')
-
-      expect(wrapper.find('[data-test="ui-app-frame-page"]').text()).toContain('Anmeldung')
-      expect(wrapper.find('[data-test="app-menu-button"]').exists()).toBe(false)
-      expect(wrapper.find('[data-test="app-offline"]').exists()).toBe(false)
-      expect(wrapper.find('[data-test="ui-nav-pill"]').exists()).toBe(false)
-    })
-
     it('shows menu and nav pill only once the first navigation ended', async () => {
       const router = createAppRouter(createMemoryHistory())
       const { wrapper } = mountWithQuasar(AppRoot, { router })
@@ -150,19 +139,17 @@ describe('AppRoot', () => {
       expect(wrapper.find('[data-test="app-syncing"]').exists()).toBe(false)
     })
 
-    it('opens the login when the server session ended', async () => {
+    it('keeps the page and blocks the sync when the server rejects the user', async () => {
       failUserLoad(HttpResponse.json(apiErrors.authenticationRequired, { status: 401 }))
       const { wrapper, router } = await mountApp('/training')
 
       await expect(syncNow()).rejects.toThrow()
       await flushPromises()
 
-      expect(router.currentRoute.value.path).toBe('/login')
-      expect(wrapper.find('[data-test="ui-app-page-header-title"]').text()).toBe('Anmeldung')
-
-      await router.push('/training')
-      await flushPromises()
-      expect(router.currentRoute.value.path).toBe('/login')
+      expect(syncBlocked.value).toBe('auth')
+      expect(router.currentRoute.value.path).toBe('/training')
+      expect(wrapper.find('[data-test="ui-app-page-header-title"]').text()).toBe('Training')
+      expect(wrapper.find('[data-test="app-menu-button"]').exists()).toBe(true)
     })
 
     it('asks for an app update instead of the page when the server no longer supports the app', async () => {
@@ -189,70 +176,13 @@ describe('AppRoot', () => {
       expect(wrapper.find('[data-test="ui-app-page-header-title"]').text()).toBe('Profil')
     })
 
-    it('signs out at once without unsent changes', async () => {
-      const { wrapper, router } = await mountApp('/training')
-
-      await openMenu(wrapper)
-      expect(find('ui-side-menu-logout').innerHTML).toContain('mdi-logout')
-      await click('ui-side-menu-logout')
-
-      expect(find('ui-confirm-dialog')).toBe(null)
-      expect(router.currentRoute.value.path).toBe('/login')
-      expect(await getValue('me')).toBe(null)
-    })
-
-    it('asks before unsent changes are deleted and keeps them on cancel', async () => {
-      await enqueue({ kind: 'itemPatch', entityId: 'a', payload: { name: 'A' } })
-      const { wrapper, router } = await mountApp('/training')
-
-      await openMenu(wrapper)
-      await click('ui-side-menu-logout')
-      expect(find('ui-confirm-dialog-message').textContent).toContain('gehen sie verloren')
-
-      await click('ui-confirm-dialog-cancel')
-
-      expect(router.currentRoute.value.path).toBe('/training')
-      expect(await hasUnsentEntries()).toBe(true)
-    })
-
-    it('deletes unsent changes and signs out after the confirmation', async () => {
-      await enqueue({ kind: 'itemPatch', entityId: 'a', payload: { name: 'A' } })
-      const { wrapper, router } = await mountApp('/training')
-
-      await openMenu(wrapper)
-      await click('ui-side-menu-logout')
-      await click('ui-confirm-dialog-confirm')
-
-      expect(router.currentRoute.value.path).toBe('/login')
-      expect(await hasUnsentEntries()).toBe(false)
-      expect(await getValue('me')).toBe(null)
-    })
-
-    it('shows a failed logout on the profile', async () => {
-      server.use(http.post(apiUrl('/dev/logout'), () => HttpResponse.error()))
-      const { wrapper, router } = await mountApp('/training')
-
-      await openMenu(wrapper)
-      await click('ui-side-menu-logout')
-
-      expect(router.currentRoute.value.path).toBe('/profile')
-      expect(wrapper.find('[data-test="profile-logout-error"]').text()).toContain('Keine Verbindung zum Server.')
-      expect(await getValue('me')).toEqual(currentUser)
-    })
-
-    it('forgets the failed logout once the profile is left', async () => {
-      server.use(http.post(apiUrl('/dev/logout'), () => HttpResponse.error()))
+    it('offers no logout', async () => {
       const { wrapper } = await mountApp('/training')
-      await openMenu(wrapper)
-      await click('ui-side-menu-logout')
 
-      await wrapper.find('[data-test="ui-nav-pill-training"]').trigger('click')
-      await flushPromises()
       await openMenu(wrapper)
-      await click('ui-side-menu-profile')
 
-      expect(wrapper.find('[data-test="ui-app-page-header-title"]').text()).toBe('Profil')
-      expect(wrapper.find('[data-test="profile-logout-error"]').exists()).toBe(false)
+      expect(find('ui-side-menu-profile')).not.toBe(null)
+      expect(find('ui-side-menu-logout')).toBe(null)
     })
   })
 

@@ -1,10 +1,8 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { flushPromises } from '@vue/test-utils'
 import { createMemoryHistory } from 'vue-router'
-import currentUser from './fixtures/currentUser.json'
 import AppRoot from '../src/appRoot.vue'
 import { createAppRouter } from '../src/router.js'
-import { setValue } from '../src/offline/kvStore.js'
 import { syncBlocked } from '../src/offline/sync.js'
 import { mountWithQuasar } from './setup/mountWithQuasar.js'
 
@@ -24,50 +22,31 @@ beforeEach(() => {
 })
 
 describe('router', () => {
-  describe('Signed in', () => {
-    beforeEach(async () => {
-      await setValue('me', currentUser)
-    })
+  it('redirects the start path to training', async () => {
+    const { wrapper, router } = await mountApp('/')
 
-    it('redirects the start path to training', async () => {
-      const { wrapper, router } = await mountApp('/')
-
-      expect(router.currentRoute.value.path).toBe('/training')
-      expect(pageTitle(wrapper)).toBe('Training')
-    })
-
-    it.each([
-      ['/plans', 'Pläne'],
-      ['/exercises', 'Übungen'],
-      ['/statistics', 'Statistik'],
-      ['/profile', 'Profil'],
-      ['/login', 'Anmeldung']
-    ])('renders the page for %s', async (path, title) => {
-      const { wrapper } = await mountApp(path)
-
-      expect(pageTitle(wrapper)).toBe(title)
-    })
+    expect(router.currentRoute.value.path).toBe('/training')
+    expect(pageTitle(wrapper)).toBe('Training')
   })
 
-  describe('Session ended on the server', () => {
-    beforeEach(async () => {
-      await setValue('me', currentUser)
-      syncBlocked.value = 'auth'
-    })
+  // No stored user before the first sync: the pages open from the local store
+  it.each([
+    ['/plans', 'Pläne'],
+    ['/exercises', 'Übungen'],
+    ['/statistics', 'Statistik'],
+    ['/profile', 'Profil']
+  ])('renders the page for %s', async (path, title) => {
+    const { wrapper } = await mountApp(path)
 
-    it.each(['/training', '/profile'])('sends %s to the login although the user is stored', async (path) => {
-      const { router } = await mountApp(path)
-
-      expect(router.currentRoute.value.path).toBe('/login')
-    })
+    expect(pageTitle(wrapper)).toBe(title)
   })
 
-  describe('Signed out', () => {
-    it.each(['/', '/training', '/profile'])('sends %s to the login', async (path) => {
-      const { wrapper, router } = await mountApp(path)
+  it('stays on the page when the server rejected the user', async () => {
+    syncBlocked.value = 'auth'
 
-      expect(router.currentRoute.value.path).toBe('/login')
-      expect(pageTitle(wrapper)).toBe('Anmeldung')
-    })
+    const { wrapper, router } = await mountApp('/training')
+
+    expect(router.currentRoute.value.path).toBe('/training')
+    expect(pageTitle(wrapper)).toBe('Training')
   })
 })

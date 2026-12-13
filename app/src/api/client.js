@@ -5,7 +5,6 @@ const appContractVersion = '1'
 
 export const api = axios.create({
   baseURL: `${__APP_API_URL__}/api`,
-  withCredentials: true,
   // A hanging request would block the sync; a timeout fails like a missing connection
   timeout: 15000,
   headers: { 'X-App-Contract': appContractVersion }

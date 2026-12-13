@@ -29,7 +29,7 @@ describe('Plan API Contract Tests', () => {
     await server.checkConnection()
     await server.reset()
     server.setService('/api')
-    await server.setAuth('admin')
+    server.setAuth('admin')
     const exercises = await GET('/exercises/snapshot')
     expect(exercises.status).to.equal(200)
     systemExerciseId = exercises.data.find(exercise => exercise.isSystem).id

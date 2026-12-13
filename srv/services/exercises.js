@@ -18,15 +18,15 @@ const recordInclude = (req) => ({
     select: { name: true, description: true }
   },
   userFavorites: {
-    where: { userId: req.session.user.id },
+    where: { userId: req.user.id },
     select: { userId: true }
   },
   userExecutionFeedbacks: {
-    where: { userId: req.session.user.id },
+    where: { userId: req.user.id },
     select: { feedback: true }
   },
   exerciseNotes: {
-    where: { userId: req.session.user.id },
+    where: { userId: req.user.id },
     orderBy: { createdAt: 'desc' }
   }
 })
@@ -62,7 +62,7 @@ const toExerciseRecord = (exercise) => {
 }
 
 const getExerciseSnapshot = async (req, res, next) => {
-  const userId = req.session.user.id
+  const userId = req.user.id
 
   try {
     const exercises = await prisma.exercise.findMany({
@@ -86,7 +86,7 @@ const isVisibleExercise = async (id, userId) => {
 
 const createExercise = async (req, res, next) => {
   const { id, forkedFromId } = req.body
-  const userId = req.session.user.id
+  const userId = req.user.id
 
   try {
     const existing = await prisma.exercise.findUnique({ where: { id }, include: recordInclude(req) })
@@ -120,7 +120,7 @@ const createExercise = async (req, res, next) => {
 // System exercises have no owner, so the owner check also rejects them
 const findOwnExercise = async (req, res) => {
   const { id } = req.params
-  const userId = req.session.user.id
+  const userId = req.user.id
   const exercise = await prisma.exercise.findUnique({ where: { id }, select: { createdById: true } })
 
   if (!exercise) {
@@ -180,7 +180,7 @@ const deleteExercise = async (req, res, next) => {
 const setFavorite = async (req, res, next) => {
   const { id } = req.params
   const { isFavorite } = req.body
-  const userId = req.session.user.id
+  const userId = req.user.id
 
   try {
     if (!(await isVisibleExercise(id, userId))) {
@@ -208,7 +208,7 @@ const setFavorite = async (req, res, next) => {
 const setExecutionFeedback = async (req, res, next) => {
   const { id } = req.params
   const { feedback } = req.body
-  const userId = req.session.user.id
+  const userId = req.user.id
 
   try {
     if (!(await isVisibleExercise(id, userId))) {
@@ -237,7 +237,7 @@ const blankNoteError = (res, { note }) => {
 const createNote = async (req, res, next) => {
   const { id } = req.params
   const { id: noteId, note, createdAt } = req.body
-  const userId = req.session.user.id
+  const userId = req.user.id
 
   if (blankNoteError(res, req.body)) return
 
@@ -269,7 +269,7 @@ const createNote = async (req, res, next) => {
   }
 }
 
-const ownNoteWhere = (req) => ({ id: req.params.noteId, exerciseId: req.params.id, userId: req.session.user.id })
+const ownNoteWhere = (req) => ({ id: req.params.noteId, exerciseId: req.params.id, userId: req.user.id })
 
 const updateNote = async (req, res, next) => {
   const { noteId } = req.params
@@ -279,7 +279,7 @@ const updateNote = async (req, res, next) => {
   try {
     const { count } = await prisma.exerciseNote.updateMany({ where: ownNoteWhere(req), data: { note: req.body.note } })
     if (count === 0) {
-      LOG.info(`Note ${noteId} not found for user ${req.session.user.id}`)
+      LOG.info(`Note ${noteId} not found for user ${req.user.id}`)
       return sendNotFoundError(res, 'Note not found')
     }
 
@@ -297,7 +297,7 @@ const deleteNote = async (req, res, next) => {
   try {
     const { count } = await prisma.exerciseNote.deleteMany({ where: ownNoteWhere(req) })
     if (count === 0) {
-      LOG.info(`Note ${noteId} not found for user ${req.session.user.id}`)
+      LOG.info(`Note ${noteId} not found for user ${req.user.id}`)
       return sendNotFoundError(res, 'Note not found')
     }
 

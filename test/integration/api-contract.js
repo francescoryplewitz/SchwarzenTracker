@@ -1,4 +1,4 @@
-const { GET, POST } = server.httpOperations()
+const { GET, PATCH } = server.httpOperations()
 
 const expectApiError = (result, status, code) => {
   expect(result.status).to.equal(status)
@@ -10,11 +10,11 @@ describe('API contract', () => {
   before(async function () {
     await server.checkConnection()
     server.setService('/api')
-    server.resetSession()
+    server.resetAuth()
   })
 
   afterEach(() => {
-    server.resetSession()
+    server.resetAuth()
   })
 
   describe('public routes', () => {
@@ -29,30 +29,18 @@ describe('API contract', () => {
       expect(result.status).to.equal(200)
       expect(result.data.isMobile).to.be.a('boolean')
     })
-
-    it('should serve a csrf token', async () => {
-      const result = await GET('/csrf-token')
-      expect(result.status).to.equal(200)
-      expect(result.data.csrfToken).to.be.a('string')
-    })
-
-    it('should list dev users', async () => {
-      const result = await GET('/dev/users')
-      expect(result.status).to.equal(200)
-      expect(result.data.length).to.be.greaterThan(0)
-    })
   })
 
   describe('error responses', () => {
     it('should return 401 AUTHENTICATION_REQUIRED when no user is authenticated', async () => {
       // Dev auth resolves no user for an unknown user id
-      await POST('/dev/config', { userId: 999999, roles: ['user'] })
+      server.setUser(999999)
       const result = await GET('/user/current')
       expectApiError(result, 401, 'AUTHENTICATION_REQUIRED')
     })
 
     it('should return 403 FORBIDDEN when the role is missing', async () => {
-      await server.setAuth('standard')
+      server.setAuth('standard')
       const result = await GET('/dev/test/admin-only')
       expectApiError(result, 403, 'FORBIDDEN')
     })
@@ -68,19 +56,19 @@ describe('API contract', () => {
     })
 
     it('should return 422 VALIDATION_FAILED with field errors', async () => {
-      const result = await POST('/dev/config', { userId: 'one', roles: 'user' })
+      const result = await PATCH('/user/locale', { locale: 'xx' })
       expectApiError(result, 422, 'VALIDATION_FAILED')
-      expect(result.data.fieldErrors).to.deep.equal({ userId: 'INVALID_TYPE', roles: 'INVALID_TYPE' })
+      expect(result.data.fieldErrors).to.have.property('locale')
     })
 
     it('should return 400 INVALID_REQUEST for malformed JSON', async () => {
-      const result = await POST('/dev/config', '"not an object"')
+      const result = await PATCH('/user/locale', '"not an object"')
       expectApiError(result, 400, 'INVALID_REQUEST')
     })
 
     it('should return 415 INVALID_REQUEST for an unsupported charset', async () => {
       const headers = { ...server.headers, 'Content-Type': 'application/json; charset=foo' }
-      const result = await POST('/dev/config', { userId: 1, roles: ['user'] }, '/api', headers)
+      const result = await PATCH('/user/locale', { locale: 'de' }, '/api', headers)
       expectApiError(result, 415, 'INVALID_REQUEST')
     })
   })

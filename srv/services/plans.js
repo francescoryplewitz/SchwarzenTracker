@@ -19,7 +19,7 @@ const recordInclude = (req) => ({
     select: { name: true, description: true }
   },
   favorites: {
-    where: { userId: req.session.user.id },
+    where: { userId: req.user.id },
     select: { userId: true }
   },
   exercises: { orderBy: [{ sortOrder: 'asc' }, { id: 'asc' }] }
@@ -83,7 +83,7 @@ const countVisibleExercises = async (exerciseIds, userId) => {
 }
 
 const getPlanSnapshot = async (req, res, next) => {
-  const userId = req.session.user.id
+  const userId = req.user.id
 
   try {
     const plans = await prisma.trainingPlan.findMany({
@@ -108,7 +108,7 @@ const hasTakenPlanExerciseIds = async (res, exercises) => {
 
 const createPlan = async (req, res, next) => {
   const { id, exercises = [] } = req.body
-  const userId = req.session.user.id
+  const userId = req.user.id
   const errors = planBodyErrors(exercises)
 
   if (hasErrors(errors)) return sendValidationError(res, errors)
@@ -153,7 +153,7 @@ const createPlan = async (req, res, next) => {
 // Plans of other users are not visible (404), system plans are read only (403)
 const findOwnPlan = async (req, res) => {
   const { id } = req.params
-  const userId = req.session.user.id
+  const userId = req.user.id
   const plan = await prisma.trainingPlan.findFirst({ where: { id, ...visibleWhere(userId) }, select: { isSystem: true } })
 
   if (!plan) {
@@ -203,7 +203,7 @@ const deletePlan = async (req, res, next) => {
 const setFavorite = async (req, res, next) => {
   const { id } = req.params
   const { isFavorite } = req.body
-  const userId = req.session.user.id
+  const userId = req.user.id
 
   try {
     const visible = await prisma.trainingPlan.count({ where: { id, ...visibleWhere(userId) } })
@@ -257,7 +257,7 @@ const setExerciseOrder = async (req, res, next) => {
 const createPlanExercise = async (req, res, next) => {
   const { id } = req.params
   const { id: planExerciseId, exerciseId } = req.body
-  const userId = req.session.user.id
+  const userId = req.user.id
   const errors = planExerciseErrors(req.body, PLAN_EXERCISE_DEFAULTS)
 
   if (hasErrors(errors)) return sendValidationError(res, errors)

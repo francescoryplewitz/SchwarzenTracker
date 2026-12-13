@@ -21,16 +21,6 @@ export default {
     title: 'Please update the app',
     description: 'This version is no longer supported. Install the new version to continue.'
   },
-  login: {
-    title: 'Sign in',
-    subtitle: 'Choose a development user.',
-    loading: 'Loading users',
-    emptyTitle: 'No users found',
-    emptyDescription: 'The server has no development users yet.',
-    loadFailed: 'The users could not be loaded.',
-    loginFailed: 'Signing in did not work.',
-    retry: 'Try again'
-  },
   profile: {
     title: 'Profile',
     language: 'Language',
@@ -38,15 +28,7 @@ export default {
       de: 'Deutsch',
       en: 'English'
     },
-    localeFailed: 'The language could not be saved.',
-    logout: 'Sign out',
-    logoutFailed: 'Signing out did not work.'
-  },
-  logout: {
-    confirmTitle: 'Sign out?',
-    confirmMessage: 'Some changes have not been sent yet. If you sign out now, they will be lost.',
-    confirm: 'Sign out',
-    cancel: 'Cancel'
+    localeFailed: 'The language could not be saved.'
   },
   unsent: {
     menu: 'Not sent',
