@@ -42,7 +42,7 @@ Nicht übernehmen: BRALE-Schriften und -Farben, App-ID und Development-Team aus 
 | Seed | Beim Start nur in Entwicklung und Test. Produktion: `npm run db:seed` von Hand nach dem Deployment (nur System-Übungen und -Pläne) |
 | Prisma | Version 7 mit `@prisma/adapter-pg` und `prisma.config.js`. Override für `effect` nötig, bis Prisma eine sichere Version mitbringt |
 | Lizenzen | EPL-2.0 ist erlaubt (Owner 2026-12-05) |
-| CI | GitHub Actions `pull-request-qa.yaml`. Der Frontend-Job testet seit Etappe 2 die neue App `app/` und blockiert. Web-Build bei jedem PR, nativer Build (iOS/Android ohne Signing) bei Änderungen in `app/` oder `ui-kit/` |
+| CI | GitHub Actions `pull-request-qa.yaml`. Der Frontend-Job testet seit Etappe 2 die neue App `app/` und blockiert. Web-Build bei jedem PR. Keine nativen Builds in CI (macOS-Runner zu teuer), iOS und Android werden lokal gebaut |
 | UI Kit | Eigenes Paket `ui-kit/` (`@schwarzentracker/ui-kit`) ohne Build-Schritt, die App kompiliert die Quellen. Neue UI entsteht nur aus dem Kit; fehlende Bausteine kommen zuerst ins Kit. Einstieg für Agenten: `ui-kit/ai-instructions/index.md` |
 | Kit-Umfang | Neben den geplanten Bausteinen gehören Datentabelle, Rich Text (Tiptap), Seitenmenü und Dirty-Guard ins Kit (Owner 2026-12-05). Rich Text liegt im eigenen Einstieg `./rich-text`; Tiptap und DOMPurify sind optionale peerDeps |
 | Speichern | Kit-Eingaben senden Commit-Events, `useFieldPatch` patcht einzelne Felder über ein injiziertes `patch` und kennt weder API noch Store |

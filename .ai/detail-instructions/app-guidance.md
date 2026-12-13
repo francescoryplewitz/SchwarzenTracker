@@ -200,4 +200,4 @@ Statistics are computed on the device from the local history; there is no server
 - Native plugins of the rest timer:
   - `@capacitor/local-notifications`: the first rest asks for the permission; denied → no notification, only vibration and the in-app timer. The notification is scheduled for the end of the rest and rescheduled or cancelled on every change (±, pause, skip, end). It shows only in the background (`foreground: false`; iOS shows nothing in the foreground). Android schedules inexact (`isExactNotification: false`), so it may arrive late (Doze); the owner decided to keep it inexact (ND-1, 2026-12-12).
   - `@capacitor/haptics`: vibrates when the rest ends while the app is open; a rest that ended long ago (app in the background or closed) ends without vibration.
-- CI builds the web bundle (`mobile-web-build`) and, on changes in `app/` or `ui-kit/`, the native projects without signing (`mobile-native-build`: iOS simulator build on macOS, Android `assembleDebug`).
+- CI builds only the web bundle (`mobile-web-build`). The native iOS and Android projects are built locally (`npm run mobile:ios`, `npm run mobile:android`), not in CI.
