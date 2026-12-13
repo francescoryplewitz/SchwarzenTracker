@@ -88,6 +88,19 @@ Build- and dev-time variables of the mobile app. They are read by `app/vite.conf
 - The app sends no credentials; the development backend runs every request as the mock user `devUserId`.
 - Real iPhone against the local backend: the tunnel URL gives anyone who knows it full access to the development database as the mock user, so stop the tunnel right after testing (and use an ngrok IP allowlist where possible). Open a tunnel to the backend port (`ngrok http 5001`; a paid ngrok account, because the free plan puts a warning page in front of browser requests and the web view would get HTML instead of JSON). Put the tunnel URL into `.secrets-private.json` as `"domain": "https://<name>.ngrok.app"` and run `npm run mobile:ios:device`: it builds the bundle against that URL, syncs it into the iOS project and opens Xcode. In Xcode pick the device and the signing team and press Run. The app loads the bundled `dist/`, so run the command again after code changes.
 
+## Worktrees (`wt`)
+
+Set by the worktree CLI (`wt-cli/`, commands and port mapping in [worktree-commands.md](../wt-cli/worktree-commands.md)). `.wt.env` in a worktree holds `WT_NAME` and `WT_SLOT`; `wt` derives everything else from them and passes it to the wrapped command. Development only; production never sets them.
+
+| Variable | Description | Development | Production |
+|----------|-------------|-------------|------------|
+| `WT_SLOT` | Slot of the worktree; every port is `base port + 20 × slot` | Set in `.wt.env`, `0` (main repo) without it | Not used |
+| `WT_NAME` | Worktree name used in the schema names | Set in `.wt.env`, default folder name | Not used |
+| `WT_ENABLED` | Makes `srv/server/enviroment.js` take `PORT`, `WT_APP_URL` and `WT_DB_SCHEMA` instead of `.secrets.json` | Set by `wt` | Not used |
+| `WT_APP_URL` | Backend URL of the worktree (`env.url`, used by the tests and as `APP_API_URL` for the app) | Set by `wt` | Not used |
+| `WT_DB_SCHEMA` | Schema of the current run (`st_<name>_dev` or `st_<name>_test`) | Set by `wt`, optional override | Not used |
+| `WT_DEV_SCHEMA` / `WT_TEST_SCHEMA` | Override the generated dev and test schema names | Optional | Not used |
+
 ## Old frontend (`frontend/`, reference only until Etappe 7)
 
 | Variable | Description | Default |

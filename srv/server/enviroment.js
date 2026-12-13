@@ -25,7 +25,15 @@ const buildDatabaseConnectionString = (env) => {
   const { db } = env
   process.env.DATABASE_URL = `${db.type}://${db.username}:${db.password}@${db.host}:${db.port}/${db.database}?schema=${db.schema}`
 }
+// The worktree CLI (wt-cli/) runs every worktree on its own ports and database schemas
+const applyWorktreeOverrides = (env) => {
+  if (process.env.WT_ENABLED == null) return
+  env.port = Number(process.env.PORT)
+  env.url = process.env.WT_APP_URL
+  env.db.schema = process.env.WT_DB_SCHEMA
+}
 parsePrivateSecrets(config[ENV])
+applyWorktreeOverrides(config[ENV])
 buildDatabaseConnectionString(config[ENV])
 setJSONToProcessEnviroment(config[ENV], '')
 module.exports = config[ENV]

@@ -3,6 +3,7 @@
 ## Scope
 
 - Never leave the project directory. Do not run commands outside this repository; it is never the appropriate approach to solve an issue.
+- Exception: full access (read, write, run) to the worktrees in `/Users/rypl/Documents/SchwarzenTracker-worktrees` (see "Worktrees").
 - Exception (owner approval 2026-12-05): read-only access to the reference projects
   - VELO: `/Users/rypl/Documents/VELO`
   - Svenja Mobile: `/Users/rypl/Documents/Sanierung-worktrees/mobile_app`
@@ -115,6 +116,14 @@ Before writing any code, you MUST read the applicable guidance:
 - Lint: `npm run lint` (backend gate, app and ui-kit).
 - For focused runs, temporarily mark the relevant test or describe block with `.only`, run the script, then remove all `.only` markers.
 - Run an unfocused full suite only when needed for final verification or when the owner asks.
+
+## Worktrees
+
+- Create a worktree with `wt new <name>` (no options), remove it with `wt remove <name>`. It lands in `/Users/rypl/Documents/SchwarzenTracker-worktrees/<name>` with its own ports, schemas `st_<name>_dev` / `st_<name>_test`, copied `node_modules`, local changes and `.secrets-private.json`.
+- Agents may read, write and run commands in `/Users/rypl/Documents/SchwarzenTracker-worktrees` like in this repo.
+- Inside a worktree (`.wt.env` exists) run everything that needs ports or the database through `wt` instead of `npm run`: `wt test:ci`, `wt test:provider`, `wt start:local`, `wt db:plan`, `wt db:apply`, ... (`wt print` shows ports and schemas). `npm run test:frontend`, `test:ui-kit` and `lint` run directly.
+- The `wt db:*` commands only touch the worktree schemas and are allowed. Only `wt db:refresh:template` (shared template `st_template_dev`) needs the owner.
+- Commands and port mapping: `wt-cli/worktree-commands.md`.
 
 ## PR and Branches
 
