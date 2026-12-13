@@ -167,3 +167,6 @@ Community und Wettbewerb.
 - [ ] Trainingsplan teilen
 - [ ] Challenges mit Freunden
 - [ ] Leaderboards
+
+
+ssh milei@192.168.2.168

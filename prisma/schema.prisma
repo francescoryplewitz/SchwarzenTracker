@@ -1,11 +1,9 @@
 generator client {
-  provider      = "prisma-client-js"
-  binaryTargets = ["native", "darwin-arm64"]
+  provider = "prisma-client-js"
 }
 
 datasource db {
   provider = "postgresql"
-  url      = env("DATABASE_URL")
 }
 
 model User {
@@ -27,7 +25,6 @@ model User {
   exerciseFavorites UserExerciseFavorite[]
   exerciseExecutionFeedbacks UserExerciseExecutionFeedback[]
   exerciseNotes     ExerciseNote[]
-  exerciseNoteHistories ExerciseNoteHistory[]
 
   // Plan relations
   createdPlans   TrainingPlan[]
@@ -35,9 +32,6 @@ model User {
 
   // Workout relations
   workouts       Workout[]
-
-  // Progress relations
-  planExerciseProgressSets PlanExerciseProgressSet[]
 }
 
 // ============================================
@@ -47,7 +41,7 @@ model User {
 model Exercise {
   id            String   @id @default(cuid())
   name          String
-  description   String   @db.Text
+  description   String   @default("") @db.Text
 
   // Kategorisierung
   muscleGroups  MuscleGroup[]
@@ -55,14 +49,11 @@ model Exercise {
   equipment     Equipment?
 
   // Medien
-  images        ExerciseImage[]
   videoUrl      String?
 
   // Empfohlene Pausenzeit zwischen Sätzen (in Sekunden)
   recommendedRestSeconds  Int?
 
-  // Varianten
-  variants      ExerciseVariant[]
   translations  ExerciseTranslation[]
 
   // Herkunft
@@ -81,24 +72,12 @@ model Exercise {
   userFavorites UserExerciseFavorite[]
   userExecutionFeedbacks UserExerciseExecutionFeedback[]
   exerciseNotes ExerciseNote[]
-  exerciseNoteHistories ExerciseNoteHistory[]
   planExercises PlanExercise[]
+  workoutSets   WorkoutSet[]
 }
 
+// Every note of a user on an exercise, the device sends id and createdAt
 model ExerciseNote {
-  id         String   @id @default(cuid())
-  userId     Int
-  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  exerciseId String
-  exercise   Exercise @relation(fields: [exerciseId], references: [id], onDelete: Cascade)
-  note       String   @db.Text
-  createdAt  DateTime @default(now())
-  updatedAt  DateTime @updatedAt
-
-  @@unique([userId, exerciseId])
-}
-
-model ExerciseNoteHistory {
   id         String   @id @default(cuid())
   userId     Int
   user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
@@ -111,21 +90,6 @@ model ExerciseNoteHistory {
   @@index([userId, exerciseId, createdAt])
 }
 
-model ExerciseVariant {
-  id          String    @id @default(cuid())
-  title       String
-  description String?   @db.Text
-  equipment   Equipment?
-
-  exerciseId  String
-  exercise    Exercise  @relation(fields: [exerciseId], references: [id], onDelete: Cascade)
-
-  createdAt   DateTime  @default(now())
-  updatedAt   DateTime  @updatedAt
-
-  translations ExerciseVariantTranslation[]
-}
-
 model ExerciseTranslation {
   exerciseId  String
   locale      String
@@ -135,26 +99,6 @@ model ExerciseTranslation {
   exercise    Exercise @relation(fields: [exerciseId], references: [id], onDelete: Cascade)
 
   @@id([exerciseId, locale])
-}
-
-model ExerciseVariantTranslation {
-  exerciseVariantId String
-  locale            String
-  title             String
-  description       String?   @db.Text
-
-  exerciseVariant   ExerciseVariant @relation(fields: [exerciseVariantId], references: [id], onDelete: Cascade)
-
-  @@id([exerciseVariantId, locale])
-}
-model ExerciseImage {
-  id         String   @id @default(cuid())
-  exerciseId String
-  url        String
-  sortOrder  Int      @default(0)
-  altText    String?
-
-  exercise   Exercise @relation(fields: [exerciseId], references: [id], onDelete: Cascade)
 }
 
 model UserExerciseFavorite {
@@ -269,47 +213,12 @@ model PlanExercise {
   restSeconds  Int?
   notes        String?  @db.Text
 
-  planSets     PlanExerciseSet[]
-  progressSets PlanExerciseProgressSet[]
   workoutSets  WorkoutSet[]
 
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 
-  @@unique([planId, exerciseId])
-}
-
-model PlanExerciseProgressSet {
-  id             String   @id @default(cuid())
-  userId         Int
-  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  planExerciseId String
-  planExercise   PlanExercise @relation(fields: [planExerciseId], references: [id], onDelete: Cascade)
-
-  setNumber      Int
-  weight         Float?
-  reps           Int
-
-  createdAt      DateTime @default(now())
-  updatedAt      DateTime @updatedAt
-
-  @@unique([userId, planExerciseId, setNumber])
-}
-
-model PlanExerciseSet {
-  id             String   @id @default(cuid())
-  planExerciseId String
-  planExercise   PlanExercise @relation(fields: [planExerciseId], references: [id], onDelete: Cascade)
-
-  setNumber      Int
-  targetWeight   Float?
-  targetMinReps  Int
-  targetMaxReps  Int
-
-  createdAt      DateTime @default(now())
-  updatedAt      DateTime @updatedAt
-
-  @@unique([planExerciseId, setNumber])
+  @@index([planId])
 }
 
 model UserPlanFavorite {
@@ -329,15 +238,15 @@ model UserPlanFavorite {
 
 model Workout {
   id            String        @id @default(cuid())
-  planId        String
-  plan          TrainingPlan  @relation(fields: [planId], references: [id])
+  planId        String?
+  plan          TrainingPlan? @relation(fields: [planId], references: [id], onDelete: SetNull)
   userId        Int
   user          User          @relation(fields: [userId], references: [id])
 
   planName      String        // Snapshot des Plannamens
   dayType       WorkoutDayType?
   status        WorkoutStatus @default(IN_PROGRESS)
-  startedAt     DateTime      @default(now())
+  startedAt     DateTime
   completedAt   DateTime?
   pausedAt      DateTime?     // Wann pausiert (null wenn läuft)
   totalPausedMs Int           @default(0) // Akkumulierte Pausenzeit
@@ -346,6 +255,8 @@ model Workout {
 
   createdAt     DateTime      @default(now())
   updatedAt     DateTime      @updatedAt
+
+  @@index([userId])
 }
 
 model WorkoutSet {
@@ -353,8 +264,10 @@ model WorkoutSet {
   workoutId       String
   workout         Workout      @relation(fields: [workoutId], references: [id], onDelete: Cascade)
 
-  planExerciseId  String
-  planExercise    PlanExercise @relation(fields: [planExerciseId], references: [id])
+  planExerciseId  String?
+  planExercise    PlanExercise? @relation(fields: [planExerciseId], references: [id], onDelete: SetNull)
+  exerciseId      String
+  exercise        Exercise     @relation(fields: [exerciseId], references: [id])
 
   setNumber       Int          // 1, 2, 3...
 
@@ -366,13 +279,16 @@ model WorkoutSet {
   targetWeight    Float?
   targetMinReps   Int
   targetMaxReps   Int
-  restSeconds     Int?
+  restSeconds     Int
 
   completedAt     DateTime?
   sortOrder       Int          @default(0)
 
   createdAt       DateTime     @default(now())
   updatedAt       DateTime     @updatedAt
+
+  @@index([workoutId])
+  @@index([exerciseId])
 }
 
 enum WorkoutStatus {

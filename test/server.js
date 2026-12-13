@@ -1,32 +1,29 @@
 const axios = require('axios').default
-const { wrapper } = require('axios-cookiejar-support')
-const { CookieJar } = require('tough-cookie')
 const env = require('../srv/server/enviroment')
 const dataGenerator = require('../srv/data/data-generator')
 const users = require('../srv/data/structuredata/user.json')
 
 global.env = env
 
+// The dev auth runs a request as the user of x-dev-user-id, without it as env.devUserId
 const authPresets = {}
 for (const user of users) {
-  const key = user.firstName.toLowerCase()
-  authPresets[key] = { userId: user.id, roles: user.roles }
+  authPresets[user.firstName.toLowerCase()] = user.id
 }
 
 module.exports = new (class {
   constructor () {
     this.url = env.url || env.domain
-    this.service = ''
-    this.headers = { 'Content-Type': 'application/json' }
-    this.jar = new CookieJar()
-    this.client = wrapper(axios.create({ jar: this.jar, withCredentials: true }))
+    this.service = '/api'
+    this.headers = { 'Content-Type': 'application/json', 'x-app-contract': '1' }
+    this.client = axios.create()
   }
 
   httpOperations () {
     return {
-      GET: async (path, service = this.service) => {
+      GET: async (path, service = this.service, headers = this.headers) => {
         const url = `${this.url}${service ? service : ''}${path}`
-        return await this.client({ url, method: 'GET' }).catch(e => {
+        return await this.client({ url, method: 'GET', headers }).catch(e => {
           if (e.response) return e.response
           return { status: 500, data: { error: e.message } }
         })
@@ -63,7 +60,7 @@ module.exports = new (class {
   }
 
   async checkConnection () {
-    const result = await axios.get(this.url).catch(_e => {
+    const result = await axios.get(`${this.url}/api/health`).catch(_e => {
       return { status: 500 }
     })
     if (result.status === 500) {
@@ -75,23 +72,20 @@ module.exports = new (class {
     await dataGenerator.resetMockdata()
   }
 
-  resetSession () {
-    this.jar = new CookieJar()
-    this.client = wrapper(axios.create({ jar: this.jar, withCredentials: true }))
+  resetAuth () {
+    delete this.headers['x-dev-user-id']
   }
 
-  async setAuth (preset) {
-    const config = authPresets[preset]
-    if (!config) {
+  setUser (userId) {
+    this.headers['x-dev-user-id'] = String(userId)
+  }
+
+  setAuth (preset) {
+    const userId = authPresets[preset]
+    if (!userId) {
       throw new Error(`Unknown auth preset: ${preset}. Available: ${Object.keys(authPresets).join(', ')}`)
     }
-    const url = `${this.url}/dev/config`
-    return await this.client({
-      url,
-      method: 'POST',
-      data: config,
-      headers: this.headers
-    })
+    this.setUser(userId)
   }
 
   setService (service) {

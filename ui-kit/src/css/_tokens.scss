@@ -1,0 +1,126 @@
+// Dark is the default: plain body and body.body--dark share the dark values
+body,
+body.body--dark {
+  // Brand palette (Corporate Design)
+  --ui-navy-900: #040D16;
+  --ui-navy-800: #0E1B2A;
+  --ui-slate-500: #5B6B7D;
+  --ui-slate-300: #8FA0B3;
+  --ui-paper: #F4F6F8;
+  --ui-white: #FFFFFF;
+  --ui-mint-signal: #00FFC2;
+  --ui-mint-600: #00A884;
+  --ui-mint-deep: #007A62;
+
+  // Roles
+  --ui-bg: var(--ui-navy-900);
+  --ui-surface: var(--ui-navy-800);
+  --ui-surface-raised: color-mix(in srgb, var(--ui-slate-300) 8%, var(--ui-navy-800));
+  --ui-text: var(--ui-white);
+  --ui-text-muted: var(--ui-slate-300);
+  --ui-line: rgba(143, 160, 179, 0.16);
+  --ui-line-strong: rgba(143, 160, 179, 0.4);
+  --ui-accent: var(--ui-mint-signal);
+  --ui-accent-text: var(--ui-mint-signal);
+  --ui-accent-soft: rgba(0, 255, 194, 0.12);
+  --ui-primary-bg: var(--ui-mint-signal);
+  --ui-primary-on: var(--ui-navy-900);
+  --ui-on-tone: var(--ui-navy-900);
+
+  // Status (app colours, not part of the brand)
+  --ui-positive: #7CD992;
+  --ui-positive-soft: rgba(124, 217, 146, 0.14);
+  --ui-warning: #F5BD4F;
+  --ui-warning-soft: rgba(245, 189, 79, 0.14);
+  --ui-negative: #FF6E7F;
+  --ui-negative-soft: rgba(255, 110, 127, 0.14);
+  --ui-info: #6AA8FF;
+  --ui-info-soft: rgba(106, 168, 255, 0.14);
+
+  // Backdrop behind sheets, side menu and dialogs
+  --ui-scrim: color-mix(in srgb, var(--ui-navy-900) 62%, transparent);
+
+  // Glass
+  --ui-glass-surface: rgba(4, 13, 22, 0.82);
+  --ui-glass-tint: var(--ui-navy-800);
+  --ui-glass-blur: blur(18px) saturate(1.2);
+  --ui-glass-highlight: rgba(255, 255, 255, 0.14);
+  --ui-glass-edge: rgba(255, 255, 255, 0.08);
+  --ui-glass-shadow: 0 0 0 0.5px var(--ui-line), 0 10px 30px rgba(4, 13, 22, 0.45), 0 2px 6px rgba(4, 13, 22, 0.25);
+
+  // Shape
+  --ui-radius-sm: 8px;
+  --ui-radius-button: 10px;
+  --ui-radius-card: 14px;
+  --ui-radius-menu: 18px;
+  --ui-radius-sheet: 24px;
+  --ui-radius-panel: 28px;
+  --ui-radius-pill: 999px;
+  --ui-space-1: 4px;
+  --ui-space-2: 8px;
+  --ui-space-3: 12px;
+  --ui-space-4: 16px;
+  --ui-space-5: 20px;
+  --ui-space-6: 24px;
+  --ui-space-7: 32px;
+
+  // Type
+  --ui-font-family: 'Jost', system-ui, sans-serif;
+  --ui-font-11: 11px;
+  --ui-font-12: 12px;
+  --ui-font-13: 13px;
+  --ui-font-14: 14px;
+  --ui-font-15: 15px;
+  --ui-font-16: 16px;
+  --ui-font-17: 17.5px;
+  --ui-font-20: 20px;
+  --ui-font-28: 28px;
+  --ui-weight-light: 300;
+  --ui-weight-regular: 400;
+  --ui-weight-medium: 500;
+
+  // Touch
+  --ui-touch-min: 44px;
+  --ui-row-height: 52px;
+
+  // Quasar
+  --q-primary: var(--ui-mint-signal);
+  --q-dark-page: var(--ui-navy-900);
+  --q-dark: var(--ui-navy-800);
+}
+
+body.body--light {
+  --ui-bg: var(--ui-white);
+  --ui-surface: var(--ui-paper);
+  --ui-surface-raised: var(--ui-white);
+  --ui-text: var(--ui-navy-900);
+  --ui-text-muted: var(--ui-slate-500);
+  --ui-line: rgba(4, 13, 22, 0.1);
+  --ui-line-strong: rgba(91, 107, 125, 0.45);
+  --ui-accent: var(--ui-mint-600);
+  --ui-accent-text: var(--ui-mint-deep);
+  --ui-accent-soft: rgba(0, 168, 132, 0.1);
+  --ui-primary-bg: var(--ui-navy-900);
+  --ui-primary-on: var(--ui-white);
+  --ui-on-tone: var(--ui-white);
+
+  --ui-positive: #237A38;
+  --ui-positive-soft: #E4F3E7;
+  --ui-warning: #8F5C08;
+  --ui-warning-soft: #FBF0DA;
+  --ui-negative: #B82E41;
+  --ui-negative-soft: #FBE6E9;
+  --ui-info: #2A5FB3;
+  --ui-info-soft: #E5EDF9;
+
+  --ui-scrim: color-mix(in srgb, var(--ui-navy-900) 32%, transparent);
+
+  --ui-glass-surface: rgba(255, 255, 255, 0.72);
+  --ui-glass-tint: var(--ui-white);
+  --ui-glass-blur: blur(18px) saturate(1.6);
+  --ui-glass-highlight: rgba(255, 255, 255, 0.95);
+  --ui-glass-edge: rgba(255, 255, 255, 0.55);
+  --ui-glass-shadow: 0 0 0 0.5px var(--ui-line), 0 10px 30px rgba(4, 13, 22, 0.16), 0 2px 6px rgba(4, 13, 22, 0.06);
+
+  --q-primary: var(--ui-mint-600);
+}

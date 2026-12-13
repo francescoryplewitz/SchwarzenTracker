@@ -1,0 +1,199 @@
+# Migrations-Roadmap
+
+Stand: 2026-12-12
+
+Ziel: SchwarzenTracker wird eine Mobile-only-App auf Capacitor-Basis mit eigenem UI Kit. Das bestehende Web-Frontend wird nicht weiterentwickelt und am Ende gelöscht. Bestandsdaten werden einmalig am Schluss aus dem Produktiv-Backup migriert, bis dahin gibt es keine Rücksicht auf Abwärtskompatibilität.
+
+## Arbeitsweise
+
+- Jede Etappe läuft in einer eigenen Session. Alle Etappen gehen in einen gemeinsamen Branch und PR (Owner 2026-12-05).
+- Jede Etappe beginnt mit einer Planung, die der Owner freigibt, bevor Code entsteht.
+- Diese Datei ist das gemeinsame Gedächtnis: Am Ende jeder Etappe werden Status und neue Entscheidungen hier nachgetragen.
+- Jede Domänen-Etappe startet mit einer Bestandsaufnahme der Domäne: was bleibt, was fliegt raus, was wird erweitert.
+- Gebaut wird pro Feature als vollständiger Durchstich: Prisma-Modell, Route, Service, Integrationstest, Provider-Test, Fixture und MSW-Handler, lokaler Store und Sync, Komponente, Komponententest.
+- `frontend/` (alt) bleibt bis Etappe 7 als Nachschlagewerk liegen und wird nicht mehr verändert.
+
+## Quellprojekte
+
+Beide werden nur gelesen, nie verändert.
+
+| Quelle | Pfad | Wird übernommen |
+|---|---|---|
+| VELO | `/Users/rypl/Documents/VELO` | UI-Kit-Methodik (`business-ui/`), Repo- und Backend-Struktur, `custom-prisma-handler/`, Teststrategie, PR-Pipeline, Agenten-Doku |
+| Svenja Mobile | `/Users/rypl/Documents/Sanierung-worktrees/mobile_app` | Capacitor-Aufbau (`frontend/mobile/`, `frontend/capacitor.config.js`), App-Frame, Offline-Kern (`frontend/mobile/src/offline/`), Liquid-Glass-Tokens (`frontend/src/css/components/_uiKit.scss`), Mobile-Bausteine (`frontend/src/components/common/ui/`), Vertrags-Header, CI-Jobs für Native-Builds |
+
+Nicht übernehmen: BRALE-Schriften und -Farben, App-ID und Development-Team aus Svenja, die offene CORS-Konfiguration, die eingecheckte `.secrets.json`, alle fachlichen Module beider Projekte. VELOs Datentabelle und Rich-Text (Tiptap) kommen laut Owner (2026-12-05) doch ins Kit, damit sie für spätere Features bereitstehen.
+
+## Entscheidungen
+
+| Thema | Entscheidung |
+|---|---|
+| Plattform | Mobile only, Smartphone zuerst |
+| Kit-Quelle | VELO (aktuellster Stand), nicht das Sanierung-Template |
+| Kit-Design | Liquid Glass nach Svenja im Corporate Design des Owners (Quelle `/Users/rypl/Documents/landingpage/brand/`): Navy, Slate und Mint, Schrift Jost, dunkel als Standard und hell unterstützt. Die visuelle Übersicht wurde am 2026-12-05 freigegeben (Version 1, Mockups in `.ai/features/etappe-1-ui-kit/mockups/`) |
+| Offline | Die gesamte App ist offline nutzbar: Übungen, Trainingspläne, Workouts, Statistiken |
+| Sprache | Deutsch und Englisch bleiben |
+| Navigation | Untere Leiste als Glas-Pille |
+| Backend | Bleibt und wird auf VELO-Stand gehoben, kein Neubau |
+| Migrationen | `custom-prisma-handler` ersetzt `prisma/migrations`. Das Entfernen von `prisma/migrations` hat der Owner am 2026-12-05 freigegeben („erlaube ich dir“). Die Freigabe gilt nur für das Entfernen des Ordners und der alten Migrationsskripte in Etappe 0, nicht für Eingriffe in die Produktiv-Datenbank |
+| Deployment | Wird später entschieden |
+| Secrets | Bleiben, wo sie sind (`.secrets.json` im Git, Kopie ins Docker-Image). Owner-Entscheidung 2026-12-05. Session- und CSRF-Secret entfallen mit der zustandslosen Anmeldung (2026-12-13) |
+| API | Alle JSON-Routen unter `/api`, nur `/login`, `/callback`, `/logout` an der Wurzel. Fehler immer als `{ code, message, fieldErrors? }` mit englischer `message`, der Client übersetzt die Codes. Validierung antwortet mit 422 |
+| Seed | Beim Start nur in Entwicklung und Test. Produktion: `npm run db:seed` von Hand nach dem Deployment (nur System-Übungen und -Pläne) |
+| Prisma | Version 7 mit `@prisma/adapter-pg` und `prisma.config.js`. Override für `effect` nötig, bis Prisma eine sichere Version mitbringt |
+| Lizenzen | EPL-2.0 ist erlaubt (Owner 2026-12-05) |
+| CI | GitHub Actions `pull-request-qa.yaml`. Der Frontend-Job testet seit Etappe 2 die neue App `app/` und blockiert. Web-Build bei jedem PR. Keine nativen Builds in CI (macOS-Runner zu teuer), iOS und Android werden lokal gebaut |
+| UI Kit | Eigenes Paket `ui-kit/` (`@schwarzentracker/ui-kit`) ohne Build-Schritt, die App kompiliert die Quellen. Neue UI entsteht nur aus dem Kit; fehlende Bausteine kommen zuerst ins Kit. Einstieg für Agenten: `ui-kit/ai-instructions/index.md` |
+| Kit-Umfang | Neben den geplanten Bausteinen gehören Datentabelle, Rich Text (Tiptap), Seitenmenü und Dirty-Guard ins Kit (Owner 2026-12-05). Rich Text liegt im eigenen Einstieg `./rich-text`; Tiptap und DOMPurify sind optionale peerDeps |
+| Speichern | Kit-Eingaben senden Commit-Events, `useFieldPatch` patcht einzelne Felder über ein injiziertes `patch` und kennt weder API noch Store |
+| Login auf dem Gerät | Vorerst nur die bestehende Dev-Auth. Der echte Login mit neuem IDP (Ausgangspunkt PKCE, Tokens im sicheren Gerätespeicher, zentrale 401-Behandlung) kommt später (Owner 2026-12-05) |
+| Offline-Konflikte | Das Gerät gewinnt: offline gemachte Änderungen überschreiben beim Sync den Serverstand (Owner 2026-12-05) |
+| App | Eigenes Paket `app/` (`com.schwarzentracker.app`, „SchwarzenTracker“), Capacitor 8 mit reinem Vite. Untere Pille: Training, Pläne, Übungen, Statistik; Profil und Abmelden im Seitenmenü (Owner 2026-12-05) |
+| Offline-Daten | Vollständige Kopie der Nutzerdaten auf dem Gerät. Pro Domäne ein Snapshot-Endpunkt, die App ersetzt ihre Tabelle bis auf Datensätze mit offenen Outbox-Einträgen. Das Gerät vergibt UUIDs, Creates sind idempotent (Owner 2026-12-05, Regeln in `crud-operations.md` und `app-guidance.md`) |
+| Vertrags-Header | Jede `/api`-Anfrage außer den öffentlichen und `/api/dev/*` sendet `X-App-Contract: 1`; fehlend 400, veraltet 426. Das alte `frontend/` läuft gegen diesen Server nicht mehr |
+| Sichtbarkeit Übungen | Ein Nutzer sieht nur System-Übungen und seine eigenen; der Snapshot liefert genau diese (Owner 2026-12-07) |
+| Übungs-Varianten und -Bilder | Entfernt samt Modellen, Endpunkten und UI; die Video-URL bleibt (Owner 2026-12-07) |
+| Löschen verwendeter Übungen | Steckt eine eigene Übung in einem Plan oder im Workout-Verlauf, lehnt der Server das Löschen mit `409 EXERCISE_IN_USE` ab; die App zeigt den Eintrag als „Nicht übertragen“ mit Grund. Seit Etappe 4 verhindert die App das Löschen einer Übung aus einem eigenen Plan schon lokal (Owner 2026-12-07, Etappe 4 #15) |
+| Nicht übertragene Einträge | Eigene Seite `/unsent` mit Einträgen je Domäne („Erneut senden“, „Verwerfen“), Zähler am Menü-Knopf und im Seitenmenü, Hinweis-Banner auf Domänen-Listen (Owner 2026-12-07, Mockup UI-07 V2) |
+| Sichtbarkeit Pläne | Ein Nutzer sieht nur System-Pläne und seine eigenen; der Snapshot liefert genau diese, fremde Pläne antworten `404` (Owner 2026-12-07, Etappe 4 #1) |
+| Satz-Ziele | Nur gleichförmig in `PlanExercise` (Sätze, Wiederholungsbereich, Zielgewicht, Pause); `PlanExerciseSet` ist entfernt (Owner 2026-12-07, Etappe 4 #2) |
+| Workouts und Pläne | Workouts sind vom Bestand eines Plans entkoppelt: `Workout.planId` und `WorkoutSet.planExerciseId` sind optional mit `onDelete: SetNull`, `WorkoutSet.exerciseId` zeigt direkt auf die Übung. Plan und Plan-Übung lassen sich löschen, Verlauf und Statistik bleiben (Owner 2026-12-07, Etappe 4 #3) |
+| Plan-Übungen | Eigene Geräte-UUID statt Adressierung über `exerciseId`; dieselbe Übung darf mehrfach in einem Plan stehen (Owner 2026-12-07, Etappe 4 #4) |
+| Sortieren | Sortiermodus mit Griff (`UiSortableList`, Ziehen im Kit), Reihenfolge als Zustand `PUT /api/plans/:id/exercise-order` (Owner 2026-12-07, Etappe 4 #8, #9) |
+| Entwicklungs-DB Etappe 4 | Für das neue Schema (`WorkoutSet.exerciseId` Pflicht, `PlanExerciseSet` entfernt) wird die Entwicklungs-DB zurückgesetzt statt befüllt (Owner 2026-12-07, ND-1) |
+| Workouts offline | Das Gerät rechnet den ganzen Ablauf (Sätze, Vorbelegung, Zeitstempel, Pausenzeit, Bestleistungen) und vergibt alle IDs; der Server speichert Zustand und Geräte-Zeitstempel als Feld-PATCHes und prüft nur Form, Besitz und Sichtbarkeit. Keine Aktions-Endpunkte mehr (Owner 2026-12-11, Etappe 5 #1) |
+| Vorbelegung | Auf dem Gerät aus dem Verlauf: gleicher Satz der gleichen Plan-Übung im letzten abgeschlossenen Workout, sonst der gleichen Übung, sonst das Ziel; `PlanExerciseProgressSet` ist entfernt (Owner 2026-12-11, Etappe 5 #2) |
+| Notizen | Eine Tabelle `ExerciseNote` (frühere Historie) in der Übungs-Domäne, Kind-Datensätze unter `/api/exercises/:id/notes`, im Übungs-Snapshot eingebettet; die Kopie der neuesten Notiz ist entfernt (Owner 2026-12-11, Etappe 5 #3) |
+| Ausführungs-Feedback | Ein Wert je Nutzer und Übung in der Übungs-Domäne (`executionFeedback` im Snapshot, `PUT /api/exercises/:id/execution-feedback`) (Owner 2026-12-11, Etappe 5 #4, #26) |
+| Bestleistungen | Je Übung gegen alle früheren abgeschlossenen Workouts (bestes Gewicht, bei gleichem Gewicht mehr Wdh.), auf dem Gerät gerechnet (Owner 2026-12-11, Etappe 5 #5, #29) |
+| Pausentimer | Lokale Benachrichtigung (`@capacitor/local-notifications`) und Vibration (`@capacitor/haptics`) beim Ablauf; Android ungefähr geplant (Owner 2026-12-12, ND-1) (Owner 2026-12-11, Etappe 5 #6) |
+| Anmeldung | Zustandslos wie der Dev-Weg der Sanierung-App: kein Session-Cookie, kein CSRF, kein Web-OIDC, keine Dev-Login-Seite. In development/test läuft jede Anfrage als Mock-Nutzer `devUserId` (Tests: Header `x-dev-user-id`), Produktion antwortet `401` bis zur Entscheidung über den IdP (Hydra/Kratos oder Cognito). Danach folgt der Gerätelogin mit Bearer-Token nach Sanierung. Echte Geräte: gebündelter Build gegen einen Tunnel auf das Backend (Owner 2026-12-13, `.ai/features/mobile-login.md`) |
+| Statistiken | Auf dem Gerät aus dem lokalen Verlauf gerechnet, die Endpunkte `/api/stats/*` sind entfernt. Bereiche Training (Ø pro Woche, Workouts, Volumen pro Woche), Übungen (Top-Satz und e1RM je Workout) und Muskelgruppen (abgeschlossene Sätze pro Woche; der frühere Muskelgruppen-Index ist entfernt); Einstieg „Fortschritt“ aus der Übungsdetailseite (Owner 2026-12-12, Etappe 6 #2–#4) |
+| Entwicklungs-DB Etappe 5 | Für das neue Schema (Notizen, ohne `PlanExerciseProgressSet`, `startedAt` ohne Default, Indizes) wird die Entwicklungs-DB zurückgesetzt statt befüllt (Owner 2026-12-11, Etappe 5 #21) |
+
+Offen:
+
+- Echter Login mit neuem IDP: Zeitpunkt und Anbieter folgen.
+
+## Etappen
+
+| # | Etappe | Status |
+|---|---|---|
+| 0 | Fundament | in Review (Branch `etappe-0`) |
+| 1 | UI Kit | umgesetzt und reviewt (Branch `etappe-0`, alle Etappen in einem PR, Plan `.ai/features/etappe-1-ui-kit.md`) |
+| 2 | App-Gerüst und Offline-Kern | umgesetzt und reviewt (Branch `etappe-0`, Plan `.ai/features/etappe-2-app-geruest.md`) |
+| 3 | Übungen | umgesetzt und reviewt (Branch `etappe-0`, Plan `.ai/features/etappe-3-uebungen.md`) |
+| 4 | Trainingspläne | umgesetzt und reviewt (Branch `etappe-0`, Plan `.ai/features/etappe-4-trainingsplaene.md`) |
+| 5 | Workouts | umgesetzt und reviewt (Branch `etappe-0`, Plan `.ai/features/etappe-5-workouts.md`) |
+| 6 | Statistiken | umgesetzt (Branch `etappe-0`, Plan `.ai/features/etappe-6-statistiken.md`) |
+| 7 | Abschluss | offen |
+
+### 0 Fundament
+
+- Toten Code und Template-Reste entfernen: `srv/modules/`, `srv/jobs/`, `srv/common/helper.js`, `srv/common/axios.js`, `mockserver/`, `idp/`, `input-validation-v2.js`, tote Skripte, wdio-Reste.
+- Ungenutzte Abhängigkeiten entfernen (unter anderem aws-sdk, canvas, sharp, archiver, pdf-vue3, morgan), Test-Abhängigkeiten nach `devDependencies`.
+- `custom-prisma-handler/` und `scripts/set-schema.js` aus VELO übernehmen, `db:*`-Skripte anlegen, `prisma/migrations` entfernen, Prisma-Versionen angleichen.
+- Session- und CSRF-Secret aus der Konfiguration lesen. Secrets bleiben laut Owner im Git und im Image.
+- Backend auf VELO-Konventionen heben: Fehlervertrag mit Fehlercodes statt deutscher Texte, ein API-Präfix, `authorize` auf allen Routen, Seed nicht bei jedem Start.
+- Node 22, Lint-Regeln aus VELO (Backend-Gate).
+- PR-Pipeline nach VELO: Backend-Tests, Provider-Tests, Frontend-Tests, Lint, Audit, Lizenzprüfung.
+- Agenten-Doku auf VELO-Stand bringen und den Widerspruch in `CLAUDE.md` auflösen (Commit-Events statt 500-ms-Debounce).
+
+Fertig, wenn: Backend-Tests laufen grün über den Handler ohne `prisma/migrations`, die Pipeline läuft auf einem PR.
+
+Ergebnis (2026-12-05): Plan und Findings in `.ai/features/etappe-0-fundament.md`. Für den Owner nach dem Merge:
+- `npm ci` und `npm run db:init` (Prisma 7 erzeugt den Client nicht mehr automatisch).
+- Entwicklungs-DB: `npm run db:plan`, danach `npm run db:apply`. Die alte Tabelle `_prisma_migrations` taucht als zu löschen auf.
+- Produktion: `SESSIONSECRET` und `CSRFSECRET` setzen, sonst startet der Container nicht. Nach dem Deployment `npm run db:seed`.
+- Hinweise für spätere Etappen stehen im Plan-Dokument unter „Hinweise für spätere Etappen“.
+
+### 1 UI Kit
+
+- Zuerst: visuelle Übersicht aller geplanten Elemente zur Freigabe durch den Owner.
+- Eigenes Paket nach VELO-Methodik: Tokens, globales SCSS, Commit-Events, Feld-PATCH, Icon-Map, Playground, Agenten-Doku.
+- Tokens und Glass-Regeln nach Svenja, eigene Farben und Schrift.
+- Bausteine: aus VELO die Eingaben, Aktionen, Badges, Hinweise, Leerzustand und Dialoge; nach Svenja-Vorbild Touch-Zeile, Listen-Gruppe, Karte, Panel und Bottom-Sheet, Tab-Pille, Suchleiste, Auswahl als Sheet; neu für den Tracker Zahlen- und Gewichtsauswahl, Timer-Anzeige, Diagramm.
+- Beschriftungen kommen immer über Props, damit beide Sprachen funktionieren.
+- Komponententests und Playground.
+
+Ergebnis (2026-12-05): Kit in `ui-kit/` mit Playground (`npm run start:ui-kit`), Tests (`npm run test:ui-kit`) und Agenten-Doku (`ui-kit/ai-instructions/`). Umsetzungsstand und offene Review-Punkte stehen im Plan unter „Umsetzungsstand“.
+
+### 2 App-Gerüst und Offline-Kern
+
+- Capacitor-App nach Svenja-Aufbau mit reinem Vite und Quasar als Plugin, iOS- und Android-Projekt.
+- Frame mit Safe-Areas, untere Glas-Pille, Seiten-Wrapper.
+- API-Client mit Vertrags-Header und Login auf dem Gerät.
+- Offline-Kern: SQLite mit Migrationen, Sync, Outbox, Verbindungsstatus.
+- i18n mit Deutsch und Englisch.
+- CI-Jobs für Web- und Native-Build.
+
+Ergebnis (2026-12-05): App in `app/` mit Dev-Anmeldung, Rahmen, Pille, Verbindungsanzeige, Offline-Kern (SQLite, Outbox, Sync) und i18n; im iOS-Simulator geprüft (Anmeldung, Navigation, Seitenmenü, Abmelden), Android-Build grün. Regeln für Agenten in `.ai/detail-instructions/app-guidance.md`. Hinweise für Etappe 3:
+- Erste Domäne braucht: Migration v2 mit der Tabelle, Snapshot-Endpunkt, Create mit Geräte-UUID (idempotent), `registerPull` und `registerSender`.
+- Ein echtes Gerät im WLAN geht erst mit dem richtigen Login (Session-Cookie `sameSite: lax`).
+- Offene Kit-Kandidaten: Ladezustand für Seiten (Login nutzt vorerst `q-spinner`).
+
+### 3 Übungen
+
+Erste Domäne und Referenz für alle weiteren. Bestand: Bibliothek mit Suche und Filtern, Detail mit Varianten und Muskel-Diagramm, eigene Übungen, Kopieren, Favoriten.
+
+Ergebnis (2026-12-07): Backend mit Snapshot `GET /api/exercises/snapshot` (System + eigene), idempotentem Create mit Geräte-UUID (Validierungstyp `UUID`), `PUT /api/exercises/:id/favorite`, `409 EXERCISE_IN_USE`; Varianten, Bilder und die alten Listen-, Detail-, Fork- und Favoriten-Endpunkte sind entfernt. Kit mit `UiMuscleMap`, `UiFieldRow` und Erweiterungen (`UiListRow`, `UiStatusBadge`, `UiSelectField`, `UiSideMenu`, Icons). App mit SQLite-Migration v2, Domänen-Modul `app/src/exercises/exerciseStore.js` (Referenz für weitere Domänen), Seiten Liste und Detail (Suche, Filter, Anlegen, Autosave, Kopieren, Favorit, Löschen) und der Seite „Nicht übertragen“. Regeln in `app-guidance.md` und `crud-operations.md`. Für den Owner:
+- Entwicklungs-DB: `db:apply` ist gelaufen (2026-12-07).
+- Im iOS-Simulator geprüft (2026-12-07): Liste, Suche, Filter, Favorit, Kopieren, Bearbeiten, Anlegen, Löschen, 409 mit „Nicht übertragen“ und Verwerfen. Offline/online nur durch Tests abgedeckt. Abweichungen zu den Mockups S-1 bis S-4 behoben: Seitenaktionen von `UiAppPage` stehen in der Kopfzeile von `UiAppFrame` (Zurück ersetzt das Menü), `UiIconButton active`, `UiActionMenu variant`; Details im Etappen-Plan.
+- Lokaler Start: Docker-MinIO belegt Port 9001, der Vite-Dev-Server läuft deshalb standardmäßig auf Port 10000 (Owner 2026-12-13).
+
+Hinweise für Etappe 4 (alle erledigt in Etappe 4):
+- Die Übungsauswahl für Pläne liest die lokale Tabelle `exercises` über `listExercises()`. Erledigt.
+- Plan-Muskel-Diagramm mit `UiMuscleMap` und Balken-Legende (Mockup UI-06 V1); die Einheiten-Beschriftung der Legende (`legendUnitLabel`) kommt erst dann ins Kit. Erledigt (`legend="bars"`, `legendUnitLabel`).
+- Sobald Pläne lokal liegen, verhindert die App das Löschen einer in einem Plan verwendeten Übung schon lokal; `409 EXERCISE_IN_USE` bleibt als Server-Regel. Erledigt (lokale Lösch-Sperre mit Hinweis in der Übungsdetailseite).
+- Bekannte Lücke (Review Etappe 3, F-15): `addExercise` in `srv/services/plans.js` prüft nur die Existenz der Übung, nicht ihre Sichtbarkeit. Behoben: Anlegen von Plan und Plan-Übung prüft die Sichtbarkeit über `visibleWhere` (`422 INVALID_OPTION`).
+
+### 4 Trainingspläne
+
+Bestand: Bibliothek und eigene Pläne, Übungen mit Sätzen, Wiederholungen, Gewicht, Pause und A/B-Tag, Sortieren, Kopieren, Favoriten. Datenmodell bereinigen: Satz-Ziele sind heute in `PlanExercise` und `PlanExerciseSet` doppelt gespeichert.
+
+Ergebnis (2026-12-07): Backend mit Snapshot `GET /api/plans/snapshot` (System + eigene, Plan-Übungen eingebettet), idempotentem Create mit Geräte-UUID für Plan und Plan-Übung (Kopieren = Create mit vollständigen Plan-Übungen), `PUT /api/plans/:id/favorite`, `PUT /api/plans/:id/exercise-order`, Plan-Übungen unter `/api/plans/:id/exercises/:planExerciseId`, Sichtbarkeitsprüfung der Übungen (F-15); Listen-, Detail-, Copy- und alte Favoriten-/Reorder-Endpunkte sowie `PlanExerciseSet` sind entfernt, `srv/services/plans.js` braucht keine `max-lines`-Ausnahme mehr. Workouts sind vom Plan entkoppelt (`WorkoutSet.exerciseId`, `SetNull`), `409 EXERCISE_IN_USE` gilt auch bei Workout-Verlauf. Kit mit `UiSortableList`, `UiToast`/`useUiToast`, Balken-Legende in `UiMuscleMap`, Bereichsmodus und leerem Wert in `UiNumberPickerSheet`, `UiListRow number`, `UiFieldRow muted`, `UiActionButton pill`. App mit SQLite-Migration v3 (`plans`, `planExercises`), Domänen-Modul `app/src/plans/planStore.js` (Regel „gehaltener Plan“ für Domänen mit Kind-Datensätzen), Seiten Liste, Detail, Plan-Übung und Sortiermodus (`/plans/:id/order`) sowie lokaler Lösch-Sperre für Übungen in eigenen Plänen. Regeln in `app-guidance.md` und `crud-operations.md`. Für den Owner:
+- Entwicklungs-DB zurücksetzen (ND-1): `npm run db:reset`; danach legt der Server-Start die Dev-Nutzer, System-Übungen und -Pläne neu an.
+- Simulator-Durchlauf und Reviews folgen; Stand und Findings im Etappen-Plan unter „Umsetzungsstand“.
+
+Hinweise für Etappe 5 (erledigt in Etappe 5 bis auf P-10):
+- Workout-Sätze liefern `exercise` statt `planExercise.exercise`; `Workout.planId` und `WorkoutSet.planExerciseId` können `null` sein, `Workout.planName` bleibt die Anzeige-Quelle (#24). Erledigt (`planName` als Kopie, gelöschter Plan bzw. entfernte Plan-Übung → `null`).
+- Bestleistungen eines Workouts ohne Plan bleiben leer, weil sie über `planExerciseId` verglichen werden; neu über `exerciseId` klären (#26). Erledigt (je Übung gegen alle früheren Workouts, auf dem Gerät).
+- `PlanExerciseProgressSet` hängt weiter an der Plan-Übung und gehört fachlich zu Workouts; Zuordnung prüfen. Erledigt (entfernt, Vorbelegung aus dem Verlauf).
+- `ExerciseNote` und `ExerciseNoteHistory` auf Überschneidung prüfen (siehe Abschnitt 5). Erledigt (eine Tabelle `ExerciseNote`).
+- Die `max-lines`-Ausnahme für `srv/services/workouts.js` in `.eslintrc.gate.js` auflösen. Erledigt (keine `max-lines`-Ausnahme mehr).
+- Workouts liegen dann lokal: die lokale Lösch-Sperre für Übungen um den Workout-Verlauf erweitern. Erledigt (`workoutIdsUsingExercise`).
+- Index auf `WorkoutSet.exerciseId` (Statistik, Lösch-Prüfung) beim nächsten Schema-Schritt ergänzen (Review Etappe 4 P-12). Erledigt.
+- Kit-Backlog: Auto-Scroll beim Ziehen in `UiSortableList` (P-10); Pause im Picker als m:ss statt Sekunden (R-05). R-05 erledigt (`UiNumberPickerSheet format="duration"`), P-10 nicht in Etappe 5 (Owner #20), bleibt im Backlog.
+
+### 5 Workouts
+
+Bestand: Start mit A/B-Vorschlag, Sätze mit Vorbelegung, Gewichts- und Wiederholungsauswahl, Pausentimer, Pause und Fortsetzen, Abbruch, Notizen mit Historie, Ausführungs-Feedback, Zusammenfassung mit Bestleistungen, Historie. Datenmodell prüfen: `ExerciseNote` und `ExerciseNoteHistory` überschneiden sich.
+
+Ergebnis (2026-12-11): Backend mit Snapshot `GET /api/workouts/snapshot` (nur eigene, Sätze eingebettet), idempotentem Create mit Geräte-UUID samt allen Sätzen, Feld-PATCHes für Workout (`status`, `pausedAt`, `totalPausedMs`, `completedAt`) und Satz (`weight`, `reps`, `completedAt`) mit Geräte-Zeitstempeln (Validierungstyp `TIMESTAMP`), `DELETE`; fremdes Workout `404`, gelöschter Plan bzw. entfernte Plan-Übung → `null` (#27). Listen-, Detail-, Active-, Start-Options-, Aktions-, `/complete`- und Feedback-Endpunkte der Workouts sowie die alten Notiz-Endpunkte sind entfernt; `srv/services/workouts.js` braucht keine `max-lines`-Ausnahme mehr (es gibt keine mehr). Übungs-Domäne mit Notizen (`/api/exercises/:id/notes`) und Feedback (`PUT …/execution-feedback`) im Snapshot. Schema: `PlanExerciseProgressSet` und die alte `ExerciseNote` entfernt, `ExerciseNoteHistory` heißt `ExerciseNote`, Indizes auf `Workout.userId`, `WorkoutSet.workoutId` und `WorkoutSet.exerciseId`. Kit mit `UiSetRow`, `UiSetLegend`, `UiWorkoutStatusCard`, `UiDurationDisplay`, `UiStatTile`, `UiStatGrid` und Erweiterungen (`UiCard highlight`, `UiStatusBadge` Ton `accent` und `icon`, `UiListRow iconTone`, `UiConfirmDialog` Slot und `stacked`, `UiIconButton tone`, `UiNumberPickerSheet format="duration"` (R-05), Tracker-Icons). App mit SQLite-Migration v4 (`workouts`, `workoutSets`, `exerciseNotes`, `exercises.executionFeedback`), Domänen-Modul `app/src/workouts/workoutStore.js` mit Gerätelogik in `workoutMetrics.js`, Pausentimer `restTimer.js` mit lokaler Benachrichtigung und Vibration, Notizen und Feedback in `exerciseStore.js`, Seiten Training (`/training`: laufendes Workout, Schnellstart, Verlauf mit Filter, Start-Sheet mit Tag-Vorschlag, Start auch aus dem Plan-Detail), aktives Workout und Zusammenfassung/Detail (`/training/workouts/:id`) sowie Notizen und erweiterter Lösch-Sperre in der Übungsdetailseite. Regeln in `app-guidance.md` und `crud-operations.md`, Stand und Abweichungen im Etappen-Plan unter „Umsetzungsstand“. Für den Owner:
+- Entwicklungs-DB zurücksetzen (#21): `npm run db:reset`; danach legt der Server-Start die Dev-Nutzer, System-Übungen und -Pläne neu an.
+- Neue Capacitor-Plugins: `npm ci` in `app/`.
+- ND-1 entschieden (Owner 2026-12-12): Android-Benachrichtigung des Pausentimers bleibt ungefähr. ND-2 entschieden: „eingetragen“ gilt je Seitenbesuch.
+- Verifikation, Simulator-Durchlauf und Reviews folgen.
+
+Hinweise für Etappe 6:
+- Die Statistik-Endpunkte (`srv/services/stats.js`) rechnen weiter auf dem Server und gehen nur online. Etappe 6 entscheidet, ob Statistiken auf dem Gerät aus dem lokalen Workout-Verlauf (`workouts`, `workoutSets`) gerechnet werden, wie schon Bestleistungen und Volumen.
+- Offene Sätze (`completedAt = null`) zählen nirgends: nicht für Volumen, Bestleistung, Vorbelegung und Statistik.
+- `UserExerciseExecutionFeedback` hält nur den letzten Wert je Nutzer und Übung; einen Feedback-Verlauf für Statistiken gibt es nicht.
+- Kit-Lücken aus Etappe 5, falls noch offen: schwebender unterer Slot für `UiTimerPill` (heute fest unten positioniert in der App), Platz für Badges in der Kopfzeile (Tag- und Status-Badges stehen im Seiteninhalt).
+
+### 6 Statistiken
+
+Bestand: Workouts pro Woche, Übungs-Trend mit Top-Satz und e1RM, Muskelgruppen-Index. Backend-Tests fehlen heute vollständig.
+
+Ergebnis (2026-12-12): Statistik rechnet das Gerät aus `workouts` und `workoutSets` (`app/src/statistics/statisticsMetrics.js`, Abfragen `completedSetsSince`, `completedWorkoutsSince`, `trainedExerciseIds` in `workoutStore.js`); `srv/services/stats.js` und `srv/routes/stats.js` sind entfernt. Seite `/statistics` mit den Bereichen Training, Übungen und Muskelgruppen und Zeitraum 8/12/24 Wochen (lokale Wochen ab Montag); Zeile „Fortschritt“ in der Übungsdetailseite öffnet `/statistics?exercise=<id>`. Platzhalter-Seite entfernt. Kit: `UiBarChart` passt Balkenbreite und Beschriftung an viele Balken an. Kein Schema-Schritt, kein Datenbank-Reset. Stand und Annahmen im Etappen-Plan.
+
+Hinweise für Etappe 7:
+- Kit-Backlog unverändert: Auto-Scroll in `UiSortableList` (P-10), schwebender Slot für `UiTimerPill`, Badges in der Kopfzeile.
+- Der Workout-Snapshot hat keine Grenze und wächst mit dem Verlauf; Statistiken lesen nur den gewählten Zeitraum.
+
+### 7 Abschluss
+
+- Bestandsdatenmigration aus dem Produktiv-Backup, das der Owner bereitstellt. Etappe 4: `WorkoutSet.exerciseId` (Pflicht) zweistufig befüllen (Spalte optional anlegen, aus `planExercise.exerciseId` füllen, dann Pflicht), `PlanExerciseSet` erst danach entfernen.
+  Stand (2026-12-12): `npm run db:restore:dev -- <dump> <quell-schema>` (aus Sanierung übernommen) spielt einen Dump in das konfigurierte Schema; `npm run db:migrate:legacy -- <dump> <quell-schema> [--url …]` spielt den Dump der alten App in ein Hilfsschema `legacy`, überträgt die Daten per `scripts/legacy-migration.sql` in das Zielschema (Inhalt wird ersetzt, Struktur muss bereits neu sein) und löscht `legacy` wieder. Produktivdaten liegen auf dem Pi (`milei`) im Container `database-db-1`, Datenbank `cory`, Schema `schwarzentracker-dev` (App v0.1.5). Dump vom 2026-12-12 gegen `base-test` migriert: alle Zeilenzahlen stimmen (Notizen = 12 Historie + 5 ohne Historie). `PlanExerciseSet` war identisch mit `PlanExercise`, es gehen nur die 34 `PlanExerciseProgressSet`-Zeilen (wie entschieden) verloren; Varianten und Bilder waren leer.
+- Altes `frontend/` und alle verbliebenen Altlasten löschen.
+- Deployment-Strategie.

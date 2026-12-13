@@ -1,77 +1,69 @@
+const { MUSCLE_GROUPS, EXERCISE_CATEGORIES, EQUIPMENT } = require('../../../srv/constants/exercise-options')
+
 // Matcher functions for validating API response structure
 // Used by provider tests to ensure contract between client and server
 
 const isString = (v) => typeof v === 'string'
 const isBoolean = (v) => typeof v === 'boolean'
-const isNumber = (v) => typeof v === 'number'
 const isArray = (v) => Array.isArray(v)
 const isOptionalString = (v) => v === null || typeof v === 'string'
 const isOptionalNumber = (v) => v === null || typeof v === 'number'
+const isOneOf = (values) => (v) => values.includes(v)
+const EXECUTION_FEEDBACKS = ['POSITIVE', 'NEGATIVE']
 
-// Matcher for exercise list item (GET /api/exercises)
-const exerciseListItemMatcher = {
+// Matcher for a note of the user on an exercise (embedded in the exercise record and note responses)
+const exerciseNoteMatcher = {
   id: isString,
-  name: isString,
-  description: isString,
-  muscleGroups: isArray,
-  category: isString,
-  equipment: isOptionalString,
-  videoUrl: isOptionalString,
-  isSystem: isBoolean,
-  createdAt: isString,
-  updatedAt: isString,
-  _count: (v) => typeof v === 'object' && isNumber(v.variants)
-}
-
-// Matcher for exercise detail (GET /api/exercises/:id)
-// Note: Detail response has full variants array instead of _count
-const exerciseDetailMatcher = {
-  id: isString,
-  name: isString,
-  description: isString,
-  muscleGroups: isArray,
-  category: isString,
-  equipment: isOptionalString,
-  videoUrl: isOptionalString,
-  isSystem: isBoolean,
-  createdAt: isString,
-  updatedAt: isString,
-  variants: isArray,
-  images: isArray,
-  isFavorite: isBoolean,
-  forkedFromId: isOptionalString,
-  createdById: isOptionalNumber
-}
-
-// Matcher for variant in detail response
-const variantMatcher = {
-  id: isString,
-  title: isString,
-  description: isOptionalString,
-  equipment: isOptionalString,
   exerciseId: isString,
+  note: isString,
   createdAt: isString,
   updatedAt: isString
 }
 
-// Matcher for created/updated exercise response
-const exerciseMutationMatcher = {
+const matchesExactly = (obj, matcher) => validateAgainstMatcher(obj, matcher).length === 0 &&
+  Object.keys(obj).length === Object.keys(matcher).length
+
+// Matcher for an exercise record (snapshot, create and patch responses)
+const exerciseRecordMatcher = {
   id: isString,
   name: isString,
   description: isString,
-  muscleGroups: isArray,
-  category: isString,
-  equipment: isOptionalString,
+  muscleGroups: (v) => isArray(v) && v.every(isOneOf(MUSCLE_GROUPS)),
+  category: isOneOf(EXERCISE_CATEGORIES),
+  equipment: (v) => v === null || EQUIPMENT.includes(v),
   videoUrl: isOptionalString,
+  recommendedRestSeconds: isOptionalNumber,
   isSystem: isBoolean,
-  createdAt: isString,
+  forkedFromId: isOptionalString,
+  createdById: isOptionalNumber,
+  isFavorite: isBoolean,
+  executionFeedback: (v) => v === null || EXECUTION_FEEDBACKS.includes(v),
+  notes: (v) => isArray(v) && v.every(note => matchesExactly(note, exerciseNoteMatcher)),
   updatedAt: isString
 }
 
-// Matcher for forked exercise response
-const forkedExerciseMatcher = {
-  ...exerciseMutationMatcher,
-  forkedFromId: isString
+// Matcher for the favorite state (PUT /api/exercises/:id/favorite)
+const exerciseFavoriteMatcher = {
+  exerciseId: isString,
+  isFavorite: isBoolean
+}
+
+// Matcher for the execution feedback state (PUT /api/exercises/:id/execution-feedback)
+const exerciseFeedbackMatcher = {
+  exerciseId: isString,
+  feedback: isOneOf(EXECUTION_FEEDBACKS)
+}
+
+// Matcher for error responses ({ code, message })
+const apiErrorMatcher = {
+  code: isString,
+  message: isString
+}
+
+// Matcher for validation error responses ({ code, message, fieldErrors })
+const validationErrorMatcher = {
+  ...apiErrorMatcher,
+  fieldErrors: (v) => typeof v === 'object' && Object.values(v).every(isString)
 }
 
 // Helper function to validate object against matcher
@@ -96,10 +88,11 @@ const validateAgainstMatcher = (obj, matcher, path = '') => {
 }
 
 module.exports = {
-  exerciseListItemMatcher,
-  exerciseDetailMatcher,
-  variantMatcher,
-  exerciseMutationMatcher,
-  forkedExerciseMatcher,
+  exerciseRecordMatcher,
+  exerciseFavoriteMatcher,
+  exerciseFeedbackMatcher,
+  exerciseNoteMatcher,
+  apiErrorMatcher,
+  validationErrorMatcher,
   validateAgainstMatcher
 }

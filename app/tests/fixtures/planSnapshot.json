@@ -1,0 +1,104 @@
+[
+  {
+    "id": "cmiv1r8pa0001u8l4k2m5n7qa",
+    "name": "Push",
+    "description": "Push-Plan nach Vorgabe.",
+    "isSystem": true,
+    "createdById": null,
+    "isFavorite": true,
+    "updatedAt": "2026-12-07T08:12:40.118Z",
+    "exercises": [
+      {
+        "id": "cmiv1r8pb0002u8l4x1y2z3ab",
+        "planId": "cmiv1r8pa0001u8l4k2m5n7qa",
+        "exerciseId": "cmiv1q2xk0003u8l4h9f2a7bd",
+        "dayType": "BOTH",
+        "sortOrder": 0,
+        "sets": 3,
+        "minReps": 12,
+        "maxReps": 15,
+        "targetWeight": 59,
+        "restSeconds": 180,
+        "notes": null,
+        "updatedAt": "2026-12-07T08:12:40.118Z"
+      },
+      {
+        "id": "cmiv1r8pb0003u8l4c4d5e6fg",
+        "planId": "cmiv1r8pa0001u8l4k2m5n7qa",
+        "exerciseId": "cmiv1q2xm0007u8l4c3d9e1fa",
+        "dayType": "BOTH",
+        "sortOrder": 1,
+        "sets": 2,
+        "minReps": 6,
+        "maxReps": 8,
+        "targetWeight": 100,
+        "restSeconds": 120,
+        "notes": null,
+        "updatedAt": "2026-12-07T08:12:40.118Z"
+      }
+    ]
+  },
+  {
+    "id": "7c2e9a41-5b3d-4f6e-8a1c-2d4b6e8f0a1c",
+    "name": "Oberkörper A/B",
+    "description": null,
+    "isSystem": false,
+    "createdById": 1,
+    "isFavorite": false,
+    "updatedAt": "2026-12-07T09:41:17.302Z",
+    "exercises": [
+      {
+        "id": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+        "planId": "7c2e9a41-5b3d-4f6e-8a1c-2d4b6e8f0a1c",
+        "exerciseId": "cmiv1q2xk0003u8l4h9f2a7bd",
+        "dayType": "A",
+        "sortOrder": 0,
+        "sets": 4,
+        "minReps": 6,
+        "maxReps": 8,
+        "targetWeight": 82.5,
+        "restSeconds": 150,
+        "notes": "Schulterblätter zusammenziehen",
+        "updatedAt": "2026-12-07T09:41:17.302Z"
+      },
+      {
+        "id": "b2c3d4e5-f6a7-4b8c-9d0e-1f2a3b4c5d6e",
+        "planId": "7c2e9a41-5b3d-4f6e-8a1c-2d4b6e8f0a1c",
+        "exerciseId": "f3b1c6de-2a4f-4c8e-9b7a-5d1e0f2a3b4c",
+        "dayType": "B",
+        "sortOrder": 1,
+        "sets": 3,
+        "minReps": 10,
+        "maxReps": 12,
+        "targetWeight": null,
+        "restSeconds": null,
+        "notes": null,
+        "updatedAt": "2026-12-07T09:41:17.302Z"
+      },
+      {
+        "id": "c3d4e5f6-a7b8-4c9d-8e0f-2a3b4c5d6e7f",
+        "planId": "7c2e9a41-5b3d-4f6e-8a1c-2d4b6e8f0a1c",
+        "exerciseId": "cmiv1q2xk0003u8l4h9f2a7bd",
+        "dayType": "B",
+        "sortOrder": 2,
+        "sets": 3,
+        "minReps": 8,
+        "maxReps": 12,
+        "targetWeight": 70,
+        "restSeconds": null,
+        "notes": null,
+        "updatedAt": "2026-12-07T09:41:17.302Z"
+      }
+    ]
+  },
+  {
+    "id": "9e8d7c6b-5a4f-4e3d-9c2b-1a0f9e8d7c6b",
+    "name": "Beine kurz",
+    "description": "Kurze Einheit für zwischendurch",
+    "isSystem": false,
+    "createdById": 1,
+    "isFavorite": true,
+    "updatedAt": "2026-12-07T09:52:03.877Z",
+    "exercises": []
+  }
+]

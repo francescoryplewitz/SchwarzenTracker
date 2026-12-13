@@ -1,0 +1,36 @@
+// Glass only on floating or framing surfaces (pills, panels, frame buttons); lists, groups and forms stay opaque
+
+// Flat glass: header bars, toolbars
+.ui-glass {
+  background: var(--ui-glass-surface);
+  -webkit-backdrop-filter: var(--ui-glass-blur);
+  backdrop-filter: var(--ui-glass-blur);
+  box-shadow: inset 0 -1px 0 var(--ui-line);
+}
+
+// Liquid glass: opacity gradient of one surface colour, top highlight, inner edge and floating shadow
+.ui-glass--liquid {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--ui-glass-tint) 78%, transparent) 0%,
+    color-mix(in srgb, var(--ui-glass-tint) 52%, transparent) 50%,
+    color-mix(in srgb, var(--ui-glass-tint) 62%, transparent) 100%
+  );
+  -webkit-backdrop-filter: var(--ui-glass-blur);
+  backdrop-filter: var(--ui-glass-blur);
+  box-shadow: inset 0 1px 0 var(--ui-glass-highlight), inset 0 0 0 1px var(--ui-glass-edge), var(--ui-glass-shadow);
+}
+
+// Last on purpose: same specificity as the rules above, so the fallback must come after them to win
+@media (prefers-reduced-transparency: reduce) {
+  body,
+  body.body--dark,
+  body.body--light {
+    --ui-glass-surface: var(--ui-surface);
+    --ui-glass-blur: none;
+  }
+
+  .ui-glass--liquid {
+    background: var(--ui-surface);
+  }
+}

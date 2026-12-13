@@ -1,4 +1,5 @@
 const prisma = require('../prisma')
+const LOG = new Logger('SEED-PLANS')
 
 const systemPlans = [
   {
@@ -161,102 +162,74 @@ const upsertPlanTranslations = async (planId, translations) => {
   )
 }
 
-const buildPlanSetsData = (sets, minReps, maxReps, targetWeight) => {
-  const planSets = []
+const updatePlan = async (existing, planData) => {
+  const updated = await prisma.trainingPlan.update({
+    where: { id: existing.id },
+    data: {
+      name: planData.name,
+      description: planData.description
+    }
+  })
+  await upsertPlanTranslations(existing.id, planData.translations)
+  LOG.info(`Updated: ${updated.name}`)
+}
 
-  for (let i = 1; i <= sets; i += 1) {
-    planSets.push({
-      setNumber: i,
-      targetWeight,
-      targetMinReps: minReps,
-      targetMaxReps: maxReps
-    })
+const findPlanExercises = async (planData) => {
+  const exerciseRecords = await Promise.all(
+    planData.exercises.map(ex =>
+      prisma.exercise.findFirst({ where: { name: ex.name, isSystem: true } })
+    )
+  )
+
+  return exerciseRecords
+    .map((exercise, index) => ({ ...planData.exercises[index], exercise }))
+    .filter(ex => ex.exercise)
+}
+
+const buildPlanExerciseData = (ex, index) => ({
+  exerciseId: ex.exercise.id,
+  sortOrder: index,
+  sets: ex.sets,
+  minReps: ex.minReps,
+  maxReps: ex.maxReps,
+  restSeconds: ex.restSeconds,
+  targetWeight: ex.targetWeight
+})
+
+const createPlan = async (planData) => {
+  const validExercises = await findPlanExercises(planData)
+
+  if (validExercises.length === 0) {
+    LOG.warn(`Skipped (no exercises found): ${planData.name}`)
+    return
   }
 
-  return planSets
+  await prisma.trainingPlan.create({
+    data: {
+      name: planData.name,
+      description: planData.description,
+      isSystem: true,
+      translations: { create: planData.translations },
+      exercises: { create: validExercises.map(buildPlanExerciseData) }
+    }
+  })
+  LOG.info(`Created: ${planData.name}`)
+}
+
+const seedPlan = async (planData) => {
+  const existing = await prisma.trainingPlan.findFirst({
+    where: { name: planData.name, isSystem: true }
+  })
+  if (existing) return updatePlan(existing, planData)
+  return createPlan(planData)
 }
 
 async function seedPlans () {
-  try {
-    console.log('Seeding training plans...')
-
-    for (const planData of systemPlans) {
-      const existing = await prisma.trainingPlan.findFirst({
-        where: { name: planData.name, isSystem: true }
-      })
-
-      if (existing) {
-        const updated = await prisma.trainingPlan.update({
-          where: { id: existing.id },
-          data: {
-            name: planData.name,
-            description: planData.description
-          }
-        })
-        await upsertPlanTranslations(existing.id, planData.translations)
-        console.log(`Updated: ${updated.name}`)
-        continue
-      }
-
-      const exerciseRecords = await Promise.all(
-        planData.exercises.map(ex =>
-          prisma.exercise.findFirst({ where: { name: ex.name, isSystem: true } })
-        )
-      )
-
-      const validExercises = []
-      for (const [index, exerciseRecord] of exerciseRecords.entries()) {
-        if (!exerciseRecord) continue
-        const planExercise = planData.exercises[index]
-        validExercises.push({
-          exercise: exerciseRecord,
-          sets: planExercise.sets,
-          minReps: planExercise.minReps,
-          maxReps: planExercise.maxReps,
-          restSeconds: planExercise.restSeconds,
-          targetWeight: planExercise.targetWeight
-        })
-      }
-
-      if (validExercises.length === 0) {
-        console.log(`Skipped (no exercises found): ${planData.name}`)
-        continue
-      }
-
-      await prisma.trainingPlan.create({
-        data: {
-          name: planData.name,
-          description: planData.description,
-          isSystem: true,
-          translations: { create: planData.translations },
-          exercises: {
-            create: validExercises.map((ex, index) => ({
-              exerciseId: ex.exercise.id,
-              sortOrder: index,
-              sets: ex.sets,
-              minReps: ex.minReps,
-              maxReps: ex.maxReps,
-              restSeconds: ex.restSeconds,
-              targetWeight: ex.targetWeight,
-              planSets: {
-                create: buildPlanSetsData(
-                  ex.sets,
-                  ex.minReps,
-                  ex.maxReps,
-                  ex.targetWeight
-                )
-              }
-            }))
-          }
-        }
-      })
-      console.log(`Created: ${planData.name}`)
-    }
-
-    console.log('Training plans seeding complete!')
-  } catch (e) {
-    console.log('TrainingPlan tables not yet migrated, skipping seed')
+  LOG.info('Seeding training plans...')
+  for (const planData of systemPlans) {
+    await seedPlan(planData)
   }
+  LOG.info('Training plan seeding complete')
 }
 
 module.exports = { seedPlans, systemPlans }

@@ -1,0 +1,203 @@
+# App Guidance (iOS, Android, Web for development)
+
+Scope: the mobile app in `app/` – one Vue/Quasar code base in a Capacitor web view for iOS and Android. The web build exists only for development, tests and CI; it has no real SQLite. The old `frontend/` is reference material until Etappe 7.
+
+Read together with `vue-guidance.md`, `frontend-tests-guidance.md`, `crud-operations.md` (domain convention) and the kit entry point `ui-kit/ai-instructions/index.md`.
+
+The interfaces of the API client, the session and the offline core below are defined in the Contract of `.ai/features/etappe-2-app-geruest.md`. Keep the names identical to the plan.
+
+## 1. Structure
+
+```
+app/
+├── index.html            # viewport-fit=cover for the safe areas
+├── vite.config.js        # __APP_API_URL__ (APP_API_URL), __APP_VERSION__, dev server port 10000
+├── vitest.config.js      # Capacitor plugin fakes as aliases, coverage thresholds 80 % (src/offline/** 90 %)
+├── capacitor.config.js   # com.schwarzentracker.app, webDir dist, server.url only with CAP_SERVER_URL
+├── ios/  android/        # native projects, checked in (iOS with SPM)
+├── src/
+│   ├── main.js           # boot
+│   ├── appRoot.vue       # app frame
+│   ├── router.js         # hash router
+│   ├── api/              # client.js, errorText.js
+│   ├── session/          # currentUser.js
+│   ├── offline/          # database, migrations, kvStore, outbox, sync, connectivity
+│   ├── outbox/           # entryLabels, unsentEntries (UI side of failed entries)
+│   ├── exercises/        # exerciseStore.js (domain module with child records: notes; feedback state, section 6)
+│   ├── plans/            # planStore.js (domain module with child records), planMetrics.js (duration, sets per muscle group)
+│   ├── workouts/         # workoutStore.js (domain module with child records: sets), workoutMetrics.js (device logic),
+│   │                     # workoutOptions.js (limits, statuses), restTimer.js (rest timer, section 9)
+│   ├── statistics/       # statisticsMetrics.js (device logic of the statistics page, no own table)
+│   ├── components/       # app components per domain (components/exercises/, components/plans/, components/workouts/, components/statistics/), unsentNotice.vue
+│   ├── i18n/             # de.js, en.js, index.js, domain split files (workoutDe.js, statisticsDe.js and their En files, section 7)
+│   └── pages/
+└── tests/                # specs, setup, mocks/capacitor, fixtures
+```
+
+- The app has no path aliases; import with relative paths.
+- The kit is linked as `@schwarzentracker/ui-kit` (`file:../ui-kit`); `vue`, `quasar` and `vue-router` are deduped in the Vite config.
+- Configuration and dev variables: `docs/ENV.md`.
+
+## 2. Boot
+
+`src/main.js` follows `ui-kit/ai-instructions/init.md`: Quasar with `Dark` (dark by default) and the `mdi-v7` icon set, Quasar CSS before the kit styles, `createUiKit({ locale: kitLocale })`, i18n, router. There are no boot files. Modules that register outbox senders and pulls are imported from `main.js`, never only from a lazily loaded page: the first sync runs before any page opens. The import order is the pull order (exercises, plans, workouts): a referencing domain is pulled after the referenced one. `main.js` also calls `restoreRest()` (section 9) before `startSession()`, so a running rest continues after an app restart.
+
+## 3. Frame
+
+- `appRoot.vue` owns the frame with `UiAppFrame`: connectivity and sync state (`UiStatusBadge` "Offline" / "Wird aktualisiert …") in the head, `UiNavPill` (Training, Pläne, Übungen, Statistik) in the `bottom` slot, `UiSideMenu` with Profil.
+- The frame is always rendered (it owns the top and bottom safe areas). Before the first navigation the `start`, `center` and `bottom` slots stay empty: no menu, no status, no pill.
+- Every page is wrapped in `UiAppPage` (`title` required, optional `subtitle`, `start` slot for the back button on sub pages, `actions` slot). Both slots appear in the frame header row; a `start` slot replaces the menu button there. Badges of the page (e.g. day and status of the running workout) go into the `badges` slot under the title, elements floating above the bottom edge (e.g. the rest `UiTimerPill`) into the `floating` slot. Pages never build their own header or fixed bottom elements and never set safe-area padding themselves.
+- Pages that need the full height (e.g. the unsent entries page, the plan sort mode `/plans/:id/order`) set `meta: { hideNav: true }` on their route; `appRoot.vue` then hides the nav pill. A mode of a page that hides the pill is its own route, not a page state.
+- Toasts: `appRoot.vue` places one `UiToast` in the default slot of `UiAppFrame`; pages and components call `useUiToast().show({ message, actionLabel, onAction, ... })` (e.g. "Rückgängig" in the plan sort mode) and never render their own toast.
+- Fixed elements outside the frame respect `env(safe-area-inset-*)`.
+- Missing building blocks go into the kit first (kit candidate rule in `AGENTS.md`).
+
+## 4. API client
+
+- `src/api/client.js` is the only HTTP access: axios with the base URL `__APP_API_URL__`, no credentials, and the header `X-App-Contract` with the contract version on every request. Header name and version exist once here and once in `srv/constants/app-contract.js`.
+- Only the offline core (senders, pulls, `syncNow`) and the session use the client. Pages and components never call it for domain data.
+- Status handling:
+  - `401` → the sync stops with `syncBlocked = 'auth'`; there is no login page yet, so the app keeps showing its stored data.
+  - `426 APP_CONTRACT_UNSUPPORTED` → update notice "Bitte aktualisiere die App"; the sync stops with `syncBlocked = 'update'`.
+- Error texts: `errorText(error)` in `src/api/errorText.js` maps the error `code` to `errors.<CODE>` in `src/i18n`. Never show the server `message`.
+
+## 5. Session
+
+- There is no login yet (Owner 2026-12-13, `.ai/features/mobile-login.md`): the app sends no credentials and the development backend runs every request as its mock user (`devUserId`). The device login with Bearer token follows the Sanierung app once the production identity provider is decided; it will replace this section.
+- `GET /api/user/current` is "me". `src/session/currentUser.js` registers it with `registerMeLoader(fn)`; the loader only returns me, the sync stores it under the `kv` key `'me'` (`getValue`/`setValue` in `src/offline/kvStore.js`). The session reads me from there and sets the locale. Before the first sync there is no me: pages work from the local store, the profile shows name and e-mail once me is stored. `appRoot.vue` shows the update notice for `syncBlocked === 'update'`.
+
+## 6. Offline core
+
+The whole app works offline. The device holds a full copy of the user's data per domain.
+
+### Reads
+
+- All reads come from SQLite (`queryRows(sql, params)` in `src/offline/database.js`). Pages load from the local store on mount, never with a GET request, and show the stored state offline.
+- Each domain registers one pull with `registerPull(domain, fn)`. The pull calls the domain's snapshot endpoint (`GET /api/<domain>/snapshot`, `crud-operations.md`) and replaces the domain table, except rows with open outbox entries (the domain queries the `outbox` table for its kinds, e.g. `heldExerciseIds()`).
+
+### Writes
+
+- Writes have exactly one path: change the local row (and the referenced view object) first, then `enqueue({ kind, entityId, parentId, payload })` in `src/offline/outbox.js`. `parentId` is set only for writes of child records (the parent record, e.g. the plan of a plan exercise) and stored as `outbox.parentId` (`null` otherwise). Never send a write request from a page or component.
+- Creates use a device-generated UUID v4 (`crypto.randomUUID()`) as `id`; a resent create is idempotent on the server.
+- Kinds ending in `Patch` (e.g. `exercisePatch`) are merged field by field (`json_set`) into the newest pending or failed entry of the `entityId` or of its children (`entityId = ? OR parentId = ?`), but only when that entry has the same `kind`; otherwise a new entry is added, so a patch never moves before a later write of another kind or of a child (e.g. an order patch before a later child create). Other kinds are never merged.
+- Each `kind` has one sender: `registerSender(kind, fn)`. The sender sends the request and applies the server response to the local row.
+- `useFieldPatch` gets a `patch` that writes locally and enqueues; it never calls the API.
+- Local multi-row changes run in one transaction with `runStatements(list)`. Build `IN (...)` lists with `placeholders(list)` from `src/offline/database.js`.
+
+### Flush rules (`flushOutbox()`)
+
+- Entries are sent in `seq` order, except entries that wait for their entity or parent (below); a waiting entry is overtaken by later entries of other entities.
+- Request without response (network failure, timeout: axios error with `request` and no `response`), `401`, `426`, `429` → stop the whole flush; the entry stays `pending`. `429` stops because the server limits per client, so every further request of the run would be rejected as well.
+- `5xx`, `408` → hold back this entity and the entries whose `parentId` is this entity for the current run; a held child entry also holds back its parent (and with it all other children of the parent), so no later parent write (e.g. an order patch) overtakes the child; other entities are still sent.
+- Other `4xx` → mark the entry `failed` ("Nicht übertragen") with `errorStatus` and `errorCode` (`code` of the error body) with the actions "Erneut senden" (`retryEntries(ids)`, which notifies the sync) and "Verwerfen" (`discardEntries(ids)`).
+- Any error without a request (code error, SQLite error of the sender while storing the response) → mark the entry `failed` with `errorStatus` and `errorCode` `null`.
+- A `failed` entry holds back the later entries of its entity and all entries whose `parentId` is its entity until it is retried or discarded. `enqueue`, `retryEntries` and `discardEntries` notify the sync. In SQL the parent check is `parentId IS NULL OR parentId NOT IN (...)`, because `NULL NOT IN (...)` is never true.
+- Success → delete the entry only if its payload did not change while it was sent.
+- `listEntries()` feeds the UI (failed list).
+
+### Conflicts: the device wins
+
+- Outbox entries overwrite the server.
+- A pull never overwrites rows with open outbox entries.
+
+### Sync (`src/offline/sync.js`)
+
+- `syncNow()`: load me (when a different user was stored `clearAll()`), flush the outbox, run the registered pulls, set `lastSyncedAt`. State refs: `isSyncing`, `lastSyncedAt`, `syncBlocked` (`'auth' | 'update' | null`).
+- `startSync()` is called once at app start: it starts connectivity and wires the triggers (`onOutboxChange` for writes).
+- `onOutboxChange(listener)` holds several listeners (called after `enqueue`, `retryEntries` and `discardEntries`, not awaited): the sync sends, `unsentEntries.js` refreshes `failedCount`.
+- `await stopSync()`: no new run starts (triggers, retry, queued following run), the retry timer is cleared, and it resolves after the running run ended (its error is ignored). The next `syncNow()` or `startSync()` allows runs again. Today only the specs use it to end the sync between tests; the logout of the device login will call it before `clearAll()`.
+- Triggers: app start, reconnect (`onReconnect`), resume (`onResume`), after every `enqueue` when `isOnline`. A run retries once after 30 seconds while online and not blocked when it failed for another reason than `401`/`426`, or when it leaves sendable entries (`hasSendableEntries()`: pending entries whose entity and parent have no `failed` entry). Entries waiting behind a `failed` entry never cause a retry.
+- Connectivity (`src/offline/connectivity.js`): `isOnline`, `onReconnect(fn)`, `onResume(fn)` over `@capacitor/network` and `@capacitor/app`.
+
+### Database and migrations
+
+- `openDatabase()`, `queryRows`, `runStatement(sql, params)`, `runStatements(list)`, `clearAll()` in `src/offline/database.js`.
+- Migrations in `src/offline/migrations.js` are an append-only list `{ toVersion, statements }`. Never edit or reorder a released migration; add a new version. v1 creates `outbox` and `kv`; v2 creates `exercises` and `exerciseMuscleGroups` and adds `outbox.errorCode`; v3 creates `plans` and `planExercises` and adds `outbox.parentId`; v4 creates `workouts`, `workoutSets` and `exerciseNotes` and adds `exercises.executionFeedback`.
+- Domain tables arrive with their domain stage (Etappe 3 onwards); model fields as columns, not as JSON blobs. Lists of a record get their own table (e.g. `exerciseMuscleGroups`).
+
+### Domain module
+
+One module per domain owns its tables, writes, senders, pull and entry labels. Reference: `src/exercises/exerciseStore.js`.
+
+- Reads: `listExercises()`, `getExercise(id)` (null when not stored), `failedExerciseIds()` (entities with a `failed` entry, for the list badge). Pages filter, search and sort the loaded list; sorting uses `Intl.Collator` of the app language.
+- Writes: change the local rows (one `runStatements` transaction), mutate the record the page holds, then `enqueue`. Creates generate the UUID and send the full body; patches send only the committed fields; the delete payload carries only what the label needs (`{ name }`, the row is gone).
+- Kinds: `<domain>Create`, `<domain>Patch`, `<domain>Delete`, and `<domain><X>Patch` for a separate state with its own endpoint (e.g. `exerciseFavoritePatch` → `PUT /favorite`). The `Patch` suffix makes repeated writes merge.
+- Senders: one per kind. Create, patch and the state patch (e.g. favorite) store the server record in the row only while the sent entry, with unchanged payload, is the only outbox entry of the entity; a later write (or one merged during the send) keeps its device values until it is sent itself. A row deleted on the device meanwhile stays deleted. The delete sender treats `404` as done (the record is gone, e.g. the answer of an earlier send was lost).
+- Pull: load the snapshot, the ids with open outbox entries of all kinds of the domain (`SELECT DISTINCT entityId FROM outbox WHERE kind IN (...)`), then in one transaction delete all rows except those ids and insert the snapshot records except those ids (device wins, a locally deleted record is not inserted again).
+- Labels: `registerEntryLabel(kind, async entry => ({ domain, title, action, icon }))` in `src/outbox/entryLabels.js` for every kind; `title` is the record name (from the row, after a delete from the newest outbox entry of the entity that carries the name), `action` an i18n key (`unsent.actions.<kind>`), `icon` the kit icon of the write. The generic page knows no domain kinds.
+- Import the module from `main.js` (section 2).
+
+### Domains with child records
+
+A domain whose records own child records with their own id and endpoints (plan → plan exercises) treats the parent as the unit of sync. Reference: `src/plans/planStore.js`.
+
+- Kinds: the parent kinds have the parent as entity (`planCreate`, `planPatch`, `planDelete`, `planFavoritePatch`, `planOrderPatch`); the child kinds have the child as entity and the parent as `parentId` (`planExerciseCreate`, `planExercisePatch`, `planExerciseDelete`). The sender takes `entry.parentId` for the path (`/plans/:planId/exercises/...`) and sends the payload as body.
+- Flush: a child entry waits while its parent is held in the run or has a `failed` entry (e.g. the parent create got `5xx` or `4xx`), so it never reaches the server before its parent exists. A held child (`5xx`, `408`) holds its parent for the rest of the run, so a later parent write (order, patch) never goes out before the child create. A parent patch is never merged across a later child entry (merge rule above).
+- Held parent (pull): a parent is held while it or one of its children has an open outbox entry (pending or failed). The pull keeps the parent row and all its local child rows unchanged and skips the snapshot data of that parent; all other parents and their children are replaced in one transaction.
+- Senders store a server answer (parent record, child record, favorite, order) only while the sent entry, with unchanged payload, is the only open entry of the whole parent (its own entries and those of all its children). The entity-only rule of the domain module is not enough here: a pending child write would otherwise be overwritten by an earlier parent answer.
+- Deleting the parent on the device deletes its child rows and drops the open entries of its children (`parentId`) in the same transaction (the server deletes the children with the parent), then enqueues the parent delete.
+- The order of the children is its own state of the parent: `<domain>OrderPatch` (`planOrderPatch { ids }`, entity = parent, last state wins by the `Patch` merge) → `PUT /api/<domain>/:id/<child>-order`. Locally `sortOrder` follows the list position from 0, like the server stores it. Undo sends the previous order as a new order patch.
+- `failed<Domain>Ids()` marks the parent when it or one of its children has a failed entry.
+- Children with a local reference to another domain (plan exercise → exercise) attach the local record of that domain when reading (`exercise`). The pull of the referencing domain runs after the pull of the referenced one (module import order) and removes, in its transaction, local children whose referenced record is not stored (e.g. its create was discarded) together with their outbox entries.
+- Known limit: a child does not wait for the create of the referenced record of another domain (`planExerciseCreate` does not wait for `exerciseCreate` of the same exercise). When that create is held or failed, the child create may fail (`4xx`); "Erneut senden" sends it again once the referenced record exists.
+
+### Exercises: notes and feedback
+
+Since Etappe 5 exercises are a domain with child records as well (`src/exercises/exerciseStore.js`).
+
+- Notes are child records of the exercise (table `exerciseNotes`, embedded as `notes` in the snapshot, newest first): `exerciseNoteCreate`, `exerciseNotePatch`, `exerciseNoteDelete` with the note as entity and the exercise as `parentId` → `/api/exercises/:id/notes[/:noteId]`. `addExerciseNote` sets `createdAt` on the device (ISO), so "vor 3 Tagen" reads the same offline and online.
+- Execution feedback is a state of the exercise per user (`exercises.executionFeedback`, `'POSITIVE' | 'NEGATIVE' | null`): `setExecutionFeedback` → `exerciseFeedbackPatch { feedback }` → `PUT /api/exercises/:id/execution-feedback`.
+- Held exercise, sender and delete rules follow "Domains with child records": an exercise is held while it or one of its notes has an open entry; `deleteExercise` deletes its notes and drops their open entries.
+
+### Workouts
+
+`src/workouts/workoutStore.js` is a domain with child records (workout → sets, tables `workouts`, `workoutSets`). The device runs the whole workout; the server only stores the values it gets.
+
+- Device logic lives as pure functions in `src/workouts/workoutMetrics.js`: sets of a new workout from the plan day with prefill from the history (`buildWorkoutSets`: same set of the same plan exercise in the last completed workout, else of the same exercise, else the targets; 0 is a value), day suggestion A/B (`suggestedDayType`), duration without pauses (`workoutDurationMs`, `formatDuration`), volume, open sets, next set, progress and personal records per exercise against all earlier completed workouts (`personalRecords`). Pages never compute these themselves.
+- Timestamps come from the device clock as ISO UTC: `startWorkout` sets `startedAt`, `pauseWorkout` sets `pausedAt`, `resumeWorkout` adds the pause to `totalPausedMs`, `finishWorkout(workout, 'COMPLETED' | 'ABANDONED')` sets `completedAt` and counts a running pause. Status and time fields go out as values in `workoutPatch`; there are no action requests.
+- Kinds: `workoutCreate` (full body with all sets), `workoutPatch`, `workoutDelete` with the workout as entity; `workoutSetPatch` (`weight`, `reps`, `completedAt`) with the set as entity and the workout as `parentId`. A held workout (open entry of the workout or one of its sets) keeps its rows in the pull.
+- Sets reference the exercise domain (`exerciseId`) and attach the local `exercise` when reading (`null` when it is not stored). Unlike plan exercises, the pull keeps such sets: they are history, the pages show "Unbekannte Übung".
+- History reads: `listWorkouts()` (with `setsDone`, `setsTotal`), `getActiveWorkout()`, `lastCompletedWorkoutOfPlan(planId)`, `completedSetsOfExercises(exerciseIds, before)` (input for prefill and records; only completed sets of `COMPLETED` workouts count), `workoutIdsUsingExercise(exerciseId)` (local delete lock of exercises together with `planIdsUsingExercise`).
+
+### Statistics
+
+Statistics are computed on the device from the local history; there is no server endpoint and no own table.
+
+- Reads in `workoutStore.js`: `completedSetsSince(since)` (with `workoutCompletedAt`), `completedWorkoutsSince(since)`, `trainedExerciseIds()`; `since` is the ISO timestamp of local midnight of the first week. Only completed sets of `COMPLETED` workouts count.
+- Device logic as pure functions in `src/statistics/statisticsMetrics.js`: local weeks from Monday (`weekStarts`, `weekOf`, `isoWeekNumber`), workouts, volume and sets of a muscle group per week, sets per muscle group (a set counts for every muscle group of its exercise), top set and e1RM per workout (`exerciseTrend`, top set by `isBetter` of `workoutMetrics.js`).
+- `/statistics` (`statisticsPage.vue`) loads on mount, on range change and after every sync and passes the rows to `components/statistics/`; `?exercise=<id>` opens the trend of that exercise ("Fortschritt" on the exercise detail page). The choices on the page are not stored.
+
+### Unsent entries ("Nicht übertragen")
+
+- `src/outbox/unsentEntries.js`: `failedCount` (ref, refreshed at start, after every sync run and after every outbox change, e.g. a patch merged into a failed entry offline), `loadFailedEntries()` (failed entries with their label), `failureTextKey(entry)` → `unsent.reasons.<CODE | status | unknown | generic>`. Domain codes with their own reason (e.g. `EXERCISE_IN_USE`) are listed there; add new ones together with the i18n text.
+- Page `/unsent` (`unsentEntriesPage.vue`, without the nav pill): entries grouped by domain with the label icon, per entry "Erneut senden" / "Verwerfen", plus "Alle erneut senden". The page calls `retryEntries(ids)` / `discardEntries(ids)` of `src/offline/outbox.js` directly; there are no wrappers. Discarding restores the server state with the next pull.
+- The frame shows `failedCount` on the menu button and as a side menu item. Domain list pages place `unsentNotice.vue` (no props) at the top and mark affected records with a "Nicht übertragen" badge.
+
+## 7. i18n
+
+- `vue-i18n` with `de` and `en` in `src/i18n/`; German is the fallback. Start language is the device language, then the user profile (`PATCH /api/user/locale`).
+- `setLocale(locale)` switches the app and the kit locale together.
+- Every user text lives in both files. German uses "Du", never "Sie".
+- When `de.js`/`en.js` would exceed 500 lines, a domain moves its sections into split files `<domain>De.js` / `<domain>En.js` (e.g. `workoutDe.js` with `workout` and `notes`), which `de.js`/`en.js` import and spread into their export (`...workoutTexts`). Keys stay the same; both languages split the same sections.
+- Error codes map to `errors.<CODE>` (section 4).
+
+## 8. Tests
+
+- Vitest with jsdom, specs in `app/tests/`, run `npm run test:frontend` (single spec: `npm run test:frontend -- <spec>`); with coverage thresholds `npm run test:frontend:coverage`. Details: `frontend-tests-guidance.md`.
+- Capacitor plugins are faked in `app/tests/mocks/capacitor/`: SQLite over `node:sqlite` (Node 22), Network (online/offline), App (resume), LocalNotifications (permission, scheduled notifications) and Haptics. Never mock the offline core; seed and inspect it through its functions.
+- HTTP is mocked with MSW: handlers in `app/tests/setup/handlers/*.js`, answers from `app/tests/fixtures`. Unhandled requests fail.
+- Fixtures come from the local server; each mocked endpoint has a provider test with a matcher in `test/provider/matchers` (`npm run test:provider`).
+
+## 9. Native development
+
+- Backend first: `npm run start:local`.
+- `npm run start:mobile` only serves the Vite live-reload dev server (port 10000, API `http://localhost:5001`) that the simulator or emulator loads. A plain browser cannot run the app: there is no web SQLite, so the sync fails there.
+- Simulator/emulator with live reload: `npm run mobile:ios` / `npm run mobile:android` (`scripts/run-mobile.js`: dev server, one build, `CAP_SERVER_URL`, `npx cap run <platform>`; Android additionally `adb reverse` for the dev server and backend ports). Extra arguments go to `cap run`, e.g. `npm run mobile:ios -- --target <id>`.
+- Real device: `npm run mobile:ios:device` (`scripts/build-ios-device.js`) builds the bundle against the tunnel URL `domain` of `.secrets-private.json`, runs `npx cap sync ios` and `npx cap open ios`; Run in Xcode (`docs/ENV.md`, Native development).
+- Production bundle: `APP_API_URL=https://… npm run build:mobile`.
+- After adding, removing or updating a Capacitor plugin run `npx cap sync` in `app/` and commit the changes in `app/ios` and `app/android` together with `package.json` and `package-lock.json`. After pulling such a change run `npm ci` in `app/`.
+- Rest timer (`src/workouts/restTimer.js`): one rest at a time, stored under the `kv` key `'restTimer'` (`{ workoutId, setId, endsAt, totalSeconds, pausedRemaining, notification }`), so it survives an app restart; `restoreRest()` at boot continues it. Functions: `startRest` (a rest of 0 s does not start), `adjustRest(±15)` (reaching 0 s left ends the rest like `clearRest`), `pauseRest`/`resumeRest`, `skipRest` (= `clearRest`). `clearRest()` runs when the workout is paused and when it is finished or abandoned.
+- Native plugins of the rest timer:
+  - `@capacitor/local-notifications`: the first rest asks for the permission; denied → no notification, only vibration and the in-app timer. The notification is scheduled for the end of the rest and rescheduled or cancelled on every change (±, pause, skip, end). It shows only in the background (`foreground: false`; iOS shows nothing in the foreground). Android schedules inexact (`isExactNotification: false`), so it may arrive late (Doze); the owner decided to keep it inexact (ND-1, 2026-12-12).
+  - `@capacitor/haptics`: vibrates when the rest ends while the app is open; a rest that ended long ago (app in the background or closed) ends without vibration.
+- CI builds only the web bundle (`mobile-web-build`). The native iOS and Android projects are built locally (`npm run mobile:ios`, `npm run mobile:android`), not in CI.

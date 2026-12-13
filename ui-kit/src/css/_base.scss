@@ -1,0 +1,12 @@
+// Higher specificity than Quasar's .body--dark / .body--light so the kit roles win
+body,
+body.body--dark,
+body.body--light {
+  background: var(--ui-bg);
+  color: var(--ui-text);
+  font-family: var(--ui-font-family);
+  font-weight: var(--ui-weight-regular);
+  font-size: var(--ui-font-14);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}

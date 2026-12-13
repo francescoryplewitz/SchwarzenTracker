@@ -2,15 +2,34 @@
 
 ## General
 
-- Use a **meaningful path** for every new endpoint. Use **kebab-case** for the path (e.g. `/order-items`, `/project-settlement`).  
+- Use a **meaningful path** for every new endpoint. Use **kebab-case** for the path (e.g. `/api/order-items`, `/api/project-settlement`).  
   If you are unsure, suggest a path and ask the user to confirm or adjust it.
+- All JSON routes live under the `/api` prefix. Only the OIDC routes `/login`, `/callback` and `/logout` stay at the root.
+- Route modules in `srv/routes/` are registered automatically by `srv/routes/index.js`; the full path including `/api` is written in the route file.
+- Every non-public route uses `authorize` with role constants, e.g. `authorize([USER_ROLES.USER])` (`srv/constants/user-roles.js`).
 - Always create **meaningful integration tests** for every new endpoint.  
   Follow the server test instructions in `AGENTS.md`.
 - Use **meaningful logging**. Log what the endpoint is doing and include relevant identifiers (e.g. IDs) so issues can be traced easily.
 - Always wrap **database operations that depend on user input** (e.g. query parameters, route parameters) in a `try/catch` block.  
   Request bodies for `POST`, `PATCH`, `PUT` are handled by the input validation middleware.
+- Every handler takes `(req, res, next)`; its single `try/catch` ends with `return next(e)`. The final Express handler `handleUnexpectedError` (`srv/server/api-errors.js`) logs the error and answers `500 INTERNAL_ERROR`. Never answer unexpected errors with `400`.
 - Always use the **input validation middleware** to validate the request body:  
-  `srv/server/input-validation-v2.js`
+  `srv/server/input-validation.js`. Validation failures return `422 VALIDATION_FAILED` with `fieldErrors`.
+- Use `srv/server/api-errors.js` for all error responses. Never hand-roll `{ error: ... }` or plain-text error bodies.
+- Server error messages are English. The client maps error codes to German texts.
+- Reusable statuses, option arrays, allowed sort columns and domain codes belong in `srv/constants`.
+
+### Example route
+
+```js
+const { authorize } = require('../server/authentication/authorization')
+const { USER_ROLES } = require('../constants/user-roles')
+const { validate } = require('../server/input-validation')
+
+app.post('/api/articles', authorize([USER_ROLES.USER]), validate({
+  title: { type: 'STRING', required: true }
+}), service.createArticle)
+```
 
 ### Example validation
 
@@ -23,6 +42,15 @@ validate({
   status: { type: 'STRING' },
   sum: { type: 'NUMBER' },
   legalEntityId: { type: 'STRING' }
+})
+```
+
+Optional fields accept `null`. A field that may be omitted but must never be `null` (database column `NOT NULL`) gets `notNull: true`; `null` then fails with `INVALID_TYPE` (`422`) instead of a database error (`500`). For arrays use `Object.assign([elementType], { notNull: true })`.
+
+```js
+validate({
+  name: { type: 'STRING', notNull: true },
+  videoUrl: { type: 'STRING' }
 })
 ```
 
@@ -39,7 +67,7 @@ validate({
 ```js
 const { validate, validateQuery } = require('../server/input-validation')
 
-app.get('/items', validateQuery({
+app.get('/api/items', authorize([USER_ROLES.USER]), validateQuery({
   search: { type: 'STRING' },
   status: { type: 'STRING' },
   skip: { type: 'NUMBER' },
@@ -53,6 +81,32 @@ app.get('/items', validateQuery({
 - `BOOLEAN` - true/false (parsed from string "true"/"false")
 - `CLEANSTRING` - Alphanumeric only
 - `TIMESTAMP` - ISO date strings
+
+---
+
+## App Domain Convention (from Etappe 3)
+
+Every domain the offline app (`app/`) syncs follows this contract. It overrides the generic rules below where they differ. App side: `.ai/detail-instructions/app-guidance.md`.
+
+- **Create**: the device sends the `id` (UUID v4) in the POST body.
+  - New `id` → `201` with the created record.
+  - Same `id` again from the same owner and parent → `200` with the stored record, nothing changes (idempotent resend from the outbox).
+  - Same `id` with a foreign owner or parent → `409 CONFLICT`.
+  - `id` is not a UUID → `422 VALIDATION_FAILED` with `fieldErrors.id`. Validate it with the type `UUID` in `srv/server/input-validation.js` (v4 format, otherwise `INVALID_TYPE`), e.g. `id: { type: 'UUID', required: true }`.
+- **Update**: PATCH carries only the changed fields and returns the full record with `200`.
+- **Pull**: one snapshot endpoint per domain returns all records of the user, e.g. `GET /api/exercises/snapshot` → `200 [record, ...]`. No pagination, no filters. The app replaces its table with it, except records with open outbox entries.
+- Deletes stay hard deletes (`204`); there is no `deletedAt`. A record missing from the snapshot is gone.
+- **Idempotent states** (a flag the user toggles, e.g. favorite) use `PUT` with the target state instead of `POST`/`DELETE` pairs, so a resend from the outbox gives the same result: `PUT /api/exercises/:id/favorite { isFavorite }` → `200 { exerciseId, isFavorite }`.
+- **Domain refusals** (`409`) carry a domain code from `srv/constants/api-error-codes.js` instead of the generic `CONFLICT`, e.g. `409 EXERCISE_IN_USE` when an exercise used in a plan or in the workout history is deleted. The app stores the code with the failed outbox entry and shows the matching reason.
+- **Child records** (records that only exist inside a parent, e.g. plan exercises) live under the parent path and have their own device UUID: `POST /api/plans/:id/exercises { id, ... }`, `PATCH|DELETE /api/plans/:id/exercises/:planExerciseId`. They are addressed by their own id, never by a referenced id (the same exercise may appear several times in one plan). Create: same `id` in the same parent → `200` with the stored record; same `id` in another parent → `409 CONFLICT`. A child that is not in the parent → `404`. The parent record in the snapshot and in every parent answer embeds its children (`exercises`, sorted by `sortOrder`).
+- **Create with children**: the parent create may carry its complete children in the body (`POST /api/plans { id, name, exercises: [{ id, ... }] }`), e.g. for a copy made on the device. There is no copy endpoint. Duplicate child ids in the body → `422 fieldErrors.exercises = DUPLICATE_VALUE`; a child id that already exists → `409 CONFLICT`. An idempotent resend (same parent `id`) returns the stored record and ignores the body.
+- **Order of children** is an idempotent state of the parent: `PUT /api/plans/:id/exercise-order { ids }` → `200 { planId, ids }` with the stored order. The server sets `sortOrder` from 0 in list order for the ids of the parent, ignores unknown ids and appends the unlisted children in their previous order. The app sends the whole list (`planOrderPatch`), never single `sortOrder` patches.
+- **Referenced records** chosen by the user (e.g. `exerciseId` of a plan exercise) must be visible to the user (system or own, `visibleWhere` of the referenced domain), not only exist; otherwise `422` with `INVALID_OPTION` on the field (`exerciseId`, or `exercises` for a create with children).
+- **Read-only system records**: a record of another user is not visible (`404`); changing a system record → `403 FORBIDDEN`.
+- **State with device timestamps instead of action endpoints** (Etappe 5): a process the device runs offline (e.g. a workout: start, pause, resume, finish, abandon) has no action endpoints (`action: pause`, `/complete`). The device computes status and time fields and PATCHes them as values: `PATCH /api/workouts/:id { status, pausedAt, totalPausedMs, completedAt }`, `PATCH /api/workouts/:id/sets/:setId { weight, reps, completedAt }`. The server checks shape, ranges and ownership only; it neither computes values (durations, prefill, records) nor checks transitions or rules like "one running workout". Timestamps are ISO UTC, validated with the type `TIMESTAMP`; values the server must not compute (e.g. `startedAt`) have no database default.
+- **Create with children of a running process**: the workout create carries all its sets (`POST /api/workouts { id, ..., sets: [{ id, ... }] }`) with the rules of "Create with children"; a set id that already exists → `409 CONFLICT`, duplicate set ids → `422 fieldErrors.sets = DUPLICATE_VALUE`, an exercise that is not visible → `422 fieldErrors.sets = INVALID_OPTION`. Later changes go only to the child path of the set; a set that is not in the workout → `404`.
+- **Referenced records that no longer exist** (device wins): a reference that may have been deleted while the device was offline is stored as `null` instead of refusing the create, e.g. `planId` of a deleted plan, or `planExerciseId` that is not in the stored plan. A reference that exists but is not visible stays `422 INVALID_OPTION` (`fieldErrors.planId`). The record keeps a copy of what it needs for display (`planName`).
+- **Notes as child records of exercises**: `POST /api/exercises/:id/notes { id, note, createdAt }`, `PATCH|DELETE /api/exercises/:id/notes/:noteId`; the device sends `createdAt` (ISO) and the server stores it. Notes belong to the user, the exercise must be visible (`404` otherwise), a foreign note → `404`. The exercise snapshot embeds the user's `notes` (newest first) and `executionFeedback`; the feedback is an idempotent state `PUT /api/exercises/:id/execution-feedback { feedback }` → `200 { exerciseId, feedback }`.
 
 ---
 
@@ -73,14 +127,14 @@ app.get('/items', validateQuery({
 ### List vs. single entry
 
 - Often you need:
-  - A **list endpoint** (e.g. `GET /articles`)
-  - A **single-item endpoint** (e.g. `GET /articles/:id`)
+  - A **list endpoint** (e.g. `GET /api/articles`)
+  - A **single-item endpoint** (e.g. `GET /api/articles/:id`)
 - If unsure, ask whether the user needs a list, a single GET, or both.
 
 ### Single entry GET
 
-- Detail GET routes must contain an **ID parameter** (e.g. `GET /articles/:id`).
-- If the entry does not exist, return **HTTP `404`**.
+- Detail GET routes must contain an **ID parameter** (e.g. `GET /api/articles/:id`).
+- If the entry does not exist, return **HTTP `404`** via `sendNotFoundError`.
 
 ### List GET
 
@@ -127,7 +181,7 @@ const buildArticleQuery = (req) => {
   }
 }
 
-const getArticles = async (req, res) => {
+const getArticles = async (req, res, next) => {
   const { count } = req.query
 
   try {
@@ -142,9 +196,7 @@ const getArticles = async (req, res) => {
 
     return res.status(200).send(articles)
   } catch (e) {
-    LOG.error('Could not get Articles')
-    LOG.error(`Error is: ${e}`)
-    return res.status(400).send()
+    return next(e)
   }
 }
 ```
@@ -155,13 +207,15 @@ const getArticles = async (req, res) => {
 
 - Always use **`PATCH`** to update entries.
 - On success, return the **updated entry** with HTTP **status `200`**.
-- PATCH routes must contain an **ID parameter** (e.g. `PATCH /articles/:id`).
+- PATCH routes must contain an **ID parameter** (e.g. `PATCH /api/articles/:id`).
+- Field autosave sends a PATCH with only the committed field. The endpoint must accept partial payloads.
 - Always **check if the entry exists** before updating.  
-  If not, return **HTTP `404`**.
+  If not, return **HTTP `404`** via `sendNotFoundError`.
 - When updating **foreign-key fields**, always validate the existence of the referenced entity.  
   Foreign keys may be corrupted → wrap checks in `try/catch`.
 - Keep the handler short.  
   Either use a dedicated `buildPayload` helper or rely on the validated `req.body`.
+- Domain validation returns `422` via `sendValidationError(res, { fieldName: FIELD_ERROR_CODES.X })`.
 
 ---
 
@@ -169,7 +223,27 @@ const getArticles = async (req, res) => {
 
 - Always use **`DELETE`** to delete entries.
 - On success, return **HTTP `204`** with an empty response body.
-- DELETE routes must contain an **ID parameter** (e.g. `DELETE /articles/:id`).
+- DELETE routes must contain an **ID parameter** (e.g. `DELETE /api/articles/:id`).
 - Always check if the entry exists.  
-  If not, return **HTTP `404`**.
+  If not, return **HTTP `404`** via `sendNotFoundError`.
 - Always wrap delete operations in a **`try/catch`** block.
+
+---
+
+## Error Contract
+
+Every error body has the shape `{ code, message, fieldErrors? }`. Helpers live in `srv/server/api-errors.js`, codes in `srv/constants/api-error-codes.js` (`API_ERROR_CODES`, `FIELD_ERROR_CODES`).
+
+| Case | Status | Helper | Code |
+| --- | --- | --- | --- |
+| Invalid request shape | `400` | `sendInvalidRequestError(res, message)` | `INVALID_REQUEST` |
+| Not logged in | `401` | `sendAuthenticationRequiredError(res)` | `AUTHENTICATION_REQUIRED` |
+| Missing role / not owner | `403` | `sendForbiddenError(res, message)` | `FORBIDDEN` |
+| Missing record | `404` | `sendNotFoundError(res, message)` | `NOT_FOUND` |
+| Conflict | `409` | `sendConflictError(res, message)` | `CONFLICT` |
+| Validation | `422` | `sendValidationError(res, fieldErrors)` | `VALIDATION_FAILED` |
+| Unexpected error | `500` | `return next(e)` → `handleUnexpectedError` | `INTERNAL_ERROR` |
+
+- Keep existing status codes; only input validation uses `422`.
+- Add a domain-specific code only when the client must handle the same status differently.
+- Tests assert status and `code`, never the `message` text.

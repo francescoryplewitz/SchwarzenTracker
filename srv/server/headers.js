@@ -1,6 +1,7 @@
 const helmet = require('helmet')
 const cors = require('cors')
 const crypto = require('crypto')
+const { APP_CONTRACT } = require('../constants/app-contract')
 const LOG = new Logger('SERVER')
 
 const isProduction = process.env.NODE_ENV === 'production'
@@ -60,7 +61,7 @@ const registerHelmet = (app) => {
   // Referrer Policy
   app.use(helmet.referrerPolicy({ policy: 'no-referrer' }))
 
-  // Permissions Policy (manuell gesetzt)
+  // Permissions Policy (set manually)
   app.use((req, res, next) => {
     res.setHeader(
       'Permissions-Policy',
@@ -81,14 +82,13 @@ const registerCors = (app) => {
       if (!origin) return callback(null, false)
       try {
         const originHostname = new URL(origin).hostname
-        const valid = whitelist.some(url => originHostname === url || originHostname.endsWith('.' + url))
+        const valid = whitelist.some(url => originHostname === url || originHostname.endsWith(`.${url}`))
         callback(null, valid)
       } catch {
         callback(null, false)
       }
     },
-    credentials: true,
-    allowedHeaders: ['Origin', 'X-Requested-With', 'Content-Type', 'Accept', 'x-csrf-token'],
+    allowedHeaders: ['Origin', 'X-Requested-With', 'Content-Type', 'Accept', APP_CONTRACT.HEADER],
     methods: ['GET', 'HEAD', 'PUT', 'PATCH', 'POST', 'DELETE'],
     preflightContinue: false,
     optionsSuccessStatus: 204

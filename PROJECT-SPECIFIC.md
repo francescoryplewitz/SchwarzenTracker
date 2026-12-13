@@ -1,2 +1,2 @@
 - this app follows a mobile first approach, the will be used mainly on smartphones. Layouts should be responsive and adapt to the screen size.
-- Follow the design approach of frontend/src/components/start-welcome.vue for all new pages and components you will create
+- New mobile UI uses the UI kit `ui-kit/` exclusively (entry point `ui-kit/ai-instructions/index.md`, design rules in `ui-kit/ai-instructions/design-tokens.md`). Missing building blocks are added to the kit first, then used in the app.

@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><title>UI-02 · Version 1 · Corporate Design (Jost / Navy / Mint)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@200..700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@mdi/font@7.4.47/css/materialdesignicons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#C4CBD3;font-family:'Jost',system-ui,sans-serif;font-weight:400;padding:36px 0 56px;-webkit-font-smoothing:antialiased}
+.pagetitle{text-align:center;font-size:22px;font-weight:300;color:#040D16;letter-spacing:.01em;margin-bottom:28px}
+.stage{display:flex;justify-content:center;gap:64px;align-items:flex-start}
+.col{display:flex;flex-direction:column;align-items:center;gap:14px}
+.cap{font-size:12px;font-weight:400;letter-spacing:.18em;text-transform:uppercase;color:#5B6B7D}
+.phone{width:390px;border-radius:54px;background:var(--ui-bg);color:var(--ui-text);position:relative;overflow:hidden;
+  box-shadow:0 0 0 10px #040D16,0 0 0 11px #2A3746,0 30px 60px rgba(4,13,22,.28);padding-bottom:34px}
+.island{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:122px;height:35px;border-radius:20px;background:#040D16;box-shadow:0 0 0 1px rgba(143,160,179,.28);z-index:5}
+.status{height:54px;display:flex;align-items:center;justify-content:space-between;padding:6px 30px 0 34px;font-size:15px;font-weight:500}
+.status .ic{display:flex;gap:5px;font-size:16px}
+.home{position:absolute;bottom:9px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:var(--ui-text);opacity:.85}
+.navbar{display:flex;align-items:center;justify-content:space-between;padding:4px 16px 8px}
+.navbar .nb{font-size:17px;font-weight:400;color:var(--ui-accent-text);display:flex;align-items:center;gap:2px;min-height:44px}
+.title{font-size:28px;font-weight:300;letter-spacing:-.01em;padding:4px 20px 0}
+.subtitle{font-size:14px;color:var(--ui-muted);padding:2px 20px 0}
+.content{padding:0 16px}
+.section{margin-top:24px}
+.section-cap{font-size:11px;font-weight:400;letter-spacing:.18em;text-transform:uppercase;color:var(--ui-muted);padding:0 4px 10px}
+.row{display:flex;align-items:center;gap:12px}
+.group{background:var(--ui-surface);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:16px;border:1px solid var(--ui-line)}
+.field label{display:block;font-size:13px;font-weight:400;color:var(--ui-muted);margin:0 2px 6px}
+.input{height:48px;border-radius:10px;background:var(--ui-field);border:1px solid var(--ui-line);display:flex;align-items:center;padding:0 14px;font-size:15px;font-weight:400;gap:10px}
+.input .ph{color:var(--ui-muted)}
+.input .num{font-weight:500}
+.input .tail{margin-left:auto;color:var(--ui-muted);font-size:20px;display:flex;align-items:center}
+.input .unit{margin-left:auto;color:var(--ui-muted);font-size:14px;padding-left:10px;border-left:1px solid var(--ui-line);height:24px;display:flex;align-items:center}
+.input.focus{border-color:var(--ui-accent);box-shadow:0 0 0 3px var(--ui-accent-soft)}
+.caret{width:1.5px;height:20px;background:var(--ui-accent);margin-left:-8px}
+.input.err{border-color:var(--ui-negative);background:var(--ui-negative-soft)}
+.field label.err{color:var(--ui-negative)}
+.help{font-size:12px;color:var(--ui-negative);margin:6px 2px 0;display:flex;gap:4px;align-items:center}
+.help .mdi{font-size:14px}
+.chipsfield{min-height:48px;border-radius:10px;background:var(--ui-field);border:1px solid var(--ui-line);padding:7px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{height:32px;border-radius:999px;padding:0 12px;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:400;color:var(--ui-text);border:1px solid var(--ui-line-strong)}
+.chip .x{font-size:16px;color:var(--ui-muted);margin-right:-4px}
+.chip.sel{background:var(--ui-accent-soft);color:var(--ui-accent-text);border-color:var(--ui-accent)}
+.chip.sel .x{color:var(--ui-accent-text)}
+.chip.add{color:var(--ui-accent-text);border-style:dashed}
+.check{display:flex;gap:12px;align-items:flex-start}
+.cbox{width:22px;height:22px;border-radius:6px;background:var(--ui-accent);color:var(--ui-on-accent);display:grid;place-items:center;font-size:16px;flex:none;margin-top:1px}
+.ctext b{display:block;font-size:15px;font-weight:400}
+.ctext span{font-size:13px;color:var(--ui-muted);line-height:1.4}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;min-height:44px;border-top:1px solid var(--ui-line);padding-top:14px}
+.toggle-row b{font-size:15px;font-weight:400;display:block}
+.toggle-row span{font-size:13px;color:var(--ui-muted)}
+.switch{width:51px;height:31px;border-radius:999px;background:var(--ui-accent);position:relative;flex:none}
+.switch:after{content:'';position:absolute;right:2px;top:2px;width:27px;height:27px;border-radius:50%;background:#FFFFFF;box-shadow:0 2px 4px rgba(4,13,22,.25)}
+.btn{height:48px;border-radius:10px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:500;width:100%;letter-spacing:.01em}
+.btn .mdi{font-size:20px}
+.btn.primary{background:var(--ui-btn-bg);color:var(--ui-btn-text)}
+.btn.secondary{border:1px solid var(--ui-line-strong);color:var(--ui-text)}
+.light .btn.secondary{border-color:#040D16}
+.btn.negative{background:var(--ui-negative-soft);color:var(--ui-negative)}
+.btn.link{color:var(--ui-accent-text);height:44px;font-weight:400}
+.btn.loading{background:var(--ui-btn-bg);color:var(--ui-btn-text);opacity:.8}
+.btn.disabled{border:1px solid var(--ui-line);color:var(--ui-muted);opacity:.6}
+.btngrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.spinner{width:18px;height:18px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;display:inline-block}
+.ibtns{display:flex;justify-content:space-around}
+.ibtn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:22px}
+.ibtn.plain{color:var(--ui-text)}
+.ibtn.tint{background:var(--ui-accent-soft);color:var(--ui-accent-text)}
+.ibtn.outline{border:1px solid var(--ui-line-strong);color:var(--ui-text)}
+.ibtn-label{font-size:12px;color:var(--ui-muted);text-align:center;margin-top:4px}
+.menu-wrap{position:relative;height:250px;margin-top:12px}
+.hero{position:absolute;inset:0;border-radius:14px;overflow:hidden;background:#0E1B2A;border:1px solid rgba(143,160,179,.16)}
+.hero svg{position:absolute;left:0;bottom:0}
+.hero .glassbtns{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between}
+.hero .htxt{position:absolute;left:16px;bottom:14px;color:#FFFFFF}
+.hero .htxt small{display:block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#8FA0B3}
+.hero .htxt b{font-size:20px;font-weight:300}
+.hero .kpi{position:absolute;left:16px;top:68px;color:#FFFFFF;font-size:28px;font-weight:300}
+.hero .kpi span{font-size:13px;color:#00FFC2;font-weight:500;margin-left:6px}
+.gbtn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:22px;color:var(--ui-text);
+  background:var(--ui-glass-float);backdrop-filter:blur(18px) saturate(var(--ui-glass-sat));-webkit-backdrop-filter:blur(18px) saturate(var(--ui-glass-sat));
+  box-shadow:inset 0 1px 0 var(--ui-glass-hi),inset 0 0 0 1px var(--ui-glass-edge),0 1px 2px rgba(4,13,22,.10),0 8px 24px rgba(4,13,22,.30)}
+.menu{position:absolute;right:12px;top:62px;width:196px;border-radius:14px;padding:6px;z-index:3;
+  background:var(--ui-glass-float);backdrop-filter:blur(18px) saturate(var(--ui-glass-sat));-webkit-backdrop-filter:blur(18px) saturate(var(--ui-glass-sat));
+  box-shadow:inset 0 1px 0 var(--ui-glass-hi),inset 0 0 0 1px var(--ui-glass-edge),0 2px 6px rgba(4,13,22,.12),0 18px 40px rgba(4,13,22,.35)}
+.menu .mi{height:44px;display:flex;align-items:center;gap:12px;padding:0 12px;border-radius:10px;font-size:15px;color:var(--ui-text)}
+.menu .mi .mdi{font-size:20px;color:var(--ui-muted)}
+.menu .mi.neg,.menu .mi.neg .mdi{color:var(--ui-negative)}
+.menu .mi.hl{background:var(--ui-scrim)}
+.badge{height:24px;border-radius:999px;padding:0 10px;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500}
+.badge:before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+.b-pos{background:var(--ui-positive-soft);color:var(--ui-positive)}
+.b-warn{background:var(--ui-warning-soft);color:var(--ui-warning)}
+.b-neg{background:var(--ui-negative-soft);color:var(--ui-negative)}
+.b-info{background:var(--ui-info-soft);color:var(--ui-info)}
+.b-neu{border:1px solid var(--ui-line-strong);color:var(--ui-muted)}
+.sub{font-size:13px;color:var(--ui-muted);margin-bottom:8px}
+.notices{display:flex;flex-direction:column;gap:10px}
+.notice{border-radius:10px;padding:12px 14px;display:flex;gap:12px;font-size:14px;line-height:1.45;font-weight:400}
+.notice .mdi{font-size:20px;line-height:1.1}
+.notice b{display:block;font-weight:500}
+.n-info{background:var(--ui-info-soft)} .n-info .mdi{color:var(--ui-info)}
+.n-warn{background:var(--ui-warning-soft)} .n-warn .mdi{color:var(--ui-warning)}
+.n-neg{background:var(--ui-negative-soft);border:1px solid var(--ui-negative)} .n-neg .mdi{color:var(--ui-negative)}
+ul.errs{margin:6px 0 0 18px;font-size:13px;line-height:1.5}
+.empty{background:var(--ui-surface);border:1px solid var(--ui-line);border-radius:14px;padding:32px 24px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.empty .eicon{width:64px;height:64px;border-radius:14px;border:1px solid var(--ui-line-strong);color:var(--ui-accent);display:grid;place-items:center;font-size:30px}
+.empty h3{font-size:20px;font-weight:300;margin-top:16px}
+.empty p{font-size:14px;color:var(--ui-muted);margin:6px 0 20px;line-height:1.45}
+.empty .btn{width:auto;padding:0 20px}
+.dark{
+  --ui-bg:#040D16;--ui-surface:#0E1B2A;--ui-field:rgba(143,160,179,.08);--ui-line:rgba(143,160,179,.16);--ui-line-strong:rgba(143,160,179,.32);
+  --ui-text:#FFFFFF;--ui-muted:#8FA0B3;--ui-accent:#00FFC2;--ui-accent-text:#00FFC2;--ui-on-accent:#040D16;--ui-accent-soft:rgba(0,255,194,.10);
+  --ui-btn-bg:#00FFC2;--ui-btn-text:#040D16;
+  --ui-positive:#4CC76A;--ui-positive-soft:rgba(76,199,106,.14);--ui-warning:#F2B544;--ui-warning-soft:rgba(242,181,68,.14);
+  --ui-negative:#FF6B6E;--ui-negative-soft:rgba(255,107,110,.14);--ui-info:#6EA2FF;--ui-info-soft:rgba(110,162,255,.14);
+  --ui-glass-flat:rgba(14,27,42,0.8);--ui-glass-sat:1.2;
+  --ui-glass-float:linear-gradient(180deg,rgba(14,27,42,.78) 0%,rgba(14,27,42,.52) 55%,rgba(14,27,42,.62) 100%);
+  --ui-glass-hi:rgba(255,255,255,0.14);--ui-glass-edge:rgba(255,255,255,0.08);--ui-scrim:rgba(143,160,179,.12);}
+.light{
+  --ui-bg:#FFFFFF;--ui-surface:#F4F6F8;--ui-field:#FFFFFF;--ui-line:rgba(4,13,22,.10);--ui-line-strong:rgba(4,13,22,.22);
+  --ui-text:#040D16;--ui-muted:#5B6B7D;--ui-accent:#00A884;--ui-accent-text:#007A62;--ui-on-accent:#FFFFFF;--ui-accent-soft:rgba(0,168,132,.10);
+  --ui-btn-bg:#040D16;--ui-btn-text:#FFFFFF;
+  --ui-positive:#23913F;--ui-positive-soft:rgba(35,145,63,.10);--ui-warning:#B87A0A;--ui-warning-soft:rgba(217,154,30,.12);
+  --ui-negative:#D93B3F;--ui-negative-soft:rgba(217,59,63,.09);--ui-info:#2F6FD6;--ui-info-soft:rgba(47,111,214,.09);
+  --ui-glass-flat:rgba(255,255,255,0.72);--ui-glass-sat:1.6;
+  --ui-glass-float:linear-gradient(180deg,rgba(255,255,255,.78) 0%,rgba(255,255,255,.52) 55%,rgba(255,255,255,.62) 100%);
+  --ui-glass-hi:rgba(255,255,255,0.95);--ui-glass-edge:rgba(255,255,255,0.55);--ui-scrim:rgba(4,13,22,.06);}
+</style></head><body>
+<div class="pagetitle">UI-02 · Version 1 · Corporate Design (Jost / Navy / Mint)</div>
+<div class="stage">
+<div class="col"><div class="cap">Dunkel</div><div class="phone dark"><div class="island"></div>
+<div class="status"><span>9:41</span><span class="ic"><i class="mdi mdi-signal-cellular-3"></i><i class="mdi mdi-wifi"></i><i class="mdi mdi-battery"></i></span></div>
+<div class="navbar"><div class="nb"><i class="mdi mdi-chevron-left" style="font-size:28px"></i>Übungen</div><div class="nb">Fertig</div></div>
+<div class="title">Übung bearbeiten</div>
+<div class="subtitle">Formular- und Steuerelemente</div>
+<div class="content">
+
+<div class="section"><div class="section-cap">Eingaben</div>
+<div class="group">
+  <div class="field"><label>Name der Übung</label><div class="input focus">Bankdrücken eng<span class="caret"></span></div></div>
+  <div class="field"><label class="err">Name der Variante</label><div class="input err"><span class="ph">z. B. Schrägbank</span><span class="tail" style="color:var(--ui-negative)"><i class="mdi mdi-alert-circle-outline"></i></span></div>
+    <div class="help"><i class="mdi mdi-information-outline"></i>Bitte gib einen Namen ein.</div></div>
+  <div class="row">
+    <div class="field" style="flex:1"><label>Arbeitsgewicht</label><div class="input"><span class="num">82,5</span><span class="unit">kg</span></div></div>
+    <div class="field" style="flex:1"><label>Startdatum</label><div class="input"><span class="num">05.12.2026</span><span class="tail"><i class="mdi mdi-calendar-month-outline"></i></span></div></div>
+  </div>
+  <div class="field"><label>Muskelgruppe</label><div class="input">Brust<span class="tail"><i class="mdi mdi-chevron-down"></i></span></div></div>
+  <div class="field"><label>Geräte</label><div class="chipsfield">
+    <span class="chip sel">Langhantel <i class="mdi mdi-close x"></i></span>
+    <span class="chip sel">Flachbank <i class="mdi mdi-close x"></i></span>
+    <span class="chip add"><i class="mdi mdi-plus"></i>Hinzufügen</span></div></div>
+  <div class="check"><span class="cbox"><i class="mdi mdi-check-bold"></i></span><div class="ctext"><b>Als Favorit markieren</b><span>Die Übung erscheint oben in deiner Auswahl beim Planen.</span></div></div>
+  <div class="toggle-row"><div><b>Aufwärmsätze anzeigen</b><span>2 Sätze mit 50 % Gewicht</span></div><span class="switch"></span></div>
+</div></div>
+
+<div class="section"><div class="section-cap">Aktionen</div>
+<div class="group">
+  <div class="btn primary"><i class="mdi mdi-play"></i>Training starten</div>
+  <div class="btngrid"><div class="btn secondary">Abbrechen</div><div class="btn negative"><i class="mdi mdi-trash-can-outline"></i>Löschen</div></div>
+  <div class="btngrid"><div class="btn loading"><span class="spinner"></span>Speichert …</div><div class="btn disabled">Speichern</div></div>
+  <div class="btn link">Verlauf anzeigen</div>
+</div>
+<div class="group" style="margin-top:12px">
+  <div class="ibtns">
+    <div><div class="ibtn plain"><i class="mdi mdi-pencil-outline"></i></div><div class="ibtn-label">Einfach</div></div>
+    <div><div class="ibtn tint"><i class="mdi mdi-plus"></i></div><div class="ibtn-label">Getönt</div></div>
+    <div><div class="ibtn outline"><i class="mdi mdi-timer-outline"></i></div><div class="ibtn-label">Kontur</div></div>
+    <div><div class="ibtn plain"><i class="mdi mdi-dots-horizontal"></i></div><div class="ibtn-label">Mehr</div></div>
+  </div>
+</div>
+<div class="menu-wrap">
+  <div class="hero">
+    <svg width="358" height="190" viewBox="0 -70 358 190" style="bottom:56px"><line x1="0" x2="358" y1="30" y2="30" stroke="rgba(143,160,179,.16)" stroke-width="1"/><line x1="0" x2="358" y1="60" y2="60" stroke="rgba(143,160,179,.16)" stroke-width="1"/><line x1="0" x2="358" y1="90" y2="90" stroke="rgba(143,160,179,.16)" stroke-width="1"/><polyline points="16,96 52,81 88,86 125,66 161,71 197,56 233,46 270,51 306,36 342,26" fill="none" stroke="#00FFC2" stroke-width="1.5" stroke-linejoin="round"/><circle cx="342" cy="26" r="4" fill="#00FFC2"/></svg>
+    <div class="glassbtns"><span class="gbtn"><i class="mdi mdi-arrow-left"></i></span><span class="gbtn"><i class="mdi mdi-dots-horizontal"></i></span></div>
+    <div class="kpi">88 kg<span>+4 %</span></div>
+    <div class="htxt"><small>Push-Tag</small><b>Oberkörper A</b></div>
+  </div>
+  <div class="menu">
+    <div class="mi hl"><i class="mdi mdi-content-copy"></i>Duplizieren</div>
+    <div class="mi"><i class="mdi mdi-share-variant-outline"></i>Teilen</div>
+    <div class="mi neg"><i class="mdi mdi-trash-can-outline"></i>Löschen</div>
+  </div>
+</div>
+</div>
+
+<div class="section"><div class="section-cap">Badges &amp; Chips</div>
+<div class="group">
+  <div class="chips"><span class="badge b-pos">Abgeschlossen</span><span class="badge b-warn">Pausiert</span><span class="badge b-neg">Abgebrochen</span><span class="badge b-info">Geplant</span><span class="badge b-neu">Entwurf</span></div>
+  <div><div class="sub">Aktiver Filter</div><div class="chips"><span class="chip sel">Muskelgruppe: Brust <i class="mdi mdi-close x"></i></span></div></div>
+  <div><div class="sub">Trainingsziel</div><div class="chips"><span class="chip sel"><i class="mdi mdi-check"></i>Kraft</span><span class="chip">Hypertrophie</span><span class="chip">Ausdauer</span><span class="chip">Mobilität</span></div></div>
+</div></div>
+
+<div class="section"><div class="section-cap">Hinweise</div>
+<div class="notices">
+  <div class="notice n-info"><i class="mdi mdi-information-outline"></i><div><b>Neue Bestleistung möglich</b>Letztes Mal hast du 80 kg × 8 geschafft.</div></div>
+  <div class="notice n-warn"><i class="mdi mdi-alert-outline"></i><div><b>Offline</b>Deine Änderungen werden gespeichert, sobald du wieder online bist.</div></div>
+  <div class="notice n-neg"><i class="mdi mdi-alert-circle-outline"></i><div><b>Eingaben konnten nicht gespeichert werden</b><ul class="errs"><li>Name der Variante fehlt.</li><li>Gewicht muss zwischen 0 und 500 kg liegen.</li></ul></div></div>
+</div></div>
+
+<div class="section"><div class="section-cap">Leerer Zustand</div>
+<div class="empty"><div class="eicon"><i class="mdi mdi-dumbbell"></i></div><h3>Noch keine Übungen</h3><p>Füge deine erste Übung hinzu, um diesen Plan zu füllen.</p><div class="btn primary"><i class="mdi mdi-plus"></i>Übung hinzufügen</div></div>
+</div>
+
+</div>
+<div class="home"></div></div></div>
+<div class="col"><div class="cap">Hell</div><div class="phone light"><div class="island"></div>
+<div class="status"><span>9:41</span><span class="ic"><i class="mdi mdi-signal-cellular-3"></i><i class="mdi mdi-wifi"></i><i class="mdi mdi-battery"></i></span></div>
+<div class="navbar"><div class="nb"><i class="mdi mdi-chevron-left" style="font-size:28px"></i>Übungen</div><div class="nb">Fertig</div></div>
+<div class="title">Übung bearbeiten</div>
+<div class="subtitle">Formular- und Steuerelemente</div>
+<div class="content">
+
+<div class="section"><div class="section-cap">Eingaben</div>
+<div class="group">
+  <div class="field"><label>Name der Übung</label><div class="input focus">Bankdrücken eng<span class="caret"></span></div></div>
+  <div class="field"><label class="err">Name der Variante</label><div class="input err"><span class="ph">z. B. Schrägbank</span><span class="tail" style="color:var(--ui-negative)"><i class="mdi mdi-alert-circle-outline"></i></span></div>
+    <div class="help"><i class="mdi mdi-information-outline"></i>Bitte gib einen Namen ein.</div></div>
+  <div class="row">
+    <div class="field" style="flex:1"><label>Arbeitsgewicht</label><div class="input"><span class="num">82,5</span><span class="unit">kg</span></div></div>
+    <div class="field" style="flex:1"><label>Startdatum</label><div class="input"><span class="num">05.12.2026</span><span class="tail"><i class="mdi mdi-calendar-month-outline"></i></span></div></div>
+  </div>
+  <div class="field"><label>Muskelgruppe</label><div class="input">Brust<span class="tail"><i class="mdi mdi-chevron-down"></i></span></div></div>
+  <div class="field"><label>Geräte</label><div class="chipsfield">
+    <span class="chip sel">Langhantel <i class="mdi mdi-close x"></i></span>
+    <span class="chip sel">Flachbank <i class="mdi mdi-close x"></i></span>
+    <span class="chip add"><i class="mdi mdi-plus"></i>Hinzufügen</span></div></div>
+  <div class="check"><span class="cbox"><i class="mdi mdi-check-bold"></i></span><div class="ctext"><b>Als Favorit markieren</b><span>Die Übung erscheint oben in deiner Auswahl beim Planen.</span></div></div>
+  <div class="toggle-row"><div><b>Aufwärmsätze anzeigen</b><span>2 Sätze mit 50 % Gewicht</span></div><span class="switch"></span></div>
+</div></div>
+
+<div class="section"><div class="section-cap">Aktionen</div>
+<div class="group">
+  <div class="btn primary"><i class="mdi mdi-play"></i>Training starten</div>
+  <div class="btngrid"><div class="btn secondary">Abbrechen</div><div class="btn negative"><i class="mdi mdi-trash-can-outline"></i>Löschen</div></div>
+  <div class="btngrid"><div class="btn loading"><span class="spinner"></span>Speichert …</div><div class="btn disabled">Speichern</div></div>
+  <div class="btn link">Verlauf anzeigen</div>
+</div>
+<div class="group" style="margin-top:12px">
+  <div class="ibtns">
+    <div><div class="ibtn plain"><i class="mdi mdi-pencil-outline"></i></div><div class="ibtn-label">Einfach</div></div>
+    <div><div class="ibtn tint"><i class="mdi mdi-plus"></i></div><div class="ibtn-label">Getönt</div></div>
+    <div><div class="ibtn outline"><i class="mdi mdi-timer-outline"></i></div><div class="ibtn-label">Kontur</div></div>
+    <div><div class="ibtn plain"><i class="mdi mdi-dots-horizontal"></i></div><div class="ibtn-label">Mehr</div></div>
+  </div>
+</div>
+<div class="menu-wrap">
+  <div class="hero">
+    <svg width="358" height="190" viewBox="0 -70 358 190" style="bottom:56px"><line x1="0" x2="358" y1="30" y2="30" stroke="rgba(143,160,179,.16)" stroke-width="1"/><line x1="0" x2="358" y1="60" y2="60" stroke="rgba(143,160,179,.16)" stroke-width="1"/><line x1="0" x2="358" y1="90" y2="90" stroke="rgba(143,160,179,.16)" stroke-width="1"/><polyline points="16,96 52,81 88,86 125,66 161,71 197,56 233,46 270,51 306,36 342,26" fill="none" stroke="#00FFC2" stroke-width="1.5" stroke-linejoin="round"/><circle cx="342" cy="26" r="4" fill="#00FFC2"/></svg>
+    <div class="glassbtns"><span class="gbtn"><i class="mdi mdi-arrow-left"></i></span><span class="gbtn"><i class="mdi mdi-dots-horizontal"></i></span></div>
+    <div class="kpi">88 kg<span>+4 %</span></div>
+    <div class="htxt"><small>Push-Tag</small><b>Oberkörper A</b></div>
+  </div>
+  <div class="menu">
+    <div class="mi hl"><i class="mdi mdi-content-copy"></i>Duplizieren</div>
+    <div class="mi"><i class="mdi mdi-share-variant-outline"></i>Teilen</div>
+    <div class="mi neg"><i class="mdi mdi-trash-can-outline"></i>Löschen</div>
+  </div>
+</div>
+</div>
+
+<div class="section"><div class="section-cap">Badges &amp; Chips</div>
+<div class="group">
+  <div class="chips"><span class="badge b-pos">Abgeschlossen</span><span class="badge b-warn">Pausiert</span><span class="badge b-neg">Abgebrochen</span><span class="badge b-info">Geplant</span><span class="badge b-neu">Entwurf</span></div>
+  <div><div class="sub">Aktiver Filter</div><div class="chips"><span class="chip sel">Muskelgruppe: Brust <i class="mdi mdi-close x"></i></span></div></div>
+  <div><div class="sub">Trainingsziel</div><div class="chips"><span class="chip sel"><i class="mdi mdi-check"></i>Kraft</span><span class="chip">Hypertrophie</span><span class="chip">Ausdauer</span><span class="chip">Mobilität</span></div></div>
+</div></div>
+
+<div class="section"><div class="section-cap">Hinweise</div>
+<div class="notices">
+  <div class="notice n-info"><i class="mdi mdi-information-outline"></i><div><b>Neue Bestleistung möglich</b>Letztes Mal hast du 80 kg × 8 geschafft.</div></div>
+  <div class="notice n-warn"><i class="mdi mdi-alert-outline"></i><div><b>Offline</b>Deine Änderungen werden gespeichert, sobald du wieder online bist.</div></div>
+  <div class="notice n-neg"><i class="mdi mdi-alert-circle-outline"></i><div><b>Eingaben konnten nicht gespeichert werden</b><ul class="errs"><li>Name der Variante fehlt.</li><li>Gewicht muss zwischen 0 und 500 kg liegen.</li></ul></div></div>
+</div></div>
+
+<div class="section"><div class="section-cap">Leerer Zustand</div>
+<div class="empty"><div class="eicon"><i class="mdi mdi-dumbbell"></i></div><h3>Noch keine Übungen</h3><p>Füge deine erste Übung hinzu, um diesen Plan zu füllen.</p><div class="btn primary"><i class="mdi mdi-plus"></i>Übung hinzufügen</div></div>
+</div>
+
+</div>
+<div class="home"></div></div></div>
+</div></body></html>

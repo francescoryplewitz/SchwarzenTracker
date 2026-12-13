@@ -5,12 +5,12 @@ function processTextObject (text) {
     const type = typeof text[key]
 
     if (type === 'string') {
-      copy[key] = value.length <= 50 ? value : value.substring(0, 50) + '...'
+      copy[key] = value.length <= 50 ? value : `${value.substring(0, 50)}...`
       continue
     }
     if (type === 'object' || Array.isArray(text[key])) {
       const stringified = JSON.stringify(value)
-      copy[key] = stringified.length <= 50 ? stringified : stringified.substring(0, 50) + '...'
+      copy[key] = stringified.length <= 50 ? stringified : `${stringified.substring(0, 50)}...`
       continue
     }
   }
@@ -18,7 +18,7 @@ function processTextObject (text) {
 }
 
 function processText (text) {
-  if (typeof text === 'string' || typeof text === 'number') return text.length <= 200 ? text : text.substring(0, 200) + '...'
+  if (typeof text === 'string' || typeof text === 'number') return text.length <= 200 ? text : `${text.substring(0, 200)}...`
 
   if (Array.isArray(text)) {
     return JSON.stringify(text)

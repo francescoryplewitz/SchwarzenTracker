@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<title>UI-04 Tracker-Widgets – Version 1 · Corporate Design (Jost / Navy / Mint)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@mdi/font@7.4.47/css/materialdesignicons.min.css" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0 }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer }
+  body { background: #DADDE1; font-family: 'Jost', system-ui, sans-serif; padding: 40px 48px 56px; color: #1d232a }
+  .page-title { font-size: 20px; font-weight: 700; margin-bottom: 4px }
+  .page-sub { font-size: 13px; color: #59626b; margin-bottom: 28px }
+  .grid { display: grid; grid-template-columns: repeat(2, 410px); gap: 40px 48px; justify-content: center }
+  .caption { white-space: nowrap; font-size: 13px; font-weight: 600; color: #3b444d; margin: 0 0 10px 6px; letter-spacing: .01em }
+  .caption span { font-weight: 500; color: #6b747d }
+  .phone { width: 410px; height: 864px; padding: 10px; border-radius: 58px; background: #0d0f12; box-shadow: 0 0 0 2px #2b2f35 inset, 0 24px 48px rgba(0,0,0,.18) }
+  .screen { position: relative; width: 390px; height: 844px; border-radius: 48px; overflow: hidden; background: var(--ui-bg); color: var(--ui-text);
+    font-family: 'Jost', system-ui, sans-serif; font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased }
+  .island { position: absolute; top: 11px; left: 50%; transform: translateX(-50%); width: 124px; height: 36px; border-radius: 20px; background: #000; z-index: 50 }
+  .home { position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); width: 134px; height: 5px; border-radius: 3px; background: var(--ui-text); opacity: .85; z-index: 50 }
+  .status { height: 54px; display: flex; align-items: center; justify-content: space-between; padding: 6px 32px 0 40px; font-size: 16px; font-weight: 600; position: relative; z-index: 40 }
+  .status .si { display: flex; gap: 5px; font-size: 16px }
+  .mdi { line-height: 1 }
+
+  .ui-glass--liquid {
+    background: linear-gradient(180deg, rgba(var(--ui-glass-rgb),.78) 0%, rgba(var(--ui-glass-rgb),.52) 55%, rgba(var(--ui-glass-rgb),.62) 100%);
+    -webkit-backdrop-filter: blur(18px) saturate(var(--ui-glass-sat)); backdrop-filter: blur(18px) saturate(var(--ui-glass-sat));
+    box-shadow: inset 0 1px 0 rgba(255,255,255,var(--ui-glass-hl)), inset 0 0 0 1px rgba(255,255,255,var(--ui-glass-edge)),
+      0 12px 32px rgba(0,0,0,var(--ui-shadow-a)), 0 2px 8px rgba(0,0,0,var(--ui-shadow-b));
+  }
+
+  .nav { height: 52px; display: flex; align-items: center; justify-content: space-between; padding: 0 12px }
+  .icon-btn { width: 44px; height: 44px; border-radius: 22px; display: grid; place-items: center; font-size: 24px; color: var(--ui-text) }
+  .nav-title { text-align: center }
+  .nav-title .t { font-size: 16px; font-weight: 600 }
+  .nav-title .s { font-size: 12px; color: var(--ui-muted); margin-top: 1px }
+  .text-btn { height: 44px; padding: 0 8px; font-size: 15px; font-weight: 600; color: var(--ui-negative) }
+  .content { padding: 0 12px; display: flex; flex-direction: column; gap: 12px }
+
+  .card { background: var(--ui-surface); border-radius: 14px }
+  .ex-head { display: flex; align-items: center; gap: 12px; padding: 12px 12px 8px 12px }
+  .ex-ic { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; font-size: 22px; background: var(--ui-primary-soft); color: var(--ui-primary) }
+  .ex-tx { flex: 1 }
+  .ex-name { font-size: 16px; font-weight: 600 }
+  .ex-sub { font-size: 12px; color: var(--ui-muted); margin-top: 2px }
+  .more { width: 44px; height: 44px; display: grid; place-items: center; font-size: 22px; color: var(--ui-muted) }
+  .ex-next .ex-head { padding-bottom: 12px }
+  .sets-head, .set { display: grid; grid-template-columns: 40px 1fr 72px 56px 44px; align-items: center; gap: 4px; padding: 0 8px 0 12px }
+  .sets-head { height: 24px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--ui-muted) }
+  .sets-head span:nth-child(3), .sets-head span:nth-child(4) { text-align: center }
+  .set { height: 48px }
+  .set .n { font-size: 14px; font-weight: 600; color: var(--ui-muted) }
+  .set .prev { font-size: 13px; color: var(--ui-muted) }
+  .set .cell { height: 36px; border-radius: 10px; display: grid; place-items: center; font-size: 15px; font-weight: 600; background: var(--ui-fill) }
+  .set .chk { width: 36px; height: 36px; border-radius: 18px; display: grid; place-items: center; font-size: 20px; color: transparent; box-shadow: inset 0 0 0 1.5px var(--ui-line); justify-self: center }
+  .set .chk.on { background: var(--ui-positive); color: #fff; box-shadow: none }
+  .set:last-child { margin-bottom: 8px }
+
+  .scrim { position: absolute; inset: 0; background: var(--ui-scrim); z-index: 10 }
+  .timer-wrap { position: absolute; left: 12px; right: 12px; top: 106px; z-index: 20 }
+  .sheet { position: absolute; left: 0; right: 0; bottom: 0; border-radius: 24px 24px 0 0; z-index: 30; padding: 0 16px 34px }
+  .handle { width: 36px; height: 5px; border-radius: 3px; background: var(--ui-muted); opacity: .45; margin: 8px auto 4px }
+  .sh-head { display: flex; align-items: center; justify-content: space-between; height: 44px }
+  .sh-title { font-size: 17.5px; font-weight: 600 }
+
+  .st-head { display: flex; align-items: center; justify-content: space-between; padding: 4px 16px 0 20px; height: 52px }
+  .h1 { font-size: 28px; font-weight: 700; letter-spacing: -.01em }
+  .ex-pick { display: flex; align-items: center; gap: 4px; height: 36px; padding: 0 10px 0 12px; border-radius: 18px; font-size: 13px; font-weight: 600; background: var(--ui-surface); box-shadow: inset 0 0 0 1px var(--ui-line) }
+  .ex-pick .mdi { font-size: 16px; color: var(--ui-muted) }
+  .ex-pick .mdi:first-child { color: var(--ui-primary) }
+  .seg { margin: 8px 12px 12px; height: 36px; display: grid; grid-template-columns: repeat(4, 1fr); padding: 3px; border-radius: 10px; background: var(--ui-fill) }
+  .seg span { display: grid; place-items: center; font-size: 13px; font-weight: 500; color: var(--ui-muted); border-radius: 8px }
+  .seg span.on { background: var(--ui-surface); color: var(--ui-text); font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,.12) }
+  .chart-card { padding: 14px 16px 8px }
+  .cc-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px }
+  .cc-title { font-size: 15px; font-weight: 600 }
+  .cc-sub { font-size: 12px; color: var(--ui-muted); margin-top: 2px }
+  .delta, .goal-chip { display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 8px; border-radius: 12px; font-size: 12px; font-weight: 600; white-space: nowrap }
+  .delta { background: var(--ui-positive-soft); color: var(--ui-positive) }
+  .goal-chip { background: var(--ui-fill); color: var(--ui-muted) }
+  .legend { display: flex; gap: 16px; margin: 10px 0 0; font-size: 12px; color: var(--ui-muted) }
+  .lg { display: inline-flex; align-items: center; gap: 6px }
+  .chart { display: block; margin: 0 -8px; overflow: visible; font-variant-numeric: tabular-nums }
+  .chart .ax { font-size: 11px; fill: var(--ui-muted); font-family: inherit }
+  .chart .ax-cur { fill: var(--ui-primary); font-weight: 600 }
+  .chart .gl { stroke: var(--ui-line); stroke-width: 1 }
+
+  .cpill-wrap { position: absolute; left: 0; right: 0; bottom: 104px; display: flex; justify-content: center; z-index: 20 }
+  .tabbar { position: absolute; left: 0; right: 0; bottom: 0; height: 88px; padding: 8px 8px 30px; display: grid; grid-template-columns: repeat(4, 1fr); z-index: 20; border-radius: 0 }
+  .tab { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; font-weight: 500; color: var(--ui-muted) }
+  .tab .mdi { font-size: 24px }
+  .tab.on { color: var(--ui-primary); font-weight: 600 }
+
+  .phone.light {
+    --ui-bg: #FFFFFF; --ui-surface: #F4F6F8; --ui-text: #040D16; --ui-muted: #5B6B7D;
+    --ui-fill: #FFFFFF; --ui-line: rgba(4,13,22,.10);
+    --ui-primary: #00A884; --ui-on-primary: #040D16;
+    --ui-primary-soft: rgba(0,168,132,0.14);
+    --ui-primary-hi: #4FE0BE;
+    --ui-positive: #16A34A; --ui-positive-soft: rgba(22,163,74,.10);
+    --ui-warning: #D97706; --ui-warning-soft: rgba(217,119,6,.10);
+    --ui-negative: #DC2626; --ui-negative-soft: rgba(220,38,38,.10);
+    --ui-info: #2563EB; --ui-info-soft: rgba(37,99,235,.10);
+    --ui-e1rm: rgba(23,18,15,.55);
+    --ui-ring-track: rgba(11,22,32,.08);
+    --ui-glass-rgb: 255,255,255; --ui-glass-hl: 0.95; --ui-glass-edge: 0.55;
+    --ui-glass-sat: 1.6; --ui-shadow-a: 0.14; --ui-shadow-b: 0.08;
+    --ui-scrim: rgba(11,16,22,.34);
+    color-scheme: light;
+  }
+  .phone.dark {
+    --ui-bg: #040D16; --ui-surface: #0E1B2A; --ui-text: #FFFFFF; --ui-muted: #8FA0B3;
+    --ui-fill: rgba(143,160,179,.10); --ui-line: rgba(143,160,179,.16);
+    --ui-primary: #00A884; --ui-on-primary: #040D16;
+    --ui-primary-soft: rgba(0,168,132,0.2);
+    --ui-primary-hi: #4FE0BE;
+    --ui-positive: #34D399; --ui-positive-soft: rgba(52,211,153,.16);
+    --ui-warning: #FBBF24; --ui-warning-soft: rgba(251,191,36,.16);
+    --ui-negative: #F87171; --ui-negative-soft: rgba(248,113,113,.16);
+    --ui-info: #60A5FA; --ui-info-soft: rgba(96,165,250,.16);
+    --ui-e1rm: rgba(245,241,238,.55);
+    --ui-ring-track: rgba(255,255,255,.12);
+    --ui-glass-rgb: 14,27,42; --ui-glass-hl: 0.14; --ui-glass-edge: 0.08;
+    --ui-glass-sat: 1.2; --ui-shadow-a: 0.5; --ui-shadow-b: 0.35;
+    --ui-scrim: rgba(0,0,0,.52);
+    color-scheme: dark;
+  }
+  /* V1: thin, technical, iOS-like */
+  .timer-slot { height: 134px }
+  .set.done { }
+  .set.current .n { color: var(--ui-primary) }
+  .set .cell.active { background: var(--ui-primary-soft); box-shadow: inset 0 0 0 1.5px var(--ui-primary); color: var(--ui-text) }
+  .timer { border-radius: 18px; padding: 12px }
+  .tm-top { display: flex; align-items: center; gap: 12px }
+  .tm-ring { position: relative; width: 56px; height: 56px; display: grid; place-items: center }
+  .tm-ring svg { position: absolute; inset: 0 }
+  .tm-ring-ic { font-size: 22px; color: var(--ui-primary) }
+  .tm-time { flex: 1 }
+  .tm-lbl { font-size: 12px; color: var(--ui-muted); font-weight: 500 }
+  .tm-val { font-size: 28px; font-weight: 600; letter-spacing: -.01em; line-height: 1.15 }
+  .tm-of { font-size: 13px; color: var(--ui-muted); align-self: flex-end; margin-bottom: 6px }
+  .tm-actions { display: grid; grid-template-columns: 1fr 1fr 1.6fr; gap: 8px; margin-top: 10px }
+  .tm-btn { height: 44px; border-radius: 22px; font-size: 14px; font-weight: 600; box-shadow: inset 0 0 0 1px var(--ui-line); background: rgba(var(--ui-glass-rgb),.5); display: flex; align-items: center; justify-content: center; gap: 4px }
+  .tm-skip { color: var(--ui-primary) }
+  .tm-skip .mdi { font-size: 20px }
+
+  .done-txt { height: 44px; padding: 0 4px; font-size: 16px; font-weight: 600; color: var(--ui-primary) }
+  .display { width: 100%; display: flex; align-items: baseline; justify-content: center; gap: 6px; height: 52px; padding-top: 6px }
+  .dv { font-size: 28px; font-weight: 600; letter-spacing: -.01em; border-bottom: 1.5px dashed var(--ui-primary); padding: 0 2px }
+  .du { font-size: 17.5px; font-weight: 500; color: var(--ui-muted) }
+  .d-edit { font-size: 16px; color: var(--ui-primary); margin-left: 2px }
+  .hint { text-align: center; font-size: 12px; color: var(--ui-muted); margin: 0 0 8px }
+  .wheels { position: relative; height: 180px; display: grid; grid-template-columns: 1fr 14px 1fr; align-items: stretch; padding: 0 64px }
+  .wheels.single { grid-template-columns: 1fr }
+  .wheels .band { position: absolute; left: 0; right: 0; top: 72px; height: 36px; border-radius: 10px; background: rgba(var(--ui-glass-rgb),.0); background: var(--ui-fill); opacity: .85 }
+  .phone.dark .wheels .band { background: rgba(255,255,255,.08) }
+  .wheel { position: relative; display: flex; flex-direction: column; justify-content: center }
+  .wr { height: 36px; display: flex; align-items: center; font-size: 22px; position: relative }
+  .w-int .wr { justify-content: flex-end; padding-right: 6px }
+  .w-dec .wr { justify-content: flex-start; padding-left: 6px }
+  .w-one .wr { justify-content: center }
+  .wr.d0 { font-weight: 600; color: var(--ui-text) }
+  .wr.d1 { font-size: 19px; color: var(--ui-muted); opacity: .8; transform: scaleY(.9) }
+  .wr.d2 { font-size: 16px; color: var(--ui-muted); opacity: .4; transform: scaleY(.78) }
+  .w-sep { position: relative; display: grid; place-items: center; font-size: 22px; font-weight: 600 }
+  .w-unit { position: absolute; right: 20px; top: 72px; height: 36px; display: flex; align-items: center; font-size: 15px; font-weight: 600; color: var(--ui-muted) }
+
+  .sw { display: inline-block; width: 16px; height: 0; border-top: 2px solid var(--ui-primary); border-radius: 1px }
+  .sw-e1 { border-top: 2px dashed var(--ui-info) }
+  .chart .guide { stroke: var(--ui-muted); stroke-width: 1; stroke-dasharray: 2 3; opacity: .6 }
+  .chart .tip { fill: var(--ui-surface); stroke: var(--ui-line); filter: drop-shadow(0 2px 6px rgba(0,0,0,.14)) }
+  .phone.dark .chart .tip { fill: #1A2A37 }
+  .chart .tip-t { font-size: 12px; font-weight: 600; fill: var(--ui-text); font-family: inherit }
+  .chart .bar { fill: var(--ui-primary-soft) }
+  .chart .bar.hit { fill: var(--ui-primary); opacity: .45 }
+  .chart .bar.cur { fill: var(--ui-primary) }
+  .chart .bar-v { font-size: 12px; font-weight: 600; fill: var(--ui-primary); font-family: inherit }
+  .chart .goal { stroke: var(--ui-muted); stroke-width: 1; stroke-dasharray: 3 3; opacity: .7 }
+
+  .cpill { display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 12px 0 11px; border-radius: 22px; font-size: 14px }
+  .cp-ring { width: 22px; height: 22px }
+  .cp-ring svg { display: block }
+  .cp-l { color: var(--ui-muted); font-weight: 500 }
+  .cp-v { font-weight: 600 }
+  .cp-ic { font-size: 18px; color: var(--ui-muted) }
+
+  /* Corporate design overrides (Jost / Navy / Mint) */
+  .phone.dark {
+    --ui-primary: #00FFC2; --ui-accent-text: #00FFC2; --ui-primary-soft: rgba(0,255,194,.12);
+    --ui-btn-bg: #00FFC2; --ui-btn-text: #040D16;
+    --ui-positive: #00FFC2; --ui-info: #8FA0B3; --ui-ring-track: rgba(143,160,179,.20);
+    --ui-bar: rgba(143,160,179,.22); --ui-bar-hit: rgba(143,160,179,.45);
+    --ui-scrim: rgba(4,13,22,.62); --ui-tip: #0E1B2A;
+  }
+  .phone.light {
+    --ui-primary: #00A884; --ui-accent-text: #007A62; --ui-primary-soft: rgba(0,168,132,.10);
+    --ui-btn-bg: #040D16; --ui-btn-text: #FFFFFF;
+    --ui-positive: #00A884; --ui-info: #5B6B7D; --ui-ring-track: rgba(91,107,125,.18);
+    --ui-bar: rgba(91,107,125,.16); --ui-bar-hit: rgba(91,107,125,.34);
+    --ui-scrim: rgba(4,13,22,.34); --ui-tip: #FFFFFF;
+  }
+  body { background: #C9D0D7; color: #040D16 }
+  .page-title { font-weight: 400; font-size: 20px }
+  .caption, .caption span { font-weight: 400 }
+  .caption { font-weight: 500 }
+  .phone { background: #040D16; box-shadow: 0 0 0 2px #1d2a39 inset, 0 24px 48px rgba(4,13,22,.22) }
+  .screen, .screen button { font-weight: 400 }
+  .ui-glass--liquid { box-shadow: inset 0 1px 0 rgba(255,255,255,var(--ui-glass-hl)), inset 0 0 0 1px rgba(255,255,255,var(--ui-glass-edge)),
+      0 12px 32px rgba(4,13,22,var(--ui-shadow-a)), 0 2px 8px rgba(4,13,22,var(--ui-shadow-b)) }
+  .status { font-weight: 500 }
+  .h1 { font-weight: 300; letter-spacing: 0 }
+  .nav-title .t, .ex-name, .cc-title, .sh-title { font-weight: 400 }
+  .text-btn { font-weight: 400 }
+  .sets-head, .tm-lbl { text-transform: uppercase; letter-spacing: .18em; font-weight: 400; font-size: 11px; color: var(--ui-muted) }
+  .ex-ic { background: var(--ui-fill); color: var(--ui-accent-text); box-shadow: inset 0 0 0 1px var(--ui-line) }
+  .phone.light .ex-ic { background: #FFFFFF }
+  .ex-pick { background: var(--ui-surface); font-weight: 400 }
+  .ex-pick .mdi:first-child { color: var(--ui-accent-text) }
+  .set .n { font-weight: 500 }
+  .set.current .n { color: var(--ui-accent-text) }
+  .set .cell { font-weight: 500; box-shadow: inset 0 0 0 1px var(--ui-line) }
+  .set .cell.active { background: transparent; box-shadow: inset 0 0 0 1.5px var(--ui-primary); color: var(--ui-text) }
+  .set .chk.on { background: var(--ui-primary); color: var(--ui-bg) }
+  .phone.light .set .chk.on { color: #FFFFFF }
+  .tm-val { font-weight: 300; font-size: 28px }
+  .tm-ring-ic { color: var(--ui-primary) }
+  .tm-btn { border-radius: 10px; font-weight: 500; background: transparent }
+  .tm-skip { background: var(--ui-btn-bg); color: var(--ui-btn-text); box-shadow: none }
+  .done-txt { height: 36px; padding: 0 16px; border-radius: 10px; font-size: 15px; font-weight: 500; background: var(--ui-btn-bg); color: var(--ui-btn-text) }
+  .dv { font-weight: 300; border-bottom-color: var(--ui-primary) }
+  .d-edit { color: var(--ui-accent-text) }
+  .wheels .band { border-radius: 10px; background: var(--ui-fill); box-shadow: inset 0 0 0 1px var(--ui-line); opacity: 1 }
+  .phone.dark .wheels .band { background: rgba(143,160,179,.12) }
+  .phone.light .wheels .band { background: rgba(4,13,22,.04) }
+  .wr.d0 { font-weight: 500; color: var(--ui-primary) }
+  .phone.light .wr.d0 { color: var(--ui-accent-text) }
+  .w-sep { font-weight: 500 }
+  .w-unit { font-weight: 400 }
+  .seg span.on { font-weight: 500; box-shadow: inset 0 0 0 1px var(--ui-line) }
+  .phone.light .seg { background: var(--ui-surface) }
+  .phone.light .seg span.on { background: #FFFFFF }
+  .phone.dark .seg { background: rgba(143,160,179,.10) }
+  .phone.dark .seg span.on { background: var(--ui-surface) }
+  .delta { background: transparent; color: var(--ui-accent-text); box-shadow: inset 0 0 0 1px var(--ui-line); font-weight: 500 }
+  .goal-chip { background: transparent; box-shadow: inset 0 0 0 1px var(--ui-line); font-weight: 400 }
+  .sw-e1 { border-top-color: var(--ui-info) }
+  .chart .tip { fill: var(--ui-tip); filter: drop-shadow(0 2px 6px rgba(4,13,22,.18)) }
+  .phone.dark .chart .tip { fill: var(--ui-tip) }
+  .chart .tip-t { font-weight: 500 }
+  .chart .bar { fill: var(--ui-bar) }
+  .chart .bar.hit { fill: var(--ui-bar-hit); opacity: 1 }
+  .chart .bar.cur { fill: var(--ui-primary) }
+  .chart .bar-v, .chart .ax-cur { fill: var(--ui-accent-text); font-weight: 500 }
+  .cp-v { font-weight: 500 }
+  .cp-l { font-weight: 400 }
+  .tab { font-weight: 400 }
+  .tab.on { color: var(--ui-accent-text); font-weight: 500 }
+</style>
+</head><body>
+<div class="page-title">UI-04 · Version 1 · Corporate Design (Jost / Navy / Mint)</div>
+<div class="page-sub">Dunkel ist Standard · Mint nur als Signal · Graustufen nur Slate · Glas nur auf Timer, Sheet, Pille und Tab-Leiste</div>
+<div class="grid">
+<div><div class="caption">Dunkel · Workout <span>– Gewichts-Picker offen</span></div><div class="phone dark"><div class="screen">
+  
+<div class="status"><span class="clock">9:41</span><span class="si"><i class="mdi mdi-signal-cellular-3"></i><i class="mdi mdi-wifi"></i><i class="mdi mdi-battery"></i></span></div>
+  <div class="nav">
+    <button class="icon-btn"><i class="mdi mdi-chevron-down"></i></button>
+    <div class="nav-title"><div class="t">Push Day</div><div class="s">32:15 · Übung 1 von 5</div></div>
+    <button class="text-btn">Beenden</button>
+  </div>
+  <div class="content">
+    <div class="timer-slot"></div>
+    
+  <div class="card ex">
+    <div class="ex-head">
+      <div class="ex-ic"><i class="mdi mdi-weight-lifter"></i></div>
+      <div class="ex-tx"><div class="ex-name">Bankdrücken</div><div class="ex-sub">Langhantel · 2 von 3 Sätzen</div></div>
+      <span class="more"><i class="mdi mdi-dots-horizontal"></i></span>
+    </div>
+    <div class="sets-head"><span>Satz</span><span>Vorher</span><span>kg</span><span>Wdh</span><span></span></div>
+    
+    <div class="set done">
+      <span class="n">1</span>
+      <span class="prev">80 × 8</span>
+      <span class="cell ">80</span>
+      <span class="cell ">8</span>
+      <span class="chk on"><i class="mdi mdi-check"></i></span>
+    </div>
+    <div class="set done">
+      <span class="n">2</span>
+      <span class="prev">80 × 8</span>
+      <span class="cell ">82,5</span>
+      <span class="cell ">8</span>
+      <span class="chk on"><i class="mdi mdi-check"></i></span>
+    </div>
+    <div class="set current">
+      <span class="n">3</span>
+      <span class="prev">82,5 × 6</span>
+      <span class="cell active">82,5</span>
+      <span class="cell ">8</span>
+      <span class="chk "><i class="mdi mdi-check"></i></span>
+    </div>
+  </div>
+  <div class="card ex ex-next">
+    <div class="ex-head">
+      <div class="ex-ic"><i class="mdi mdi-dumbbell"></i></div>
+      <div class="ex-tx"><div class="ex-name">Schrägbankdrücken</div><div class="ex-sub">Kurzhantel · 0 von 3 Sätzen</div></div>
+      <span class="more"><i class="mdi mdi-chevron-down"></i></span>
+    </div>
+  </div>
+  <div class="card ex ex-next">
+    <div class="ex-head">
+      <div class="ex-ic"><i class="mdi mdi-arm-flex"></i></div>
+      <div class="ex-tx"><div class="ex-name">Dips</div><div class="ex-sub">Körpergewicht · 0 von 3 Sätzen</div></div>
+      <span class="more"><i class="mdi mdi-chevron-down"></i></span>
+    </div>
+  </div>
+  </div>
+  <div class="scrim"></div>
+  <div class="timer-wrap">
+  <div class="timer ui-glass--liquid">
+    <div class="tm-top">
+      <button class="tm-ring" aria-label="Pausieren"><svg width="56" height="56" viewBox="0 0 56 56">
+    <circle cx="28" cy="28" r="26" fill="none" style="stroke:var(--ui-ring-track)" stroke-width="4"/>
+    <circle cx="28" cy="28" r="26" fill="none" style="stroke:var(--ui-primary)" stroke-width="4" stroke-linecap="round"
+      stroke-dasharray="114.35 163.36" transform="rotate(-90 28 28)"/>
+  </svg><span class="tm-ring-ic"><i class="mdi mdi-pause"></i></span></button>
+      <div class="tm-time"><div class="tm-lbl">Satzpause</div><div class="tm-val">01:24</div></div>
+      <div class="tm-of">von 2:00</div>
+    </div>
+    <div class="tm-actions">
+      <button class="tm-btn">−15 s</button>
+      <button class="tm-btn">+15 s</button>
+      <button class="tm-btn tm-skip">Überspringen <i class="mdi mdi-skip-next"></i></button>
+    </div>
+  </div></div>
+  
+  <div class="sheet ui-glass--liquid">
+    <div class="handle"></div>
+    <div class="sh-head"><div class="sh-title">Gewicht</div><button class="done-txt">Fertig</button></div>
+    <button class="display"><span class="dv">82,5</span><span class="du">kg</span><span class="d-edit"><i class="mdi mdi-pencil-outline"></i></span></button>
+    <div class="hint">Tippe auf den Wert, um ihn direkt einzugeben</div>
+    <div class="wheels">
+      <div class="band"></div>
+      <div class="wheel w-int"><div class="wr d2">80</div><div class="wr d1">81</div><div class="wr d0">82</div><div class="wr d1">83</div><div class="wr d2">84</div></div>
+      <div class="w-sep">,</div>
+      <div class="wheel w-dec"><div class="wr d2">00</div><div class="wr d1">25</div><div class="wr d0">50</div><div class="wr d1">75</div><div class="wr d2"></div></div>
+      <div class="w-unit">kg</div>
+    </div>
+  </div><div class="island"></div><div class="home"></div></div></div></div>
+<div><div class="caption">Dunkel · Statistik <span>– Diagramme, kompakter Timer</span></div><div class="phone dark"><div class="screen">
+  
+<div class="status"><span class="clock">9:41</span><span class="si"><i class="mdi mdi-signal-cellular-3"></i><i class="mdi mdi-wifi"></i><i class="mdi mdi-battery"></i></span></div>
+  <div class="st-head">
+    <div><div class="h1">Statistik</div></div>
+    <button class="ex-pick"><i class="mdi mdi-weight-lifter"></i> Bankdrücken <i class="mdi mdi-chevron-down"></i></button>
+  </div>
+  <div class="seg"><span class="">4 W</span><span class="on">10 W</span><span class="">6 M</span><span class="">1 J</span></div>
+  <div class="content st">
+    <div class="card chart-card">
+      <div class="cc-head">
+        <div><div class="cc-title">Bankdrücken – Top-Satz</div><div class="cc-sub">kg · letzte 10 Wochen</div></div>
+        <span class="delta"><i class="mdi mdi-trending-up"></i> +7,5 kg</span>
+      </div>
+      <div class="legend">
+        <span class="lg"><i class="sw sw-top"></i>Top-Satz</span>
+        <span class="lg"><i class="sw sw-e1"></i>e1RM</span>
+      </div>
+      <svg viewBox="0 0 334 204" width="334" height="204" class="chart">
+      
+    <line x1="30" x2="328" y1="180" y2="180" class="gl"/>
+    <text x="24" y="184" class="ax" text-anchor="end">70</text>
+    <line x1="30" x2="328" y1="145.5" y2="145.5" class="gl"/>
+    <text x="24" y="149.5" class="ax" text-anchor="end">80</text>
+    <line x1="30" x2="328" y1="111" y2="111" class="gl"/>
+    <text x="24" y="115" class="ax" text-anchor="end">90</text>
+    <line x1="30" x2="328" y1="76.5" y2="76.5" class="gl"/>
+    <text x="24" y="80.5" class="ax" text-anchor="end">100</text>
+    <line x1="30" x2="328" y1="42" y2="42" class="gl"/>
+    <text x="24" y="46" class="ax" text-anchor="end">110</text><text x="30" y="198" class="ax" text-anchor="middle">10.09.</text><text x="89.6" y="198" class="ax" text-anchor="middle">24.09.</text><text x="149.2" y="198" class="ax" text-anchor="middle">08.10.</text><text x="208.8" y="198" class="ax" text-anchor="middle">22.10.</text><text x="268.4" y="198" class="ax" text-anchor="middle">05.11.</text><text x="328" y="198" class="ax" text-anchor="middle">19.11.</text>
+      <line x1="298.2" x2="298.2" y1="38" y2="180" class="guide"/>
+      <path d="M30.0,117.9 L59.8,107.5 L89.6,104.1 L119.4,97.2 L149.2,93.8 L179.0,86.8 L208.8,90.3 L238.6,80.0 L268.4,73.0 L298.2,69.6 L328.0,80.0" fill="none" style="stroke:var(--ui-info)" stroke-width="1.5" stroke-dasharray="4 4" stroke-linejoin="round"/>
+      <path d="M30.0,162.8 L59.8,154.1 L89.6,154.1 L119.4,145.5 L149.2,145.5 L179.0,136.9 L208.8,145.5 L238.6,136.9 L268.4,128.3 L298.2,128.3 L328.0,136.9" fill="none" style="stroke:var(--ui-primary)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="30" cy="162.75" r="2.5" style="fill:var(--ui-surface);stroke:var(--ui-primary)" stroke-width="1.5"/><circle cx="59.8" cy="154.125" r="2.5" style="fill:var(--ui-surface);stroke:var(--ui-primary)" stroke-width="1.5"/><circle cx="89.6" cy="154.125" r="2.5" style="fill:var(--ui-surface);stroke:var(--ui-primary)" stroke-width="1.5"/><circle cx="119.4" cy="145.5" r="2.5" style="fill:var(--ui-surface);stroke:var(--ui-primary)" stroke-width="1.5"/><circle cx="149.2" cy="145.5" r="2.5" style="fill:var(--ui-surface);stroke:var(--ui-primary)" stroke-width="1.5"/><circle cx="179" cy="136.875" r="2.5" style="fill:var(--ui-surface);stroke:var(--ui-primary)" stroke-width="1.5"/><circle cx="208.8" cy="145.5" r="2.5" style="fill:var(--ui-surface);stroke:var(--ui-primary)" stroke-width="1.5"/><circle cx="238.6" cy="136.875" r="2.5" style="fill:var(--ui-surface);stroke:var(--ui-primary)" stroke-width="1.5"/><circle cx="268.4" cy="128.25" r="2.5" style="fill:var(--ui-surface);stroke:var(--ui-primary)" stroke-width="1.5"/><circle cx="328" cy="136.875" r="2.5" style="fill:var(--ui-surface);stroke:var(--ui-primary)" stroke-width="1.5"/>
+      <circle cx="298.2" cy="128.25" r="9" style="fill:var(--ui-primary)" opacity=".18"/>
+      <circle cx="298.2" cy="128.25" r="4.5" style="fill:var(--ui-primary);stroke:var(--ui-surface)" stroke-width="2"/>
+      <circle cx="298.2" cy="69.6" r="3" style="fill:var(--ui-surface);stroke:var(--ui-info)" stroke-width="1.5"/>
+      <g transform="translate(208.2,2)">
+        <rect width="104" height="28" rx="8" class="tip"/>
+        <text x="52" y="18.5" text-anchor="middle" class="tip-t">12.11. · 85 kg</text>
+      </g>
+    </svg>
+    </div>
+    <div class="card chart-card">
+      <div class="cc-head">
+        <div><div class="cc-title">Workouts pro Woche</div><div class="cc-sub">Ø 3,5 · Ziel 4 pro Woche</div></div>
+        <span class="goal-chip"><i class="mdi mdi-flag-checkered"></i> Ziel 4</span>
+      </div>
+      <svg viewBox="0 0 334 146" width="334" height="146" class="chart">
+    <line x1="4" x2="330" y1="124" y2="124" class="gl"/>
+    <line x1="4" x2="330" y1="53.33333333333334" y2="53.33333333333334" class="goal"/><rect x="17.375" y="71" width="14" height="53" rx="4" class="bar"/><text x="24.375" y="140" text-anchor="middle" class="ax ">40</text>
+        <rect x="58.125" y="53.33333333333334" width="14" height="70.66666666666666" rx="4" class="bar hit"/><text x="65.125" y="140" text-anchor="middle" class="ax ">41</text>
+        <rect x="98.875" y="88.66666666666667" width="14" height="35.33333333333333" rx="4" class="bar"/><text x="105.875" y="140" text-anchor="middle" class="ax ">42</text>
+        <rect x="139.625" y="53.33333333333334" width="14" height="70.66666666666666" rx="4" class="bar hit"/><text x="146.625" y="140" text-anchor="middle" class="ax ">43</text>
+        <rect x="180.375" y="35.66666666666666" width="14" height="88.33333333333334" rx="4" class="bar hit"/><text x="187.375" y="140" text-anchor="middle" class="ax ">44</text>
+        <rect x="221.125" y="71" width="14" height="53" rx="4" class="bar"/><text x="228.125" y="140" text-anchor="middle" class="ax ">45</text>
+        <rect x="261.875" y="53.33333333333334" width="14" height="70.66666666666666" rx="4" class="bar hit"/><text x="268.875" y="140" text-anchor="middle" class="ax ">46</text>
+        <rect x="302.625" y="71" width="14" height="53" rx="4" class="bar cur"/><text x="309.625" y="140" text-anchor="middle" class="ax ax-cur">Diese</text>
+        <text x="309.625" y="65" text-anchor="middle" class="bar-v">3</text>
+  </svg>
+    </div>
+  </div>
+  <div class="cpill-wrap"><div class="cpill ui-glass--liquid"><span class="cp-ring"><svg width="22" height="22" viewBox="0 0 22 22">
+    <circle cx="11" cy="11" r="9.5" fill="none" style="stroke:var(--ui-ring-track)" stroke-width="3"/>
+    <circle cx="11" cy="11" r="9.5" fill="none" style="stroke:var(--ui-primary)" stroke-width="3" stroke-linecap="round"
+      stroke-dasharray="22.38 59.69" transform="rotate(-90 11 11)"/>
+  </svg></span><span class="cp-l">Pause</span><span class="cp-v">00:45</span><span class="cp-ic"><i class="mdi mdi-chevron-up"></i></span></div></div>
+  <div class="tabbar ui-glass--liquid"><div class="tab "><i class="mdi mdi-dumbbell"></i><span>Training</span></div><div class="tab "><i class="mdi mdi-history"></i><span>Verlauf</span></div><div class="tab on"><i class="mdi mdi-chart-line"></i><span>Statistik</span></div><div class="tab "><i class="mdi mdi-account-circle-outline"></i><span>Profil</span></div></div><div class="island"></div><div class="home"></div></div></div></div>
+<div><div class="caption">Hell · Workout <span>– Zahlen-Picker offen</span></div><div class="phone light"><div class="screen">
+  
+<div class="status"><span class="clock">9:41</span><span class="si"><i class="mdi mdi-signal-cellular-3"></i><i class="mdi mdi-wifi"></i><i class="mdi mdi-battery"></i></span></div>
+  <div class="nav">
+    <button class="icon-btn"><i class="mdi mdi-chevron-down"></i></button>
+    <div class="nav-title"><div class="t">Push Day</div><div class="s">32:15 · Übung 1 von 5</div></div>
+    <button class="text-btn">Beenden</button>
+  </div>
+  <div class="content">
+    <div class="timer-slot"></div>
+    
+  <div class="card ex">
+    <div class="ex-head">
+      <div class="ex-ic"><i class="mdi mdi-weight-lifter"></i></div>
+      <div class="ex-tx"><div class="ex-name">Bankdrücken</div><div class="ex-sub">Langhantel · 2 von 3 Sätzen</div></div>
+      <span class="more"><i class="mdi mdi-dots-horizontal"></i></span>
+    </div>
+    <div class="sets-head"><span>Satz</span><span>Vorher</span><span>kg</span><span>Wdh</span><span></span></div>
+    
+    <div class="set done">
+      <span class="n">1</span>
+      <span class="prev">80 × 8</span>
+      <span class="cell ">80</span>
+      <span class="cell ">8</span>
+      <span class="chk on"><i class="mdi mdi-check"></i></span>
+    </div>
+    <div class="set done">
+      <span class="n">2</span>
+      <span class="prev">80 × 8</span>
+      <span class="cell ">82,5</span>
+      <span class="cell ">8</span>
+      <span class="chk on"><i class="mdi mdi-check"></i></span>
+    </div>
+    <div class="set current">
+      <span class="n">3</span>
+      <span class="prev">82,5 × 6</span>
+      <span class="cell ">82,5</span>
+      <span class="cell active">8</span>
+      <span class="chk "><i class="mdi mdi-check"></i></span>
+    </div>
+  </div>
+  <div class="card ex ex-next">
+    <div class="ex-head">
+      <div class="ex-ic"><i class="mdi mdi-dumbbell"></i></div>
+      <div class="ex-tx"><div class="ex-name">Schrägbankdrücken</div><div class="ex-sub">Kurzhantel · 0 von 3 Sätzen</div></div>
+      <span class="more"><i class="mdi mdi-chevron-down"></i></span>
+    </div>
+  </div>
+  <div class="card ex ex-next">
+    <div class="ex-head">
+      <div class="ex-ic"><i class="mdi mdi-arm-flex"></i></div>
+      <div class="ex-tx"><div class="ex-name">Dips</div><div class="ex-sub">Körpergewicht · 0 von 3 Sätzen</div></div>
+      <span class="more"><i class="mdi mdi-chevron-down"></i></span>
+    </div>
+  </div>
+  </div>
+  <div class="scrim"></div>
+  <div class="timer-wrap">
+  <div class="timer ui-glass--liquid">
+    <div class="tm-top">
+      <button class="tm-ring" aria-label="Pausieren"><svg width="56" height="56" viewBox="0 0 56 56">
+    <circle cx="28" cy="28" r="26" fill="none" style="stroke:var(--ui-ring-track)" stroke-width="4"/>
+    <circle cx="28" cy="28" r="26" fill="none" style="stroke:var(--ui-primary)" stroke-width="4" stroke-linecap="round"
+      stroke-dasharray="114.35 163.36" transform="rotate(-90 28 28)"/>
+  </svg><span class="tm-ring-ic"><i class="mdi mdi-pause"></i></span></button>
+      <div class="tm-time"><div class="tm-lbl">Satzpause</div><div class="tm-val">01:24</div></div>
+      <div class="tm-of">von 2:00</div>
+    </div>
+    <div class="tm-actions">
+      <button class="tm-btn">−15 s</button>
+      <button class="tm-btn">+15 s</button>
+      <button class="tm-btn tm-skip">Überspringen <i class="mdi mdi-skip-next"></i></button>
+    </div>
+  </div></div>
+  
+  <div class="sheet ui-glass--liquid">
+    <div class="handle"></div>
+    <div class="sh-head"><div class="sh-title">Wiederholungen</div><button class="done-txt">Fertig</button></div>
+    <button class="display"><span class="dv">8</span><span class="du">Wdh.</span><span class="d-edit"><i class="mdi mdi-pencil-outline"></i></span></button>
+    <div class="hint">Letztes Mal: 6 Wdh. mit 82,5 kg</div>
+    <div class="wheels single">
+      <div class="band"></div>
+      <div class="wheel w-one"><div class="wr d2">6</div><div class="wr d1">7</div><div class="wr d0">8</div><div class="wr d1">9</div><div class="wr d2">10</div></div>
+      <div class="w-unit">Wdh.</div>
+    </div>
+  </div><div class="island"></div><div class="home"></div></div></div></div>
+<div><div class="caption">Hell · Statistik <span>– Diagramme, kompakter Timer</span></div><div class="phone light"><div class="screen">
+  
+<div class="status"><span class="clock">9:41</span><span class="si"><i class="mdi mdi-signal-cellular-3"></i><i class="mdi mdi-wifi"></i><i class="mdi mdi-battery"></i></span></div>
+  <div class="st-head">
+    <div><div class="h1">Statistik</div></div>
+    <button class="ex-pick"><i class="mdi mdi-weight-lifter"></i> Bankdrücken <i class="mdi mdi-chevron-down"></i></button>
+  </div>
+  <div class="seg"><span class="">4 W</span><span class="on">10 W</span><span class="">6 M</span><span class="">1 J</span></div>
+  <div class="content st">
+    <div class="card chart-card">
+      <div class="cc-head">
+        <div><div class="cc-title">Bankdrücken – Top-Satz</div><div class="cc-sub">kg · letzte 10 Wochen</div></div>
+        <span class="delta"><i class="mdi mdi-trending-up"></i> +7,5 kg</span>
+      </div>
+      <div class="legend">
+        <span class="lg"><i class="sw sw-top"></i>Top-Satz</span>
+        <span class="lg"><i class="sw sw-e1"></i>e1RM</span>
+      </div>
+      <svg viewBox="0 0 334 204" width="334" height="204" class="chart">
+      
+    <line x1="30" x2="328" y1="180" y2="180" class="gl"/>
+    <text x="24" y="184" class="ax" text-anchor="end">70</text>
+    <line x1="30" x2="328" y1="145.5" y2="145.5" class="gl"/>
+    <text x="24" y="149.5" class="ax" text-anchor="end">80</text>
+    <line x1="30" x2="328" y1="111" y2="111" class="gl"/>
+    <text x="24" y="115" class="ax" text-anchor="end">90</text>
+    <line x1="30" x2="328" y1="76.5" y2="76.5" class="gl"/>
+    <text x="24" y="80.5" class="ax" text-anchor="end">100</text>
+    <line x1="30" x2="328" y1="42" y2="42" class="gl"/>
+    <text x="24" y="46" class="ax" text-anchor="end">110</text><text x="30" y="198" class="ax" text-anchor="middle">10.09.</text><text x="89.6" y="198" class="ax" text-anchor="middle">24.09.</text><text x="149.2" y="198" class="ax" text-anchor="middle">08.10.</text><text x="208.8" y="198" class="ax" text-anchor="middle">22.10.</text><text x="268.4" y="198" class="ax" text-anchor="middle">05.11.</text><text x="328" y="198" class="ax" text-anchor="middle">19.11.</text>
+      <line x1="298.2" x2="298.2" y1="38" y2="180" class="guide"/>
+      <path d="M30.0,117.9 L59.8,107.5 L89.6,104.1 L119.4,97.2 L149.2,93.8 L179.0,86.8 L208.8,90.3 L238.6,80.0 L268.4,73.0 L298.2,69.6 L328.0,80.0" fill="none" style="stroke:var(--ui-info)" stroke-width="1.5" stroke-dasharray="4 4" stroke-linejoin="round"/>
+      <path d="M30.0,162.8 L59.8,154.1 L89.6,154.1 L119.4,145.5 L149.2,145.5 L179.0,136.9 L208.8,145.5 L238.6,136.9 L268.4,128.3 L298.2,128.3 L328.0,136.9" fill="none" style="stroke:var(--ui-primary)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="30" cy="162.75" r="2.5" style="fill:var(--ui-surface);stroke:var(--ui-primary)" stroke-width="1.5"/><circle cx="59.8" cy="154.125" r="2.5" style="fill:var(--ui-surface);stroke:var(--ui-primary)" stroke-width="1.5"/><circle cx="89.6" cy="154.125" r="2.5" style="fill:var(--ui-surface);stroke:var(--ui-primary)" stroke-width="1.5"/><circle cx="119.4" cy="145.5" r="2.5" style="fill:var(--ui-surface);stroke:var(--ui-primary)" stroke-width="1.5"/><circle cx="149.2" cy="145.5" r="2.5" style="fill:var(--ui-surface);stroke:var(--ui-primary)" stroke-width="1.5"/><circle cx="179" cy="136.875" r="2.5" style="fill:var(--ui-surface);stroke:var(--ui-primary)" stroke-width="1.5"/><circle cx="208.8" cy="145.5" r="2.5" style="fill:var(--ui-surface);stroke:var(--ui-primary)" stroke-width="1.5"/><circle cx="238.6" cy="136.875" r="2.5" style="fill:var(--ui-surface);stroke:var(--ui-primary)" stroke-width="1.5"/><circle cx="268.4" cy="128.25" r="2.5" style="fill:var(--ui-surface);stroke:var(--ui-primary)" stroke-width="1.5"/><circle cx="328" cy="136.875" r="2.5" style="fill:var(--ui-surface);stroke:var(--ui-primary)" stroke-width="1.5"/>
+      <circle cx="298.2" cy="128.25" r="9" style="fill:var(--ui-primary)" opacity=".18"/>
+      <circle cx="298.2" cy="128.25" r="4.5" style="fill:var(--ui-primary);stroke:var(--ui-surface)" stroke-width="2"/>
+      <circle cx="298.2" cy="69.6" r="3" style="fill:var(--ui-surface);stroke:var(--ui-info)" stroke-width="1.5"/>
+      <g transform="translate(208.2,2)">
+        <rect width="104" height="28" rx="8" class="tip"/>
+        <text x="52" y="18.5" text-anchor="middle" class="tip-t">12.11. · 85 kg</text>
+      </g>
+    </svg>
+    </div>
+    <div class="card chart-card">
+      <div class="cc-head">
+        <div><div class="cc-title">Workouts pro Woche</div><div class="cc-sub">Ø 3,5 · Ziel 4 pro Woche</div></div>
+        <span class="goal-chip"><i class="mdi mdi-flag-checkered"></i> Ziel 4</span>
+      </div>
+      <svg viewBox="0 0 334 146" width="334" height="146" class="chart">
+    <line x1="4" x2="330" y1="124" y2="124" class="gl"/>
+    <line x1="4" x2="330" y1="53.33333333333334" y2="53.33333333333334" class="goal"/><rect x="17.375" y="71" width="14" height="53" rx="4" class="bar"/><text x="24.375" y="140" text-anchor="middle" class="ax ">40</text>
+        <rect x="58.125" y="53.33333333333334" width="14" height="70.66666666666666" rx="4" class="bar hit"/><text x="65.125" y="140" text-anchor="middle" class="ax ">41</text>
+        <rect x="98.875" y="88.66666666666667" width="14" height="35.33333333333333" rx="4" class="bar"/><text x="105.875" y="140" text-anchor="middle" class="ax ">42</text>
+        <rect x="139.625" y="53.33333333333334" width="14" height="70.66666666666666" rx="4" class="bar hit"/><text x="146.625" y="140" text-anchor="middle" class="ax ">43</text>
+        <rect x="180.375" y="35.66666666666666" width="14" height="88.33333333333334" rx="4" class="bar hit"/><text x="187.375" y="140" text-anchor="middle" class="ax ">44</text>
+        <rect x="221.125" y="71" width="14" height="53" rx="4" class="bar"/><text x="228.125" y="140" text-anchor="middle" class="ax ">45</text>
+        <rect x="261.875" y="53.33333333333334" width="14" height="70.66666666666666" rx="4" class="bar hit"/><text x="268.875" y="140" text-anchor="middle" class="ax ">46</text>
+        <rect x="302.625" y="71" width="14" height="53" rx="4" class="bar cur"/><text x="309.625" y="140" text-anchor="middle" class="ax ax-cur">Diese</text>
+        <text x="309.625" y="65" text-anchor="middle" class="bar-v">3</text>
+  </svg>
+    </div>
+  </div>
+  <div class="cpill-wrap"><div class="cpill ui-glass--liquid"><span class="cp-ring"><svg width="22" height="22" viewBox="0 0 22 22">
+    <circle cx="11" cy="11" r="9.5" fill="none" style="stroke:var(--ui-ring-track)" stroke-width="3"/>
+    <circle cx="11" cy="11" r="9.5" fill="none" style="stroke:var(--ui-primary)" stroke-width="3" stroke-linecap="round"
+      stroke-dasharray="22.38 59.69" transform="rotate(-90 11 11)"/>
+  </svg></span><span class="cp-l">Pause</span><span class="cp-v">00:45</span><span class="cp-ic"><i class="mdi mdi-chevron-up"></i></span></div></div>
+  <div class="tabbar ui-glass--liquid"><div class="tab "><i class="mdi mdi-dumbbell"></i><span>Training</span></div><div class="tab "><i class="mdi mdi-history"></i><span>Verlauf</span></div><div class="tab on"><i class="mdi mdi-chart-line"></i><span>Statistik</span></div><div class="tab "><i class="mdi mdi-account-circle-outline"></i><span>Profil</span></div></div><div class="island"></div><div class="home"></div></div></div></div>
+</div>
+</body></html>

@@ -1,20 +1,38 @@
 ## Frontend Tests Instruction 
 
+- frontend tests cover the app `app/` (specs in `app/tests/`, run with `npm run test:frontend`); the old `frontend/` is not tested anymore
 - frontend tests are component wise 
 - evaluate sensefull test cases for the component. Goal is 80% coverage.
 - create a testing plan with all cases and show developer for approval
-- before writing tests, analysze given component and extract every api interaction 
+- before writing tests, analysze given component and extract every api interaction. In the app, pages and components read from the local SQLite store and write through the outbox; the API interactions live in the registered senders and pulls of the offline core (`.ai/detail-instructions/app-guidance.md`)
 - all api interactions should be mocked, this means:
   1. extract server url for api call 
   2. start a local server instance by "npm run start:local"
   3. call endpoint and save response 
-  4. this response belongs in frontend/tests/fixtures directory for usage while testing 
+  4. this response belongs in the `app/tests/fixtures` directory for usage while testing 
   5. to prevent subsequent discrepancy between client and server, write provider tests for each api interaction, take the response and create a matcher structure based on that.
   6. Matcher structures belong in test/provider/matchers directory
   7. After that write the provider tests against that matcher structure
   8. check provider tests by running "npm run test:provider"
 - after mocking all api interactions start writing test 
+
+### App specs
+
+- Specs live in `app/tests/` mirroring `app/src/` (offline core specs in `app/tests/offline/`), one spec per component or module.
+- Mount with `mountWithQuasar` from `app/tests/setup/mountWithQuasar.js`.
+- Native Capacitor plugins are replaced by fakes in `app/tests/mocks/capacitor/` (SQLite over `node:sqlite`, Network, App), wired as aliases in `app/vitest.config.js`. Never mock the offline core itself: seed the local store through it and drive online/offline and resume through the Network and App fakes.
+- MSW handlers live in `app/tests/setup/handlers/*.js` (each file exports a default array, loaded automatically by `app/tests/setup/server.js`) and answer with the fixtures from `app/tests/fixtures`. Unhandled requests fail the test.
+- A page test seeds the store, mounts the page and asserts the DOM; a write test asserts the local state, the DOM and the request the sender sends after `syncNow()`.
+- Coverage thresholds are 80 % on `app/src/**` and 90 % on `app/src/offline/**`; `npm run test:frontend:coverage` enforces them (CI runs it), `npm run test:frontend` runs without coverage.
 - when youre done writing tests, check if tests are working properly by running "npm run test:frontend"
+
+### UI kit specs
+
+- Kit specs live in `ui-kit/tests/` (`components/<group>/ui<Name>.spec.js`, helpers and composables in `unit/`), one spec per component.
+- Mount with `mountWithQuasar` from `ui-kit/tests/setup/mountWithQuasar.js` (options `locale`, `dark`, plus mount options); cleanup runs automatically.
+- Select elements through `data-test`; components used several times get a `testId` prefix. Selectors: `ui-kit/ai-instructions/component-map.md`.
+- The kit calls no API: no fixtures, MSW handlers or provider tests. Assert emitted events (`update:modelValue`, `commit`, ...) and the DOM.
+- Run `npm run test:ui-kit`; coverage thresholds are 95 % statements, lines and functions and 90 % branches on `ui-kit/src/**`.
 
 ### general guideline for writing tests
 - Exercise realistic user journeys: trigger all relevant actions via clicks, typing, option selection, or keyboard shortcuts; avoid calling component methods directly.  
@@ -103,7 +121,7 @@ If a test fails with real Quasar components, try these steps **before** creating
 5. **Still failing after all steps?**
    - For Quasar components: investigate further or ask for help - do NOT stub
    - For third-party components: only then consider a minimal stub with documented reason
-- fixtures may be crafted from existing responses or realistic combinations. Document in the PR when no real backend payload was available, place the data under `frontend/tests/fixtures`, and make MSW/axios mocks consume those fixtures. Add a dedicated handler file under `frontend/tests/setup/handlers` to catch the frontend endpoints you mock (MSW), consistent with existing tests  
+- fixtures may be crafted from existing responses or realistic combinations. Document in the PR when no real backend payload was available, place the data under `app/tests/fixtures`, and make MSW mocks consume those fixtures. Add a dedicated handler file under `app/tests/setup/handlers` to catch the frontend endpoints you mock (MSW), consistent with existing tests  
 - every self-contained sub component with its own API or dialog logic (e.g. delete actions, uploaders) needs its **own** spec file. The parent spec only covers the integration, not the full sub-component flow.
 - use English wording for `describe`/`it` descriptions in frontend specs and provider specs
 - Do not try to evaluate Quasar notifications after user interactions. The notification array is asynchronous, and there is no guarantee that it will be populated immediately. Use other reliable methods to verify whether a user interaction has succeeded.

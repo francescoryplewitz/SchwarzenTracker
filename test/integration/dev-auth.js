@@ -1,117 +1,64 @@
-const { GET, POST } = server.httpOperations()
+const { GET } = server.httpOperations()
 
-describe('Dev authentication endpoints', () => {
+describe('Dev authentication', () => {
   before(async function () {
     await server.checkConnection()
-    server.resetSession()
+    server.setService('/api')
   })
 
   afterEach(() => {
-    server.resetSession()
+    server.resetAuth()
   })
 
-  describe('Admin-only endpoint', () => {
-    it('should allow access for users with admin role', async () => {
-      await POST('/dev/config', { userId: 1, roles: ['admin'] })
-      const result = await GET('/dev/test/admin-only')
+  describe('Mock user', () => {
+    it('should run a request without x-dev-user-id as the configured mock user', async () => {
+      const result = await GET('/user/current')
       expect(result.status).to.equal(200)
-      expect(result.data.access).to.equal('admin')
+      expect(result.data.id).to.equal(env.devUserId)
     })
 
-    it('should deny access for users with only user role', async () => {
-      await POST('/dev/config', { userId: 1, roles: ['user'] })
-      const result = await GET('/dev/test/admin-only')
-      expect(result.status).to.equal(403)
-    })
-
-    it('should deny access for users with no roles', async () => {
-      await POST('/dev/config', { userId: 1, roles: [] })
-      const result = await GET('/dev/test/admin-only')
-      expect(result.status).to.equal(403)
-    })
-  })
-
-  describe('User-only endpoint', () => {
-    it('should allow access for users with user role', async () => {
-      await server.setAuth('standard')
-      const result = await GET('/dev/test/user-only')
+    it('should run a request as the user of x-dev-user-id', async () => {
+      server.setAuth('admin')
+      const result = await GET('/user/current')
       expect(result.status).to.equal(200)
-      expect(result.data.access).to.equal('user')
+      expect(result.data.id).to.equal(2)
     })
 
-    it('should allow access for admin users who also have user role', async () => {
-      await server.setAuth('admin')
-      const result = await GET('/dev/test/user-only')
-      expect(result.status).to.equal(200)
-      expect(result.data.access).to.equal('user')
+    it('should return 401 AUTHENTICATION_REQUIRED for an unknown user', async () => {
+      server.setUser(999999)
+      const result = await GET('/user/current')
+      expect(result.status).to.equal(401)
+      expect(result.data.code).to.equal('AUTHENTICATION_REQUIRED')
     })
 
-    it('should deny access for users with only admin role', async () => {
-      await POST('/dev/config', { userId: 1, roles: ['admin'] })
-      const result = await GET('/dev/test/user-only')
-      expect(result.status).to.equal(403)
-    })
-
-    it('should deny access for users with no roles', async () => {
-      await POST('/dev/config', { userId: 1, roles: [] })
-      const result = await GET('/dev/test/user-only')
-      expect(result.status).to.equal(403)
+    it('should return 401 AUTHENTICATION_REQUIRED for a user id that is not an integer', async () => {
+      server.setUser('one')
+      const result = await GET('/user/current')
+      expect(result.status).to.equal(401)
+      expect(result.data.code).to.equal('AUTHENTICATION_REQUIRED')
     })
   })
 
-  describe('User switching during test', () => {
-    it('should change access when switching from user to admin role', async () => {
-      // Start as regular user
-      await POST('/dev/config', { userId: 1, roles: ['user'] })
-
-      // User can access user endpoint
-      let result = await GET('/dev/test/user-only')
-      expect(result.status).to.equal(200)
-
-      // User cannot access admin endpoint
-      result = await GET('/dev/test/admin-only')
-      expect(result.status).to.equal(403)
-
-      // Switch to admin role
-      await POST('/dev/config', { userId: 1, roles: ['admin'] })
-
-      // Now can access admin endpoint
-      result = await GET('/dev/test/admin-only')
-      expect(result.status).to.equal(200)
-
-      // But cannot access user-only endpoint
-      result = await GET('/dev/test/user-only')
-      expect(result.status).to.equal(403)
+  describe('Roles from the database', () => {
+    it('should allow the user endpoint and deny the admin endpoint for a user', async () => {
+      server.setAuth('standard')
+      expect((await GET('/dev/test/user-only')).status).to.equal(200)
+      expect((await GET('/dev/test/admin-only')).status).to.equal(403)
     })
 
-    it('should change access when switching from admin to user role', async () => {
-      // Start as admin
-      await POST('/dev/config', { userId: 1, roles: ['admin'] })
-
-      // Admin can access admin endpoint
-      let result = await GET('/dev/test/admin-only')
-      expect(result.status).to.equal(200)
-
-      // Switch to user role
-      await POST('/dev/config', { userId: 1, roles: ['user'] })
-
-      // Now cannot access admin endpoint
-      result = await GET('/dev/test/admin-only')
-      expect(result.status).to.equal(403)
-
-      // But can access user endpoint
-      result = await GET('/dev/test/user-only')
-      expect(result.status).to.equal(200)
+    it('should allow both endpoints for a user with admin and user role', async () => {
+      server.setAuth('admin')
+      expect((await GET('/dev/test/user-only')).status).to.equal(200)
+      expect((await GET('/dev/test/admin-only')).status).to.equal(200)
     })
+  })
 
-    it('should allow both endpoints when user has both roles', async () => {
-      await server.setAuth('admin')
-
-      const adminResult = await GET('/dev/test/admin-only')
-      expect(adminResult.status).to.equal(200)
-
-      const userResult = await GET('/dev/test/user-only')
-      expect(userResult.status).to.equal(200)
-    })
+  describe('Removed session endpoints', () => {
+    for (const path of ['/dev/users', '/dev/config', '/csrf-token']) {
+      it(`should return 404 for ${path}`, async () => {
+        const result = await GET(path)
+        expect(result.status).to.equal(404)
+      })
+    }
   })
 })

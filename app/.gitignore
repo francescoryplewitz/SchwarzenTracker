@@ -1,0 +1,4 @@
+node_modules
+dist
+coverage
+# Native build outputs are ignored by ios/.gitignore and android/.gitignore (Capacitor defaults)
