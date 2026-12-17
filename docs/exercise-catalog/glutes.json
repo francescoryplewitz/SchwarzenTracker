@@ -1,0 +1,1824 @@
+[
+  {
+    "key": "barbell-hip-thrust",
+    "name": {
+      "de": "Hip Thrust (Langhantel)",
+      "en": "Barbell hip thrust"
+    },
+    "searchTerms": {
+      "de": [
+        "Hip Thrusts",
+        "Barbell Hip Thrust",
+        "Beckenheben mit Langhantel"
+      ],
+      "en": [
+        "Hip thrust",
+        "Hip thrusts"
+      ]
+    },
+    "summary": {
+      "de": "Schwere Hüftstreckung mit dem Oberrücken auf der Bank, die den großen Gesäßmuskel maximal belastet, unterstützt von der hinteren Oberschenkelmuskulatur.",
+      "en": "Heavy hip extension with the upper back on a bench that loads the glutes maximally, assisted by the hamstrings."
+    },
+    "instructions": {
+      "de": [
+        "Setze dich mit dem Rücken quer vor eine Flachbank, rolle die gepolsterte Langhantel über die Beine in die Leiste und lehne den Oberrücken knapp unter den Schulterblättern an die Bankkante.",
+        "Stelle die Füße etwa hüftbreit und flach auf, so weit vor dem Körper, dass die Schienbeine oben senkrecht stehen, und halte die Stange mit beiden Händen fest.",
+        "Spanne den Rumpf an und drücke die Hüfte über die Fersen nach oben, bis Oberkörper und Oberschenkel eine Linie bilden; atme dabei aus.",
+        "Halte oben kurz inne, kippe das Becken leicht nach hinten und spanne das Gesäß fest an, ohne ins Hohlkreuz zu gehen.",
+        "Senke die Hüfte kontrolliert ab, bis das Gesäß knapp über dem Boden ist, und atme dabei ein.",
+        "Halte das Kinn leicht zur Brust gezogen, sodass der Blick mit dem Oberkörper mitgeht, statt den Kopf in den Nacken zu legen.",
+        "Wenn du die Belastung vor allem im unteren Rücken oder in den Oberschenkeln vorne spürst, korrigiere Fußposition und Beckenstellung, statt mehr Gewicht aufzulegen."
+      ],
+      "en": [
+        "Sit on the floor with your back against the long side of a flat bench, roll the padded barbell over your legs into your hip crease and rest your upper back just below the shoulder blades on the bench edge.",
+        "Place your feet flat about hip width apart, far enough forward that your shins are vertical at the top, and hold the bar with both hands.",
+        "Brace your core and drive your hips up through your heels until torso and thighs form a line, breathing out.",
+        "Pause briefly at the top, tuck your pelvis slightly and squeeze your glutes hard without arching your lower back.",
+        "Lower your hips under control until your glutes are just above the floor, breathing in.",
+        "Keep your chin slightly tucked so your gaze follows your torso instead of tipping your head back.",
+        "If you feel the work mainly in your lower back or the front of your thighs, adjust foot position and pelvic tilt rather than adding weight."
+      ]
+    },
+    "primaryMuscles": [
+      "GLUTES"
+    ],
+    "secondaryMuscles": [
+      "HAMSTRINGS",
+      "QUADS",
+      "ADDUCTORS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "BARBELL",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        294,
+        2751
+      ],
+      "freeExerciseDb": [
+        "Barbell_Hip_Thrust"
+      ]
+    }
+  },
+  {
+    "key": "dumbbell-hip-thrust",
+    "name": {
+      "de": "Hip Thrust (Kurzhantel)",
+      "en": "Dumbbell hip thrust"
+    },
+    "searchTerms": {
+      "de": [
+        "Dumbbell Hip Thrust",
+        "Hip Thrust mit Kurzhantel"
+      ],
+      "en": [
+        "DB hip thrust"
+      ]
+    },
+    "summary": {
+      "de": "Hip Thrust mit einer Kurzhantel auf der Hüfte, ideal für leichtere Lasten und das Training zu Hause, mit Fokus auf dem Gesäß.",
+      "en": "Hip thrust with a dumbbell on the hips, ideal for lighter loads and home training, focused on the glutes."
+    },
+    "instructions": {
+      "de": [
+        "Lehne den Oberrücken an eine Bank, lege eine Kurzhantel quer in die Leiste und halte sie an beiden Enden fest.",
+        "Stelle die Füße hüftbreit und flach auf, sodass die Schienbeine in der oberen Position senkrecht stehen.",
+        "Spanne den Rumpf an und schiebe die Hüfte über die Fersen nach oben, bis Schultern, Hüfte und Knie eine Linie bilden; atme dabei aus.",
+        "Spanne oben das Gesäß eine Sekunde lang fest an und kippe das Becken leicht nach hinten.",
+        "Senke die Hüfte kontrolliert wieder ab und atme dabei ein.",
+        "Halte die Hantel ruhig auf der Hüfte, damit sie nicht verrutscht, und lege bei Bedarf ein Handtuch als Polster unter.",
+        "Drücke nicht über die gerade Linie hinaus ins Hohlkreuz, die Bewegung endet, wenn das Gesäß voll angespannt ist."
+      ],
+      "en": [
+        "Rest your upper back on a bench, lay a dumbbell across your hip crease and hold it at both ends.",
+        "Place your feet flat and hip width apart so your shins are vertical in the top position.",
+        "Brace your core and push your hips up through your heels until shoulders, hips and knees form a line, breathing out.",
+        "Squeeze your glutes hard for one second at the top and tuck your pelvis slightly.",
+        "Lower your hips under control and breathe in.",
+        "Keep the dumbbell steady on your hips so it does not slide, and use a towel as padding if needed.",
+        "Do not push past the straight line into an arched back; the movement ends when your glutes are fully contracted."
+      ]
+    },
+    "primaryMuscles": [
+      "GLUTES"
+    ],
+    "secondaryMuscles": [
+      "HAMSTRINGS",
+      "QUADS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "DUMBBELL",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        1642
+      ],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "machine-hip-thrust",
+    "name": {
+      "de": "Hip Thrust (Maschine)",
+      "en": "Machine hip thrust"
+    },
+    "searchTerms": {
+      "de": [
+        "Machine Hip Thrust",
+        "Hip-Thrust-Maschine",
+        "Hip Thrust Maschine",
+        "Glute Drive"
+      ],
+      "en": [
+        "Hip thrust machine",
+        "Glute drive"
+      ]
+    },
+    "summary": {
+      "de": "Hip Thrust an einer geführten Maschine mit Hüftpolster, der schweres Gesäßtraining ohne Aufbau der Langhantel erlaubt.",
+      "en": "Hip thrust on a guided machine with a hip pad that allows heavy glute training without setting up a barbell."
+    },
+    "instructions": {
+      "de": [
+        "Lehne den Oberrücken an das Rückenpolster, lege den Hüftgurt oder das Polster über die Leiste und stelle die Füße hüftbreit auf die Plattform.",
+        "Stelle die Fußposition so ein, dass die Schienbeine oben senkrecht stehen, und greife die Haltegriffe.",
+        "Spanne den Rumpf an und drücke die Hüfte über die Fersen nach oben, bis Oberkörper und Oberschenkel eine Linie bilden; atme dabei aus.",
+        "Halte oben kurz an und spanne das Gesäß bei leicht nach hinten gekipptem Becken fest an.",
+        "Senke die Hüfte kontrolliert ab, bis das Gewicht fast aufsetzt, und atme dabei ein.",
+        "Vermeide ein Hohlkreuz am oberen Punkt und drücke nicht über die Zehen, sonst übernehmen die Oberschenkel vorne die Arbeit."
+      ],
+      "en": [
+        "Rest your upper back on the back pad, place the hip belt or pad over your hip crease and set your feet hip width apart on the platform.",
+        "Adjust your foot position so your shins are vertical at the top and hold the handles.",
+        "Brace your core and drive your hips up through your heels until torso and thighs form a line, breathing out.",
+        "Pause briefly at the top and squeeze your glutes hard with your pelvis slightly tucked.",
+        "Lower your hips under control until the weight almost touches down, breathing in.",
+        "Avoid arching your back at the top and do not push through your toes, or the front of your thighs takes over."
+      ]
+    },
+    "primaryMuscles": [
+      "GLUTES"
+    ],
+    "secondaryMuscles": [
+      "HAMSTRINGS",
+      "QUADS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "MACHINE",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        1528
+      ],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "smith-machine-hip-thrust",
+    "name": {
+      "de": "Hip Thrust (Multipresse)",
+      "en": "Smith machine hip thrust"
+    },
+    "searchTerms": {
+      "de": [
+        "Smith Machine Hip Thrust",
+        "Hip Thrust an der Multipresse"
+      ],
+      "en": [
+        "Smith hip thrust"
+      ]
+    },
+    "summary": {
+      "de": "Hip Thrust mit der geführten Stange der Multipresse, die ein stabiles, schweres Training des Gesäßes ermöglicht.",
+      "en": "Hip thrust with the guided bar of the Smith machine that allows stable, heavy glute training."
+    },
+    "instructions": {
+      "de": [
+        "Stelle eine Flachbank quer in die Multipresse, setze dich davor und richte die gepolsterte Stange über deiner Leiste aus.",
+        "Lehne den Oberrücken an die Bank, stelle die Füße hüftbreit auf und entriegle die Stange durch Drehen der Haken.",
+        "Spanne den Rumpf an und drücke die Hüfte über die Fersen nach oben, bis Schultern, Hüfte und Knie eine Linie bilden; atme dabei aus.",
+        "Spanne oben das Gesäß fest an und kippe das Becken leicht nach hinten.",
+        "Senke die Hüfte kontrolliert, bis das Gesäß knapp über dem Boden ist, und atme dabei ein.",
+        "Stelle die Sicherheitsanschläge knapp unter die tiefste Position und verriegle die Stange nach dem Satz, bevor du herausrutschst."
+      ],
+      "en": [
+        "Place a flat bench crosswise in the Smith machine, sit in front of it and line the padded bar up over your hip crease.",
+        "Rest your upper back on the bench, set your feet hip width apart and unlock the bar by rotating the hooks.",
+        "Brace your core and drive your hips up through your heels until shoulders, hips and knees form a line, breathing out.",
+        "Squeeze your glutes hard at the top and tuck your pelvis slightly.",
+        "Lower your hips under control until your glutes are just above the floor, breathing in.",
+        "Set the safety stops just below the lowest position and lock the bar after the set before you slide out."
+      ]
+    },
+    "primaryMuscles": [
+      "GLUTES"
+    ],
+    "secondaryMuscles": [
+      "HAMSTRINGS",
+      "QUADS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "SMITH_MACHINE",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "single-leg-hip-thrust",
+    "name": {
+      "de": "Einbeiniger Hip Thrust",
+      "en": "Single-leg hip thrust"
+    },
+    "searchTerms": {
+      "de": [
+        "Single Leg Hip Thrust",
+        "Hip Thrust einbeinig",
+        "Unilateraler Hip Thrust"
+      ],
+      "en": [
+        "Single leg hip thrust",
+        "One-leg hip thrust",
+        "Unilateral hip thrust"
+      ]
+    },
+    "summary": {
+      "de": "Hip Thrust auf einem Bein, der jede Gesäßhälfte einzeln fordert, Seitenunterschiede ausgleicht und die Beckenstabilität trainiert.",
+      "en": "Hip thrust on one leg that works each side of the glutes separately, evens out imbalances and trains pelvic stability."
+    },
+    "instructions": {
+      "de": [
+        "Lehne den Oberrücken an eine Bank, stelle einen Fuß mittig vor dem Körper auf und hebe das andere Bein mit gebeugtem Knie an.",
+        "Lege die Arme seitlich auf die Bank oder halte für mehr Widerstand eine Kurzhantel auf der Hüfte des Arbeitsbeins.",
+        "Spanne den Rumpf an und drücke die Hüfte über die Ferse des Standbeins nach oben, bis Oberkörper und Oberschenkel eine Linie bilden; atme dabei aus.",
+        "Halte oben kurz an und spanne das Gesäß fest an, das Becken bleibt dabei waagerecht.",
+        "Senke die Hüfte kontrolliert ab und atme dabei ein.",
+        "Lass die Hüfte nicht zur Seite des freien Beins absinken oder sich verdrehen.",
+        "Absolviere alle Wiederholungen auf einer Seite und wechsle dann das Bein."
+      ],
+      "en": [
+        "Rest your upper back on a bench, place one foot centred in front of you and lift the other leg with the knee bent.",
+        "Rest your arms on the bench or hold a dumbbell on the hip of the working leg for more resistance.",
+        "Brace your core and drive your hips up through the heel of the standing leg until torso and thigh form a line, breathing out.",
+        "Pause briefly at the top and squeeze your glutes hard while keeping your pelvis level.",
+        "Lower your hips under control and breathe in.",
+        "Do not let your hips drop or rotate towards the side of the free leg.",
+        "Complete all reps on one side, then switch legs."
+      ]
+    },
+    "primaryMuscles": [
+      "GLUTES"
+    ],
+    "secondaryMuscles": [
+      "HAMSTRINGS",
+      "ABDUCTORS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "BODYWEIGHT",
+    "laterality": "UNILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        1234,
+        1913
+      ],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "glute-bridge",
+    "name": {
+      "de": "Glute Bridge",
+      "en": "Glute bridge"
+    },
+    "searchTerms": {
+      "de": [
+        "Glute Bridges",
+        "Brücke",
+        "Hüftbrücke",
+        "Schulterbrücke",
+        "Beckenheben",
+        "Hüftheben"
+      ],
+      "en": [
+        "Glute bridges",
+        "Hip bridge",
+        "Bridge",
+        "Hip raise"
+      ]
+    },
+    "summary": {
+      "de": "Hüftheben aus der Rückenlage am Boden, das Gesäß und hintere Oberschenkelmuskulatur ohne Gerät kräftigt und sich gut zum Aufwärmen eignet.",
+      "en": "Hip raise from lying on your back on the floor that strengthens the glutes and hamstrings without equipment and works well as a warm-up."
+    },
+    "instructions": {
+      "de": [
+        "Lege dich auf den Rücken, stelle die Füße hüftbreit und nah am Gesäß auf und lege die Arme neben den Körper.",
+        "Atme ein, spanne den Bauch an und kippe das Becken leicht nach hinten, sodass der untere Rücken flach am Boden liegt.",
+        "Drücke die Hüfte über die Fersen nach oben, bis Schultern, Hüfte und Knie eine gerade Linie bilden; atme dabei aus.",
+        "Halte oben ein bis zwei Sekunden und spanne das Gesäß fest an.",
+        "Senke die Hüfte langsam wieder ab, bis das Gesäß den Boden fast berührt, und atme dabei ein.",
+        "Drücke die Knie nicht nach innen und gehe oben nicht ins Hohlkreuz; die Spannung soll im Gesäß bleiben, nicht im unteren Rücken."
+      ],
+      "en": [
+        "Lie on your back, place your feet hip width apart and close to your glutes and rest your arms beside your body.",
+        "Breathe in, brace your abs and tuck your pelvis slightly so your lower back lies flat on the floor.",
+        "Push your hips up through your heels until shoulders, hips and knees form a straight line, breathing out.",
+        "Hold for one to two seconds at the top and squeeze your glutes hard.",
+        "Lower your hips slowly until your glutes almost touch the floor, breathing in.",
+        "Do not let your knees cave in or arch your back at the top; the tension belongs in the glutes, not the lower back."
+      ]
+    },
+    "primaryMuscles": [
+      "GLUTES"
+    ],
+    "secondaryMuscles": [
+      "HAMSTRINGS",
+      "ABS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "BODYWEIGHT",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        265,
+        292,
+        1906
+      ],
+      "freeExerciseDb": [
+        "Butt_Lift_Bridge"
+      ]
+    }
+  },
+  {
+    "key": "barbell-glute-bridge",
+    "name": {
+      "de": "Glute Bridge (Langhantel)",
+      "en": "Barbell glute bridge"
+    },
+    "searchTerms": {
+      "de": [
+        "Barbell Glute Bridge",
+        "Hüftbrücke mit Langhantel"
+      ],
+      "en": [
+        "Barbell hip bridge"
+      ]
+    },
+    "summary": {
+      "de": "Hüftheben vom Boden mit der Langhantel auf der Hüfte, das das Gesäß mit hohen Lasten bei kürzerem Bewegungsweg als beim Hip Thrust trainiert.",
+      "en": "Hip raise from the floor with a barbell on the hips that trains the glutes with heavy loads over a shorter range than the hip thrust."
+    },
+    "instructions": {
+      "de": [
+        "Setze dich auf den Boden, rolle die gepolsterte Langhantel über die Beine in die Leiste und lege dich auf den Rücken.",
+        "Stelle die Füße hüftbreit und nah am Gesäß auf und halte die Stange mit beiden Händen neben der Hüfte fest.",
+        "Spanne den Rumpf an und drücke die Hüfte über die Fersen nach oben, bis Schultern, Hüfte und Knie eine Linie bilden; atme dabei aus.",
+        "Halte oben kurz an und spanne das Gesäß fest an, ohne ins Hohlkreuz zu gehen.",
+        "Senke die Hüfte kontrolliert ab, bis die Scheiben fast den Boden berühren, und atme dabei ein.",
+        "Nutze große Scheiben oder Erhöhungen unter den Scheiben, damit du gut unter die Stange kommst und die Hüfte frei arbeiten kann."
+      ],
+      "en": [
+        "Sit on the floor, roll the padded barbell over your legs into your hip crease and lie back.",
+        "Set your feet hip width apart and close to your glutes and hold the bar with both hands beside your hips.",
+        "Brace your core and drive your hips up through your heels until shoulders, hips and knees form a line, breathing out.",
+        "Pause briefly at the top and squeeze your glutes hard without arching your back.",
+        "Lower your hips under control until the plates almost touch the floor, breathing in.",
+        "Use large plates or raise the plates on blocks so you can get under the bar easily and your hips can move freely."
+      ]
+    },
+    "primaryMuscles": [
+      "GLUTES"
+    ],
+    "secondaryMuscles": [
+      "HAMSTRINGS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "BARBELL",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [],
+      "freeExerciseDb": [
+        "Barbell_Glute_Bridge"
+      ]
+    }
+  },
+  {
+    "key": "single-leg-glute-bridge",
+    "name": {
+      "de": "Einbeinige Glute Bridge",
+      "en": "Single-leg glute bridge"
+    },
+    "searchTerms": {
+      "de": [
+        "Single Leg Glute Bridge",
+        "Einbeinige Brücke",
+        "Einbeinige Hüftbrücke",
+        "Einbeiniges Beckenheben"
+      ],
+      "en": [
+        "Single leg glute bridge",
+        "One-leg glute bridge",
+        "Single-leg hip bridge"
+      ]
+    },
+    "summary": {
+      "de": "Hüftheben aus der Rückenlage auf einem Bein, das jede Gesäßseite einzeln kräftigt und die Beckenstabilität verbessert.",
+      "en": "Hip raise from lying on your back on one leg that strengthens each side of the glutes separately and improves pelvic stability."
+    },
+    "instructions": {
+      "de": [
+        "Lege dich auf den Rücken, stelle einen Fuß nah am Gesäß auf und strecke das andere Bein in Verlängerung des Oberschenkels oder ziehe das Knie zur Brust.",
+        "Lege die Arme neben den Körper und spanne den Bauch an.",
+        "Drücke die Hüfte über die Ferse des Standbeins nach oben, bis Schulter, Hüfte und Knie eine Linie bilden; atme dabei aus.",
+        "Halte oben kurz an und spanne das Gesäß fest an, das Becken bleibt waagerecht.",
+        "Senke die Hüfte kontrolliert ab und atme dabei ein.",
+        "Lass die Hüfte nicht zur Seite des freien Beins kippen und drücke dich nicht mit den Armen hoch.",
+        "Mache alle Wiederholungen auf einer Seite und wechsle dann das Bein."
+      ],
+      "en": [
+        "Lie on your back, place one foot close to your glutes and either extend the other leg in line with the thigh or pull that knee to your chest.",
+        "Rest your arms beside your body and brace your abs.",
+        "Push your hips up through the heel of the standing leg until shoulder, hip and knee form a line, breathing out.",
+        "Pause briefly at the top and squeeze your glutes hard while keeping your pelvis level.",
+        "Lower your hips under control and breathe in.",
+        "Do not let your hips tilt towards the free leg and do not push yourself up with your arms.",
+        "Do all reps on one side, then switch legs."
+      ]
+    },
+    "primaryMuscles": [
+      "GLUTES"
+    ],
+    "secondaryMuscles": [
+      "HAMSTRINGS",
+      "ABDUCTORS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "BODYWEIGHT",
+    "laterality": "UNILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        1740
+      ],
+      "freeExerciseDb": [
+        "Single_Leg_Glute_Bridge"
+      ]
+    }
+  },
+  {
+    "key": "stability-ball-glute-bridge",
+    "name": {
+      "de": "Glute Bridge (Gymnastikball)",
+      "en": "Stability ball glute bridge"
+    },
+    "searchTerms": {
+      "de": [
+        "Stability Ball Glute Bridge",
+        "Swiss Ball Glute Bridge",
+        "Brücke auf dem Gymnastikball",
+        "Hüftbrücke auf dem Ball"
+      ],
+      "en": [
+        "Swiss ball glute bridge",
+        "Stability ball hip bridge",
+        "Physioball hip bridge"
+      ]
+    },
+    "summary": {
+      "de": "Hüftheben mit den Füßen auf dem Gymnastikball, das Gesäß und hintere Oberschenkelmuskulatur kräftigt und zusätzlich die Stabilität fordert.",
+      "en": "Hip raise with your feet on a stability ball that strengthens the glutes and hamstrings and adds a balance challenge."
+    },
+    "instructions": {
+      "de": [
+        "Lege dich auf den Rücken und lege die Fersen hüftbreit auf den Gymnastikball, die Knie sind leicht gebeugt.",
+        "Lege die Arme mit den Handflächen nach unten seitlich auf den Boden, um dich zu stabilisieren.",
+        "Spanne Bauch und Gesäß an und drücke die Hüfte nach oben, bis Schultern, Hüfte und Knie eine Linie bilden; atme dabei aus.",
+        "Halte oben kurz an, ohne dass der Ball zur Seite wegrollt.",
+        "Senke die Hüfte kontrolliert ab, bis das Gesäß knapp über dem Boden ist, und atme dabei ein.",
+        "Arbeite langsam und gleichmäßig; wenn der Ball wackelt, setze die Arme breiter auf.",
+        "Für die einbeinige Variante hebst du ein Bein vom Ball ab und drückst die Hüfte nur mit dem anderen Bein hoch."
+      ],
+      "en": [
+        "Lie on your back and rest your heels hip width apart on the stability ball with your knees slightly bent.",
+        "Place your arms on the floor at your sides, palms down, to stabilise yourself.",
+        "Brace your abs and glutes and push your hips up until shoulders, hips and knees form a line, breathing out.",
+        "Pause briefly at the top without letting the ball roll to the side.",
+        "Lower your hips under control until your glutes are just above the floor, breathing in.",
+        "Move slowly and evenly; if the ball wobbles, place your arms wider.",
+        "For the single-leg version, lift one leg off the ball and push your hips up with the other leg only."
+      ]
+    },
+    "primaryMuscles": [
+      "GLUTES"
+    ],
+    "secondaryMuscles": [
+      "HAMSTRINGS",
+      "ABS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "STABILITY_BALL",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [],
+      "freeExerciseDb": [
+        "Physioball_Hip_Bridge"
+      ]
+    }
+  },
+  {
+    "key": "frog-pump",
+    "name": {
+      "de": "Frog Pump",
+      "en": "Frog pump"
+    },
+    "searchTerms": {
+      "de": [
+        "Frog Pumps",
+        "Frog Bridge"
+      ],
+      "en": [
+        "Frog pumps",
+        "Frog bridge",
+        "Frog glute bridge"
+      ]
+    },
+    "summary": {
+      "de": "Kurzes Hüftheben mit aneinandergelegten Fußsohlen und nach außen fallenden Knien, das das Gesäß mit vielen Wiederholungen gezielt trainiert.",
+      "en": "Short hip raise with the soles of the feet together and knees falling out that targets the glutes with high repetitions."
+    },
+    "instructions": {
+      "de": [
+        "Lege dich auf den Rücken, lege die Fußsohlen aneinander und ziehe die Fersen nah ans Gesäß, die Knie fallen locker nach außen.",
+        "Lege die Arme neben den Körper oder halte für mehr Widerstand eine Kurzhantel auf der Hüfte.",
+        "Drücke die Hüfte über die Außenkanten der Füße nach oben, bis die Hüfte voll gestreckt ist; atme dabei aus.",
+        "Spanne oben das Gesäß fest an und halte die Spannung einen Moment.",
+        "Senke die Hüfte zügig, aber kontrolliert ab und atme dabei ein.",
+        "Halte die Knie während der ganzen Bewegung weit geöffnet und gehe oben nicht ins Hohlkreuz."
+      ],
+      "en": [
+        "Lie on your back, press the soles of your feet together and pull your heels close to your glutes, letting your knees fall open.",
+        "Rest your arms beside your body or hold a dumbbell on your hips for more resistance.",
+        "Push your hips up through the outer edges of your feet until your hips are fully extended, breathing out.",
+        "Squeeze your glutes hard at the top and hold the tension for a moment.",
+        "Lower your hips briskly but under control and breathe in.",
+        "Keep your knees wide open throughout and do not arch your back at the top."
+      ]
+    },
+    "primaryMuscles": [
+      "GLUTES"
+    ],
+    "secondaryMuscles": [
+      "ABDUCTORS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "BODYWEIGHT",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        1503,
+        2779
+      ],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "cable-glute-kickback",
+    "name": {
+      "de": "Glute Kickback (Kabelzug)",
+      "en": "Cable glute kickback"
+    },
+    "searchTerms": {
+      "de": [
+        "Cable Glute Kickback",
+        "Glute Kickbacks am Kabelzug",
+        "Gesäßstrecken am Kabelzug",
+        "Beinrückheben am Kabelzug"
+      ],
+      "en": [
+        "Cable glute kickbacks",
+        "Cable hip extension",
+        "Cable glute extension"
+      ]
+    },
+    "summary": {
+      "de": "Einbeiniges Strecken der Hüfte nach hinten am unteren Kabelzug, das den großen Gesäßmuskel isoliert trainiert.",
+      "en": "Single-leg hip extension backwards on a low cable that isolates the glutes."
+    },
+    "instructions": {
+      "de": [
+        "Befestige die Fußmanschette am unteren Kabelzug, lege sie um das Fußgelenk und stelle dich mit dem Gesicht zum Turm.",
+        "Halte dich mit beiden Händen am Gestell fest, neige den Oberkörper leicht nach vorne und beuge das Standbein etwas.",
+        "Atme aus und schiebe das Arbeitsbein mit leicht gebeugtem Knie nach hinten, bis die Hüfte voll gestreckt ist.",
+        "Halte am hinteren Punkt kurz an und spanne das Gesäß fest an, ohne das Bein noch höher zu reißen.",
+        "Führe das Bein kontrolliert nach vorne zurück, bis du eine leichte Dehnung im Gesäß spürst, und atme dabei ein.",
+        "Bleib mit Becken und Oberkörper ruhig; wenn sich der untere Rücken ins Hohlkreuz biegt, ist das Gewicht zu schwer oder der Weg zu lang.",
+        "Mache alle Wiederholungen mit einem Bein und wechsle dann die Seite."
+      ],
+      "en": [
+        "Attach the ankle cuff to the low cable, strap it around your ankle and stand facing the tower.",
+        "Hold the frame with both hands, lean your torso slightly forward and bend your standing knee a little.",
+        "Breathe out and push the working leg back with the knee slightly bent until your hip is fully extended.",
+        "Pause briefly at the back and squeeze your glutes hard without swinging the leg higher.",
+        "Bring the leg forward under control until you feel a light stretch in your glutes, breathing in.",
+        "Keep your pelvis and torso still; if your lower back arches, the weight is too heavy or the range too long.",
+        "Do all reps with one leg, then switch sides."
+      ]
+    },
+    "primaryMuscles": [
+      "GLUTES"
+    ],
+    "secondaryMuscles": [
+      "HAMSTRINGS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "CABLE",
+    "laterality": "UNILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        1131
+      ],
+      "freeExerciseDb": [
+        "One-Legged_Cable_Kickback"
+      ]
+    }
+  },
+  {
+    "key": "machine-glute-kickback",
+    "name": {
+      "de": "Glute Kickback (Maschine)",
+      "en": "Machine glute kickback"
+    },
+    "searchTerms": {
+      "de": [
+        "Machine Glute Kickback",
+        "Glute-Kickback-Maschine",
+        "Gesäßstrecken an der Maschine"
+      ],
+      "en": [
+        "Glute kickback machine",
+        "Machine glute extension",
+        "Machine hip extension"
+      ]
+    },
+    "summary": {
+      "de": "Geführtes Strecken der Hüfte nach hinten an der Gesäßmaschine, das den großen Gesäßmuskel isoliert und stabil belastet.",
+      "en": "Guided backward hip extension on the glute machine that loads the glutes in isolation and with good stability."
+    },
+    "instructions": {
+      "de": [
+        "Stelle die Maschine so ein, dass dein Oberkörper sicher auf dem Brust- oder Unterarmpolster liegt, und setze den Fuß des Arbeitsbeins auf die Trittplatte.",
+        "Greife die Haltegriffe, spanne den Bauch an und halte den Rücken gerade.",
+        "Atme aus und drücke die Platte mit der Ferse nach hinten, bis die Hüfte voll gestreckt ist.",
+        "Halte am Endpunkt kurz an und spanne das Gesäß fest an.",
+        "Führe das Bein kontrolliert zurück, bis das Gewicht fast aufsetzt, und atme dabei ein.",
+        "Drücke nicht über die gestreckte Hüfte hinaus ins Hohlkreuz und lass das Becken nicht zur Seite aufdrehen.",
+        "Absolviere alle Wiederholungen mit einem Bein und wechsle dann die Seite."
+      ],
+      "en": [
+        "Adjust the machine so your torso rests securely on the chest or forearm pad and place the foot of the working leg on the foot plate.",
+        "Hold the handles, brace your abs and keep your back straight.",
+        "Breathe out and push the plate back through your heel until your hip is fully extended.",
+        "Pause briefly at the end point and squeeze your glutes hard.",
+        "Bring the leg back under control until the weight almost touches down, breathing in.",
+        "Do not push past full hip extension into an arched back and do not let your pelvis rotate open.",
+        "Complete all reps with one leg, then switch sides."
+      ]
+    },
+    "primaryMuscles": [
+      "GLUTES"
+    ],
+    "secondaryMuscles": [
+      "HAMSTRINGS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "MACHINE",
+    "laterality": "UNILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        1132,
+        1723
+      ],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "band-glute-kickback",
+    "name": {
+      "de": "Glute Kickback (Band)",
+      "en": "Band glute kickback"
+    },
+    "searchTerms": {
+      "de": [
+        "Banded Glute Kickback",
+        "Glute Kickback mit Widerstandsband"
+      ],
+      "en": [
+        "Banded glute kickback",
+        "Resistance band glute kickback",
+        "Banded hip extension"
+      ]
+    },
+    "summary": {
+      "de": "Strecken der Hüfte nach hinten gegen den Zug eines Widerstandsbands, eine einfache Gesäßübung für zu Hause und zum Aufwärmen.",
+      "en": "Backward hip extension against a resistance band, a simple glute exercise for home training and warm-ups."
+    },
+    "instructions": {
+      "de": [
+        "Befestige das Band in Knöchelhöhe an einem festen Punkt oder lege eine kurze Schlaufe um beide Fußgelenke und stelle dich aufrecht hin.",
+        "Halte dich bei Bedarf an einer Wand oder Stange fest und verlagere das Gewicht auf das Standbein.",
+        "Atme aus und schiebe das Arbeitsbein gegen den Zug des Bands gestreckt nach hinten, bis die Hüfte voll gestreckt ist.",
+        "Halte am hinteren Punkt kurz an und spanne das Gesäß fest an.",
+        "Führe das Bein langsam zurück, ohne dass das Band es nach vorne zieht, und atme dabei ein.",
+        "Halte den Oberkörper aufrecht und den Bauch angespannt, damit die Bewegung aus der Hüfte kommt und nicht aus dem unteren Rücken.",
+        "Mache alle Wiederholungen mit einem Bein und wechsle dann die Seite."
+      ],
+      "en": [
+        "Anchor the band at ankle height to a fixed point or loop a mini band around both ankles and stand upright.",
+        "Hold on to a wall or bar if needed and shift your weight onto the standing leg.",
+        "Breathe out and push the straight working leg back against the band until your hip is fully extended.",
+        "Pause briefly at the back and squeeze your glutes hard.",
+        "Bring the leg back slowly without letting the band pull it forward, breathing in.",
+        "Keep your torso upright and your abs braced so the movement comes from the hip and not from the lower back.",
+        "Do all reps with one leg, then switch sides."
+      ]
+    },
+    "primaryMuscles": [
+      "GLUTES"
+    ],
+    "secondaryMuscles": [
+      "HAMSTRINGS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "BAND",
+    "laterality": "UNILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        1613
+      ],
+      "freeExerciseDb": [
+        "Hip_Extension_with_Bands"
+      ]
+    }
+  },
+  {
+    "key": "quadruped-glute-kickback",
+    "name": {
+      "de": "Glute Kickback im Vierfüßlerstand",
+      "en": "Quadruped glute kickback"
+    },
+    "searchTerms": {
+      "de": [
+        "Donkey Kick",
+        "Donkey Kicks",
+        "Eselstritt",
+        "Kneeling Glute Kickback",
+        "Kickbacks im Vierfüßlerstand"
+      ],
+      "en": [
+        "Donkey kick",
+        "Donkey kicks",
+        "Kneeling kickback",
+        "Kneeling glute kickback"
+      ]
+    },
+    "summary": {
+      "de": "Beinheben nach hinten oben aus dem Vierfüßlerstand, das das Gesäß ohne Gerät oder mit Kurzhantel in der Kniekehle trainiert.",
+      "en": "Leg raise back and up from an all-fours position that trains the glutes without equipment or with a dumbbell in the back of the knee."
+    },
+    "instructions": {
+      "de": [
+        "Gehe in den Vierfüßlerstand: Hände unter den Schultern, Knie unter der Hüfte, der Rücken ist gerade.",
+        "Spanne den Bauch an und halte das Knie des Arbeitsbeins im rechten Winkel; für mehr Widerstand klemmst du eine leichte Kurzhantel in die Kniekehle.",
+        "Atme aus und drücke die Fußsohle Richtung Decke, bis der Oberschenkel waagerecht in Verlängerung des Rückens steht.",
+        "Halte oben kurz an und spanne das Gesäß fest an.",
+        "Senke das Knie kontrolliert ab, bis es knapp über dem Boden ist, und atme dabei ein.",
+        "Hebe das Bein nicht höher als die Hüfte, sonst gehst du ins Hohlkreuz, und lass das Becken nicht zur Seite aufdrehen.",
+        "Mache alle Wiederholungen mit einem Bein und wechsle dann die Seite."
+      ],
+      "en": [
+        "Get on all fours: hands under your shoulders, knees under your hips, back straight.",
+        "Brace your abs and keep the knee of the working leg bent at a right angle; for more resistance, hold a light dumbbell in the back of the knee.",
+        "Breathe out and press the sole of your foot towards the ceiling until your thigh is level and in line with your back.",
+        "Pause briefly at the top and squeeze your glutes hard.",
+        "Lower the knee under control until it is just above the floor, breathing in.",
+        "Do not lift the leg higher than your hip or your back will arch, and do not let your pelvis rotate open.",
+        "Do all reps with one leg, then switch sides."
+      ]
+    },
+    "primaryMuscles": [
+      "GLUTES"
+    ],
+    "secondaryMuscles": [
+      "HAMSTRINGS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "BODYWEIGHT",
+    "laterality": "UNILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        990,
+        1616,
+        2759
+      ],
+      "freeExerciseDb": [
+        "Glute_Kickback"
+      ]
+    }
+  },
+  {
+    "key": "cable-pull-through",
+    "name": {
+      "de": "Pull Through",
+      "en": "Cable pull-through"
+    },
+    "searchTerms": {
+      "de": [
+        "Cable Pull Through",
+        "Pull-Through",
+        "Pull Throughs"
+      ],
+      "en": [
+        "Pull-through",
+        "Pull through",
+        "Cable pull through"
+      ]
+    },
+    "summary": {
+      "de": "Hüftbeuge am unteren Kabelzug, bei der du das Seil zwischen den Beinen nach vorne ziehst, für Gesäß und hintere Oberschenkelmuskulatur mit wenig Belastung für den Rücken.",
+      "en": "Hip hinge on a low cable pulling the rope forward between your legs, for glutes and hamstrings with little load on the back."
+    },
+    "instructions": {
+      "de": [
+        "Befestige das Seil am unteren Kabelzug, stelle dich mit dem Rücken zum Turm und greife das Seil zwischen den Beinen.",
+        "Gehe zwei große Schritte nach vorne, stelle die Füße etwas weiter als hüftbreit und beuge die Knie leicht.",
+        "Atme ein und schiebe die Hüfte nach hinten, bis die Hände weit zwischen den Beinen sind und du eine Dehnung in der hinteren Oberschenkelmuskulatur spürst; der Rücken bleibt gerade.",
+        "Kehre die Bewegung am tiefsten Punkt um, ohne den Rücken zu runden.",
+        "Schiebe die Hüfte kraftvoll nach vorne, bis du aufrecht stehst, spanne das Gesäß fest an und atme dabei aus.",
+        "Die Arme bleiben locker gestreckt und ziehen nicht mit; die Bewegung kommt allein aus der Hüfte.",
+        "Lehne dich oben nicht nach hinten, die Bewegung endet im aufrechten Stand."
+      ],
+      "en": [
+        "Attach the rope to the low cable, stand with your back to the tower and grab the rope between your legs.",
+        "Take two big steps forward, set your feet slightly wider than hip width and bend your knees slightly.",
+        "Breathe in and push your hips back until your hands are well between your legs and you feel a stretch in your hamstrings; your back stays straight.",
+        "Reverse the movement at the bottom without rounding your back.",
+        "Drive your hips forward powerfully until you stand upright, squeeze your glutes hard and breathe out.",
+        "Your arms stay relaxed and straight and do not pull; the movement comes only from the hips.",
+        "Do not lean back at the top; the movement ends when you stand upright."
+      ]
+    },
+    "primaryMuscles": [
+      "GLUTES"
+    ],
+    "secondaryMuscles": [
+      "HAMSTRINGS",
+      "LOWER_BACK"
+    ],
+    "category": "COMPOUND",
+    "equipment": "CABLE",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        1751
+      ],
+      "freeExerciseDb": [
+        "Pull_Through"
+      ]
+    }
+  },
+  {
+    "key": "kettlebell-swing",
+    "name": {
+      "de": "Kettlebell Swing",
+      "en": "Kettlebell swing"
+    },
+    "searchTerms": {
+      "de": [
+        "KB Swing",
+        "Kettlebell Swings",
+        "Russian Swing",
+        "Kettlebell-Schwingen"
+      ],
+      "en": [
+        "KB swing",
+        "Kettlebell swings",
+        "Russian swing",
+        "Russian kettlebell swing"
+      ]
+    },
+    "summary": {
+      "de": "Explosive Hüftstreckung, die die Kettlebell bis auf Brusthöhe schwingt und Gesäß, hintere Oberschenkelmuskulatur und Rumpf kraftvoll und ausdauernd trainiert.",
+      "en": "Explosive hip extension that swings the kettlebell to chest height and trains the glutes, hamstrings and core for power and endurance."
+    },
+    "instructions": {
+      "de": [
+        "Stelle dich schulterbreit hin, die Kettlebell steht etwa eine Fußlänge vor dir; greife sie mit beiden Händen bei geradem Rücken und schiebe die Hüfte nach hinten.",
+        "Ziehe die Kettlebell wie einen Pass beim American Football kräftig zwischen den Beinen nach hinten, die Unterarme berühren dabei die Innenseiten der Oberschenkel.",
+        "Strecke die Hüfte explosiv nach vorne, spanne Gesäß und Bauch fest an und atme aus; die Kettlebell schwingt durch den Schwung bis etwa auf Brusthöhe.",
+        "Lass die Kettlebell am höchsten Punkt kurz schweben, die Arme sind locker gestreckt und heben nicht aktiv mit.",
+        "Lass die Kettlebell zurückfallen, schiebe die Hüfte erst nach hinten, wenn die Unterarme die Hüfte berühren, und atme dabei ein.",
+        "Der Swing ist eine Hüftbeuge, keine Kniebeuge: Die Knie beugen sich nur leicht, und der Rücken bleibt im ganzen Satz gerade.",
+        "Für den einarmigen Swing hältst du die Kettlebell mit einer Hand, der freie Arm schwingt mit und der Rumpf hält gegen die Drehung."
+      ],
+      "en": [
+        "Stand shoulder width apart with the kettlebell about a foot in front of you; grab it with both hands with a straight back and push your hips back.",
+        "Hike the kettlebell back hard between your legs, like a snap in American football, so your forearms touch your inner thighs.",
+        "Drive your hips forward explosively, squeeze your glutes and abs hard and breathe out; the momentum swings the kettlebell to about chest height.",
+        "Let the kettlebell float briefly at the top with your arms relaxed and straight, not actively lifting.",
+        "Let the kettlebell fall back, push your hips back only when your forearms touch your hips, and breathe in.",
+        "The swing is a hinge, not a squat: your knees bend only slightly and your back stays straight for the whole set.",
+        "For the one-arm swing, hold the kettlebell with one hand, let the free arm swing along and keep your torso stable against the rotation."
+      ]
+    },
+    "primaryMuscles": [
+      "GLUTES",
+      "HAMSTRINGS"
+    ],
+    "secondaryMuscles": [
+      "LOWER_BACK",
+      "ABS",
+      "FOREARMS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "KETTLEBELL",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        9,
+        331,
+        960
+      ],
+      "freeExerciseDb": [
+        "One-Arm_Kettlebell_Swings"
+      ]
+    }
+  },
+  {
+    "key": "barbell-sumo-deadlift",
+    "name": {
+      "de": "Sumo-Kreuzheben (Langhantel)",
+      "en": "Barbell sumo deadlift"
+    },
+    "searchTerms": {
+      "de": [
+        "Sumo Deadlift",
+        "Sumo-Kreuzheben",
+        "Sumo Kreuzheben"
+      ],
+      "en": [
+        "Sumo deadlift"
+      ]
+    },
+    "summary": {
+      "de": "Kreuzheben mit sehr breitem Stand und Griff zwischen den Beinen, das Gesäß, Adduktoren und Oberschenkel stärker und den unteren Rücken weniger belastet als die klassische Variante.",
+      "en": "Deadlift with a very wide stance and a grip between the legs that loads the glutes, adductors and thighs more and the lower back less than the conventional style."
+    },
+    "instructions": {
+      "de": [
+        "Stelle die Füße deutlich weiter als schulterbreit mit nach außen gedrehten Fußspitzen auf, die Stange liegt über der Fußmitte.",
+        "Schiebe die Hüfte nach hinten unten, greife die Stange schulterbreit zwischen den Beinen, drücke die Knie nach außen über die Füße und bringe den Brustkorb hoch, bis der Rücken gerade ist.",
+        "Atme tief ein, spanne den Rumpf an und drücke die Beine in den Boden, die Stange bleibt dabei dicht am Körper.",
+        "Strecke Hüfte und Knie gleichzeitig, bis du aufrecht stehst, und spanne oben das Gesäß an, ohne dich nach hinten zu lehnen.",
+        "Senke die Stange kontrolliert, indem du zuerst die Hüfte nach hinten schiebst und dann die Knie beugst, und atme unten aus.",
+        "Lass die Knie nicht nach innen fallen und die Hüfte nicht vor der Stange hochschnellen, sonst rundet sich der Rücken."
+      ],
+      "en": [
+        "Set your feet well wider than shoulder width with your toes turned out and the bar over your mid-foot.",
+        "Push your hips back and down, grip the bar shoulder width between your legs, press your knees out over your feet and lift your chest until your back is straight.",
+        "Take a deep breath, brace your core and push your legs into the floor, keeping the bar close to your body.",
+        "Extend hips and knees together until you stand upright and squeeze your glutes at the top without leaning back.",
+        "Lower the bar under control by first pushing your hips back and then bending your knees, and breathe out at the bottom.",
+        "Do not let your knees cave in or your hips shoot up before the bar moves, or your back will round."
+      ]
+    },
+    "primaryMuscles": [
+      "GLUTES",
+      "ADDUCTORS"
+    ],
+    "secondaryMuscles": [
+      "HAMSTRINGS",
+      "QUADS",
+      "LOWER_BACK",
+      "TRAPS",
+      "FOREARMS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "BARBELL",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        630
+      ],
+      "freeExerciseDb": [
+        "Sumo_Deadlift",
+        "Sumo_Deadlift_with_Bands",
+        "Sumo_Deadlift_with_Chains",
+        "Reverse_Band_Sumo_Deadlift"
+      ]
+    }
+  },
+  {
+    "key": "dumbbell-sumo-deadlift",
+    "name": {
+      "de": "Sumo-Kreuzheben (Kurzhantel)",
+      "en": "Dumbbell sumo deadlift"
+    },
+    "searchTerms": {
+      "de": [
+        "Dumbbell Sumo Deadlift",
+        "Sumo Kreuzheben mit Kurzhantel"
+      ],
+      "en": [
+        "DB sumo deadlift"
+      ]
+    },
+    "summary": {
+      "de": "Kreuzheben im breiten Stand mit einer Kurzhantel zwischen den Beinen, das Gesäß und Adduktoren mit wenig Material trainiert.",
+      "en": "Wide-stance deadlift with one dumbbell between the legs that trains the glutes and adductors with minimal equipment."
+    },
+    "instructions": {
+      "de": [
+        "Stelle dich breit mit nach außen gedrehten Fußspitzen hin und halte eine Kurzhantel senkrecht an einem Ende mit beiden Händen zwischen den Beinen.",
+        "Spanne den Rumpf an, ziehe die Schultern leicht nach hinten und halte den Rücken gerade.",
+        "Atme ein, schiebe die Hüfte nach hinten und beuge die Knie in Richtung der Fußspitzen, bis die Hantel knapp über dem Boden ist.",
+        "Halte unten kurz die Spannung, ohne den Rücken zu runden oder die Hantel abzulegen.",
+        "Drücke dich über die ganzen Füße nach oben, strecke Hüfte und Knie und spanne oben das Gesäß an; atme dabei aus.",
+        "Halte die Knie über den Füßen und lass sie nicht nach innen fallen."
+      ],
+      "en": [
+        "Stand wide with your toes turned out and hold one dumbbell vertically by one end with both hands between your legs.",
+        "Brace your core, pull your shoulders slightly back and keep your back straight.",
+        "Breathe in, push your hips back and bend your knees in the direction of your toes until the dumbbell is just above the floor.",
+        "Hold the tension briefly at the bottom without rounding your back or setting the dumbbell down.",
+        "Drive up through your whole feet, extend hips and knees and squeeze your glutes at the top, breathing out.",
+        "Keep your knees over your feet and do not let them cave in."
+      ]
+    },
+    "primaryMuscles": [
+      "GLUTES",
+      "ADDUCTORS"
+    ],
+    "secondaryMuscles": [
+      "HAMSTRINGS",
+      "QUADS",
+      "LOWER_BACK"
+    ],
+    "category": "COMPOUND",
+    "equipment": "DUMBBELL",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        1088
+      ],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "kettlebell-sumo-deadlift",
+    "name": {
+      "de": "Sumo-Kreuzheben (Kettlebell)",
+      "en": "Kettlebell sumo deadlift"
+    },
+    "searchTerms": {
+      "de": [
+        "Kettlebell Sumo Deadlift",
+        "Sumo Kreuzheben mit Kettlebell"
+      ],
+      "en": [
+        "KB sumo deadlift"
+      ]
+    },
+    "summary": {
+      "de": "Kreuzheben im breiten Stand mit einer Kettlebell zwischen den Füßen, eine einfache Einstiegsübung für Gesäß, Adduktoren und das Erlernen der Hüftbeuge.",
+      "en": "Wide-stance deadlift with a kettlebell between the feet, a simple entry exercise for the glutes, adductors and learning the hip hinge."
+    },
+    "instructions": {
+      "de": [
+        "Stelle dich breit mit nach außen gedrehten Fußspitzen hin, die Kettlebell steht mittig zwischen deinen Füßen.",
+        "Schiebe die Hüfte nach hinten, beuge die Knie und greife den Griff mit beiden Händen; der Rücken ist gerade, die Brust zeigt nach vorne.",
+        "Atme ein, spanne den Rumpf an und drücke dich über die ganzen Füße nach oben, bis du aufrecht stehst.",
+        "Spanne oben das Gesäß an, ohne dich nach hinten zu lehnen oder die Schultern hochzuziehen.",
+        "Senke die Kettlebell kontrolliert wieder ab, indem du die Hüfte nach hinten schiebst, und atme dabei aus.",
+        "Halte die Arme locker gestreckt und die Knie über den Füßen; der Rücken darf sich zu keinem Zeitpunkt runden."
+      ],
+      "en": [
+        "Stand wide with your toes turned out and the kettlebell centred between your feet.",
+        "Push your hips back, bend your knees and grab the handle with both hands; your back is straight and your chest faces forward.",
+        "Breathe in, brace your core and drive up through your whole feet until you stand upright.",
+        "Squeeze your glutes at the top without leaning back or shrugging your shoulders.",
+        "Lower the kettlebell under control by pushing your hips back, breathing out.",
+        "Keep your arms relaxed and straight and your knees over your feet; your back must never round."
+      ]
+    },
+    "primaryMuscles": [
+      "GLUTES",
+      "ADDUCTORS"
+    ],
+    "secondaryMuscles": [
+      "HAMSTRINGS",
+      "QUADS",
+      "LOWER_BACK"
+    ],
+    "category": "COMPOUND",
+    "equipment": "KETTLEBELL",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        1612
+      ],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "machine-hip-abduction",
+    "name": {
+      "de": "Hüftabduktion (Maschine)",
+      "en": "Machine hip abduction"
+    },
+    "searchTerms": {
+      "de": [
+        "Abduktorenmaschine",
+        "Abduktoren-Maschine",
+        "Abduktion an der Maschine",
+        "Hip Abduction Machine",
+        "Beinspreizer"
+      ],
+      "en": [
+        "Hip abduction machine",
+        "Abductor machine",
+        "Thigh abductor",
+        "Outer thigh machine"
+      ]
+    },
+    "summary": {
+      "de": "Spreizen der Beine gegen Widerstand an der Abduktorenmaschine, das die Hüftaußenseite und den mittleren Gesäßmuskel isoliert trainiert.",
+      "en": "Spreading the legs against resistance on the abductor machine to isolate the outer hip and the gluteus medius."
+    },
+    "instructions": {
+      "de": [
+        "Setze dich in die Maschine, lehne den Rücken an und lege die Außenseiten der Knie oder Oberschenkel an die Polster.",
+        "Stelle den Bewegungsbereich so ein, dass die Beine am Start fast geschlossen sind, und greife die Haltegriffe.",
+        "Atme aus und drücke die Beine kontrolliert so weit wie möglich nach außen.",
+        "Halte am äußersten Punkt kurz an und spanne die Hüftaußenseite fest an.",
+        "Führe die Beine langsam wieder zusammen, ohne dass das Gewicht aufschlägt, und atme dabei ein.",
+        "Bleib mit dem Gesäß auf dem Sitz und arbeite ohne Schwung; ein leichtes Vorneigen des Oberkörpers verlagert den Reiz stärker ins Gesäß."
+      ],
+      "en": [
+        "Sit in the machine, lean back against the pad and place the outside of your knees or thighs against the pads.",
+        "Set the range so your legs are almost closed at the start and hold the handles.",
+        "Breathe out and push your legs apart as far as you can under control.",
+        "Pause briefly at the widest point and squeeze your outer hips hard.",
+        "Bring your legs back together slowly without letting the weight stack touch down, breathing in.",
+        "Keep your glutes on the seat and avoid momentum; leaning your torso slightly forward shifts more of the work to the glutes."
+      ]
+    },
+    "primaryMuscles": [
+      "ABDUCTORS"
+    ],
+    "secondaryMuscles": [
+      "GLUTES"
+    ],
+    "category": "ISOLATION",
+    "equipment": "MACHINE",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        1748
+      ],
+      "freeExerciseDb": [
+        "Thigh_Abductor"
+      ]
+    }
+  },
+  {
+    "key": "cable-hip-abduction",
+    "name": {
+      "de": "Hüftabduktion (Kabelzug)",
+      "en": "Cable hip abduction"
+    },
+    "searchTerms": {
+      "de": [
+        "Cable Hip Abduction",
+        "Standing Cable Hip Abduction",
+        "Abduktion am Kabelzug",
+        "Beinabspreizen am Kabelzug"
+      ],
+      "en": [
+        "Standing cable hip abduction",
+        "Cable leg abduction",
+        "Cable side leg raise"
+      ]
+    },
+    "summary": {
+      "de": "Seitliches Abspreizen eines Beins im Stand am unteren Kabelzug, das Hüftaußenseite und mittleren Gesäßmuskel einseitig trainiert.",
+      "en": "Raising one leg out to the side while standing at a low cable to train the outer hip and gluteus medius one side at a time."
+    },
+    "instructions": {
+      "de": [
+        "Lege die Fußmanschette des unteren Kabelzugs um das äußere Fußgelenk und stelle dich seitlich zum Turm, das Arbeitsbein ist weiter vom Turm entfernt.",
+        "Halte dich mit der inneren Hand am Gestell fest, stehe aufrecht und lass das Arbeitsbein leicht vor dem Standbein kreuzen.",
+        "Atme aus und führe das gestreckte Bein kontrolliert seitlich nach außen, so weit es ohne Seitneigung des Oberkörpers geht.",
+        "Halte am äußersten Punkt kurz an und spanne die Hüftaußenseite an.",
+        "Führe das Bein langsam zurück vor das Standbein und atme dabei ein.",
+        "Die Fußspitze zeigt nach vorne oder leicht nach innen; drehst du sie nach außen, übernimmt der Hüftbeuger.",
+        "Mache alle Wiederholungen mit einem Bein und wechsle dann die Seite."
+      ],
+      "en": [
+        "Strap the low cable ankle cuff to your outer ankle and stand side on to the tower with the working leg farther away.",
+        "Hold the frame with your inner hand, stand tall and let the working leg cross slightly in front of the standing leg.",
+        "Breathe out and move the straight leg out to the side under control as far as you can without leaning your torso.",
+        "Pause briefly at the widest point and squeeze your outer hip.",
+        "Bring the leg slowly back in front of the standing leg, breathing in.",
+        "Keep your toes pointing forward or slightly in; turning them out lets the hip flexors take over.",
+        "Do all reps with one leg, then switch sides."
+      ]
+    },
+    "primaryMuscles": [
+      "ABDUCTORS"
+    ],
+    "secondaryMuscles": [
+      "GLUTES"
+    ],
+    "category": "ISOLATION",
+    "equipment": "CABLE",
+    "laterality": "UNILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "band-seated-hip-abduction",
+    "name": {
+      "de": "Hüftabduktion sitzend (Band)",
+      "en": "Seated band hip abduction"
+    },
+    "searchTerms": {
+      "de": [
+        "Seated Banded Hip Abduction",
+        "Banded Seated Abduction",
+        "Abduktion sitzend mit Band"
+      ],
+      "en": [
+        "Seated banded hip abduction",
+        "Banded seated abduction",
+        "Seated band abduction"
+      ]
+    },
+    "summary": {
+      "de": "Spreizen der Knie gegen ein Miniband im Sitzen, eine einfache Alternative zur Abduktorenmaschine für Hüftaußenseite und Gesäß.",
+      "en": "Pushing the knees apart against a mini band while seated, a simple alternative to the abductor machine for the outer hips and glutes."
+    },
+    "instructions": {
+      "de": [
+        "Lege ein Miniband knapp oberhalb der Knie um die Oberschenkel und setze dich auf die Kante einer Bank oder eines Stuhls.",
+        "Stelle die Füße hüftbreit auf, richte den Oberkörper auf oder neige ihn leicht nach vorne und lege die Hände auf die Bank.",
+        "Atme aus und drücke die Knie gegen das Band so weit wie möglich nach außen.",
+        "Halte am äußersten Punkt kurz an und spanne Hüftaußenseite und Gesäß an.",
+        "Führe die Knie langsam gegen den Zug des Bands zurück und atme dabei ein.",
+        "Lass die Füße am Boden und das Band während des ganzen Satzes unter Spannung."
+      ],
+      "en": [
+        "Loop a mini band around your thighs just above the knees and sit on the edge of a bench or chair.",
+        "Set your feet hip width apart, sit tall or lean slightly forward and place your hands on the bench.",
+        "Breathe out and push your knees out against the band as far as you can.",
+        "Pause briefly at the widest point and squeeze your outer hips and glutes.",
+        "Bring your knees back slowly against the pull of the band, breathing in.",
+        "Keep your feet on the floor and the band under tension for the whole set."
+      ]
+    },
+    "primaryMuscles": [
+      "ABDUCTORS"
+    ],
+    "secondaryMuscles": [
+      "GLUTES"
+    ],
+    "category": "ISOLATION",
+    "equipment": "BAND",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        1672,
+        2718
+      ],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "lateral-band-walk",
+    "name": {
+      "de": "Seitwärtsgehen (Band)",
+      "en": "Lateral band walk"
+    },
+    "searchTerms": {
+      "de": [
+        "Lateral Band Walk",
+        "Lateral Walk",
+        "Monster Walk",
+        "Banded Side Steps",
+        "Crab Walk",
+        "Seitschritte mit Band"
+      ],
+      "en": [
+        "Lateral walk",
+        "Banded lateral walk",
+        "Monster walk",
+        "Banded side steps",
+        "Crab walk"
+      ]
+    },
+    "summary": {
+      "de": "Seitliche Schritte in halber Hocke gegen ein Miniband, die Hüftaußenseite und mittleren Gesäßmuskel kräftigen und die Kniestabilität verbessern.",
+      "en": "Side steps in a half squat against a mini band that strengthen the outer hip and gluteus medius and improve knee stability."
+    },
+    "instructions": {
+      "de": [
+        "Lege ein Miniband um die Beine oberhalb der Knie oder um die Fußgelenke und stelle die Füße hüftbreit auf, sodass das Band leicht gespannt ist.",
+        "Gehe in eine leichte halbe Hocke, schiebe die Hüfte etwas nach hinten und spanne den Bauch an.",
+        "Atme gleichmäßig weiter und mache mit einem Fuß einen kontrollierten Schritt zur Seite.",
+        "Ziehe den anderen Fuß langsam nach, ohne dass das Band ganz entspannt und die Füße zusammenkommen.",
+        "Gehe so eine feste Anzahl Schritte in eine Richtung und anschließend zurück.",
+        "Halte die Knie über den Füßen, den Oberkörper ruhig und die Hüfte auf gleicher Höhe, statt von Seite zu Seite zu schaukeln.",
+        "Als Monster Walk gehst du die gleiche Bewegung mit diagonalen Schritten nach vorne oder hinten."
+      ],
+      "en": [
+        "Loop a mini band around your legs above the knees or around your ankles and set your feet hip width apart so the band is slightly tight.",
+        "Sink into a shallow half squat, push your hips back a little and brace your abs.",
+        "Keep breathing steadily and take a controlled step to the side with one foot.",
+        "Bring the other foot slowly after it without letting the band go slack or your feet come together.",
+        "Take a set number of steps in one direction, then return.",
+        "Keep your knees over your feet, your torso still and your hips level instead of rocking from side to side.",
+        "For the monster walk, do the same movement with diagonal steps forwards or backwards."
+      ]
+    },
+    "primaryMuscles": [
+      "ABDUCTORS"
+    ],
+    "secondaryMuscles": [
+      "GLUTES",
+      "QUADS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "BAND",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        1514,
+        2665
+      ],
+      "freeExerciseDb": [
+        "Monster_Walk"
+      ]
+    }
+  },
+  {
+    "key": "clamshell",
+    "name": {
+      "de": "Clamshell",
+      "en": "Clamshell"
+    },
+    "searchTerms": {
+      "de": [
+        "Clamshells",
+        "Clam Shell",
+        "Banded Clamshell",
+        "Clamshell mit Band",
+        "Muschel"
+      ],
+      "en": [
+        "Clamshells",
+        "Clam shell",
+        "Banded clamshell",
+        "Clams"
+      ]
+    },
+    "summary": {
+      "de": "Öffnen des oberen Knies in Seitenlage gegen ein Miniband, das den mittleren Gesäßmuskel und die Außenrotatoren der Hüfte kräftigt.",
+      "en": "Opening the top knee in side-lying against a mini band to strengthen the gluteus medius and the hip external rotators."
+    },
+    "instructions": {
+      "de": [
+        "Lege ein Miniband knapp oberhalb der Knie um die Oberschenkel und lege dich auf die Seite, Hüfte und Knie sind etwa 45 Grad gebeugt, die Füße liegen aufeinander.",
+        "Stütze den Kopf auf den unteren Arm, lege die obere Hand auf die Hüfte und richte das Becken senkrecht aus.",
+        "Atme aus und öffne das obere Knie gegen das Band so weit wie möglich, die Füße bleiben dabei zusammen.",
+        "Halte am höchsten Punkt kurz an und spanne das Gesäß seitlich an.",
+        "Schließe das Knie langsam wieder und atme dabei ein.",
+        "Kippe das Becken nicht nach hinten mit; die Bewegung kommt nur aus dem Hüftgelenk.",
+        "Mache alle Wiederholungen auf einer Seite und wechsle dann die Seite; ohne Band ist die Übung ein guter Einstieg."
+      ],
+      "en": [
+        "Loop a mini band around your thighs just above the knees and lie on your side with hips and knees bent about 45 degrees and your feet stacked.",
+        "Rest your head on your lower arm, place your top hand on your hip and stack your pelvis vertically.",
+        "Breathe out and open your top knee against the band as far as you can while keeping your feet together.",
+        "Pause briefly at the top and squeeze the side of your glutes.",
+        "Close the knee slowly and breathe in.",
+        "Do not let your pelvis roll back with the knee; the movement comes only from the hip joint.",
+        "Do all reps on one side, then switch sides; without a band the exercise is a good starting point."
+      ]
+    },
+    "primaryMuscles": [
+      "ABDUCTORS"
+    ],
+    "secondaryMuscles": [
+      "GLUTES"
+    ],
+    "category": "ISOLATION",
+    "equipment": "BAND",
+    "laterality": "UNILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        1823,
+        1842,
+        2448,
+        2449
+      ],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "side-lying-hip-abduction",
+    "name": {
+      "de": "Seitliches Beinheben im Liegen",
+      "en": "Side-lying hip abduction"
+    },
+    "searchTerms": {
+      "de": [
+        "Side Lying Hip Abduction",
+        "Side Lying Leg Raise",
+        "Hüftabduktion in Seitenlage",
+        "Beinheben in Seitenlage"
+      ],
+      "en": [
+        "Side lying hip abduction",
+        "Side-lying leg raise",
+        "Side leg raise",
+        "Lying side leg raise"
+      ]
+    },
+    "summary": {
+      "de": "Anheben des gestreckten oberen Beins in Seitenlage, das Hüftaußenseite und mittleren Gesäßmuskel ohne Gerät trainiert.",
+      "en": "Raising the straight top leg while lying on your side to train the outer hip and gluteus medius without equipment."
+    },
+    "instructions": {
+      "de": [
+        "Lege dich auf die Seite, beuge das untere Bein leicht zur Stabilität und strecke das obere Bein in Verlängerung des Oberkörpers.",
+        "Stütze den Kopf auf den unteren Arm, lege die obere Hand vor dem Körper auf den Boden und spanne den Bauch an.",
+        "Atme aus und hebe das obere Bein gestreckt an, bis du eine deutliche Spannung an der Hüftaußenseite spürst.",
+        "Halte oben kurz an, die Ferse führt, die Fußspitze zeigt nach vorne.",
+        "Senke das Bein langsam ab, ohne es abzulegen, und atme dabei ein.",
+        "Rolle nicht nach hinten und schiebe das Bein nicht nach vorne, sonst arbeitet der Hüftbeuger statt der Abduktoren.",
+        "Mache alle Wiederholungen auf einer Seite und wechsle dann; für mehr Widerstand nutzt du eine Gewichtsmanschette oder ein Miniband."
+      ],
+      "en": [
+        "Lie on your side, bend the bottom leg slightly for stability and extend the top leg in line with your torso.",
+        "Rest your head on your lower arm, place your top hand on the floor in front of you and brace your abs.",
+        "Breathe out and lift the straight top leg until you feel clear tension in your outer hip.",
+        "Pause briefly at the top with the heel leading and the toes pointing forward.",
+        "Lower the leg slowly without resting it, breathing in.",
+        "Do not roll back or move the leg forward, or the hip flexors work instead of the abductors.",
+        "Do all reps on one side, then switch; for more resistance, use an ankle weight or a mini band."
+      ]
+    },
+    "primaryMuscles": [
+      "ABDUCTORS"
+    ],
+    "secondaryMuscles": [
+      "GLUTES"
+    ],
+    "category": "ISOLATION",
+    "equipment": "BODYWEIGHT",
+    "laterality": "UNILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        1202
+      ],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "fire-hydrant",
+    "name": {
+      "de": "Fire Hydrant",
+      "en": "Fire hydrant"
+    },
+    "searchTerms": {
+      "de": [
+        "Fire Hydrants",
+        "Quadruped Hip Abduction",
+        "Hüftabduktion im Vierfüßlerstand"
+      ],
+      "en": [
+        "Fire hydrants",
+        "Quadruped hip abduction",
+        "Dirty dog"
+      ]
+    },
+    "summary": {
+      "de": "Seitliches Abspreizen des gebeugten Beins aus dem Vierfüßlerstand, das den mittleren Gesäßmuskel und die Hüftaußenseite kräftigt.",
+      "en": "Raising the bent leg out to the side from an all-fours position to strengthen the gluteus medius and outer hip."
+    },
+    "instructions": {
+      "de": [
+        "Gehe in den Vierfüßlerstand: Hände unter den Schultern, Knie unter der Hüfte; für mehr Widerstand legst du ein Miniband oberhalb der Knie um.",
+        "Spanne den Bauch an und halte den Rücken gerade, der Blick geht zum Boden.",
+        "Atme aus und hebe ein Bein mit gebeugtem Knie seitlich an, bis der Oberschenkel etwa waagerecht ist.",
+        "Halte oben kurz an und spanne das Gesäß seitlich an.",
+        "Senke das Knie langsam ab, bis es knapp über dem Boden ist, und atme dabei ein.",
+        "Verlagere das Gewicht nicht zur Gegenseite und kippe den Oberkörper nicht weg; nur das Bein bewegt sich.",
+        "Mache alle Wiederholungen mit einem Bein und wechsle dann die Seite."
+      ],
+      "en": [
+        "Get on all fours with your hands under your shoulders and knees under your hips; for more resistance, loop a mini band above your knees.",
+        "Brace your abs and keep your back straight with your gaze on the floor.",
+        "Breathe out and lift one leg out to the side with the knee bent until your thigh is about level.",
+        "Pause briefly at the top and squeeze the side of your glutes.",
+        "Lower the knee slowly until it is just above the floor, breathing in.",
+        "Do not shift your weight to the other side or tilt your torso away; only the leg moves.",
+        "Do all reps with one leg, then switch sides."
+      ]
+    },
+    "primaryMuscles": [
+      "ABDUCTORS"
+    ],
+    "secondaryMuscles": [
+      "GLUTES"
+    ],
+    "category": "ISOLATION",
+    "equipment": "BODYWEIGHT",
+    "laterality": "UNILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        1915,
+        1956
+      ],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "machine-hip-adduction",
+    "name": {
+      "de": "Hüftadduktion (Maschine)",
+      "en": "Machine hip adduction"
+    },
+    "searchTerms": {
+      "de": [
+        "Adduktorenmaschine",
+        "Adduktoren-Maschine",
+        "Adduktion an der Maschine",
+        "Hip Adduction Machine"
+      ],
+      "en": [
+        "Hip adduction machine",
+        "Adductor machine",
+        "Thigh adductor",
+        "Inner thigh machine",
+        "Seated hip adduction"
+      ]
+    },
+    "summary": {
+      "de": "Zusammenführen der Beine gegen Widerstand an der Adduktorenmaschine, das die Oberschenkelinnenseite isoliert trainiert.",
+      "en": "Bringing the legs together against resistance on the adductor machine to isolate the inner thighs."
+    },
+    "instructions": {
+      "de": [
+        "Setze dich in die Maschine, lehne den Rücken an und lege die Innenseiten der Knie oder Oberschenkel an die Polster.",
+        "Stelle den Bewegungsbereich so ein, dass du am Start eine leichte Dehnung an der Innenseite spürst, und greife die Haltegriffe.",
+        "Atme aus und drücke die Beine kontrolliert zusammen, bis sich die Polster fast berühren.",
+        "Halte am inneren Punkt kurz an und spanne die Oberschenkelinnenseite fest an.",
+        "Öffne die Beine langsam bis in die Ausgangsdehnung, ohne dass das Gewicht aufschlägt, und atme dabei ein.",
+        "Wähle die Startposition nicht zu weit, eine zu starke Dehnung unter Last kann die Leiste überlasten."
+      ],
+      "en": [
+        "Sit in the machine, lean back against the pad and place the inside of your knees or thighs against the pads.",
+        "Set the range so you feel a light stretch in your inner thighs at the start and hold the handles.",
+        "Breathe out and squeeze your legs together under control until the pads almost touch.",
+        "Pause briefly at the inner point and squeeze your inner thighs hard.",
+        "Open your legs slowly back to the starting stretch without letting the weight stack touch down, breathing in.",
+        "Do not set the start position too wide; an excessive stretch under load can strain the groin."
+      ]
+    },
+    "primaryMuscles": [
+      "ADDUCTORS"
+    ],
+    "secondaryMuscles": [],
+    "category": "ISOLATION",
+    "equipment": "MACHINE",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        12,
+        2699
+      ],
+      "freeExerciseDb": [
+        "Thigh_Adductor"
+      ]
+    }
+  },
+  {
+    "key": "cable-hip-adduction",
+    "name": {
+      "de": "Hüftadduktion (Kabelzug)",
+      "en": "Cable hip adduction"
+    },
+    "searchTerms": {
+      "de": [
+        "Cable Hip Adduction",
+        "Adduktion am Kabelzug",
+        "Beinheranführen am Kabelzug"
+      ],
+      "en": [
+        "Standing cable hip adduction",
+        "Cable leg adduction",
+        "Standing cable adduction"
+      ]
+    },
+    "summary": {
+      "de": "Heranführen eines Beins zur Körpermitte im Stand am unteren Kabelzug, das die Oberschenkelinnenseite einseitig trainiert.",
+      "en": "Pulling one leg in towards the midline while standing at a low cable to train the inner thigh one side at a time."
+    },
+    "instructions": {
+      "de": [
+        "Lege die Fußmanschette des unteren Kabelzugs um das innere Fußgelenk und stelle dich seitlich zum Turm, das Arbeitsbein ist näher am Turm.",
+        "Gehe so weit vom Turm weg, dass das Arbeitsbein seitlich abgespreizt unter Spannung steht, und halte dich mit einer Hand fest.",
+        "Atme aus und ziehe das gestreckte Bein kontrolliert zur Körpermitte und leicht vor dem Standbein vorbei.",
+        "Halte am inneren Punkt kurz an und spanne die Oberschenkelinnenseite an.",
+        "Lass das Bein langsam zurück zur Seite gleiten, bis du eine leichte Dehnung spürst, und atme dabei ein.",
+        "Halte den Oberkörper aufrecht und ruhig, ohne mit dem Rumpf Schwung zu holen.",
+        "Mache alle Wiederholungen mit einem Bein und wechsle dann die Seite."
+      ],
+      "en": [
+        "Strap the low cable ankle cuff to your inner ankle and stand side on to the tower with the working leg closer to it.",
+        "Step far enough away that the working leg is pulled out to the side under tension and hold on with one hand.",
+        "Breathe out and pull the straight leg in towards your midline and slightly past the front of the standing leg.",
+        "Pause briefly at the inner point and squeeze your inner thigh.",
+        "Let the leg slide slowly back out to the side until you feel a light stretch, breathing in.",
+        "Keep your torso upright and still without using it to build momentum.",
+        "Do all reps with one leg, then switch sides."
+      ]
+    },
+    "primaryMuscles": [
+      "ADDUCTORS"
+    ],
+    "secondaryMuscles": [],
+    "category": "ISOLATION",
+    "equipment": "CABLE",
+    "laterality": "UNILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        1724
+      ],
+      "freeExerciseDb": [
+        "Cable_Hip_Adduction"
+      ]
+    }
+  },
+  {
+    "key": "band-hip-adduction",
+    "name": {
+      "de": "Hüftadduktion (Band)",
+      "en": "Band hip adduction"
+    },
+    "searchTerms": {
+      "de": [
+        "Banded Hip Adduction",
+        "Adduktion mit Band",
+        "Adduktion mit Widerstandsband"
+      ],
+      "en": [
+        "Banded hip adduction",
+        "Resistance band hip adduction",
+        "Standing band adduction"
+      ]
+    },
+    "summary": {
+      "de": "Heranführen eines Beins zur Körpermitte gegen ein seitlich befestigtes Widerstandsband, die Variante der Adduktorenübung für zu Hause.",
+      "en": "Pulling one leg in towards the midline against a band anchored to the side, the home version of adductor training."
+    },
+    "instructions": {
+      "de": [
+        "Befestige das Band in Knöchelhöhe an einem festen Punkt, lege die Schlaufe um das innere Fußgelenk und stelle dich seitlich dazu.",
+        "Gehe so weit weg, dass das Band das Arbeitsbein leicht zur Seite zieht, und halte dich bei Bedarf an einer Wand fest.",
+        "Atme aus und ziehe das gestreckte Bein gegen das Band zur Körpermitte und leicht vor dem Standbein vorbei.",
+        "Halte am inneren Punkt kurz an und spanne die Oberschenkelinnenseite an.",
+        "Lass das Bein langsam zurück zur Seite gleiten und atme dabei ein.",
+        "Bleib aufrecht und lass dich nicht vom Band seitlich mitziehen.",
+        "Mache alle Wiederholungen mit einem Bein und wechsle dann die Seite."
+      ],
+      "en": [
+        "Anchor the band at ankle height to a fixed point, loop it around your inner ankle and stand side on to the anchor.",
+        "Step far enough away that the band pulls the working leg slightly out to the side and hold on to a wall if needed.",
+        "Breathe out and pull the straight leg against the band in towards your midline and slightly past the front of the standing leg.",
+        "Pause briefly at the inner point and squeeze your inner thigh.",
+        "Let the leg slide slowly back out to the side, breathing in.",
+        "Stay upright and do not let the band pull you sideways.",
+        "Do all reps with one leg, then switch sides."
+      ]
+    },
+    "primaryMuscles": [
+      "ADDUCTORS"
+    ],
+    "secondaryMuscles": [],
+    "category": "ISOLATION",
+    "equipment": "BAND",
+    "laterality": "UNILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [],
+      "freeExerciseDb": [
+        "Band_Hip_Adductions"
+      ]
+    }
+  },
+  {
+    "key": "copenhagen-plank",
+    "name": {
+      "de": "Copenhagen Plank",
+      "en": "Copenhagen plank"
+    },
+    "searchTerms": {
+      "de": [
+        "Copenhagen Planke",
+        "Kopenhagen Plank",
+        "Copenhagen Side Plank",
+        "Copenhagen Adduction",
+        "Adduktoren-Seitstütz"
+      ],
+      "en": [
+        "Copenhagen side plank",
+        "Copenhagen adduction",
+        "Copenhagen adductor plank",
+        "Copenhagens"
+      ]
+    },
+    "summary": {
+      "de": "Seitstütz mit dem oberen Bein auf einer Bank, der die Adduktoren des oberen Beins stark fordert und die Leiste belastbarer macht.",
+      "en": "Side plank with the top leg on a bench that heavily works the adductors of the top leg and makes the groin more resilient."
+    },
+    "instructions": {
+      "de": [
+        "Lege dich seitlich neben eine Bank, stütze dich auf den unteren Unterarm, den Ellbogen unter der Schulter, und lege das obere Bein mit der Innenseite von Knie oder Fuß auf die Bank.",
+        "Das untere Bein liegt locker unter der Bank, der Körper ist gestreckt, der Bauch angespannt.",
+        "Atme aus und drücke das obere Bein in die Bank, bis die Hüfte vom Boden abhebt und Kopf, Hüfte und Füße eine Linie bilden; ziehe das untere Bein dabei zur Bank hoch.",
+        "Halte die Position die vorgesehene Zeit oder senke die Hüfte für Wiederholungen kurz ab und hebe sie wieder an; atme dabei gleichmäßig weiter.",
+        "Senke die Hüfte kontrolliert auf den Boden ab, bevor die Spannung nachlässt.",
+        "Beginne mit dem Knie auf der Bank, das ist leichter; erst wenn das sauber gelingt, legst du den Fuß auf und verlängerst damit den Hebel.",
+        "Lass die Hüfte nicht nach unten durchhängen und nicht nach hinten wegdrehen; wechsle nach dem Satz die Seite."
+      ],
+      "en": [
+        "Lie on your side next to a bench, prop yourself on your lower forearm with the elbow under the shoulder and rest the inner side of your top knee or foot on the bench.",
+        "Let the bottom leg rest under the bench, keep your body straight and brace your abs.",
+        "Breathe out and press the top leg into the bench until your hips lift off the floor and head, hips and feet form a line, pulling the bottom leg up towards the bench.",
+        "Hold the position for the planned time or lower your hips briefly and lift them again for reps, breathing steadily.",
+        "Lower your hips to the floor under control before the tension fades.",
+        "Start with the knee on the bench, which is easier; only when that is clean, place the foot on the bench to lengthen the lever.",
+        "Do not let your hips sag or rotate backwards; switch sides after the set."
+      ]
+    },
+    "primaryMuscles": [
+      "ADDUCTORS"
+    ],
+    "secondaryMuscles": [
+      "OBLIQUES",
+      "ABS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "BODYWEIGHT",
+    "laterality": "UNILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        1605
+      ],
+      "freeExerciseDb": []
+    }
+  }
+]

@@ -1,0 +1,2495 @@
+[
+  {
+    "key": "barbell-bench-press",
+    "name": {
+      "de": "Bankdrücken (Langhantel)",
+      "en": "Barbell bench press"
+    },
+    "searchTerms": {
+      "de": [
+        "Bench Press",
+        "Barbell Bench Press",
+        "Bankdrücken",
+        "Flachbankdrücken",
+        "Langhantel-Bankdrücken"
+      ],
+      "en": [
+        "Bench press",
+        "Flat bench press",
+        "Bench"
+      ]
+    },
+    "summary": {
+      "de": "Grundübung für Kraft und Masse der gesamten Brust, unterstützt von vorderer Schulter und Trizeps.",
+      "en": "Foundational lift for strength and size of the whole chest, assisted by the front delts and triceps."
+    },
+    "instructions": {
+      "de": [
+        "Lege dich so auf die Flachbank, dass deine Augen unter der Stange liegen, stelle die Füße fest auf den Boden und ziehe die Schulterblätter nach hinten unten zusammen.",
+        "Greife die Stange etwas breiter als schulterbreit, sodass die Unterarme am tiefsten Punkt senkrecht stehen, und hebe sie mit gestreckten Armen aus der Ablage über die Schultern.",
+        "Atme ein, spanne den Rumpf an und senke die Stange kontrolliert zur unteren Brust; die Ellbogen zeigen dabei etwa 45 bis 70 Grad vom Körper weg.",
+        "Berühre die Brust leicht, ohne die Stange abprallen zu lassen.",
+        "Drücke die Stange kraftvoll leicht schräg nach oben zurück über die Schultern und atme gegen Ende der Bewegung aus.",
+        "Halte Gesäß, Schultern und Kopf während des ganzen Satzes auf der Bank und lass die Handgelenke nicht nach hinten abknicken.",
+        "Trainiere schwere Sätze nur mit Sicherheitsablagen oder einem Partner, der die Stange sichert."
+      ],
+      "en": [
+        "Lie on the flat bench with your eyes under the bar, plant your feet firmly and pull your shoulder blades back and down.",
+        "Grip the bar slightly wider than shoulder width so your forearms are vertical at the bottom, and unrack it with straight arms over your shoulders.",
+        "Breathe in, brace your core and lower the bar under control to your lower chest, elbows angled about 45 to 70 degrees from your torso.",
+        "Touch the chest lightly without bouncing the bar.",
+        "Press the bar powerfully up and slightly back over your shoulders and breathe out near the top.",
+        "Keep glutes, shoulders and head on the bench for the whole set and do not let your wrists bend back.",
+        "Only train heavy sets with safety arms or a spotter."
+      ]
+    },
+    "primaryMuscles": [
+      "CHEST"
+    ],
+    "secondaryMuscles": [
+      "FRONT_DELTS",
+      "TRICEPS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "BARBELL",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        73,
+        2700
+      ],
+      "freeExerciseDb": [
+        "Barbell_Bench_Press_-_Medium_Grip",
+        "Wide-Grip_Barbell_Bench_Press",
+        "Bench_Press_-_Powerlifting"
+      ]
+    }
+  },
+  {
+    "key": "barbell-paused-bench-press",
+    "name": {
+      "de": "Bankdrücken mit Pause (Langhantel)",
+      "en": "Paused barbell bench press"
+    },
+    "searchTerms": {
+      "de": [
+        "Pause Bench",
+        "Paused Bench Press",
+        "Pausiertes Bankdrücken"
+      ],
+      "en": [
+        "Pause bench",
+        "Pause bench press",
+        "Paused bench press"
+      ]
+    },
+    "summary": {
+      "de": "Bankdrücken mit kurzem Halt auf der Brust, das die Kraft aus der tiefsten Position für Brust, vordere Schulter und Trizeps aufbaut.",
+      "en": "Bench press with a brief stop on the chest that builds strength out of the bottom position for chest, front delts and triceps."
+    },
+    "instructions": {
+      "de": [
+        "Richte dich wie beim normalen Bankdrücken ein: Augen unter der Stange, Füße fest am Boden, Schulterblätter zusammen und nach unten gezogen.",
+        "Hebe die Stange aus und atme tief ein, um den Rumpf zu stabilisieren.",
+        "Senke die Stange kontrolliert zur unteren Brust.",
+        "Halte die Stange ein bis zwei Sekunden ruhig auf der Brust, ohne locker zu lassen oder sie einsinken zu lassen.",
+        "Drücke die Stange aus dem Stillstand explosiv zurück über die Schultern und atme oben aus.",
+        "Wähle etwa zehn Prozent weniger Gewicht als beim normalen Bankdrücken und sichere schwere Sätze mit Ablagen oder Partner."
+      ],
+      "en": [
+        "Set up as for the regular bench press: eyes under the bar, feet planted, shoulder blades squeezed together and down.",
+        "Unrack the bar and take a deep breath to brace your core.",
+        "Lower the bar under control to your lower chest.",
+        "Hold the bar still on your chest for one to two seconds without relaxing or letting it sink in.",
+        "Press the bar explosively from the dead stop back over your shoulders and breathe out at the top.",
+        "Use about ten percent less weight than for the regular bench press and protect heavy sets with safety arms or a spotter."
+      ]
+    },
+    "primaryMuscles": [
+      "CHEST"
+    ],
+    "secondaryMuscles": [
+      "FRONT_DELTS",
+      "TRICEPS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "BARBELL",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        445
+      ],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "barbell-incline-bench-press",
+    "name": {
+      "de": "Schrägbankdrücken (Langhantel)",
+      "en": "Barbell incline bench press"
+    },
+    "searchTerms": {
+      "de": [
+        "Incline Bench Press",
+        "Barbell Incline Bench Press",
+        "Schrägbankdrücken",
+        "Incline Bankdrücken"
+      ],
+      "en": [
+        "Incline bench press",
+        "Incline barbell press",
+        "Incline bench"
+      ]
+    },
+    "summary": {
+      "de": "Grundübung mit Schwerpunkt auf der oberen Brust, unterstützt von vorderer Schulter und Trizeps.",
+      "en": "Compound press that emphasises the upper chest, assisted by the front delts and triceps."
+    },
+    "instructions": {
+      "de": [
+        "Stelle die Bank auf 30 bis 45 Grad ein, lege dich so hin, dass die Stange über deinen Augen liegt, und ziehe die Schulterblätter nach hinten unten.",
+        "Greife die Stange etwas breiter als schulterbreit und hebe sie mit gestreckten Armen aus der Ablage über die Schultern.",
+        "Atme ein und senke die Stange kontrolliert zur oberen Brust knapp unter dem Schlüsselbein.",
+        "Halte die Ellbogen leicht unter der Stange und etwa 45 bis 60 Grad vom Körper entfernt.",
+        "Drücke die Stange senkrecht über die Schultern zurück nach oben und atme dabei aus.",
+        "Lass das Gesäß auf der Bank und vermeide ein starkes Hohlkreuz, sonst wird daraus flaches Bankdrücken."
+      ],
+      "en": [
+        "Set the bench to 30 to 45 degrees, lie down with the bar above your eyes and pull your shoulder blades back and down.",
+        "Grip the bar slightly wider than shoulder width and unrack it with straight arms over your shoulders.",
+        "Breathe in and lower the bar under control to your upper chest just below the collarbone.",
+        "Keep your elbows slightly under the bar and about 45 to 60 degrees from your torso.",
+        "Press the bar straight back up over your shoulders while breathing out.",
+        "Keep your glutes on the bench and avoid a big arch, otherwise the lift turns into a flat bench press."
+      ]
+    },
+    "primaryMuscles": [
+      "CHEST"
+    ],
+    "secondaryMuscles": [
+      "FRONT_DELTS",
+      "TRICEPS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "BARBELL",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        538
+      ],
+      "freeExerciseDb": [
+        "Barbell_Incline_Bench_Press_-_Medium_Grip"
+      ]
+    }
+  },
+  {
+    "key": "barbell-decline-bench-press",
+    "name": {
+      "de": "Negativ-Bankdrücken (Langhantel)",
+      "en": "Barbell decline bench press"
+    },
+    "searchTerms": {
+      "de": [
+        "Decline Bench Press",
+        "Barbell Decline Bench Press",
+        "Negativbankdrücken",
+        "Negativ-Bankdrücken",
+        "Decline Bankdrücken"
+      ],
+      "en": [
+        "Decline bench press",
+        "Decline barbell press"
+      ]
+    },
+    "summary": {
+      "de": "Bankdrücken auf der Negativbank mit Schwerpunkt auf der unteren Brust und weniger Belastung für die Schulter.",
+      "en": "Bench press on a decline bench that emphasises the lower chest with less shoulder stress."
+    },
+    "instructions": {
+      "de": [
+        "Stelle die Negativbank auf 15 bis 30 Grad ein, hake die Beine unter die Polster und lege dich so hin, dass die Stange über deinen Augen liegt.",
+        "Ziehe die Schulterblätter zusammen und greife die Stange etwas breiter als schulterbreit.",
+        "Hebe die Stange aus, am besten mit Partner, und bringe sie mit gestreckten Armen über die Brust.",
+        "Atme ein und senke die Stange kontrolliert zur unteren Brust.",
+        "Drücke die Stange zurück nach oben über die Brust und atme dabei aus.",
+        "Arbeite ohne Schwung und lass die Stange nicht auf der Brust abprallen."
+      ],
+      "en": [
+        "Set the decline bench to 15 to 30 degrees, hook your legs under the pads and lie down with the bar above your eyes.",
+        "Squeeze your shoulder blades together and grip the bar slightly wider than shoulder width.",
+        "Unrack the bar, ideally with a spotter, and bring it over your chest with straight arms.",
+        "Breathe in and lower the bar under control to your lower chest.",
+        "Press the bar back up over your chest while breathing out.",
+        "Do not use momentum and do not bounce the bar off your chest."
+      ]
+    },
+    "primaryMuscles": [
+      "CHEST"
+    ],
+    "secondaryMuscles": [
+      "TRICEPS",
+      "FRONT_DELTS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "BARBELL",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        185
+      ],
+      "freeExerciseDb": [
+        "Decline_Barbell_Bench_Press",
+        "Wide-Grip_Decline_Barbell_Bench_Press"
+      ]
+    }
+  },
+  {
+    "key": "dumbbell-bench-press",
+    "name": {
+      "de": "Bankdrücken (Kurzhantel)",
+      "en": "Dumbbell bench press"
+    },
+    "searchTerms": {
+      "de": [
+        "Dumbbell Bench Press",
+        "DB Bench Press",
+        "Kurzhantel-Bankdrücken",
+        "KH-Bankdrücken",
+        "Kurzhanteldrücken"
+      ],
+      "en": [
+        "DB bench press",
+        "Dumbbell press",
+        "Flat dumbbell press",
+        "Dumbbell chest press"
+      ]
+    },
+    "summary": {
+      "de": "Drückübung auf der Flachbank für die gesamte Brust mit größerem Bewegungsumfang als mit der Langhantel, unterstützt von vorderer Schulter und Trizeps.",
+      "en": "Flat bench press for the whole chest with a larger range of motion than the barbell, assisted by the front delts and triceps."
+    },
+    "instructions": {
+      "de": [
+        "Setze dich mit den Kurzhanteln auf den Oberschenkeln auf die Bank, lege dich zurück und bringe die Hanteln dabei mit Hilfe der Knie über die Brust.",
+        "Stelle die Füße fest auf den Boden, ziehe die Schulterblätter zusammen und halte die Hanteln mit gestreckten Armen über der Brust, die Handflächen zeigen Richtung Füße.",
+        "Atme ein und senke die Hanteln kontrolliert seitlich neben die Brust, bis du eine leichte Dehnung spürst; die Ellbogen zeigen etwa 45 Grad vom Körper weg.",
+        "Drücke die Hanteln in einem leichten Bogen nach oben, bis sie sich über der Brust fast berühren, und atme dabei aus.",
+        "Halte die Unterarme senkrecht unter den Hanteln und die Handgelenke gerade.",
+        "Lege die Hanteln am Satzende über die Knie ab, statt sie seitlich fallen zu lassen.",
+        "Für die einarmige Ausführung drückst du nur eine Hantel und hältst den Rumpf gegen die Drehung stabil."
+      ],
+      "en": [
+        "Sit on the bench with the dumbbells on your thighs, lie back and use your knees to bring the dumbbells over your chest.",
+        "Plant your feet, squeeze your shoulder blades together and hold the dumbbells with straight arms over your chest, palms facing your feet.",
+        "Breathe in and lower the dumbbells under control to the sides of your chest until you feel a light stretch, elbows about 45 degrees from your torso.",
+        "Press the dumbbells up in a slight arc until they almost touch above your chest, breathing out.",
+        "Keep your forearms vertical under the dumbbells and your wrists straight.",
+        "At the end of the set, bring the dumbbells back to your knees instead of dropping them to the side.",
+        "For the single-arm version, press only one dumbbell and keep your torso stable against the rotation."
+      ]
+    },
+    "primaryMuscles": [
+      "CHEST"
+    ],
+    "secondaryMuscles": [
+      "FRONT_DELTS",
+      "TRICEPS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "DUMBBELL",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        75
+      ],
+      "freeExerciseDb": [
+        "Dumbbell_Bench_Press",
+        "One_Arm_Dumbbell_Bench_Press"
+      ]
+    }
+  },
+  {
+    "key": "dumbbell-incline-bench-press",
+    "name": {
+      "de": "Schrägbankdrücken (Kurzhantel)",
+      "en": "Dumbbell incline bench press"
+    },
+    "searchTerms": {
+      "de": [
+        "Incline Dumbbell Press",
+        "Dumbbell Incline Bench Press",
+        "Kurzhantel-Schrägbankdrücken",
+        "KH-Schrägbankdrücken"
+      ],
+      "en": [
+        "Incline dumbbell press",
+        "Incline DB press",
+        "Incline dumbbell bench press"
+      ]
+    },
+    "summary": {
+      "de": "Drückübung auf der Schrägbank mit Schwerpunkt auf der oberen Brust, unterstützt von vorderer Schulter und Trizeps.",
+      "en": "Incline press that emphasises the upper chest, assisted by the front delts and triceps."
+    },
+    "instructions": {
+      "de": [
+        "Stelle die Bank auf 30 bis 45 Grad ein, setze dich mit den Hanteln auf den Oberschenkeln hin und bringe sie beim Zurücklehnen mit den Knien auf Schulterhöhe.",
+        "Ziehe die Schulterblätter nach hinten unten und halte die Hanteln mit gestreckten Armen über der oberen Brust.",
+        "Atme ein und senke die Hanteln kontrolliert seitlich neben die obere Brust, bis du eine leichte Dehnung spürst.",
+        "Drücke die Hanteln über der oberen Brust wieder nach oben zusammen und atme dabei aus.",
+        "Halte die Ellbogen etwa 45 bis 60 Grad vom Körper entfernt und die Unterarme senkrecht.",
+        "Vermeide ein Hohlkreuz und ein Abheben des Gesäßes von der Bank.",
+        "Für die einarmige Ausführung drückst du nur eine Hantel und hältst den Rumpf gegen die Drehung stabil."
+      ],
+      "en": [
+        "Set the bench to 30 to 45 degrees, sit with the dumbbells on your thighs and use your knees to bring them to shoulder height as you lie back.",
+        "Pull your shoulder blades back and down and hold the dumbbells with straight arms over your upper chest.",
+        "Breathe in and lower the dumbbells under control to the sides of your upper chest until you feel a light stretch.",
+        "Press the dumbbells back up and together over your upper chest while breathing out.",
+        "Keep your elbows about 45 to 60 degrees from your torso and your forearms vertical.",
+        "Avoid arching your lower back and lifting your glutes off the bench.",
+        "For the single-arm version, press only one dumbbell and keep your torso stable against the rotation."
+      ]
+    },
+    "primaryMuscles": [
+      "CHEST"
+    ],
+    "secondaryMuscles": [
+      "FRONT_DELTS",
+      "TRICEPS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "DUMBBELL",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        537,
+        1496
+      ],
+      "freeExerciseDb": [
+        "Incline_Dumbbell_Press"
+      ]
+    }
+  },
+  {
+    "key": "dumbbell-decline-bench-press",
+    "name": {
+      "de": "Negativ-Bankdrücken (Kurzhantel)",
+      "en": "Dumbbell decline bench press"
+    },
+    "searchTerms": {
+      "de": [
+        "Decline Dumbbell Press",
+        "Dumbbell Decline Bench Press",
+        "Kurzhantel-Negativbankdrücken"
+      ],
+      "en": [
+        "Decline dumbbell press",
+        "Decline DB press",
+        "Decline dumbbell bench press"
+      ]
+    },
+    "summary": {
+      "de": "Kurzhantel-Drücken auf der Negativbank mit Schwerpunkt auf der unteren Brust, unterstützt vom Trizeps.",
+      "en": "Dumbbell press on a decline bench that emphasises the lower chest, assisted by the triceps."
+    },
+    "instructions": {
+      "de": [
+        "Stelle die Negativbank auf 15 bis 30 Grad ein, hake die Beine ein und lege dich mit den Hanteln eng an der Brust zurück.",
+        "Ziehe die Schulterblätter zusammen und drücke die Hanteln mit gestreckten Armen über die Brust.",
+        "Atme ein und senke die Hanteln kontrolliert seitlich neben die untere Brust.",
+        "Drücke die Hanteln wieder nach oben zusammen und atme dabei aus.",
+        "Halte die Unterarme senkrecht und die Ellbogen leicht am Körper.",
+        "Setze dich am Satzende erst auf, wenn die Hanteln eng an der Brust liegen, oder lass dir die Hanteln abnehmen.",
+        "Für die einarmige Ausführung drückst du nur eine Hantel und hältst den Rumpf gegen die Drehung stabil."
+      ],
+      "en": [
+        "Set the decline bench to 15 to 30 degrees, hook your legs in and lie back with the dumbbells close to your chest.",
+        "Squeeze your shoulder blades together and press the dumbbells over your chest with straight arms.",
+        "Breathe in and lower the dumbbells under control to the sides of your lower chest.",
+        "Press the dumbbells back up and together while breathing out.",
+        "Keep your forearms vertical and your elbows slightly tucked.",
+        "At the end of the set, only sit up with the dumbbells held close to your chest, or have a partner take them.",
+        "For the single-arm version, press only one dumbbell and keep your torso stable against the rotation."
+      ]
+    },
+    "primaryMuscles": [
+      "CHEST"
+    ],
+    "secondaryMuscles": [
+      "TRICEPS",
+      "FRONT_DELTS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "DUMBBELL",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        186
+      ],
+      "freeExerciseDb": [
+        "Decline_Dumbbell_Bench_Press"
+      ]
+    }
+  },
+  {
+    "key": "dumbbell-neutral-grip-bench-press",
+    "name": {
+      "de": "Bankdrücken mit neutralem Griff (Kurzhantel)",
+      "en": "Neutral-grip dumbbell bench press"
+    },
+    "searchTerms": {
+      "de": [
+        "Neutral Grip Dumbbell Bench Press",
+        "Hammergriff-Bankdrücken",
+        "Kurzhantel-Bankdrücken im Hammergriff"
+      ],
+      "en": [
+        "Hammer-grip dumbbell press",
+        "Neutral-grip dumbbell press",
+        "Palms-in dumbbell press"
+      ]
+    },
+    "summary": {
+      "de": "Schulterschonende Drückvariante mit zueinander zeigenden Handflächen für Brust und Trizeps.",
+      "en": "Shoulder-friendly press with palms facing each other for the chest and triceps."
+    },
+    "instructions": {
+      "de": [
+        "Lege dich mit den Kurzhanteln auf eine Flach- oder leichte Schrägbank und stelle die Füße fest auf den Boden.",
+        "Halte die Hanteln mit gestreckten Armen über der Brust, die Handflächen zeigen zueinander.",
+        "Atme ein und senke die Hanteln kontrolliert neben die Brust; die Ellbogen bleiben dabei nah am Körper.",
+        "Drücke die Hanteln wieder senkrecht nach oben und atme dabei aus.",
+        "Halte die Schulterblätter während des ganzen Satzes zusammen und die Handgelenke gerade.",
+        "Lass die Hanteln oben nicht aneinanderschlagen, damit die Spannung in der Brust bleibt.",
+        "Für die einarmige Ausführung drückst du nur eine Hantel und hältst den Rumpf gegen die Drehung stabil."
+      ],
+      "en": [
+        "Lie on a flat or slightly inclined bench with the dumbbells and plant your feet firmly.",
+        "Hold the dumbbells with straight arms over your chest, palms facing each other.",
+        "Breathe in and lower the dumbbells under control next to your chest, keeping your elbows close to your body.",
+        "Press the dumbbells straight back up while breathing out.",
+        "Keep your shoulder blades squeezed together and your wrists straight throughout the set.",
+        "Do not knock the dumbbells together at the top so the chest stays under tension.",
+        "For the single-arm version, press only one dumbbell and keep your torso stable against the rotation."
+      ]
+    },
+    "primaryMuscles": [
+      "CHEST"
+    ],
+    "secondaryMuscles": [
+      "TRICEPS",
+      "FRONT_DELTS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "DUMBBELL",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [],
+      "freeExerciseDb": [
+        "Dumbbell_Bench_Press_with_Neutral_Grip",
+        "Hammer_Grip_Incline_DB_Bench_Press",
+        "Incline_Dumbbell_Bench_With_Palms_Facing_In"
+      ]
+    }
+  },
+  {
+    "key": "dumbbell-squeeze-press",
+    "name": {
+      "de": "Hex Press",
+      "en": "Dumbbell squeeze press"
+    },
+    "searchTerms": {
+      "de": [
+        "Squeeze Press",
+        "Dumbbell Squeeze Press",
+        "Dumbbell Hex Press",
+        "Crush Press"
+      ],
+      "en": [
+        "Hex press",
+        "Dumbbell hex press",
+        "Squeeze press",
+        "Crush press"
+      ]
+    },
+    "summary": {
+      "de": "Drückübung, bei der beide Hanteln aneinandergepresst werden, um die innere Brust und den Trizeps stark anzuspannen.",
+      "en": "Press with both dumbbells squeezed together to strongly engage the inner chest and triceps."
+    },
+    "instructions": {
+      "de": [
+        "Lege dich mit zwei Kurzhanteln auf die Flachbank und stelle die Füße fest auf den Boden.",
+        "Drücke die Hanteln über der Brust mit zueinander zeigenden Handflächen fest aneinander.",
+        "Atme ein und senke die aneinandergepressten Hanteln kontrolliert bis knapp über die Brustmitte.",
+        "Drücke die Hanteln zurück nach oben, ohne den Druck zwischen ihnen zu lösen, und atme dabei aus.",
+        "Halte die Ellbogen nah am Körper und die Schulterblätter zusammengezogen.",
+        "Wähle ein moderates Gewicht, weil der Anpressdruck die Übung deutlich schwerer macht."
+      ],
+      "en": [
+        "Lie on the flat bench with two dumbbells and plant your feet firmly.",
+        "Press the dumbbells firmly together over your chest with palms facing each other.",
+        "Breathe in and lower the squeezed dumbbells under control to just above the middle of your chest.",
+        "Press them back up without releasing the squeeze and breathe out.",
+        "Keep your elbows close to your body and your shoulder blades squeezed together.",
+        "Choose a moderate weight, because the squeeze makes the exercise much harder."
+      ]
+    },
+    "primaryMuscles": [
+      "CHEST"
+    ],
+    "secondaryMuscles": [
+      "TRICEPS",
+      "FRONT_DELTS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "DUMBBELL",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        1353
+      ],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "dumbbell-floor-press",
+    "name": {
+      "de": "Bodendrücken (Kurzhantel)",
+      "en": "Dumbbell floor press"
+    },
+    "searchTerms": {
+      "de": [
+        "Dumbbell Floor Press",
+        "Floor Press mit Kurzhanteln",
+        "Kurzhantel-Bodendrücken"
+      ],
+      "en": [
+        "DB floor press"
+      ]
+    },
+    "summary": {
+      "de": "Drückübung im Liegen auf dem Boden mit begrenztem Bewegungsumfang, die Brust und vor allem den Trizeps schulterschonend kräftigt.",
+      "en": "Press lying on the floor with a limited range of motion that strengthens the chest and especially the triceps while sparing the shoulders."
+    },
+    "instructions": {
+      "de": [
+        "Lege dich mit den Kurzhanteln auf den Rücken, stelle die Füße mit gebeugten Knien auf und halte die Hanteln mit gestreckten Armen über der Brust.",
+        "Ziehe die Schulterblätter zusammen und drücke sie leicht in den Boden.",
+        "Atme ein und senke die Hanteln kontrolliert, bis die Oberarme sanft den Boden berühren; die Ellbogen zeigen etwa 45 Grad vom Körper weg.",
+        "Halte am Boden kurz an, ohne die Arme abzulegen oder zu entspannen.",
+        "Drücke die Hanteln zurück über die Brust und atme dabei aus.",
+        "Für die einarmige Ausführung legst du den freien Arm seitlich ab und hältst den Rumpf gegen die Drehung fest."
+      ],
+      "en": [
+        "Lie on your back with the dumbbells, knees bent and feet flat, holding the dumbbells with straight arms over your chest.",
+        "Squeeze your shoulder blades together and press them lightly into the floor.",
+        "Breathe in and lower the dumbbells under control until your upper arms gently touch the floor, elbows about 45 degrees from your torso.",
+        "Pause briefly at the floor without resting the arms or relaxing.",
+        "Press the dumbbells back over your chest while breathing out.",
+        "For the single-arm version, rest the free arm out to the side and keep your torso braced against the rotation."
+      ]
+    },
+    "primaryMuscles": [
+      "CHEST"
+    ],
+    "secondaryMuscles": [
+      "TRICEPS",
+      "FRONT_DELTS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "DUMBBELL",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        1084
+      ],
+      "freeExerciseDb": [
+        "Dumbbell_Floor_Press"
+      ]
+    }
+  },
+  {
+    "key": "kettlebell-floor-press",
+    "name": {
+      "de": "Bodendrücken (Kettlebell)",
+      "en": "Kettlebell floor press"
+    },
+    "searchTerms": {
+      "de": [
+        "Kettlebell Floor Press",
+        "KB Floor Press",
+        "Floor Press mit Kettlebell"
+      ],
+      "en": [
+        "KB floor press"
+      ]
+    },
+    "summary": {
+      "de": "Drückübung am Boden mit der Kettlebell, die Brust und Trizeps kräftigt und die Stabilität des Handgelenks fordert.",
+      "en": "Floor press with a kettlebell that strengthens the chest and triceps and challenges wrist stability."
+    },
+    "instructions": {
+      "de": [
+        "Lege dich auf den Rücken, stelle die Füße mit gebeugten Knien auf und rolle die Kettlebell mit beiden Händen auf die Brust.",
+        "Greife den Griff mit einer Hand so, dass die Kugel auf der Außenseite des Unterarms liegt, und halte das Handgelenk gerade.",
+        "Drücke die Kettlebell senkrecht über die Schulter, bis der Arm gestreckt ist, und atme dabei aus.",
+        "Atme ein und senke die Kettlebell kontrolliert, bis der Oberarm sanft den Boden berührt.",
+        "Halte den Ellbogen etwa 45 Grad vom Körper entfernt und den Rumpf fest, damit du nicht zur Seite kippst.",
+        "Lege die Kettlebell am Satzende mit beiden Händen an der Brust ab und rolle sie zur Seite weg.",
+        "Wechsle nach dem Satz die Seite; für die beidarmige Ausführung drückst du zwei Kettlebells gleichzeitig."
+      ],
+      "en": [
+        "Lie on your back with knees bent and feet flat and roll the kettlebell onto your chest with both hands.",
+        "Grip the handle with one hand so the bell rests on the outside of your forearm and keep your wrist straight.",
+        "Press the kettlebell straight up over your shoulder until the arm is straight, breathing out.",
+        "Breathe in and lower the kettlebell under control until your upper arm gently touches the floor.",
+        "Keep your elbow about 45 degrees from your torso and your core tight so you do not tip to the side.",
+        "At the end of the set, bring the kettlebell to your chest with both hands and roll it away to the side.",
+        "Switch sides after the set; for the two-arm version, press two kettlebells at the same time."
+      ]
+    },
+    "primaryMuscles": [
+      "CHEST"
+    ],
+    "secondaryMuscles": [
+      "TRICEPS",
+      "FRONT_DELTS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "KETTLEBELL",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [],
+      "freeExerciseDb": [
+        "One-Arm_Kettlebell_Floor_Press",
+        "Alternating_Floor_Press",
+        "Extended_Range_One-Arm_Kettlebell_Floor_Press"
+      ]
+    }
+  },
+  {
+    "key": "smith-machine-bench-press",
+    "name": {
+      "de": "Bankdrücken (Multipresse)",
+      "en": "Smith machine bench press"
+    },
+    "searchTerms": {
+      "de": [
+        "Smith Machine Bench Press",
+        "Bankdrücken an der Multipresse",
+        "Multipresse-Bankdrücken"
+      ],
+      "en": [
+        "Smith bench press"
+      ]
+    },
+    "summary": {
+      "de": "Geführtes Bankdrücken für die gesamte Brust, das ohne Partner schwer und sicher trainiert werden kann.",
+      "en": "Guided bench press for the whole chest that can be trained heavy and safely without a spotter."
+    },
+    "instructions": {
+      "de": [
+        "Stelle die Flachbank so unter die Multipresse, dass die Stange beim Absenken die untere Brust trifft, und stelle die Sicherheitsstopper knapp unter Brusthöhe ein.",
+        "Lege dich hin, ziehe die Schulterblätter zusammen und greife die Stange etwas breiter als schulterbreit.",
+        "Löse die Stange durch Drehen der Handgelenke aus den Haken.",
+        "Atme ein und senke die Stange kontrolliert zur unteren Brust.",
+        "Drücke die Stange gleichmäßig nach oben, bis die Arme fast gestreckt sind, und atme dabei aus.",
+        "Hake die Stange am Satzende durch Zurückdrehen der Handgelenke wieder ein."
+      ],
+      "en": [
+        "Place the flat bench under the Smith machine so the bar meets your lower chest when lowered, and set the safety stops just below chest height.",
+        "Lie down, squeeze your shoulder blades together and grip the bar slightly wider than shoulder width.",
+        "Release the bar from the hooks by rotating your wrists.",
+        "Breathe in and lower the bar under control to your lower chest.",
+        "Press the bar evenly up until your arms are almost straight, breathing out.",
+        "Re-hook the bar at the end of the set by rotating your wrists back."
+      ]
+    },
+    "primaryMuscles": [
+      "CHEST"
+    ],
+    "secondaryMuscles": [
+      "FRONT_DELTS",
+      "TRICEPS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "SMITH_MACHINE",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [],
+      "freeExerciseDb": [
+        "Smith_Machine_Bench_Press"
+      ]
+    }
+  },
+  {
+    "key": "smith-machine-incline-bench-press",
+    "name": {
+      "de": "Schrägbankdrücken (Multipresse)",
+      "en": "Smith machine incline bench press"
+    },
+    "searchTerms": {
+      "de": [
+        "Smith Machine Incline Bench Press",
+        "Smith Incline Press",
+        "Schrägbankdrücken an der Multipresse"
+      ],
+      "en": [
+        "Smith incline press",
+        "Smith incline bench press",
+        "Smith machine incline press"
+      ]
+    },
+    "summary": {
+      "de": "Geführtes Schrägbankdrücken mit Schwerpunkt auf der oberen Brust und der vorderen Schulter.",
+      "en": "Guided incline press that emphasises the upper chest and front delts."
+    },
+    "instructions": {
+      "de": [
+        "Stelle eine Schrägbank auf 30 bis 45 Grad unter die Multipresse, sodass die Stange die obere Brust knapp unter dem Schlüsselbein trifft.",
+        "Stelle die Sicherheitsstopper ein, lege dich hin und greife die Stange etwas breiter als schulterbreit.",
+        "Löse die Stange aus den Haken und ziehe die Schulterblätter nach hinten unten.",
+        "Atme ein und senke die Stange kontrolliert zur oberen Brust.",
+        "Drücke die Stange gleichmäßig nach oben und atme dabei aus.",
+        "Prüfe vor dem ersten Satz die Position der Bank mit leerer Stange, damit die Bahn nicht zum Hals oder zum Bauch verläuft."
+      ],
+      "en": [
+        "Place an incline bench at 30 to 45 degrees under the Smith machine so the bar meets your upper chest just below the collarbone.",
+        "Set the safety stops, lie down and grip the bar slightly wider than shoulder width.",
+        "Release the bar from the hooks and pull your shoulder blades back and down.",
+        "Breathe in and lower the bar under control to your upper chest.",
+        "Press the bar evenly back up while breathing out.",
+        "Check the bench position with the empty bar before your first set so the path does not run toward your neck or belly."
+      ]
+    },
+    "primaryMuscles": [
+      "CHEST"
+    ],
+    "secondaryMuscles": [
+      "FRONT_DELTS",
+      "TRICEPS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "SMITH_MACHINE",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        539,
+        925
+      ],
+      "freeExerciseDb": [
+        "Smith_Machine_Incline_Bench_Press"
+      ]
+    }
+  },
+  {
+    "key": "smith-machine-decline-bench-press",
+    "name": {
+      "de": "Negativ-Bankdrücken (Multipresse)",
+      "en": "Smith machine decline bench press"
+    },
+    "searchTerms": {
+      "de": [
+        "Smith Machine Decline Bench Press",
+        "Smith Decline Press",
+        "Negativ-Bankdrücken an der Multipresse"
+      ],
+      "en": [
+        "Smith decline press",
+        "Smith machine decline press",
+        "Decline Smith press"
+      ]
+    },
+    "summary": {
+      "de": "Geführtes Negativ-Bankdrücken mit Schwerpunkt auf der unteren Brust.",
+      "en": "Guided decline press that emphasises the lower chest."
+    },
+    "instructions": {
+      "de": [
+        "Stelle eine Negativbank so unter die Multipresse, dass die Stange die untere Brust trifft, und stelle die Sicherheitsstopper ein.",
+        "Hake die Beine unter die Polster, lege dich hin und greife die Stange etwas breiter als schulterbreit.",
+        "Löse die Stange aus den Haken und ziehe die Schulterblätter zusammen.",
+        "Atme ein und senke die Stange kontrolliert zur unteren Brust.",
+        "Drücke die Stange nach oben, bis die Arme fast gestreckt sind, und atme dabei aus.",
+        "Hake die Stange am Satzende wieder ein, bevor du dich aufsetzt."
+      ],
+      "en": [
+        "Place a decline bench under the Smith machine so the bar meets your lower chest, and set the safety stops.",
+        "Hook your legs under the pads, lie down and grip the bar slightly wider than shoulder width.",
+        "Release the bar from the hooks and squeeze your shoulder blades together.",
+        "Breathe in and lower the bar under control to your lower chest.",
+        "Press the bar up until your arms are almost straight, breathing out.",
+        "Re-hook the bar at the end of the set before you sit up."
+      ]
+    },
+    "primaryMuscles": [
+      "CHEST"
+    ],
+    "secondaryMuscles": [
+      "TRICEPS",
+      "FRONT_DELTS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "SMITH_MACHINE",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [],
+      "freeExerciseDb": [
+        "Smith_Machine_Decline_Press",
+        "Decline_Smith_Press"
+      ]
+    }
+  },
+  {
+    "key": "machine-chest-press",
+    "name": {
+      "de": "Brustpresse (Maschine)",
+      "en": "Machine chest press"
+    },
+    "searchTerms": {
+      "de": [
+        "Chest Press",
+        "Machine Chest Press",
+        "Brustpresse",
+        "Brustdrücken an der Maschine",
+        "Bankdrückmaschine"
+      ],
+      "en": [
+        "Chest press",
+        "Seated chest press",
+        "Machine bench press",
+        "Chest press machine"
+      ]
+    },
+    "summary": {
+      "de": "Geführte Drückübung im Sitzen für die gesamte Brust, unterstützt von vorderer Schulter und Trizeps.",
+      "en": "Guided seated press for the whole chest, assisted by the front delts and triceps."
+    },
+    "instructions": {
+      "de": [
+        "Stelle den Sitz so ein, dass die Griffe auf Höhe der Brustmitte liegen, und setze dich mit dem Rücken fest an das Polster.",
+        "Greife die Griffe, ziehe die Schulterblätter nach hinten unten und stelle die Füße fest auf den Boden.",
+        "Drücke die Griffe nach vorn, bis die Arme fast gestreckt sind, und atme dabei aus.",
+        "Führe die Griffe kontrolliert zurück, bis du eine leichte Dehnung in der Brust spürst, und atme dabei ein.",
+        "Lass die Schultern nicht nach vorn rollen und das Gewicht zwischen den Wiederholungen nicht aufsetzen.",
+        "Bei Maschinen mit getrennten Hebeln kannst du einarmig drücken; halte dann den Oberkörper gerade am Polster."
+      ],
+      "en": [
+        "Adjust the seat so the handles are level with the middle of your chest and sit with your back firmly against the pad.",
+        "Grip the handles, pull your shoulder blades back and down and plant your feet.",
+        "Press the handles forward until your arms are almost straight, breathing out.",
+        "Return the handles under control until you feel a light stretch in your chest, breathing in.",
+        "Do not let your shoulders roll forward and do not rest the weight stack between reps.",
+        "On machines with independent arms you can press one side at a time; keep your torso square against the pad."
+      ]
+    },
+    "primaryMuscles": [
+      "CHEST"
+    ],
+    "secondaryMuscles": [
+      "FRONT_DELTS",
+      "TRICEPS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "MACHINE",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        129,
+        379,
+        1094,
+        1694,
+        1918
+      ],
+      "freeExerciseDb": [
+        "Machine_Bench_Press",
+        "Leverage_Chest_Press"
+      ]
+    }
+  },
+  {
+    "key": "machine-incline-chest-press",
+    "name": {
+      "de": "Schrägbankpresse (Maschine)",
+      "en": "Machine incline chest press"
+    },
+    "searchTerms": {
+      "de": [
+        "Incline Chest Press",
+        "Machine Incline Chest Press",
+        "Schräge Brustpresse",
+        "Schrägbankdrücken an der Maschine"
+      ],
+      "en": [
+        "Incline chest press",
+        "Incline machine press",
+        "Incline chest press machine"
+      ]
+    },
+    "summary": {
+      "de": "Geführte schräge Drückübung mit Schwerpunkt auf der oberen Brust und der vorderen Schulter.",
+      "en": "Guided incline press that emphasises the upper chest and front delts."
+    },
+    "instructions": {
+      "de": [
+        "Stelle den Sitz so ein, dass die Griffe auf Höhe der oberen Brust liegen, und lehne dich fest an das Polster.",
+        "Greife die Griffe und ziehe die Schulterblätter nach hinten unten.",
+        "Drücke die Griffe schräg nach oben, bis die Arme fast gestreckt sind, und atme dabei aus.",
+        "Führe die Griffe kontrolliert zurück, bis die Hände etwa auf Höhe der oberen Brust sind, und atme dabei ein.",
+        "Halte den Kopf am Polster und vermeide ein Hohlkreuz.",
+        "Bei getrennten Hebeln kannst du einarmig drücken und so Seitenunterschiede ausgleichen."
+      ],
+      "en": [
+        "Adjust the seat so the handles are level with your upper chest and lean firmly against the pad.",
+        "Grip the handles and pull your shoulder blades back and down.",
+        "Press the handles up at an angle until your arms are almost straight, breathing out.",
+        "Return the handles under control until your hands are about level with your upper chest, breathing in.",
+        "Keep your head against the pad and avoid arching your lower back.",
+        "With independent arms you can press one side at a time to even out imbalances."
+      ]
+    },
+    "primaryMuscles": [
+      "CHEST"
+    ],
+    "secondaryMuscles": [
+      "FRONT_DELTS",
+      "TRICEPS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "MACHINE",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        1773
+      ],
+      "freeExerciseDb": [
+        "Leverage_Incline_Chest_Press"
+      ]
+    }
+  },
+  {
+    "key": "machine-decline-chest-press",
+    "name": {
+      "de": "Negativ-Brustpresse (Maschine)",
+      "en": "Machine decline chest press"
+    },
+    "searchTerms": {
+      "de": [
+        "Decline Chest Press",
+        "Machine Decline Chest Press",
+        "Negativ-Bankdrücken an der Maschine"
+      ],
+      "en": [
+        "Decline chest press",
+        "Decline machine press"
+      ]
+    },
+    "summary": {
+      "de": "Geführte Drückübung nach schräg unten mit Schwerpunkt auf der unteren Brust und dem Trizeps.",
+      "en": "Guided downward-angled press that emphasises the lower chest and triceps."
+    },
+    "instructions": {
+      "de": [
+        "Stelle den Sitz so ein, dass die Griffe auf Höhe der unteren Brust liegen, und setze dich fest an das Rückenpolster.",
+        "Greife die Griffe, ziehe die Schulterblätter zusammen und stelle die Füße fest auf.",
+        "Drücke die Griffe schräg nach vorn unten, bis die Arme fast gestreckt sind, und atme dabei aus.",
+        "Führe die Griffe kontrolliert zurück, bis du eine leichte Dehnung in der unteren Brust spürst, und atme dabei ein.",
+        "Halte die Ellbogen leicht am Körper und die Schultern unten.",
+        "Bei getrennten Hebeln kannst du einarmig drücken."
+      ],
+      "en": [
+        "Adjust the seat so the handles are level with your lower chest and sit firmly against the back pad.",
+        "Grip the handles, squeeze your shoulder blades together and plant your feet.",
+        "Press the handles forward and down until your arms are almost straight, breathing out.",
+        "Return the handles under control until you feel a light stretch in your lower chest, breathing in.",
+        "Keep your elbows slightly tucked and your shoulders down.",
+        "With independent arms you can press one side at a time."
+      ]
+    },
+    "primaryMuscles": [
+      "CHEST"
+    ],
+    "secondaryMuscles": [
+      "TRICEPS",
+      "FRONT_DELTS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "MACHINE",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        1831
+      ],
+      "freeExerciseDb": [
+        "Leverage_Decline_Chest_Press"
+      ]
+    }
+  },
+  {
+    "key": "pec-deck",
+    "name": {
+      "de": "Butterfly",
+      "en": "Pec deck"
+    },
+    "searchTerms": {
+      "de": [
+        "Pec Deck",
+        "Butterfly-Maschine",
+        "Pec Fly",
+        "Machine Fly",
+        "Fliegende an der Maschine"
+      ],
+      "en": [
+        "Butterfly",
+        "Butterfly machine",
+        "Machine fly",
+        "Machine chest fly",
+        "Pec fly",
+        "Pec deck fly"
+      ]
+    },
+    "summary": {
+      "de": "Isolationsübung, die die Brust durch das Zusammenführen der Arme gezielt anspannt.",
+      "en": "Isolation exercise that targets the chest by bringing the arms together."
+    },
+    "instructions": {
+      "de": [
+        "Stelle den Sitz so ein, dass die Griffe oder Armpolster auf Brusthöhe liegen, und setze dich mit dem Rücken fest an das Polster.",
+        "Greife die Griffe mit leicht gebeugten Ellbogen und ziehe die Schulterblätter nach hinten unten.",
+        "Führe die Arme in einem Bogen vor der Brust zusammen und atme dabei aus.",
+        "Halte die Endposition kurz und spanne die Brust bewusst an.",
+        "Öffne die Arme langsam, bis du eine leichte Dehnung in der Brust spürst, und atme dabei ein.",
+        "Halte den Winkel in den Ellbogen während der ganzen Bewegung gleich und lass die Schultern nicht nach vorn kommen.",
+        "Für die einarmige Ausführung arbeitest du nur mit einem Hebel und hältst den Oberkörper gerade am Polster."
+      ],
+      "en": [
+        "Adjust the seat so the handles or arm pads are at chest height and sit with your back firmly against the pad.",
+        "Grip the handles with slightly bent elbows and pull your shoulder blades back and down.",
+        "Bring your arms together in an arc in front of your chest, breathing out.",
+        "Hold the end position briefly and consciously squeeze your chest.",
+        "Open your arms slowly until you feel a light stretch in your chest, breathing in.",
+        "Keep the elbow angle the same throughout and do not let your shoulders come forward.",
+        "For the single-arm version, work only one lever and keep your torso square against the pad."
+      ]
+    },
+    "primaryMuscles": [
+      "CHEST"
+    ],
+    "secondaryMuscles": [
+      "FRONT_DELTS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "MACHINE",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        135,
+        137,
+        926,
+        1904,
+        2702
+      ],
+      "freeExerciseDb": [
+        "Butterfly"
+      ]
+    }
+  },
+  {
+    "key": "cable-crossover",
+    "name": {
+      "de": "Cable Crossover von oben (Kabelzug)",
+      "en": "Cable crossover"
+    },
+    "searchTerms": {
+      "de": [
+        "Cable Crossover",
+        "Cable Cross",
+        "Kabelkreuzen",
+        "Kabelcross",
+        "High to Low Cable Fly"
+      ],
+      "en": [
+        "Cable cross-over",
+        "High cable crossover",
+        "High-to-low cable fly",
+        "High cable fly"
+      ]
+    },
+    "summary": {
+      "de": "Isolationsübung am Kabelzug, bei der die Arme von oben nach unten zusammengeführt werden, mit Schwerpunkt auf der unteren und mittleren Brust.",
+      "en": "Cable isolation exercise that brings the arms together from high to low, emphasising the lower and middle chest."
+    },
+    "instructions": {
+      "de": [
+        "Stelle beide Rollen über Kopfhöhe ein, greife die Griffe und mache einen Schritt nach vorn in eine leichte Schrittstellung.",
+        "Neige den Oberkörper leicht nach vorn, beuge die Ellbogen leicht und öffne die Arme seitlich, bis du eine Dehnung in der Brust spürst.",
+        "Führe die Griffe in einem Bogen nach vorn unten zusammen, bis sie sich vor dem unteren Bauch treffen, und atme dabei aus.",
+        "Spanne die Brust in der Endposition kurz an.",
+        "Führe die Arme langsam in die Ausgangsposition zurück und atme dabei ein.",
+        "Halte den Ellbogenwinkel konstant und drücke nicht mit den Armen, sonst wird es eine Drückbewegung.",
+        "Für die einarmige Ausführung arbeitest du nur mit einem Griff und stützt dich mit der freien Hand ab."
+      ],
+      "en": [
+        "Set both pulleys above head height, grab the handles and step forward into a slight split stance.",
+        "Lean your torso slightly forward, bend your elbows slightly and open your arms out to the sides until you feel a stretch in your chest.",
+        "Bring the handles together in a forward and downward arc until they meet in front of your lower abdomen, breathing out.",
+        "Squeeze your chest briefly in the end position.",
+        "Return your arms slowly to the start position, breathing in.",
+        "Keep the elbow angle constant and do not press with your arms, otherwise it turns into a pressing movement.",
+        "For the single-arm version, use only one handle and brace yourself with the free hand."
+      ]
+    },
+    "primaryMuscles": [
+      "CHEST"
+    ],
+    "secondaryMuscles": [
+      "FRONT_DELTS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "CABLE",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        323,
+        1691,
+        1469
+      ],
+      "freeExerciseDb": [
+        "Cable_Crossover",
+        "Single-Arm_Cable_Crossover"
+      ]
+    }
+  },
+  {
+    "key": "cable-fly",
+    "name": {
+      "de": "Fliegende auf Brusthöhe (Kabelzug)",
+      "en": "Cable fly"
+    },
+    "searchTerms": {
+      "de": [
+        "Cable Fly",
+        "Cable Flys",
+        "Kabelfliegende",
+        "Fliegende am Kabelzug",
+        "Butterfly am Kabelzug"
+      ],
+      "en": [
+        "Cable chest fly",
+        "Standing cable fly",
+        "Cable flye",
+        "Mid cable fly"
+      ]
+    },
+    "summary": {
+      "de": "Isolationsübung am Kabelzug mit Zug auf Brusthöhe, die die mittlere Brust über den gesamten Bewegungsweg belastet.",
+      "en": "Cable isolation exercise with the pull at chest height that loads the middle chest through the whole range of motion."
+    },
+    "instructions": {
+      "de": [
+        "Stelle beide Rollen auf Brusthöhe ein, greife die Griffe und stelle dich mittig mit einer leichten Schrittstellung hin.",
+        "Beuge die Ellbogen leicht und öffne die Arme seitlich, bis du eine Dehnung in der Brust spürst.",
+        "Führe die Griffe auf Brusthöhe in einem Bogen vor der Brust zusammen und atme dabei aus.",
+        "Spanne die Brust in der Endposition kurz an.",
+        "Öffne die Arme langsam wieder und atme dabei ein.",
+        "Halte die Schultern unten und den Ellbogenwinkel gleich.",
+        "Einarmig stellst du dich seitlich zur Rolle und führst den Griff bis vor die Körpermitte."
+      ],
+      "en": [
+        "Set both pulleys to chest height, grab the handles and stand centred in a slight split stance.",
+        "Bend your elbows slightly and open your arms out to the sides until you feel a stretch in your chest.",
+        "Bring the handles together in an arc at chest height in front of you, breathing out.",
+        "Squeeze your chest briefly in the end position.",
+        "Open your arms slowly again, breathing in.",
+        "Keep your shoulders down and the elbow angle the same.",
+        "For one arm, stand side-on to the pulley and bring the handle to the middle of your body."
+      ]
+    },
+    "primaryMuscles": [
+      "CHEST"
+    ],
+    "secondaryMuscles": [
+      "FRONT_DELTS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "CABLE",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        237,
+        1689,
+        1922,
+        1484
+      ],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "low-cable-crossover",
+    "name": {
+      "de": "Cable Crossover von unten (Kabelzug)",
+      "en": "Low cable crossover"
+    },
+    "searchTerms": {
+      "de": [
+        "Low Cable Crossover",
+        "Low to High Cable Fly",
+        "Low Cable Fly",
+        "Fliegende von unten am Kabelzug"
+      ],
+      "en": [
+        "Low-to-high cable fly",
+        "Low cable fly",
+        "Low pulley cable fly",
+        "Low cable cross-over"
+      ]
+    },
+    "summary": {
+      "de": "Isolationsübung am Kabelzug, bei der die Arme von unten nach oben zusammengeführt werden, mit Schwerpunkt auf der oberen Brust.",
+      "en": "Cable isolation exercise that brings the arms together from low to high, emphasising the upper chest."
+    },
+    "instructions": {
+      "de": [
+        "Stelle beide Rollen ganz nach unten, greife die Griffe mit nach vorn zeigenden Handflächen und stelle dich mittig mit einer leichten Schrittstellung hin.",
+        "Beuge die Ellbogen leicht und öffne die Arme seitlich neben dem Körper, bis du eine leichte Dehnung in der Brust spürst.",
+        "Führe die Griffe in einem Bogen nach vorn oben zusammen, bis sie sich auf Höhe der oberen Brust treffen, und atme dabei aus.",
+        "Spanne die obere Brust kurz an.",
+        "Senke die Arme langsam wieder in die Ausgangsposition und atme dabei ein.",
+        "Hebe die Schultern nicht mit an und halte den Oberkörper aufrecht.",
+        "Für die einarmige Ausführung arbeitest du nur mit einem Griff."
+      ],
+      "en": [
+        "Set both pulleys to the lowest position, grab the handles with palms facing forward and stand centred in a slight split stance.",
+        "Bend your elbows slightly and open your arms out beside your body until you feel a light stretch in your chest.",
+        "Bring the handles together in a forward and upward arc until they meet at upper chest height, breathing out.",
+        "Squeeze your upper chest briefly.",
+        "Lower your arms slowly back to the start, breathing in.",
+        "Do not shrug your shoulders and keep your torso upright.",
+        "For the single-arm version, use only one handle."
+      ]
+    },
+    "primaryMuscles": [
+      "CHEST"
+    ],
+    "secondaryMuscles": [
+      "FRONT_DELTS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "CABLE",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        1270,
+        1296,
+        1690
+      ],
+      "freeExerciseDb": [
+        "Low_Cable_Crossover"
+      ]
+    }
+  },
+  {
+    "key": "flat-bench-cable-fly",
+    "name": {
+      "de": "Fliegende auf der Flachbank (Kabelzug)",
+      "en": "Flat bench cable fly"
+    },
+    "searchTerms": {
+      "de": [
+        "Flat Bench Cable Fly",
+        "Lying Cable Fly",
+        "Kabelfliegende auf der Flachbank",
+        "Liegende Kabelfliegende"
+      ],
+      "en": [
+        "Lying cable fly",
+        "Flat bench cable flye"
+      ]
+    },
+    "summary": {
+      "de": "Fliegende auf der Flachbank zwischen zwei Kabelzügen, die die Brust auch in der Endposition unter Spannung hält.",
+      "en": "Flyes on a flat bench between two cable pulleys that keep the chest under tension even in the end position."
+    },
+    "instructions": {
+      "de": [
+        "Stelle eine Flachbank mittig zwischen zwei Kabelzüge, stelle beide Rollen ganz nach unten und greife die Griffe.",
+        "Lege dich hin, stelle die Füße fest auf und halte die Griffe mit leicht gebeugten Ellbogen über der Brust.",
+        "Öffne die Arme in einem Bogen seitlich, bis die Hände etwa auf Brusthöhe sind und du eine Dehnung spürst, und atme dabei ein.",
+        "Führe die Griffe im gleichen Bogen wieder über der Brust zusammen und atme dabei aus.",
+        "Halte den Ellbogenwinkel konstant und die Schulterblätter auf der Bank zusammen.",
+        "Gehe nur so tief, wie es deine Schulter ohne Schmerzen erlaubt.",
+        "Für die einarmige Ausführung greifst du nur einen Griff und hältst den Oberkörper ruhig auf der Bank."
+      ],
+      "en": [
+        "Place a flat bench centred between two cable stations, set both pulleys to the lowest position and grab the handles.",
+        "Lie down, plant your feet and hold the handles over your chest with slightly bent elbows.",
+        "Open your arms in an arc out to the sides until your hands are about chest level and you feel a stretch, breathing in.",
+        "Bring the handles back together over your chest along the same arc, breathing out.",
+        "Keep the elbow angle constant and your shoulder blades squeezed on the bench.",
+        "Only go as deep as your shoulders allow without pain.",
+        "For the single-arm version, use only one handle and keep your torso still on the bench."
+      ]
+    },
+    "primaryMuscles": [
+      "CHEST"
+    ],
+    "secondaryMuscles": [
+      "FRONT_DELTS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "CABLE",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [],
+      "freeExerciseDb": [
+        "Flat_Bench_Cable_Flyes"
+      ]
+    }
+  },
+  {
+    "key": "incline-cable-fly",
+    "name": {
+      "de": "Fliegende auf der Schrägbank (Kabelzug)",
+      "en": "Incline cable fly"
+    },
+    "searchTerms": {
+      "de": [
+        "Incline Cable Fly",
+        "Kabelfliegende auf der Schrägbank"
+      ],
+      "en": [
+        "Incline cable flye",
+        "Incline bench cable fly"
+      ]
+    },
+    "summary": {
+      "de": "Fliegende auf der Schrägbank am Kabelzug mit Schwerpunkt auf der oberen Brust.",
+      "en": "Cable flyes on an incline bench that emphasise the upper chest."
+    },
+    "instructions": {
+      "de": [
+        "Stelle eine Schrägbank auf 30 bis 45 Grad mittig zwischen zwei Kabelzüge, stelle beide Rollen ganz nach unten und greife die Griffe.",
+        "Lehne dich zurück und halte die Griffe mit leicht gebeugten Ellbogen über der oberen Brust.",
+        "Öffne die Arme in einem Bogen seitlich, bis du eine Dehnung in der Brust spürst, und atme dabei ein.",
+        "Führe die Griffe im gleichen Bogen über der oberen Brust zusammen und atme dabei aus.",
+        "Spanne die Brust oben kurz an, ohne die Griffe aneinanderzuschlagen.",
+        "Halte die Schultern unten und den Rücken am Polster.",
+        "Für die einarmige Ausführung greifst du nur einen Griff und hältst den Oberkörper ruhig auf der Bank."
+      ],
+      "en": [
+        "Place an incline bench at 30 to 45 degrees centred between two cable stations, set both pulleys to the lowest position and grab the handles.",
+        "Lean back and hold the handles over your upper chest with slightly bent elbows.",
+        "Open your arms in an arc out to the sides until you feel a stretch in your chest, breathing in.",
+        "Bring the handles together over your upper chest along the same arc, breathing out.",
+        "Squeeze your chest briefly at the top without knocking the handles together.",
+        "Keep your shoulders down and your back against the pad.",
+        "For the single-arm version, use only one handle and keep your torso still on the bench."
+      ]
+    },
+    "primaryMuscles": [
+      "CHEST"
+    ],
+    "secondaryMuscles": [
+      "FRONT_DELTS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "CABLE",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [],
+      "freeExerciseDb": [
+        "Incline_Cable_Flye"
+      ]
+    }
+  },
+  {
+    "key": "standing-cable-chest-press",
+    "name": {
+      "de": "Brustdrücken stehend (Kabelzug)",
+      "en": "Standing cable chest press"
+    },
+    "searchTerms": {
+      "de": [
+        "Cable Chest Press",
+        "Standing Cable Chest Press",
+        "Brustdrücken am Kabelzug",
+        "Kabel-Brustdrücken"
+      ],
+      "en": [
+        "Cable chest press",
+        "Standing cable press"
+      ]
+    },
+    "summary": {
+      "de": "Stehende Drückübung am Kabelzug für Brust und Trizeps, die zusätzlich die Rumpfstabilität fordert.",
+      "en": "Standing cable press for the chest and triceps that also challenges core stability."
+    },
+    "instructions": {
+      "de": [
+        "Stelle beide Rollen auf Brusthöhe ein, greife die Griffe und stelle dich mit dem Rücken zur Maschine in eine Schrittstellung.",
+        "Halte die Griffe neben der Brust, die Ellbogen zeigen etwa 45 Grad nach hinten außen.",
+        "Spanne den Rumpf an und drücke die Griffe nach vorn zusammen, bis die Arme fast gestreckt sind, und atme dabei aus.",
+        "Führe die Griffe kontrolliert zurück neben die Brust und atme dabei ein.",
+        "Halte den Oberkörper ruhig und lass dich nicht vom Zug nach hinten ziehen.",
+        "Einarmig drückst du nur einen Griff und hältst die Hüfte gerade nach vorn ausgerichtet."
+      ],
+      "en": [
+        "Set both pulleys to chest height, grab the handles and stand with your back to the machine in a split stance.",
+        "Hold the handles beside your chest with your elbows pointing back and out at about 45 degrees.",
+        "Brace your core and press the handles forward and together until your arms are almost straight, breathing out.",
+        "Return the handles under control beside your chest, breathing in.",
+        "Keep your torso still and do not let the cables pull you backwards.",
+        "For one arm, press a single handle and keep your hips square to the front."
+      ]
+    },
+    "primaryMuscles": [
+      "CHEST"
+    ],
+    "secondaryMuscles": [
+      "FRONT_DELTS",
+      "TRICEPS",
+      "ABS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "CABLE",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        1656,
+        1660
+      ],
+      "freeExerciseDb": [
+        "Cable_Chest_Press",
+        "Standing_Cable_Chest_Press",
+        "Incline_Cable_Chest_Press"
+      ]
+    }
+  },
+  {
+    "key": "dumbbell-fly",
+    "name": {
+      "de": "Fliegende auf der Flachbank (Kurzhantel)",
+      "en": "Dumbbell fly"
+    },
+    "searchTerms": {
+      "de": [
+        "Dumbbell Fly",
+        "Dumbbell Flys",
+        "Fliegende",
+        "Flys",
+        "Kurzhantel-Fliegende",
+        "KH-Fliegende"
+      ],
+      "en": [
+        "Dumbbell flye",
+        "Dumbbell chest fly",
+        "Flat dumbbell fly",
+        "DB fly"
+      ]
+    },
+    "summary": {
+      "de": "Isolationsübung auf der Flachbank, die die Brust über eine große Dehnung trainiert.",
+      "en": "Flat bench isolation exercise that trains the chest through a deep stretch."
+    },
+    "instructions": {
+      "de": [
+        "Lege dich mit zwei Kurzhanteln auf die Flachbank und halte sie mit leicht gebeugten Ellbogen über der Brust, die Handflächen zeigen zueinander.",
+        "Ziehe die Schulterblätter zusammen und stelle die Füße fest auf.",
+        "Atme ein und öffne die Arme in einem weiten Bogen seitlich, bis die Hanteln etwa auf Brusthöhe sind und du eine Dehnung spürst.",
+        "Führe die Hanteln im gleichen Bogen wieder über der Brust zusammen und atme dabei aus.",
+        "Halte den Ellbogenwinkel konstant, damit die Übung nicht zum Drücken wird.",
+        "Wähle ein leichtes Gewicht und gehe nicht tiefer, als es die Schulter schmerzfrei erlaubt.",
+        "Einarmig hältst du dich mit der freien Hand an der Bank fest und arbeitest mit nur einer Hantel."
+      ],
+      "en": [
+        "Lie on the flat bench with two dumbbells held over your chest, elbows slightly bent and palms facing each other.",
+        "Squeeze your shoulder blades together and plant your feet.",
+        "Breathe in and open your arms in a wide arc out to the sides until the dumbbells are about chest level and you feel a stretch.",
+        "Bring the dumbbells back together over your chest along the same arc, breathing out.",
+        "Keep the elbow angle constant so the exercise does not turn into a press.",
+        "Choose a light weight and do not go lower than your shoulders allow without pain.",
+        "For one arm, hold the bench with your free hand and work with a single dumbbell."
+      ]
+    },
+    "primaryMuscles": [
+      "CHEST"
+    ],
+    "secondaryMuscles": [
+      "FRONT_DELTS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "DUMBBELL",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        238
+      ],
+      "freeExerciseDb": [
+        "Dumbbell_Flyes",
+        "One-Arm_Flat_Bench_Dumbbell_Flye"
+      ]
+    }
+  },
+  {
+    "key": "dumbbell-incline-fly",
+    "name": {
+      "de": "Fliegende auf der Schrägbank (Kurzhantel)",
+      "en": "Incline dumbbell fly"
+    },
+    "searchTerms": {
+      "de": [
+        "Incline Dumbbell Fly",
+        "Incline Flys",
+        "Schrägbank-Fliegende",
+        "Schrägbankfliegende"
+      ],
+      "en": [
+        "Incline dumbbell flye",
+        "Incline DB fly",
+        "Incline fly",
+        "Dumbbell incline fly"
+      ]
+    },
+    "summary": {
+      "de": "Isolationsübung auf der Schrägbank mit Schwerpunkt auf der oberen Brust.",
+      "en": "Incline bench isolation exercise that emphasises the upper chest."
+    },
+    "instructions": {
+      "de": [
+        "Stelle die Bank auf 30 bis 45 Grad ein, lege dich mit zwei Kurzhanteln zurück und halte sie mit leicht gebeugten Ellbogen über der oberen Brust.",
+        "Ziehe die Schulterblätter zusammen und drücke den Rücken an das Polster.",
+        "Atme ein und öffne die Arme in einem weiten Bogen seitlich, bis du eine Dehnung in der oberen Brust spürst.",
+        "Führe die Hanteln im gleichen Bogen über der oberen Brust zusammen und atme dabei aus.",
+        "Halte den Ellbogenwinkel konstant und die Handgelenke gerade.",
+        "Arbeite langsam und mit leichtem Gewicht, besonders im gedehnten Bereich.",
+        "Für die einarmige Ausführung nimmst du nur eine Hantel und hältst den Rumpf gegen die Drehung stabil."
+      ],
+      "en": [
+        "Set the bench to 30 to 45 degrees, lie back with two dumbbells and hold them over your upper chest with slightly bent elbows.",
+        "Squeeze your shoulder blades together and press your back into the pad.",
+        "Breathe in and open your arms in a wide arc out to the sides until you feel a stretch in your upper chest.",
+        "Bring the dumbbells together over your upper chest along the same arc, breathing out.",
+        "Keep the elbow angle constant and your wrists straight.",
+        "Move slowly and use a light weight, especially in the stretched position.",
+        "For the single-arm version, use only one dumbbell and keep your torso stable against the rotation."
+      ]
+    },
+    "primaryMuscles": [
+      "CHEST"
+    ],
+    "secondaryMuscles": [
+      "FRONT_DELTS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "DUMBBELL",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        308
+      ],
+      "freeExerciseDb": [
+        "Incline_Dumbbell_Flyes",
+        "Incline_Dumbbell_Flyes_-_With_A_Twist"
+      ]
+    }
+  },
+  {
+    "key": "dumbbell-decline-fly",
+    "name": {
+      "de": "Fliegende auf der Negativbank (Kurzhantel)",
+      "en": "Decline dumbbell fly"
+    },
+    "searchTerms": {
+      "de": [
+        "Decline Dumbbell Fly",
+        "Decline Flys",
+        "Negativbank-Fliegende",
+        "Negativ-Fliegende"
+      ],
+      "en": [
+        "Decline dumbbell flye",
+        "Decline DB fly",
+        "Decline fly",
+        "Dumbbell decline fly"
+      ]
+    },
+    "summary": {
+      "de": "Isolationsübung auf der Negativbank mit Schwerpunkt auf der unteren Brust.",
+      "en": "Decline bench isolation exercise that emphasises the lower chest."
+    },
+    "instructions": {
+      "de": [
+        "Stelle die Negativbank auf 15 bis 30 Grad ein, hake die Beine ein und lege dich mit zwei Kurzhanteln zurück.",
+        "Halte die Hanteln mit leicht gebeugten Ellbogen über der Brust, die Handflächen zeigen zueinander.",
+        "Atme ein und öffne die Arme in einem weiten Bogen seitlich, bis du eine Dehnung in der Brust spürst.",
+        "Führe die Hanteln im gleichen Bogen über der Brust zusammen und atme dabei aus.",
+        "Halte den Ellbogenwinkel konstant und die Schulterblätter zusammen.",
+        "Setze dich am Satzende erst mit eng an der Brust gehaltenen Hanteln auf.",
+        "Für die einarmige Ausführung nimmst du nur eine Hantel und hältst den Rumpf gegen die Drehung stabil."
+      ],
+      "en": [
+        "Set the decline bench to 15 to 30 degrees, hook your legs in and lie back with two dumbbells.",
+        "Hold the dumbbells over your chest with slightly bent elbows, palms facing each other.",
+        "Breathe in and open your arms in a wide arc out to the sides until you feel a stretch in your chest.",
+        "Bring the dumbbells together over your chest along the same arc, breathing out.",
+        "Keep the elbow angle constant and your shoulder blades squeezed together.",
+        "At the end of the set, only sit up with the dumbbells held close to your chest.",
+        "For the single-arm version, use only one dumbbell and keep your torso stable against the rotation."
+      ]
+    },
+    "primaryMuscles": [
+      "CHEST"
+    ],
+    "secondaryMuscles": [
+      "FRONT_DELTS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "DUMBBELL",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        239
+      ],
+      "freeExerciseDb": [
+        "Decline_Dumbbell_Flyes"
+      ]
+    }
+  },
+  {
+    "key": "dumbbell-pullover",
+    "name": {
+      "de": "Überzüge (Kurzhantel)",
+      "en": "Dumbbell pullover"
+    },
+    "searchTerms": {
+      "de": [
+        "Dumbbell Pullover",
+        "Pullover",
+        "Kurzhantel-Pullover",
+        "Kurzhantel-Überzüge",
+        "Überzug"
+      ],
+      "en": [
+        "Pullover",
+        "DB pullover",
+        "Bent-arm dumbbell pullover",
+        "Straight-arm dumbbell pullover"
+      ]
+    },
+    "summary": {
+      "de": "Übung, die Brust, Latissimus und den langen Trizepskopf dehnt und kräftigt, indem eine Kurzhantel in einem Bogen hinter den Kopf und zurück geführt wird.",
+      "en": "Exercise that moves a dumbbell in an arc behind the head and back, stretching and strengthening the chest, lats and long head of the triceps."
+    },
+    "instructions": {
+      "de": [
+        "Lege dich mit dem oberen Rücken quer oder längs auf eine Flachbank und stelle die Füße fest auf den Boden.",
+        "Halte eine Kurzhantel mit beiden Händen an der oberen Scheibe, die Handflächen liegen flach darunter, und strecke die Arme mit leicht gebeugten Ellbogen über die Brust.",
+        "Atme ein und senke die Hantel in einem Bogen hinter den Kopf, bis die Oberarme etwa neben den Ohren sind und du eine Dehnung in Brust und Lat spürst.",
+        "Führe die Hantel im gleichen Bogen zurück über die Brust und atme dabei aus.",
+        "Halte den Ellbogenwinkel konstant und den Rumpf angespannt, damit kein starkes Hohlkreuz entsteht.",
+        "Wähle ein Gewicht, das du im gedehnten Bereich sicher kontrollieren kannst."
+      ],
+      "en": [
+        "Lie with your upper back across or along a flat bench and plant your feet firmly.",
+        "Hold one dumbbell with both hands under the top plate, palms flat, and extend your arms over your chest with slightly bent elbows.",
+        "Breathe in and lower the dumbbell in an arc behind your head until your upper arms are about beside your ears and you feel a stretch in your chest and lats.",
+        "Bring the dumbbell back over your chest along the same arc, breathing out.",
+        "Keep the elbow angle constant and your core braced so your lower back does not arch strongly.",
+        "Choose a weight you can control safely in the stretched position."
+      ]
+    },
+    "primaryMuscles": [
+      "CHEST"
+    ],
+    "secondaryMuscles": [
+      "LATS",
+      "TRICEPS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "DUMBBELL",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        1273
+      ],
+      "freeExerciseDb": [
+        "Straight-Arm_Dumbbell_Pullover",
+        "Bent-Arm_Dumbbell_Pullover"
+      ]
+    }
+  },
+  {
+    "key": "chest-dip",
+    "name": {
+      "de": "Dips (Brustvariante)",
+      "en": "Chest dip"
+    },
+    "searchTerms": {
+      "de": [
+        "Chest Dips",
+        "Brust-Dips",
+        "Dips vorgebeugt",
+        "Barrenstütz mit Vorlage"
+      ],
+      "en": [
+        "Chest dips",
+        "Forward-lean dip",
+        "Dips chest version"
+      ]
+    },
+    "summary": {
+      "de": "Körpergewichtsübung am Barren mit vorgeneigtem Oberkörper für die untere Brust, den Trizeps und die vordere Schulter.",
+      "en": "Bodyweight exercise on parallel bars with a forward lean for the lower chest, triceps and front delts."
+    },
+    "instructions": {
+      "de": [
+        "Stütze dich mit gestreckten Armen auf den Barren, die Schultern sind tief und von den Ohren weggezogen.",
+        "Neige den Oberkörper deutlich nach vorn und beuge die Knie, sodass die Füße hinter dir sind.",
+        "Atme ein und senke dich kontrolliert ab, indem du die Ellbogen beugst und leicht nach außen führst, bis die Oberarme etwa parallel zum Boden sind.",
+        "Drücke dich wieder nach oben, bis die Arme fast gestreckt sind, und atme dabei aus.",
+        "Lass die Schultern unten nicht nach vorn kippen und gehe nur so tief, wie es schmerzfrei möglich ist.",
+        "Wird die Übung zu leicht, häng Gewicht an einen Dipgürtel; ist sie zu schwer, nutze eine Dipmaschine mit Unterstützung oder ein Band."
+      ],
+      "en": [
+        "Support yourself on the parallel bars with straight arms, shoulders low and pulled away from your ears.",
+        "Lean your torso clearly forward and bend your knees so your feet are behind you.",
+        "Breathe in and lower yourself under control by bending your elbows and letting them flare slightly until your upper arms are about parallel to the floor.",
+        "Press yourself back up until your arms are almost straight, breathing out.",
+        "Do not let your shoulders roll forward at the bottom and only go as deep as you can without pain.",
+        "If it gets too easy, add weight with a dip belt; if it is too hard, use an assisted dip machine or a band."
+      ]
+    },
+    "primaryMuscles": [
+      "CHEST"
+    ],
+    "secondaryMuscles": [
+      "TRICEPS",
+      "FRONT_DELTS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "BODYWEIGHT",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        194,
+        2706
+      ],
+      "freeExerciseDb": [
+        "Dips_-_Chest_Version"
+      ]
+    }
+  },
+  {
+    "key": "push-up",
+    "name": {
+      "de": "Liegestütz",
+      "en": "Push-up"
+    },
+    "searchTerms": {
+      "de": [
+        "Push-up",
+        "Push-ups",
+        "Pushup",
+        "Pushups",
+        "Liegestütze",
+        "Liegestützen"
+      ],
+      "en": [
+        "Pushup",
+        "Push up",
+        "Press-up"
+      ]
+    },
+    "summary": {
+      "de": "Körpergewichtsübung für Brust, vordere Schulter und Trizeps, bei der der ganze Rumpf stabil gehalten wird.",
+      "en": "Bodyweight exercise for the chest, front delts and triceps that keeps the whole core stable."
+    },
+    "instructions": {
+      "de": [
+        "Setze die Hände etwas breiter als schulterbreit auf und strecke die Beine nach hinten, sodass du auf Händen und Fußspitzen stützt.",
+        "Spanne Bauch und Gesäß an, sodass Kopf, Rumpf und Beine eine gerade Linie bilden.",
+        "Atme ein und senke den Körper kontrolliert ab, bis die Brust knapp über dem Boden ist; die Ellbogen zeigen etwa 45 Grad vom Körper weg.",
+        "Drücke dich wieder nach oben, bis die Arme gestreckt sind, und atme dabei aus.",
+        "Lass die Hüfte weder durchhängen noch nach oben wandern und halte den Kopf in Verlängerung der Wirbelsäule.",
+        "Zu schwer? Mach die Variante mit erhöhten Händen. Zu leicht? Leg eine Hantelscheibe auf den oberen Rücken oder nutze eine Weste."
+      ],
+      "en": [
+        "Place your hands slightly wider than shoulder width and extend your legs back so you are supported on hands and toes.",
+        "Brace your abs and glutes so head, torso and legs form a straight line.",
+        "Breathe in and lower your body under control until your chest is just above the floor, elbows about 45 degrees from your torso.",
+        "Press yourself back up until your arms are straight, breathing out.",
+        "Do not let your hips sag or pike up and keep your head in line with your spine.",
+        "Too hard? Use the hands-elevated version. Too easy? Place a plate on your upper back or wear a vest."
+      ]
+    },
+    "primaryMuscles": [
+      "CHEST"
+    ],
+    "secondaryMuscles": [
+      "FRONT_DELTS",
+      "TRICEPS",
+      "ABS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "BODYWEIGHT",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        1551,
+        1902,
+        1209
+      ],
+      "freeExerciseDb": [
+        "Pushups",
+        "Pushups_Close_and_Wide_Hand_Positions"
+      ]
+    }
+  },
+  {
+    "key": "incline-push-up",
+    "name": {
+      "de": "Liegestütz mit erhöhten Händen",
+      "en": "Incline push-up"
+    },
+    "searchTerms": {
+      "de": [
+        "Incline Push-up",
+        "Incline Pushup",
+        "Liegestütze mit erhöhten Händen",
+        "Schräge Liegestütze",
+        "Liegestütz an der Bank"
+      ],
+      "en": [
+        "Incline pushup",
+        "Hands-elevated push-up",
+        "Bench push-up"
+      ]
+    },
+    "summary": {
+      "de": "Leichtere Liegestützvariante mit den Händen auf einer Erhöhung, ideal für Einsteiger, für Brust, Schulter und Trizeps.",
+      "en": "Easier push-up variation with the hands on a raised surface, ideal for beginners, for the chest, shoulders and triceps."
+    },
+    "instructions": {
+      "de": [
+        "Stütze die Hände etwas breiter als schulterbreit auf einer Bank, Box oder Stange in Hüft- bis Brusthöhe ab.",
+        "Gehe mit den Füßen so weit zurück, dass dein Körper eine gerade schräge Linie bildet, und spanne Bauch und Gesäß an.",
+        "Atme ein und senke die Brust kontrolliert zur Kante der Erhöhung; die Ellbogen zeigen etwa 45 Grad vom Körper weg.",
+        "Drücke dich wieder nach oben, bis die Arme gestreckt sind, und atme dabei aus.",
+        "Halte die Hüfte in Linie mit Schultern und Füßen.",
+        "Je niedriger die Erhöhung, desto schwerer wird die Übung."
+      ],
+      "en": [
+        "Place your hands slightly wider than shoulder width on a bench, box or bar at hip to chest height.",
+        "Walk your feet back until your body forms a straight angled line and brace your abs and glutes.",
+        "Breathe in and lower your chest under control to the edge of the surface, elbows about 45 degrees from your torso.",
+        "Press yourself back up until your arms are straight, breathing out.",
+        "Keep your hips in line with your shoulders and feet.",
+        "The lower the surface, the harder the exercise."
+      ]
+    },
+    "primaryMuscles": [
+      "CHEST"
+    ],
+    "secondaryMuscles": [
+      "FRONT_DELTS",
+      "TRICEPS",
+      "ABS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "BODYWEIGHT",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        1111
+      ],
+      "freeExerciseDb": [
+        "Incline_Push-Up",
+        "Incline_Push-Up_Medium",
+        "Incline_Push-Up_Wide"
+      ]
+    }
+  },
+  {
+    "key": "decline-push-up",
+    "name": {
+      "de": "Liegestütz mit erhöhten Füßen",
+      "en": "Decline push-up"
+    },
+    "searchTerms": {
+      "de": [
+        "Decline Push-up",
+        "Decline Pushup",
+        "Feet-Elevated Push-up",
+        "Liegestütze mit erhöhten Füßen"
+      ],
+      "en": [
+        "Decline pushup",
+        "Feet-elevated push-up",
+        "Push-up with feet elevated"
+      ]
+    },
+    "summary": {
+      "de": "Schwerere Liegestützvariante mit den Füßen auf einer Erhöhung, die obere Brust und vordere Schulter stärker belastet.",
+      "en": "Harder push-up variation with the feet raised that puts more load on the upper chest and front delts."
+    },
+    "instructions": {
+      "de": [
+        "Lege die Füße auf eine Bank oder Box und setze die Hände etwas breiter als schulterbreit auf den Boden.",
+        "Spanne Bauch und Gesäß an, sodass Körper und Beine eine gerade Linie bilden.",
+        "Atme ein und senke den Körper kontrolliert ab, bis Brust oder Kinn knapp über dem Boden sind.",
+        "Drücke dich wieder nach oben, bis die Arme gestreckt sind, und atme dabei aus.",
+        "Lass die Hüfte nicht durchhängen und halte den Kopf in Verlängerung der Wirbelsäule.",
+        "Je höher die Füße liegen, desto mehr verschiebt sich die Last auf die Schultern."
+      ],
+      "en": [
+        "Place your feet on a bench or box and your hands on the floor slightly wider than shoulder width.",
+        "Brace your abs and glutes so your body and legs form a straight line.",
+        "Breathe in and lower your body under control until your chest or chin is just above the floor.",
+        "Press yourself back up until your arms are straight, breathing out.",
+        "Do not let your hips sag and keep your head in line with your spine.",
+        "The higher your feet, the more the load shifts to your shoulders."
+      ]
+    },
+    "primaryMuscles": [
+      "CHEST"
+    ],
+    "secondaryMuscles": [
+      "FRONT_DELTS",
+      "TRICEPS",
+      "ABS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "BODYWEIGHT",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        1112
+      ],
+      "freeExerciseDb": [
+        "Decline_Push-Up",
+        "Push-Ups_With_Feet_Elevated"
+      ]
+    }
+  },
+  {
+    "key": "wide-push-up",
+    "name": {
+      "de": "Liegestütz (breit)",
+      "en": "Wide push-up"
+    },
+    "searchTerms": {
+      "de": [
+        "Wide Push-up",
+        "Wide Pushup",
+        "Wide Grip Push-up",
+        "Breiter Liegestütz",
+        "Breite Liegestütze"
+      ],
+      "en": [
+        "Wide pushup",
+        "Wide-grip push-up",
+        "Wide-hands push-up"
+      ]
+    },
+    "summary": {
+      "de": "Liegestützvariante mit weitem Handabstand, die die Brust stärker und den Trizeps weniger belastet.",
+      "en": "Push-up variation with a wide hand position that loads the chest more and the triceps less."
+    },
+    "instructions": {
+      "de": [
+        "Setze die Hände etwa eineinhalb Schulterbreiten auseinander auf, die Finger zeigen nach vorn oder leicht nach außen.",
+        "Strecke die Beine nach hinten und spanne Bauch und Gesäß an, sodass dein Körper eine gerade Linie bildet.",
+        "Atme ein und senke den Körper kontrolliert ab, bis die Brust knapp über dem Boden ist.",
+        "Drücke dich wieder nach oben, bis die Arme gestreckt sind, und atme dabei aus.",
+        "Lass die Ellbogen nicht ganz seitlich auf Schulterhöhe ausbrechen, sondern leicht schräg nach hinten zeigen.",
+        "Halte die Hüfte stabil in einer Linie mit Schultern und Füßen."
+      ],
+      "en": [
+        "Place your hands about one and a half shoulder widths apart, fingers pointing forward or slightly out.",
+        "Extend your legs back and brace your abs and glutes so your body forms a straight line.",
+        "Breathe in and lower your body under control until your chest is just above the floor.",
+        "Press yourself back up until your arms are straight, breathing out.",
+        "Do not let your elbows flare fully out to shoulder height; keep them angled slightly back.",
+        "Keep your hips stable in line with your shoulders and feet."
+      ]
+    },
+    "primaryMuscles": [
+      "CHEST"
+    ],
+    "secondaryMuscles": [
+      "FRONT_DELTS",
+      "TRICEPS",
+      "ABS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "BODYWEIGHT",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        1964
+      ],
+      "freeExerciseDb": [
+        "Push-Up_Wide"
+      ]
+    }
+  },
+  {
+    "key": "deficit-push-up",
+    "name": {
+      "de": "Liegestütz mit Defizit",
+      "en": "Deficit push-up"
+    },
+    "searchTerms": {
+      "de": [
+        "Deficit Push-up",
+        "Deficit Pushup",
+        "Defizit-Liegestütz",
+        "Liegestütz an Griffen",
+        "Liegestütz auf Parallettes"
+      ],
+      "en": [
+        "Deficit pushup",
+        "Parallette push-up",
+        "Push-up on handles"
+      ]
+    },
+    "summary": {
+      "de": "Liegestütz auf Griffen oder Erhöhungen unter den Händen, der durch den größeren Bewegungsweg die Brust stärker dehnt.",
+      "en": "Push-up on handles or raised blocks under the hands that stretches the chest more through a longer range of motion."
+    },
+    "instructions": {
+      "de": [
+        "Stelle zwei Liegestützgriffe, Parallettes oder Hantelscheiben etwas breiter als schulterbreit auf und stütze dich darauf.",
+        "Strecke die Beine nach hinten und spanne Bauch und Gesäß an, sodass dein Körper eine gerade Linie bildet.",
+        "Atme ein und senke dich kontrolliert ab, bis die Brust unter die Höhe der Hände sinkt und du eine Dehnung spürst.",
+        "Drücke dich wieder nach oben, bis die Arme gestreckt sind, und atme dabei aus.",
+        "Gehe nur so tief, wie es deine Schultern ohne Schmerzen erlauben.",
+        "Halte die Handgelenke gerade über den Griffen."
+      ],
+      "en": [
+        "Set up two push-up handles, parallettes or weight plates slightly wider than shoulder width and support yourself on them.",
+        "Extend your legs back and brace your abs and glutes so your body forms a straight line.",
+        "Breathe in and lower yourself under control until your chest drops below hand level and you feel a stretch.",
+        "Press yourself back up until your arms are straight, breathing out.",
+        "Only go as deep as your shoulders allow without pain.",
+        "Keep your wrists straight over the handles."
+      ]
+    },
+    "primaryMuscles": [
+      "CHEST"
+    ],
+    "secondaryMuscles": [
+      "FRONT_DELTS",
+      "TRICEPS",
+      "ABS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "BODYWEIGHT",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        1777,
+        1113
+      ],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "one-arm-push-up",
+    "name": {
+      "de": "Einarmiger Liegestütz",
+      "en": "One-arm push-up"
+    },
+    "searchTerms": {
+      "de": [
+        "One-Arm Push-up",
+        "One Arm Pushup",
+        "Single-Arm Push-up",
+        "Einarmige Liegestütze"
+      ],
+      "en": [
+        "One-arm pushup",
+        "Single-arm push-up",
+        "One-armed push-up",
+        "One-handed push-up"
+      ]
+    },
+    "summary": {
+      "de": "Anspruchsvolle einseitige Liegestützvariante, die Brust, Trizeps und die gesamte Rumpfstabilität stark fordert.",
+      "en": "Demanding single-arm push-up variation that heavily challenges the chest, triceps and overall core stability."
+    },
+    "instructions": {
+      "de": [
+        "Stelle die Füße deutlich breiter als hüftbreit auf und setze eine Hand unter der Brustmitte auf, den freien Arm legst du auf den Rücken.",
+        "Spanne Bauch, Gesäß und Beine fest an, sodass der Körper gerade bleibt und nicht zur Seite kippt.",
+        "Atme ein und senke dich kontrolliert ab, bis die Brust knapp über dem Boden ist; der Ellbogen bleibt nah am Körper.",
+        "Drücke dich wieder nach oben, bis der Arm gestreckt ist, und atme dabei aus.",
+        "Halte Schultern und Hüfte möglichst parallel zum Boden und vermeide ein starkes Verdrehen.",
+        "Mache alle Wiederholungen mit einem Arm und wechsle dann die Seite.",
+        "Als Vorstufe eignen sich einarmige Liegestütze mit erhöhter Hand auf einer Bank."
+      ],
+      "en": [
+        "Set your feet clearly wider than hip width and place one hand under the middle of your chest, with the free arm behind your back.",
+        "Brace your abs, glutes and legs firmly so your body stays straight and does not tip sideways.",
+        "Breathe in and lower yourself under control until your chest is just above the floor, keeping the elbow close to your body.",
+        "Press yourself back up until the arm is straight, breathing out.",
+        "Keep your shoulders and hips as parallel to the floor as possible and avoid twisting.",
+        "Do all reps with one arm, then switch sides.",
+        "As an easier variation, start with one-arm push-ups with the hand elevated on a bench."
+      ]
+    },
+    "primaryMuscles": [
+      "CHEST"
+    ],
+    "secondaryMuscles": [
+      "TRICEPS",
+      "FRONT_DELTS",
+      "OBLIQUES"
+    ],
+    "category": "COMPOUND",
+    "equipment": "BODYWEIGHT",
+    "laterality": "UNILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        1293
+      ],
+      "freeExerciseDb": [
+        "Single-Arm_Push-Up"
+      ]
+    }
+  },
+  {
+    "key": "suspension-push-up",
+    "name": {
+      "de": "Liegestütz (Schlingentrainer)",
+      "en": "Suspension push-up"
+    },
+    "searchTerms": {
+      "de": [
+        "TRX Push-up",
+        "TRX-Liegestütz",
+        "Ring Push-up",
+        "Liegestütz an Ringen",
+        "Suspension Push-up"
+      ],
+      "en": [
+        "TRX push-up",
+        "Ring push-up",
+        "Suspended push-up"
+      ]
+    },
+    "summary": {
+      "de": "Liegestütz an Schlingentrainer oder Turnringen, bei dem die instabilen Griffe Brust, Schultern und Rumpf zusätzlich fordern.",
+      "en": "Push-up on a suspension trainer or gymnastic rings where the unstable handles further challenge the chest, shoulders and core."
+    },
+    "instructions": {
+      "de": [
+        "Stelle die Griffe auf etwa Kniehöhe ein, greife sie und gehe mit gestreckten Armen in eine schräge Stützposition.",
+        "Spanne Bauch und Gesäß an, sodass dein Körper von Kopf bis Fuß eine gerade Linie bildet.",
+        "Atme ein und senke dich kontrolliert ab, bis die Hände neben der Brust sind; halte die Griffe dabei nah am Körper.",
+        "Drücke dich wieder nach oben, bis die Arme gestreckt sind, und atme dabei aus.",
+        "Lass die Griffe nicht nach außen wegdriften und die Schultern nicht nach vorn fallen.",
+        "Je flacher dein Körper zum Boden steht, desto schwerer wird die Übung."
+      ],
+      "en": [
+        "Set the handles to about knee height, grab them and lean into an angled support position with straight arms.",
+        "Brace your abs and glutes so your body forms a straight line from head to feet.",
+        "Breathe in and lower yourself under control until your hands are beside your chest, keeping the handles close to your body.",
+        "Press yourself back up until your arms are straight, breathing out.",
+        "Do not let the handles drift outward or your shoulders drop forward.",
+        "The more horizontal your body, the harder the exercise."
+      ]
+    },
+    "primaryMuscles": [
+      "CHEST"
+    ],
+    "secondaryMuscles": [
+      "FRONT_DELTS",
+      "TRICEPS",
+      "ABS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "SUSPENSION",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        2764
+      ],
+      "freeExerciseDb": [
+        "Suspended_Push-Up"
+      ]
+    }
+  },
+  {
+    "key": "suspension-chest-fly",
+    "name": {
+      "de": "Fliegende (Schlingentrainer)",
+      "en": "Suspension chest fly"
+    },
+    "searchTerms": {
+      "de": [
+        "TRX Fly",
+        "TRX Chest Fly",
+        "TRX-Fliegende",
+        "Ring Fly",
+        "Fliegende an Ringen",
+        "Suspension Chest Fly"
+      ],
+      "en": [
+        "TRX chest fly",
+        "TRX fly",
+        "Ring fly",
+        "Ring chest fly",
+        "Suspension fly"
+      ]
+    },
+    "summary": {
+      "de": "Fliegende an Schlingentrainer oder Turnringen, die die Brust mit dem eigenen Körpergewicht isoliert und den Rumpf fordert.",
+      "en": "Flyes on a suspension trainer or gymnastic rings that isolate the chest with bodyweight and challenge the core."
+    },
+    "instructions": {
+      "de": [
+        "Stelle die Griffe auf etwa Brusthöhe ein, greife sie und lehne dich mit fast gestreckten Armen vor dem Körper nach vorn.",
+        "Spanne Bauch und Gesäß an, sodass dein Körper eine gerade Linie bildet.",
+        "Atme ein und öffne die Arme kontrolliert seitlich, während der Körper nach vorn sinkt, bis du eine Dehnung in der Brust spürst.",
+        "Führe die Arme mit gleichem Ellbogenwinkel wieder vor der Brust zusammen und atme dabei aus.",
+        "Beginne eher aufrecht und gehe erst flacher, wenn du die Bewegung sicher kontrollierst.",
+        "Öffne die Arme nicht weiter, als es die Schulter schmerzfrei erlaubt."
+      ],
+      "en": [
+        "Set the handles to about chest height, grab them and lean forward with almost straight arms in front of you.",
+        "Brace your abs and glutes so your body forms a straight line.",
+        "Breathe in and open your arms out to the sides under control as your body sinks forward until you feel a stretch in your chest.",
+        "Bring your arms back together in front of your chest with the same elbow angle, breathing out.",
+        "Start fairly upright and only lean further once you control the movement safely.",
+        "Do not open your arms further than your shoulders allow without pain."
+      ]
+    },
+    "primaryMuscles": [
+      "CHEST"
+    ],
+    "secondaryMuscles": [
+      "FRONT_DELTS",
+      "ABS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "SUSPENSION",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        2763
+      ],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "band-chest-press",
+    "name": {
+      "de": "Brustdrücken (Band)",
+      "en": "Band chest press"
+    },
+    "searchTerms": {
+      "de": [
+        "Band Chest Press",
+        "Resistance Band Chest Press",
+        "Brustdrücken mit Widerstandsband",
+        "Brustdrücken mit Theraband"
+      ],
+      "en": [
+        "Resistance band chest press",
+        "Banded chest press"
+      ]
+    },
+    "summary": {
+      "de": "Stehende Drückübung mit Widerstandsband für Brust und Trizeps, gut für Training zu Hause oder zum Aufwärmen.",
+      "en": "Standing press with a resistance band for the chest and triceps, good for home training or warming up."
+    },
+    "instructions": {
+      "de": [
+        "Befestige das Band auf Brusthöhe hinter dir oder lege es um den oberen Rücken und greife beide Enden.",
+        "Stelle dich in eine Schrittstellung, halte die Hände neben der Brust und spanne den Rumpf an.",
+        "Drücke die Hände nach vorn zusammen, bis die Arme fast gestreckt sind, und atme dabei aus.",
+        "Führe die Hände kontrolliert zurück neben die Brust und atme dabei ein.",
+        "Halte den Oberkörper aufrecht und lass dich nicht vom Band nach hinten ziehen.",
+        "Einarmig drückst du nur ein Ende und hältst die Hüfte gerade nach vorn ausgerichtet."
+      ],
+      "en": [
+        "Anchor the band at chest height behind you or wrap it around your upper back and grab both ends.",
+        "Stand in a split stance, hold your hands beside your chest and brace your core.",
+        "Press your hands forward and together until your arms are almost straight, breathing out.",
+        "Return your hands under control beside your chest, breathing in.",
+        "Keep your torso upright and do not let the band pull you backwards.",
+        "For one arm, press a single end and keep your hips square to the front."
+      ]
+    },
+    "primaryMuscles": [
+      "CHEST"
+    ],
+    "secondaryMuscles": [
+      "FRONT_DELTS",
+      "TRICEPS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "BAND",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "band-chest-fly",
+    "name": {
+      "de": "Fliegende (Band)",
+      "en": "Band chest fly"
+    },
+    "searchTerms": {
+      "de": [
+        "Band Chest Fly",
+        "Band Fly",
+        "Resistance Band Fly",
+        "Fliegende mit Widerstandsband"
+      ],
+      "en": [
+        "Band fly",
+        "Resistance band fly",
+        "Resistance band chest fly",
+        "Banded chest fly"
+      ]
+    },
+    "summary": {
+      "de": "Isolationsübung mit Widerstandsband, die die Brust durch das Zusammenführen der Arme trainiert.",
+      "en": "Isolation exercise with a resistance band that trains the chest by bringing the arms together."
+    },
+    "instructions": {
+      "de": [
+        "Befestige das Band auf Brusthöhe hinter dir, greife beide Enden und gehe so weit nach vorn, dass das Band leicht gespannt ist.",
+        "Stelle dich in eine Schrittstellung, beuge die Ellbogen leicht und öffne die Arme seitlich auf Brusthöhe.",
+        "Führe die Hände in einem Bogen vor der Brust zusammen und atme dabei aus.",
+        "Spanne die Brust kurz an.",
+        "Öffne die Arme langsam wieder und atme dabei ein.",
+        "Halte den Ellbogenwinkel konstant und die Schultern unten.",
+        "Für die einarmige Ausführung stellst du dich seitlich zum Ankerpunkt und führst ein Bandende bis vor die Körpermitte."
+      ],
+      "en": [
+        "Anchor the band at chest height behind you, grab both ends and step forward until the band is lightly tensioned.",
+        "Stand in a split stance, bend your elbows slightly and open your arms out to the sides at chest height.",
+        "Bring your hands together in an arc in front of your chest, breathing out.",
+        "Squeeze your chest briefly.",
+        "Open your arms slowly again, breathing in.",
+        "Keep the elbow angle constant and your shoulders down.",
+        "For the single-arm version, stand side-on to the anchor and bring one end of the band in front of your midline."
+      ]
+    },
+    "primaryMuscles": [
+      "CHEST"
+    ],
+    "secondaryMuscles": [
+      "FRONT_DELTS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "BAND",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [],
+      "freeExerciseDb": [
+        "Cross_Over_-_With_Bands"
+      ]
+    }
+  },
+  {
+    "key": "svend-press",
+    "name": {
+      "de": "Svend Press",
+      "en": "Svend press"
+    },
+    "searchTerms": {
+      "de": [
+        "Plate Squeeze Press",
+        "Plate Pinch Press"
+      ],
+      "en": [
+        "Plate squeeze press",
+        "Plate pinch press"
+      ]
+    },
+    "summary": {
+      "de": "Drückübung mit zwischen den Händen gepressten Hantelscheiben, die die innere Brust stark anspannt.",
+      "en": "Press with weight plates squeezed between the hands that strongly engages the inner chest."
+    },
+    "instructions": {
+      "de": [
+        "Stelle dich aufrecht hin und presse eine oder zwei kleine Hantelscheiben mit flachen Händen vor der Brust zusammen.",
+        "Halte die Ellbogen seitlich angehoben und die Schultern unten.",
+        "Drücke die Scheiben auf Brusthöhe gerade nach vorn, bis die Arme fast gestreckt sind, und atme dabei aus.",
+        "Halte den Anpressdruck zwischen den Händen die ganze Zeit aufrecht.",
+        "Führe die Scheiben langsam zurück zur Brust und atme dabei ein.",
+        "Lehne dich nicht zurück, sondern halte den Rumpf angespannt."
+      ],
+      "en": [
+        "Stand upright and squeeze one or two small weight plates together with flat hands in front of your chest.",
+        "Keep your elbows raised out to the sides and your shoulders down.",
+        "Press the plates straight forward at chest height until your arms are almost straight, breathing out.",
+        "Maintain the squeeze between your hands the whole time.",
+        "Bring the plates slowly back to your chest, breathing in.",
+        "Do not lean back; keep your core braced."
+      ]
+    },
+    "primaryMuscles": [
+      "CHEST"
+    ],
+    "secondaryMuscles": [
+      "FRONT_DELTS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "PLATE",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [],
+      "freeExerciseDb": [
+        "Svend_Press"
+      ]
+    }
+  }
+]

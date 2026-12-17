@@ -1,0 +1,808 @@
+[
+  {
+    "key": "barbell-wrist-curl",
+    "name": {
+      "de": "Handgelenkcurl (Langhantel)",
+      "en": "Barbell wrist curl"
+    },
+    "searchTerms": {
+      "de": [
+        "Wrist Curl",
+        "Barbell Wrist Curl",
+        "Unterarmcurl",
+        "Handgelenk-Curl",
+        "Handgelenkbeugen",
+        "Unterarmbeugen"
+      ],
+      "en": [
+        "Wrist curl",
+        "Forearm curl",
+        "Palms-up wrist curl",
+        "Seated barbell wrist curl"
+      ]
+    },
+    "summary": {
+      "de": "Isolationsübung für die Beugemuskeln an der Innenseite des Unterarms, die Griffkraft und Unterarmumfang aufbaut.",
+      "en": "Isolation exercise for the flexors on the inner forearm that builds grip strength and forearm size."
+    },
+    "instructions": {
+      "de": [
+        "Setze dich an das Ende einer Flachbank, lege die Unterarme auf die Oberschenkel oder die Bank und lass die Handgelenke knapp über die Kante hinausragen.",
+        "Greife die Langhantel schulterbreit im Untergriff, die Handflächen zeigen nach oben.",
+        "Atme ein und senke die Stange kontrolliert ab, indem du die Handgelenke nach unten sinken lässt; du darfst die Stange dabei bis in die Fingerspitzen rollen lassen.",
+        "Schließe die Finger wieder um die Stange und rolle die Handgelenke so weit wie möglich nach oben ein, ohne die Unterarme anzuheben.",
+        "Halte oben kurz die Spannung und atme beim Einrollen aus.",
+        "Bewege nur die Handgelenke; die Unterarme bleiben fest aufgelegt und die Ellbogen ruhig.",
+        "Arbeite mit eher leichtem Gewicht und höheren Wiederholungen, statt mit Schwung aus den Armen nachzuhelfen."
+      ],
+      "en": [
+        "Sit at the end of a flat bench, rest your forearms on your thighs or the bench and let your wrists hang just past the edge.",
+        "Hold the barbell shoulder-width apart with an underhand grip, palms facing up.",
+        "Breathe in and lower the bar under control by letting your wrists drop; you may let the bar roll down into your fingertips.",
+        "Close your fingers around the bar again and curl your wrists up as far as possible without lifting your forearms.",
+        "Hold the squeeze briefly at the top and breathe out as you curl up.",
+        "Move only at the wrists; your forearms stay pressed down and your elbows stay still.",
+        "Use a fairly light weight and higher reps rather than helping with momentum from your arms."
+      ]
+    },
+    "primaryMuscles": [
+      "FOREARMS"
+    ],
+    "secondaryMuscles": [],
+    "category": "ISOLATION",
+    "equipment": "BARBELL",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        51
+      ],
+      "freeExerciseDb": [
+        "Palms-Up_Barbell_Wrist_Curl_Over_A_Bench",
+        "Seated_Palm-Up_Barbell_Wrist_Curl",
+        "Standing_Palms-Up_Barbell_Behind_The_Back_Wrist_Curl"
+      ]
+    }
+  },
+  {
+    "key": "dumbbell-wrist-curl",
+    "name": {
+      "de": "Handgelenkcurl (Kurzhantel)",
+      "en": "Dumbbell wrist curl"
+    },
+    "searchTerms": {
+      "de": [
+        "Dumbbell Wrist Curl",
+        "Kurzhantel-Handgelenkcurl",
+        "Unterarmcurl mit Kurzhantel"
+      ],
+      "en": [
+        "Dumbbell forearm curl",
+        "Palms-up dumbbell wrist curl",
+        "DB wrist curl"
+      ]
+    },
+    "summary": {
+      "de": "Isolationsübung für die Unterarmbeuger mit freier Handgelenkstellung, die Griffkraft und Unterarmumfang aufbaut.",
+      "en": "Isolation exercise for the forearm flexors with a free wrist position that builds grip strength and forearm size."
+    },
+    "instructions": {
+      "de": [
+        "Setze dich auf eine Flachbank, lege die Unterarme auf die Oberschenkel und lass die Handgelenke über die Knie hinausragen.",
+        "Halte in jeder Hand eine Kurzhantel im Untergriff, die Handflächen zeigen nach oben.",
+        "Atme ein und lass die Handgelenke kontrolliert nach unten sinken, bis du eine Dehnung im Unterarm spürst.",
+        "Rolle die Hanteln mit den Handgelenken so weit wie möglich nach oben und atme dabei aus.",
+        "Halte oben kurz die Spannung und senke die Hanteln dann langsam wieder ab.",
+        "Lass die Unterarme auf den Oberschenkeln liegen und hebe die Ellbogen nicht an.",
+        "Für die einarmige Ausführung legst du nur einen Unterarm auf und stützt dich mit der freien Hand am Knie ab."
+      ],
+      "en": [
+        "Sit on a flat bench, rest your forearms on your thighs and let your wrists hang past your knees.",
+        "Hold a dumbbell in each hand with an underhand grip, palms facing up.",
+        "Breathe in and let your wrists drop under control until you feel a stretch in the forearm.",
+        "Curl the dumbbells up with your wrists as far as possible and breathe out.",
+        "Hold the squeeze briefly at the top, then lower the dumbbells slowly again.",
+        "Keep your forearms resting on your thighs and do not lift your elbows.",
+        "For the single-arm version, rest only one forearm and brace your free hand on your knee."
+      ]
+    },
+    "primaryMuscles": [
+      "FOREARMS"
+    ],
+    "secondaryMuscles": [],
+    "category": "ISOLATION",
+    "equipment": "DUMBBELL",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        1205,
+        1333
+      ],
+      "freeExerciseDb": [
+        "Palms-Up_Dumbbell_Wrist_Curl_Over_A_Bench",
+        "Seated_Dumbbell_Palms-Up_Wrist_Curl",
+        "Seated_One-Arm_Dumbbell_Palms-Up_Wrist_Curl"
+      ]
+    }
+  },
+  {
+    "key": "cable-wrist-curl",
+    "name": {
+      "de": "Handgelenkcurl (Kabelzug)",
+      "en": "Cable wrist curl"
+    },
+    "searchTerms": {
+      "de": [
+        "Cable Wrist Curl",
+        "Handgelenkcurl am Kabel",
+        "Unterarmcurl am Kabel"
+      ],
+      "en": [
+        "Cable forearm curl",
+        "Low pulley wrist curl"
+      ]
+    },
+    "summary": {
+      "de": "Handgelenkcurl am unteren Kabelzug, der die Unterarmbeuger über den ganzen Bewegungsweg gleichmäßig belastet.",
+      "en": "Wrist curl on the low cable that loads the forearm flexors evenly through the whole range of motion."
+    },
+    "instructions": {
+      "de": [
+        "Hänge eine kurze Stange an den unteren Kabelzug, setze dich davor auf eine Bank und lege die Unterarme auf die Oberschenkel.",
+        "Greife die Stange im Untergriff, sodass die Handgelenke über die Knie hinausragen und das Kabel leicht gespannt ist.",
+        "Atme ein und lass die Handgelenke kontrolliert nach unten sinken, bis du eine Dehnung im Unterarm spürst.",
+        "Rolle die Stange mit den Handgelenken so weit wie möglich nach oben und atme dabei aus.",
+        "Halte oben kurz die Spannung und senke die Stange langsam wieder ab.",
+        "Lass die Unterarme liegen und ziehe nicht mit Bizeps oder Oberkörper nach.",
+        "Für die einarmige Ausführung nimmst du einen Einzelgriff und arbeitest mit einer Hand."
+      ],
+      "en": [
+        "Attach a short bar to the low cable, sit on a bench in front of it and rest your forearms on your thighs.",
+        "Grip the bar underhand so your wrists hang past your knees and the cable is slightly taut.",
+        "Breathe in and let your wrists drop under control until you feel a stretch in the forearm.",
+        "Curl the bar up with your wrists as far as possible and breathe out.",
+        "Hold the squeeze briefly at the top and lower the bar slowly again.",
+        "Keep your forearms down and do not pull with your biceps or upper body.",
+        "For the single-arm version, use a single handle and work with one hand."
+      ]
+    },
+    "primaryMuscles": [
+      "FOREARMS"
+    ],
+    "secondaryMuscles": [],
+    "category": "ISOLATION",
+    "equipment": "CABLE",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        1771
+      ],
+      "freeExerciseDb": [
+        "Cable_Wrist_Curl",
+        "Seated_Two-Arm_Palms-Up_Low-Pulley_Wrist_Curl"
+      ]
+    }
+  },
+  {
+    "key": "barbell-reverse-wrist-curl",
+    "name": {
+      "de": "Reverse Handgelenkcurl (Langhantel)",
+      "en": "Barbell reverse wrist curl"
+    },
+    "searchTerms": {
+      "de": [
+        "Reverse Wrist Curl",
+        "Barbell Reverse Wrist Curl",
+        "Wrist Extension",
+        "Handgelenkstrecken",
+        "Umgekehrter Handgelenkcurl",
+        "Handgelenkcurl im Obergriff"
+      ],
+      "en": [
+        "Reverse wrist curl",
+        "Wrist extension",
+        "Barbell wrist extension",
+        "Palms-down wrist curl"
+      ]
+    },
+    "summary": {
+      "de": "Isolationsübung für die Streckmuskeln an der Außenseite des Unterarms, die das Handgelenk stabilisiert und ein Gegengewicht zu den Beugern schafft.",
+      "en": "Isolation exercise for the extensors on the outer forearm that stabilises the wrist and balances out the flexors."
+    },
+    "instructions": {
+      "de": [
+        "Setze dich an das Ende einer Flachbank, lege die Unterarme auf die Oberschenkel und lass die Handgelenke über die Knie hinausragen.",
+        "Greife die Langhantel schulterbreit im Obergriff, die Handrücken zeigen nach oben.",
+        "Atme ein und lass die Handgelenke kontrolliert nach unten sinken.",
+        "Ziehe die Handrücken so weit wie möglich nach oben, ohne die Unterarme anzuheben, und atme dabei aus.",
+        "Halte oben kurz die Spannung und senke die Stange langsam wieder ab.",
+        "Wähle deutlich weniger Gewicht als beim normalen Handgelenkcurl, denn die Strecker sind schwächer.",
+        "Halte die Finger fest um die Stange geschlossen und lass die Ellbogen ruhig."
+      ],
+      "en": [
+        "Sit at the end of a flat bench, rest your forearms on your thighs and let your wrists hang past your knees.",
+        "Hold the barbell shoulder-width apart with an overhand grip, backs of the hands facing up.",
+        "Breathe in and let your wrists drop under control.",
+        "Raise the backs of your hands as high as possible without lifting your forearms and breathe out.",
+        "Hold the squeeze briefly at the top and lower the bar slowly again.",
+        "Use clearly less weight than for the regular wrist curl, because the extensors are weaker.",
+        "Keep your fingers wrapped firmly around the bar and your elbows still."
+      ]
+    },
+    "primaryMuscles": [
+      "FOREARMS"
+    ],
+    "secondaryMuscles": [],
+    "category": "ISOLATION",
+    "equipment": "BARBELL",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        48
+      ],
+      "freeExerciseDb": [
+        "Palms-Down_Wrist_Curl_Over_A_Bench",
+        "Seated_Palms-Down_Barbell_Wrist_Curl"
+      ]
+    }
+  },
+  {
+    "key": "dumbbell-reverse-wrist-curl",
+    "name": {
+      "de": "Reverse Handgelenkcurl (Kurzhantel)",
+      "en": "Dumbbell reverse wrist curl"
+    },
+    "searchTerms": {
+      "de": [
+        "Dumbbell Reverse Wrist Curl",
+        "Dumbbell Wrist Extension",
+        "Handgelenkstrecken mit Kurzhantel"
+      ],
+      "en": [
+        "Dumbbell wrist extension",
+        "DB wrist extension",
+        "Palms-down dumbbell wrist curl"
+      ]
+    },
+    "summary": {
+      "de": "Isolationsübung für die Unterarmstrecker mit freier Handgelenkstellung, die das Handgelenk stabilisiert.",
+      "en": "Isolation exercise for the forearm extensors with a free wrist position that stabilises the wrist."
+    },
+    "instructions": {
+      "de": [
+        "Setze dich auf eine Flachbank, lege die Unterarme auf die Oberschenkel und lass die Handgelenke über die Knie hinausragen.",
+        "Halte in jeder Hand eine Kurzhantel im Obergriff, die Handrücken zeigen nach oben.",
+        "Atme ein und lass die Handgelenke kontrolliert nach unten sinken.",
+        "Ziehe die Handrücken so weit wie möglich nach oben und atme dabei aus.",
+        "Halte oben kurz die Spannung und senke die Hanteln langsam wieder ab.",
+        "Lass die Unterarme liegen und drehe die Hanteln nicht nach außen weg.",
+        "Für die einarmige Ausführung legst du nur einen Unterarm auf und stützt dich mit der freien Hand am Knie ab."
+      ],
+      "en": [
+        "Sit on a flat bench, rest your forearms on your thighs and let your wrists hang past your knees.",
+        "Hold a dumbbell in each hand with an overhand grip, backs of the hands facing up.",
+        "Breathe in and let your wrists drop under control.",
+        "Raise the backs of your hands as high as possible and breathe out.",
+        "Hold the squeeze briefly at the top and lower the dumbbells slowly again.",
+        "Keep your forearms down and do not let the dumbbells rotate outwards.",
+        "For the single-arm version, rest only one forearm and brace your free hand on your knee."
+      ]
+    },
+    "primaryMuscles": [
+      "FOREARMS"
+    ],
+    "secondaryMuscles": [],
+    "category": "ISOLATION",
+    "equipment": "DUMBBELL",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        1881
+      ],
+      "freeExerciseDb": [
+        "Palms-Down_Dumbbell_Wrist_Curl_Over_A_Bench",
+        "Seated_Dumbbell_Palms-Down_Wrist_Curl",
+        "Seated_One-Arm_Dumbbell_Palms-Down_Wrist_Curl"
+      ]
+    }
+  },
+  {
+    "key": "barbell-reverse-curl",
+    "name": {
+      "de": "Reverse Curl (Langhantel)",
+      "en": "Barbell reverse curl"
+    },
+    "searchTerms": {
+      "de": [
+        "Obergriff-Curl",
+        "Curl im Obergriff",
+        "Langhantelcurl im Obergriff",
+        "Umgekehrter Curl",
+        "Barbell Reverse Curl",
+        "Reverse Grip Curl"
+      ],
+      "en": [
+        "Reverse curl",
+        "Reverse barbell curl",
+        "Reverse-grip barbell curl",
+        "Overhand curl",
+        "Pronated curl"
+      ]
+    },
+    "summary": {
+      "de": "Curl im Obergriff, der den Oberarmspeichenmuskel und die Unterarmstrecker stark fordert, unterstützt von Bizeps und Brachialis.",
+      "en": "Overhand-grip curl that strongly works the brachioradialis and forearm extensors, assisted by the biceps and brachialis."
+    },
+    "instructions": {
+      "de": [
+        "Stelle dich hüftbreit hin und greife die Langhantel oder SZ-Stange schulterbreit im Obergriff, die Arme hängen gestreckt vor den Oberschenkeln.",
+        "Lege die Ellbogen seitlich an den Körper und spanne den Rumpf an.",
+        "Atme aus und beuge die Arme, bis die Stange etwa auf Schulterhöhe ist; die Handgelenke bleiben dabei gerade.",
+        "Halte oben kurz an, ohne die Ellbogen nach vorne zu schieben.",
+        "Senke die Stange langsam und kontrolliert bis zur vollen Streckung ab und atme dabei ein.",
+        "Lass die Handgelenke nicht nach unten abknicken und hole keinen Schwung aus dem Oberkörper.",
+        "Nimm deutlich weniger Gewicht als beim normalen Langhantelcurl; mit der SZ-Stange ist der Griff für die Handgelenke angenehmer."
+      ],
+      "en": [
+        "Stand hip-width apart and hold a barbell or EZ bar shoulder-width apart with an overhand grip, arms hanging straight in front of your thighs.",
+        "Keep your elbows at your sides and brace your core.",
+        "Breathe out and bend your arms until the bar is at about shoulder height, keeping your wrists straight.",
+        "Pause briefly at the top without pushing your elbows forward.",
+        "Lower the bar slowly and under control to full extension and breathe in.",
+        "Do not let your wrists bend down and do not swing with your upper body.",
+        "Use clearly less weight than for the regular barbell curl; an EZ bar is easier on the wrists."
+      ]
+    },
+    "primaryMuscles": [
+      "FOREARMS"
+    ],
+    "secondaryMuscles": [
+      "BICEPS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "BARBELL",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        495,
+        1290,
+        493
+      ],
+      "freeExerciseDb": [
+        "Reverse_Barbell_Curl"
+      ]
+    }
+  },
+  {
+    "key": "dumbbell-reverse-curl",
+    "name": {
+      "de": "Reverse Curl (Kurzhantel)",
+      "en": "Dumbbell reverse curl"
+    },
+    "searchTerms": {
+      "de": [
+        "Dumbbell Reverse Curl",
+        "Kurzhantelcurl im Obergriff"
+      ],
+      "en": [
+        "Reverse dumbbell curl",
+        "Reverse-grip dumbbell curl"
+      ]
+    },
+    "summary": {
+      "de": "Curl im Obergriff mit Kurzhanteln für Oberarmspeichenmuskel und Unterarmstrecker, unterstützt von Bizeps und Brachialis.",
+      "en": "Overhand-grip dumbbell curl for the brachioradialis and forearm extensors, assisted by the biceps and brachialis."
+    },
+    "instructions": {
+      "de": [
+        "Stelle dich hüftbreit hin und halte in jeder Hand eine Kurzhantel im Obergriff, die Handrücken zeigen nach vorne.",
+        "Lege die Ellbogen seitlich an den Körper und spanne den Rumpf an.",
+        "Atme aus und beuge die Arme, bis die Hanteln etwa auf Schulterhöhe sind; die Handgelenke bleiben gerade.",
+        "Halte oben kurz an, ohne die Ellbogen nach vorne zu schieben.",
+        "Senke die Hanteln langsam bis zur vollen Streckung ab und atme dabei ein.",
+        "Lass die Hanteln nicht in den Hammergriff wegdrehen und hole keinen Schwung aus dem Oberkörper.",
+        "Für die einarmige Ausführung arbeitest du nur mit einer Hantel und stützt dich mit der freien Hand ab, wenn du stabiler stehen willst."
+      ],
+      "en": [
+        "Stand hip-width apart and hold a dumbbell in each hand with an overhand grip, backs of the hands facing forward.",
+        "Keep your elbows at your sides and brace your core.",
+        "Breathe out and bend your arms until the dumbbells are at about shoulder height, keeping your wrists straight.",
+        "Pause briefly at the top without pushing your elbows forward.",
+        "Lower the dumbbells slowly to full extension and breathe in.",
+        "Do not let the dumbbells turn into a hammer grip and do not swing with your upper body.",
+        "For the single-arm version, work with one dumbbell only and hold on with your free hand if you want more stability."
+      ]
+    },
+    "primaryMuscles": [
+      "FOREARMS"
+    ],
+    "secondaryMuscles": [
+      "BICEPS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "DUMBBELL",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [],
+      "freeExerciseDb": [
+        "Standing_Dumbbell_Reverse_Curl"
+      ]
+    }
+  },
+  {
+    "key": "cable-reverse-curl",
+    "name": {
+      "de": "Reverse Curl (Kabelzug)",
+      "en": "Cable reverse curl"
+    },
+    "searchTerms": {
+      "de": [
+        "Cable Reverse Curl",
+        "Reverse Cable Curl",
+        "Kabelcurl im Obergriff"
+      ],
+      "en": [
+        "Reverse cable curl",
+        "Reverse-grip cable curl"
+      ]
+    },
+    "summary": {
+      "de": "Curl im Obergriff am unteren Kabelzug, der Oberarmspeichenmuskel und Unterarmstrecker unter gleichmäßiger Spannung hält.",
+      "en": "Overhand-grip curl on the low cable that keeps the brachioradialis and forearm extensors under constant tension."
+    },
+    "instructions": {
+      "de": [
+        "Hänge eine gerade Stange oder SZ-Stange an den unteren Kabelzug und stelle dich mit etwas Abstand hüftbreit davor.",
+        "Greife die Stange schulterbreit im Obergriff, die Arme sind gestreckt und die Ellbogen liegen seitlich am Körper.",
+        "Atme aus und beuge die Arme, bis die Stange etwa auf Schulterhöhe ist; die Handgelenke bleiben gerade.",
+        "Halte oben kurz an und spanne die Unterarme bewusst an.",
+        "Lass die Stange langsam bis zur vollen Streckung zurück und atme dabei ein.",
+        "Lehne dich nicht nach hinten und lass die Ellbogen nicht nach vorne wandern.",
+        "Für die einarmige Ausführung nimmst du einen Einzelgriff und arbeitest mit einer Hand."
+      ],
+      "en": [
+        "Attach a straight or EZ bar to the low cable and stand hip-width apart a short step away from it.",
+        "Grip the bar shoulder-width apart with an overhand grip, arms straight and elbows at your sides.",
+        "Breathe out and bend your arms until the bar is at about shoulder height, keeping your wrists straight.",
+        "Pause briefly at the top and squeeze your forearms.",
+        "Let the bar return slowly to full extension and breathe in.",
+        "Do not lean back and do not let your elbows drift forward.",
+        "For the single-arm version, use a single handle and work with one hand."
+      ]
+    },
+    "primaryMuscles": [
+      "FOREARMS"
+    ],
+    "secondaryMuscles": [
+      "BICEPS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "CABLE",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        914
+      ],
+      "freeExerciseDb": [
+        "Reverse_Cable_Curl"
+      ]
+    }
+  },
+  {
+    "key": "wrist-roller",
+    "name": {
+      "de": "Unterarmroller",
+      "en": "Wrist roller"
+    },
+    "searchTerms": {
+      "de": [
+        "Wrist Roller",
+        "Handgelenkroller",
+        "Unterarmrolle",
+        "Unterarmwickeln"
+      ],
+      "en": [
+        "Forearm roller",
+        "Wrist roll"
+      ]
+    },
+    "summary": {
+      "de": "Übung mit Rollstange und angehängter Hantelscheibe, die Beuger und Strecker des Unterarms abwechselnd bis zur Ermüdung fordert.",
+      "en": "Exercise with a roller bar and a hanging weight plate that works the forearm flexors and extensors in turn until fatigue."
+    },
+    "instructions": {
+      "de": [
+        "Hänge eine leichte Hantelscheibe an das Seil der Rollstange und stelle dich hüftbreit hin.",
+        "Greife die Stange schulterbreit im Obergriff und strecke die Arme auf Schulterhöhe nach vorne, die Scheibe hängt am abgewickelten Seil.",
+        "Wickle das Seil mit abwechselnden Drehungen der Handgelenke auf, bis die Scheibe die Stange erreicht; atme dabei ruhig weiter.",
+        "Halte oben kurz an, ohne die Arme sinken zu lassen.",
+        "Wickle das Seil mit kontrollierten Drehungen in die Gegenrichtung wieder ab, bis die Scheibe unten ist.",
+        "Drehe nur aus den Handgelenken und halte die Schultern unten statt hochgezogen.",
+        "Wickle in einem zweiten Durchgang andersherum auf, damit Beuger und Strecker gleich viel Arbeit bekommen."
+      ],
+      "en": [
+        "Hang a light weight plate from the rope of the roller bar and stand hip-width apart.",
+        "Grip the bar shoulder-width apart with an overhand grip and hold your arms straight out at shoulder height, the plate hanging on the unwound rope.",
+        "Wind up the rope with alternating wrist turns until the plate reaches the bar, breathing steadily.",
+        "Pause briefly at the top without letting your arms drop.",
+        "Unwind the rope with controlled turns in the opposite direction until the plate is back down.",
+        "Turn only from the wrists and keep your shoulders down rather than shrugged.",
+        "In a second round, wind in the other direction so flexors and extensors get the same amount of work."
+      ]
+    },
+    "primaryMuscles": [
+      "FOREARMS"
+    ],
+    "secondaryMuscles": [
+      "FRONT_DELTS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "OTHER",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        2740,
+        623
+      ],
+      "freeExerciseDb": [
+        "Wrist_Roller"
+      ]
+    }
+  },
+  {
+    "key": "farmers-walk",
+    "name": {
+      "de": "Farmer's Walk",
+      "en": "Farmer's walk"
+    },
+    "searchTerms": {
+      "de": [
+        "Farmers Walk",
+        "Farmer Walk",
+        "Farmer's Carry",
+        "Farmers Carry",
+        "Bauerngang"
+      ],
+      "en": [
+        "Farmer's carry",
+        "Farmers walk",
+        "Farmers carry",
+        "Farmer walk",
+        "Dumbbell farmer's carry"
+      ]
+    },
+    "summary": {
+      "de": "Tragen schwerer Gewichte über eine Strecke, das Griffkraft und Unterarme aufbaut und dabei Trapez, Rumpf und Beine fordert.",
+      "en": "Carrying heavy weights over a distance that builds grip strength and forearms while challenging the traps, core and legs."
+    },
+    "instructions": {
+      "de": [
+        "Stelle dich zwischen zwei schwere Kurzhanteln, gehe mit geradem Rücken in die Hocke und greife sie fest in der Mitte.",
+        "Hebe die Hanteln wie beim Kreuzheben auf, richte dich ganz auf und ziehe die Schultern leicht nach hinten unten.",
+        "Atme tief ein, spanne den Rumpf an und gehe mit kurzen, schnellen Schritten die geplante Strecke oder Zeit.",
+        "Drehe am Ende der Strecke kontrolliert um oder bleibe stehen, ohne die Spannung zu verlieren.",
+        "Atme beim Gehen flach und gleichmäßig weiter, statt die Luft lange anzuhalten.",
+        "Halte den Oberkörper aufrecht, lass die Hanteln nicht gegen die Beine schlagen und ziehe die Schultern nicht zu den Ohren.",
+        "Setze die Hanteln am Ende wieder mit geradem Rücken ab, statt sie fallen zu lassen."
+      ],
+      "en": [
+        "Stand between two heavy dumbbells, squat down with a straight back and grip them firmly in the middle.",
+        "Lift the dumbbells as in a deadlift, stand fully upright and pull your shoulders slightly back and down.",
+        "Take a deep breath, brace your core and walk the planned distance or time with short, quick steps.",
+        "Turn around under control at the end of the distance or stop without losing tension.",
+        "Keep breathing shallowly and evenly while walking instead of holding your breath for long.",
+        "Keep your torso upright, do not let the dumbbells hit your legs and do not shrug your shoulders to your ears.",
+        "At the end, set the dumbbells down with a straight back instead of dropping them."
+      ]
+    },
+    "primaryMuscles": [
+      "FOREARMS"
+    ],
+    "secondaryMuscles": [
+      "TRAPS",
+      "ABS",
+      "GLUTES"
+    ],
+    "category": "COMPOUND",
+    "equipment": "DUMBBELL",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        1116
+      ],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "plate-pinch",
+    "name": {
+      "de": "Plate Pinch",
+      "en": "Plate pinch"
+    },
+    "searchTerms": {
+      "de": [
+        "Plate Pinch Hold",
+        "Pinch Grip Hold",
+        "Scheibenhalten",
+        "Pinch-Griff-Halten"
+      ],
+      "en": [
+        "Plate pinch hold",
+        "Pinch grip hold",
+        "Pinch hold"
+      ]
+    },
+    "summary": {
+      "de": "Halteübung, bei der du Hantelscheiben mit den Fingern zusammenklemmst, für die Kraft von Fingern, Daumen und Unterarm.",
+      "en": "Holding exercise where you pinch weight plates between your fingers to build finger, thumb and forearm strength."
+    },
+    "instructions": {
+      "de": [
+        "Stelle zwei Paare gleich großer, glatter Hantelscheiben hochkant mit der flachen Seite nach außen aneinander und stelle dich hüftbreit dazwischen.",
+        "Greife jedes Scheibenpaar am oberen Rand so, dass der Daumen auf der einen Seite und die vier Finger auf der anderen Seite liegen.",
+        "Atme ein, spanne den Rumpf an und hebe die Scheiben mit geradem Rücken auf, bis du aufrecht stehst.",
+        "Halte die Scheiben mit gestreckten Armen seitlich neben dem Körper für die geplante Zeit und drücke dabei aktiv mit Daumen und Fingern zusammen.",
+        "Atme während des Haltens ruhig weiter.",
+        "Setze die Scheiben kontrolliert ab, bevor sie dir aus der Hand rutschen, und stelle die Füße nicht direkt darunter.",
+        "Für die einhändige Ausführung hältst du nur ein Scheibenpaar und spannst den Rumpf gegen das seitliche Kippen an."
+      ],
+      "en": [
+        "Stand two pairs of smooth plates of the same size upright together with the flat sides facing out and stand hip-width apart between them.",
+        "Grip each pair at the top edge with your thumb on one side and your four fingers on the other.",
+        "Breathe in, brace your core and lift the plates with a straight back until you stand upright.",
+        "Hold the plates at your sides with straight arms for the planned time, actively squeezing with thumbs and fingers.",
+        "Keep breathing calmly while holding.",
+        "Set the plates down under control before they slip out of your hand, and keep your feet out from under them.",
+        "For the single-hand version, hold only one pair of plates and brace your core against leaning to the side."
+      ]
+    },
+    "primaryMuscles": [
+      "FOREARMS"
+    ],
+    "secondaryMuscles": [],
+    "category": "ISOLATION",
+    "equipment": "PLATE",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        1430
+      ],
+      "freeExerciseDb": [
+        "Plate_Pinch"
+      ]
+    }
+  },
+  {
+    "key": "dead-hang",
+    "name": {
+      "de": "Dead Hang",
+      "en": "Dead hang"
+    },
+    "searchTerms": {
+      "de": [
+        "Deadhang",
+        "Passive Hang",
+        "Passives Hängen",
+        "Hängen an der Stange",
+        "Aushängen"
+      ],
+      "en": [
+        "Deadhang",
+        "Passive hang",
+        "Bar hang"
+      ]
+    },
+    "summary": {
+      "de": "Passives Hängen an der Klimmzugstange, das die Griffkraft der Unterarme aufbaut und Schultern sowie Latissimus sanft dehnt.",
+      "en": "Passive hanging from the pull-up bar that builds forearm grip strength and gently stretches the shoulders and lats."
+    },
+    "instructions": {
+      "de": [
+        "Stelle dich unter eine Klimmzugstange, nimm bei Bedarf eine Erhöhung zu Hilfe und greife die Stange schulterbreit im Obergriff.",
+        "Umschließe die Stange vollständig mit Fingern und Daumen.",
+        "Nimm die Füße langsam vom Boden, bis du mit gestreckten Armen frei hängst.",
+        "Halte die Position für die geplante Zeit, lass die Schultern dabei locker nach oben gehen und halte den Körper ruhig, ohne zu schwingen.",
+        "Atme während des Haltens ruhig und gleichmäßig weiter.",
+        "Steige kontrolliert ab, sobald der Griff nachlässt, statt abzurutschen und unkontrolliert zu landen.",
+        "Für die einarmige Ausführung hängst du nur an einer Hand und hältst die andere locker an der Seite oder leicht an der Stange als Sicherung."
+      ],
+      "en": [
+        "Stand under a pull-up bar, use a step if needed and grip the bar shoulder-width apart with an overhand grip.",
+        "Wrap your fingers and thumb fully around the bar.",
+        "Slowly lift your feet off the floor until you hang freely with straight arms.",
+        "Hold the position for the planned time, letting your shoulders relax upwards and keeping your body still without swinging.",
+        "Keep breathing calmly and evenly while holding.",
+        "Step down under control as soon as your grip fades instead of slipping off and landing awkwardly.",
+        "For the single-arm version, hang from one hand only and keep the other relaxed at your side or lightly on the bar as a backup."
+      ]
+    },
+    "primaryMuscles": [
+      "FOREARMS"
+    ],
+    "secondaryMuscles": [
+      "LATS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "BODYWEIGHT",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        182,
+        2732
+      ],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "hand-gripper",
+    "name": {
+      "de": "Handtrainer",
+      "en": "Hand gripper"
+    },
+    "searchTerms": {
+      "de": [
+        "Hand Gripper",
+        "Gripper",
+        "Fingerhantel",
+        "Handgrip",
+        "Griffkrafttrainer"
+      ],
+      "en": [
+        "Gripper",
+        "Hand grip",
+        "Grip trainer",
+        "Gripper squeeze"
+      ]
+    },
+    "summary": {
+      "de": "Zusammendrücken eines federbelasteten Handtrainers, das die Schließkraft von Fingern und Unterarmbeugern aufbaut.",
+      "en": "Squeezing a spring-loaded hand gripper to build the crushing strength of the fingers and forearm flexors."
+    },
+    "instructions": {
+      "de": [
+        "Wähle einen Handtrainer mit passendem Widerstand und lege ihn so in die Hand, dass ein Griff am Daumenballen und der andere in den Fingern liegt.",
+        "Stelle oder setze dich aufrecht hin und halte den Arm locker mit leicht gebeugtem Ellbogen.",
+        "Drücke den Handtrainer kraftvoll zusammen, bis sich die Griffe berühren, und atme dabei aus.",
+        "Halte die geschlossene Position ein bis zwei Sekunden.",
+        "Öffne die Hand langsam und kontrolliert, bis die Griffe wieder ganz auseinander sind, und atme dabei ein.",
+        "Lass den Handtrainer nicht aufschnellen und knicke das Handgelenk beim Drücken nicht ab.",
+        "Trainiere beide Hände mit gleich vielen Wiederholungen und beginne mit der schwächeren Hand."
+      ],
+      "en": [
+        "Choose a gripper with suitable resistance and place it in your hand so one handle sits on the base of your thumb and the other in your fingers.",
+        "Stand or sit upright and hold your arm relaxed with a slightly bent elbow.",
+        "Squeeze the gripper forcefully until the handles touch and breathe out.",
+        "Hold the closed position for one to two seconds.",
+        "Open your hand slowly and under control until the handles are fully apart again and breathe in.",
+        "Do not let the gripper snap open and do not bend your wrist while squeezing.",
+        "Train both hands for the same number of reps and start with the weaker hand."
+      ]
+    },
+    "primaryMuscles": [
+      "FOREARMS"
+    ],
+    "secondaryMuscles": [],
+    "category": "ISOLATION",
+    "equipment": "OTHER",
+    "laterality": "UNILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        279,
+        2741
+      ],
+      "freeExerciseDb": []
+    }
+  }
+]
