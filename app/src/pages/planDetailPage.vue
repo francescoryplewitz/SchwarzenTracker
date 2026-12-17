@@ -4,7 +4,7 @@
     :title="t('plans.order.title')"
     :subtitle="plan.name"
   >
-    <!-- An empty start keeps the menu out of the header: the sort mode ends only with "Fertig" -->
+    <!-- An empty start keeps the edge swipe from opening the menu: the sort mode ends only with "Fertig" -->
     <template #start />
     <template #actions>
       <ui-action-button
@@ -23,7 +23,6 @@
   >
     <template #start>
       <ui-icon-button
-        variant="glass"
         :label="t('plans.detail.back')"
         :icon="icons.navigation.back"
         data-test="plan-back"
@@ -32,7 +31,6 @@
     </template>
     <template #actions>
       <ui-icon-button
-        variant="glass"
         :label="t(plan.isFavorite ? 'plans.unfavorite' : 'plans.favorite')"
         :icon="plan.isFavorite ? icons.action.favorite : icons.action.favoriteOutline"
         :active="plan.isFavorite"
@@ -41,7 +39,6 @@
       />
       <ui-icon-button
         v-if="plan.isSystem"
-        variant="glass"
         :label="t('plans.detail.copySystem')"
         :icon="icons.action.copy"
         data-test="plan-copy"
@@ -49,7 +46,6 @@
       />
       <ui-action-menu
         v-else
-        variant="glass"
         :label="t('plans.detail.more')"
         :actions="menuActions"
         test-id="plan-menu"

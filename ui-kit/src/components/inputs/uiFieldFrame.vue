@@ -52,19 +52,19 @@ export default defineComponent({
 <style lang="scss">
 .ui-field__label {
   display: block;
-  margin: 0 2px 6px;
+  margin: 0 0 var(--ui-space-small);
   color: var(--ui-text-muted);
-  font-size: var(--ui-font-13);
+  font-size: var(--ui-font-text);
   font-weight: var(--ui-weight-regular);
 }
 
 .ui-field .q-field__control {
   min-height: 48px;
   height: auto;
-  padding: 0 14px;
+  padding: 0 var(--ui-space-large);
   border: 1px solid var(--ui-line);
-  border-radius: var(--ui-radius-button);
-  background: var(--ui-surface-raised);
+  border-radius: var(--ui-radius);
+  background: var(--ui-surface);
   transition: border-color 0.15s, box-shadow 0.15s;
 
   &::before,
@@ -83,7 +83,7 @@ export default defineComponent({
   min-height: 46px;
   color: var(--ui-text);
   font-family: var(--ui-font-family);
-  font-size: var(--ui-font-15);
+  font-size: var(--ui-font-text);
 }
 
 .ui-field .q-field__native::placeholder {
@@ -113,10 +113,10 @@ export default defineComponent({
 .ui-field__error {
   display: flex;
   align-items: center;
-  gap: var(--ui-space-1);
-  margin: 6px 2px 0;
+  gap: var(--ui-space-small);
+  margin: var(--ui-space-small) 0 0;
   color: var(--ui-negative);
-  font-size: var(--ui-font-12);
+  font-size: var(--ui-font-text);
 
   .q-icon {
     font-size: 14px;

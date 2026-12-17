@@ -39,7 +39,7 @@ describe('UiNavPill', () => {
 
     const root = wrapper.get('[data-test="ui-nav-pill"]')
     expect(root.element.tagName).toBe('NAV')
-    expect(root.classes()).toContain('ui-glass--liquid')
+    expect(root.classes()).toContain('ui-glass')
     expect(wrapper.findAll('.ui-nav-pill__item')).toHaveLength(4)
     const plans = item(wrapper, 'plans')
     expect(plans.element.tagName).toBe('BUTTON')

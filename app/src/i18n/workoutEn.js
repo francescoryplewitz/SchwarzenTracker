@@ -7,7 +7,6 @@ export default {
     paused: 'Paused',
     pause: 'Pause workout',
     resume: 'Resume workout',
-    progress: '{done} of {total} sets',
     legendPrefilled: 'prefilled',
     legendEntered: 'entered',
     unknownExercise: 'Unknown exercise',
@@ -50,19 +49,14 @@ export default {
       fraction: 'Decimal place'
     },
     rest: {
-      title: 'Rest',
-      subtitle: '{exercise} · after set {number}',
-      minimize: 'Minimize rest',
-      label: 'Rest',
       pill: 'Rest',
+      collapse: 'Collapse rest',
       total: 'of',
       minus: '−15 s',
       plus: '+15 s',
       skip: 'Skip',
       pause: 'Pause rest',
-      resume: 'Resume rest',
-      next: 'Up next',
-      nextSet: 'Set {number} · {exercise}'
+      resume: 'Resume rest'
     },
     feedback: {
       title: 'How was your form on {exercise}?',

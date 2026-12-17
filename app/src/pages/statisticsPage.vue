@@ -7,7 +7,7 @@
     />
     <ui-tab-pill
       v-model="rangeWeeks"
-      class="q-mt-sm q-mb-md"
+      class="ui-mt-small ui-mb-large"
       :items="rangeItems"
       test-id="statistics-range"
     />

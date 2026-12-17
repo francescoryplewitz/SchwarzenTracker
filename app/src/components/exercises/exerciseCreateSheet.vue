@@ -13,17 +13,20 @@
       test-id="exercise-create-name"
       @update:model-value="nameError = ''"
     />
-    <ui-select-field
-      v-model="category"
-      :label="t('exercises.create.category')"
-      :options="categoryOptions"
-      :sheet-title="t('exercises.create.category')"
-      :close-label="t('exercises.close')"
-      :empty-text="t('exercises.noOptions')"
-      :error-message="categoryError"
-      test-id="exercise-create-category"
-      @update:model-value="categoryError = ''"
-    />
+    <ui-list-group class="ui-mt-large">
+      <ui-select-field
+        v-model="category"
+        :icon="icons.tracker.category"
+        :label="t('exercises.create.category')"
+        :options="categoryOptions"
+        :sheet-title="t('exercises.create.category')"
+        :close-label="t('exercises.close')"
+        :empty-text="t('exercises.noOptions')"
+        :error-message="categoryError"
+        test-id="exercise-create-category"
+        @update:model-value="categoryError = ''"
+      />
+    </ui-list-group>
     <template #footer>
       <ui-action-button
         :label="t('exercises.create.submit')"
@@ -39,7 +42,7 @@
 <script>
 import { computed, defineComponent, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { UiActionButton, UiSelectField, UiSheet, UiTextInput } from '@schwarzentracker/ui-kit'
+import { UiActionButton, UiListGroup, UiSelectField, UiSheet, UiTextInput, icons } from '@schwarzentracker/ui-kit'
 import { rules, validate } from '@schwarzentracker/ui-kit/validation'
 import { createExercise } from '../../exercises/exerciseStore.js'
 import { categories, toOptions } from './exerciseOptions.js'
@@ -49,7 +52,7 @@ const message = result => (result === true ? '' : result)
 export default defineComponent({
   name: 'ExerciseCreateSheet',
 
-  components: { UiActionButton, UiSelectField, UiSheet, UiTextInput },
+  components: { UiActionButton, UiListGroup, UiSelectField, UiSheet, UiTextInput },
 
   props: {
     modelValue: { type: Boolean, default: false }
@@ -81,7 +84,7 @@ export default defineComponent({
       emit('created', exercise)
     }
 
-    return { t, name, category, nameError, categoryError, saving, categoryOptions, create }
+    return { t, icons, name, category, nameError, categoryError, saving, categoryOptions, create }
   }
 })
 </script>

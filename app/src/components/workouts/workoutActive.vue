@@ -1,7 +1,6 @@
 <template>
   <ui-duration-display
     :duration="formatDuration(workoutDurationMs(workout, now))"
-    :subtitle="t('workout.progress', setProgress(workout.sets))"
     :paused="paused"
     :pause-label="t('workout.pause')"
     :resume-label="t('workout.resume')"
@@ -15,7 +14,7 @@
       :description="t('workout.pausedDescription')"
       data-test="workout-paused"
     />
-    <div class="row q-gutter-sm q-my-md">
+    <ui-inline-group class="ui-mt-large ui-mb-large">
       <ui-action-button
         tone="secondary"
         :icon="icons.status.negative"
@@ -29,18 +28,19 @@
         data-test="workout-paused-resume"
         @click="togglePause"
       />
-    </div>
+    </ui-inline-group>
   </template>
-  <ui-set-legend
-    class="q-mb-md"
+  <workout-set-legend
+    class="ui-mb-large"
     sample="80"
+    :unit="t('workout.kg')"
     :prefilled-label="t('workout.legendPrefilled')"
     :entered-label="t('workout.legendEntered')"
   />
   <workout-exercise-card
     v-for="group in groups"
     :key="group.exerciseId"
-    class="q-mb-md"
+    class="ui-mb-large"
     :group="group"
     :entered="entered"
     :test-id="`workout-exercise-${group.exerciseId}`"
@@ -49,15 +49,14 @@
     @feedback="feedbackExercise = group.exercise"
     @notes="notesExercise = group.exercise"
   />
-  <ui-list-group>
-    <ui-list-row
-      :label="t('workout.abandon')"
-      :icon="icons.status.negative"
-      tone="negative"
-      test-id="workout-abandon"
-      @click="$emit('abandon')"
-    />
-  </ui-list-group>
+  <ui-action-button
+    tone="negative"
+    block
+    :icon="icons.status.negative"
+    :label="t('workout.abandon')"
+    data-test="workout-abandon"
+    @click="$emit('abandon')"
+  />
 
   <ui-number-picker-sheet
     v-if="editing"
@@ -95,36 +94,36 @@
 import { computed, defineComponent, onBeforeUnmount, reactive, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import {
-  UiActionButton, UiDurationDisplay, UiListGroup, UiListRow, UiNoticeBanner, UiNumberPickerSheet, UiSetLegend, icons
+  UiActionButton, UiDurationDisplay, UiInlineGroup, UiNoticeBanner, UiNumberPickerSheet, icons
 } from '@schwarzentracker/ui-kit'
 import { clearRest, startRest } from '../../workouts/restTimer.js'
-import { exerciseGroups, formatDuration, nextOpenSet, setProgress, workoutDurationMs } from '../../workouts/workoutMetrics.js'
+import { exerciseGroups, formatDuration, nextOpenSet, workoutDurationMs } from '../../workouts/workoutMetrics.js'
 import { WORKOUT_SET_LIMITS, WORKOUT_STATUSES } from '../../workouts/workoutOptions.js'
 import { patchWorkoutSet, pauseWorkout, resumeWorkout } from '../../workouts/workoutStore.js'
 import ExerciseNotesSheet from '../exercises/exerciseNotesSheet.vue'
 import WorkoutExerciseCard from './workoutExerciseCard.vue'
 import WorkoutFeedbackSheet from './workoutFeedbackSheet.vue'
+import WorkoutSetLegend from './workoutSetLegend.vue'
 import { setExerciseName } from './workoutFormat.js'
 
 const tickMs = 1000
 
 // Running or paused workout (UI-17 V1): duration with pause, exercises with their sets, feedback and notes.
 // Weight and reps save on "Fertig" of the picker, the check saves completedAt (#13). The page owns finish, abandon,
-// the badges and the rest timer (sheet and pill); `rest` tells it to open or minimize the rest sheet.
+// the badges and the rest timer; `rest` tells it to expand or collapse the rest timer.
 export default defineComponent({
   name: 'WorkoutActive',
 
   components: {
     UiActionButton,
     UiDurationDisplay,
-    UiListGroup,
-    UiListRow,
+    UiInlineGroup,
     UiNoticeBanner,
     UiNumberPickerSheet,
-    UiSetLegend,
     ExerciseNotesSheet,
     WorkoutExerciseCard,
-    WorkoutFeedbackSheet
+    WorkoutFeedbackSheet,
+    WorkoutSetLegend
   },
 
   props: {
@@ -230,7 +229,6 @@ export default defineComponent({
       toggleSet,
       formatDuration,
       workoutDurationMs,
-      setProgress,
       setExerciseName
     }
   }

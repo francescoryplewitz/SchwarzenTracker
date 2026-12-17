@@ -9,22 +9,25 @@
     <transition name="ui-toast">
       <div
         v-if="toast"
-        class="ui-toast__panel ui-glass--liquid"
+        class="ui-toast__panel"
         data-test="ui-toast"
       >
-        <q-icon
-          v-if="toast.icon"
+        <span
+          v-if="toast.tone"
           class="ui-toast__icon"
-          :name="toast.icon"
+          :class="`ui-toast__icon--${toast.tone}`"
           data-test="ui-toast-icon"
-        />
+        >
+          <q-icon :name="toneIcons[toast.tone]" />
+        </span>
         <span
           class="ui-toast__message"
           data-test="ui-toast-message"
         >{{ toast.message }}</span>
         <ui-action-button
           v-if="toast.actionLabel"
-          tone="link"
+          tone="secondary"
+          pill
           :label="toast.actionLabel"
           data-test="ui-toast-action"
           @click="runAction"
@@ -37,7 +40,14 @@
 <script>
 import { computed, defineComponent } from 'vue'
 import { toastState, useUiToast } from '../../composables/useUiToast.js'
+import { icons } from '../../constants/icons.js'
 import UiActionButton from './uiActionButton.vue'
+
+// The icon shows only the result, never the action
+const toneIcons = {
+  positive: icons.form.check,
+  negative: icons.status.exclamation
+}
 
 // Renders the toast of useUiToast(); place it once inside UiAppFrame
 export default defineComponent({
@@ -55,7 +65,7 @@ export default defineComponent({
       onAction()
     }
 
-    return { toast, runAction }
+    return { toast, toneIcons, runAction }
   }
 })
 </script>
@@ -64,9 +74,9 @@ export default defineComponent({
 // Floating like a sheet, so it keeps its own distance to the bottom safe area
 .ui-toast {
   position: fixed;
-  right: calc(env(safe-area-inset-right) + var(--ui-space-4));
-  bottom: calc(env(safe-area-inset-bottom) + var(--ui-space-3));
-  left: calc(env(safe-area-inset-left) + var(--ui-space-4));
+  right: calc(env(safe-area-inset-right) + var(--ui-space-large));
+  bottom: calc(env(safe-area-inset-bottom) + var(--ui-space-small));
+  left: calc(env(safe-area-inset-left) + var(--ui-space-large));
   z-index: 2100;
   max-width: 440px;
   margin: 0 auto;
@@ -75,37 +85,61 @@ export default defineComponent({
 
 // Above the nav pill (64px) when the frame has a bottom slot
 .ui-app-frame--bottom .ui-toast {
-  bottom: calc(env(safe-area-inset-bottom) + var(--ui-space-3) + 64px + var(--ui-space-3));
+  bottom: calc(env(safe-area-inset-bottom) + var(--ui-space-small) + 64px + var(--ui-space-small));
 }
 
+// Solid raised surface like the action menu
 .ui-toast__panel {
   display: flex;
   align-items: center;
-  gap: var(--ui-space-3);
-  min-height: var(--ui-row-height);
-  padding: 0 var(--ui-space-2) 0 var(--ui-space-4);
-  border-radius: var(--ui-radius-card);
+  gap: var(--ui-space-small);
+  min-height: 60px;
+  padding: var(--ui-space-small) var(--ui-space-small) var(--ui-space-large);
+  border-radius: var(--ui-radius-round);
+  background: color-mix(in srgb, var(--ui-white) 9%, var(--ui-bg));
+  box-shadow:
+    inset 0 0 0 0.5px color-mix(in srgb, var(--ui-text) 14%, transparent),
+    var(--ui-glass-shadow);
   color: var(--ui-text);
   font-family: var(--ui-font-family);
-  font-size: var(--ui-font-14);
+  font-size: var(--ui-font-text);
   pointer-events: auto;
 }
 
+.body--light .ui-toast__panel {
+  background: var(--ui-white);
+  box-shadow:
+    inset 0 0 0 0.5px color-mix(in srgb, var(--ui-text) 10%, transparent),
+    var(--ui-glass-shadow);
+}
+
+.ui-toast__panel:has(.ui-toast__icon) {
+  padding-left: var(--ui-space-small);
+}
+
 .ui-toast__icon {
+  display: grid;
   flex: none;
-  color: var(--ui-positive);
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--ui-toast-tone) 18%, transparent);
+  color: var(--ui-toast-tone);
   font-size: 20px;
 }
+
+.ui-toast__icon--positive { --ui-toast-tone: var(--ui-positive); }
+.ui-toast__icon--negative { --ui-toast-tone: var(--ui-negative); }
 
 .ui-toast__message {
   flex: 1;
   min-width: 0;
-  padding: var(--ui-space-2) 0;
+  font-weight: var(--ui-weight-medium);
 }
 
-.ui-toast__panel .q-btn.ui-action-button {
+.ui-toast__panel .ui-action-button {
   flex: none;
-  padding: 0 var(--ui-space-3);
 }
 
 .ui-toast-enter-active,

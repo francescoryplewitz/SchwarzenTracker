@@ -1,21 +1,8 @@
 <template>
-  <ui-app-frame>
+  <ui-app-frame @edge-swipe="menuOpen = true">
     <template
-      v-if="isAppRoute"
-      #start
-    >
-      <ui-icon-button
-        variant="glass"
-        :label="t('frame.menu')"
-        :icon="icons.navigation.menu"
-        :count="failedCount"
-        data-test="app-menu-button"
-        @click="menuOpen = true"
-      />
-    </template>
-    <template
-      v-if="isAppRoute"
-      #center
+      v-if="isAppRoute && (!isOnline || isSyncing)"
+      #status
     >
       <ui-status-badge
         v-if="!isOnline"
@@ -24,7 +11,7 @@
         data-test="app-offline"
       />
       <ui-status-badge
-        v-else-if="isSyncing"
+        v-else
         tone="info"
         :label="t('frame.syncing')"
         data-test="app-syncing"
@@ -57,7 +44,6 @@
   <ui-side-menu
     v-model="menuOpen"
     :title="t('frame.menuTitle')"
-    :close-label="t('frame.closeMenu')"
     :items="menuItems"
   />
 </template>
@@ -67,7 +53,7 @@ import { computed, defineComponent, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import {
-  UiAppFrame, UiAppPage, UiEmptyState, UiIconButton, UiNavPill, UiSideMenu, UiStatusBadge, UiToast, icons
+  UiAppFrame, UiAppPage, UiEmptyState, UiNavPill, UiSideMenu, UiStatusBadge, UiToast, icons
 } from '@schwarzentracker/ui-kit'
 import { isOnline } from './offline/connectivity.js'
 import { isSyncing, syncBlocked } from './offline/sync.js'
@@ -76,7 +62,7 @@ import { failedCount } from './outbox/unsentEntries.js'
 export default defineComponent({
   name: 'AppRoot',
 
-  components: { UiAppFrame, UiAppPage, UiEmptyState, UiIconButton, UiNavPill, UiSideMenu, UiStatusBadge, UiToast },
+  components: { UiAppFrame, UiAppPage, UiEmptyState, UiNavPill, UiSideMenu, UiStatusBadge, UiToast },
 
   setup () {
     const { t } = useI18n()
@@ -90,7 +76,7 @@ export default defineComponent({
       { value: 'statistics', label: t('nav.statistics'), icon: icons.navigation.statistics, to: '/statistics' }
     ])
 
-    // Before the first navigation the frame shows no menu, status and pill
+    // Before the first navigation the frame shows no status and pill
     const isAppRoute = computed(() => route.matched.length > 0)
 
     // "Nicht übertragen" only while the server rejected changes
@@ -104,7 +90,7 @@ export default defineComponent({
     ])
 
     return {
-      t, icons, route, isAppRoute, menuOpen, navItems, menuItems, failedCount, isOnline, isSyncing, syncBlocked
+      t, icons, route, isAppRoute, menuOpen, navItems, menuItems, isOnline, isSyncing, syncBlocked
     }
   }
 })

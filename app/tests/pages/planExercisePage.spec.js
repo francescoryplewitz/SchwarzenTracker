@@ -51,7 +51,7 @@ describe('PlanExercisePage', () => {
 
       expect(wrapper.find('[data-test="ui-app-page-header-title"]').text()).toBe(benchPress.name)
       expect(wrapper.find('[data-test="ui-app-page-header-subtitle"]').text()).toBe('Oberkörper A/B · Brust · Schultern · Trizeps')
-      expect(text('[data-test="plan-exercise-sets-value"]')).toBe('4')
+      expect(text('[data-test="plan-exercise-sets-description"]')).toBe('4')
       expect(query('[data-test="plan-exercise-sets-chevron"]')).not.toBe(null)
       expect(query('[data-test="plan-exercise-note"]').value).toBe('Schulterblätter zusammenziehen')
     })
@@ -100,7 +100,7 @@ describe('PlanExercisePage', () => {
     it('shows the targets read-only without note field and remove', async () => {
       await mountPage(systemPlan.id, systemBench.id)
 
-      expect(text('[data-test="plan-exercise-sets-value"]')).toBe('3')
+      expect(text('[data-test="plan-exercise-sets-description"]')).toBe('3')
       expect(query('[data-test="plan-exercise-sets-chevron"]')).toBe(null)
       expect(query('[data-test="plan-exercise-note"]')).toBe(null)
       expect(query('[data-test="plan-exercise-remove"]')).toBe(null)

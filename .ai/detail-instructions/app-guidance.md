@@ -44,9 +44,9 @@ app/
 
 ## 3. Frame
 
-- `appRoot.vue` owns the frame with `UiAppFrame`: connectivity and sync state (`UiStatusBadge` "Offline" / "Wird aktualisiert …") in the head, `UiNavPill` (Training, Pläne, Übungen, Statistik) in the `bottom` slot, `UiSideMenu` with Profil.
+- `appRoot.vue` owns the frame with `UiAppFrame`: connectivity and sync state (`UiStatusBadge` "Offline" / "Wird aktualisiert …") in the `status` slot, `UiNavPill` (Training, Pläne, Übungen, Statistik) in the `bottom` slot, `UiSideMenu` with Profil, opened by the edge swipe (`@edge-swipe`) on main pages; there is no menu button.
 - The frame is always rendered (it owns the top and bottom safe areas). Before the first navigation the `start`, `center` and `bottom` slots stay empty: no menu, no status, no pill.
-- Every page is wrapped in `UiAppPage` (`title` required, optional `subtitle`, `start` slot for the back button on sub pages, `actions` slot). Both slots appear in the frame header row; a `start` slot replaces the menu button there. Badges of the page (e.g. day and status of the running workout) go into the `badges` slot under the title, elements floating above the bottom edge (e.g. the rest `UiTimerPill`) into the `floating` slot. Pages never build their own header or fixed bottom elements and never set safe-area padding themselves.
+- Every page is wrapped in `UiAppPage` (`title` required, optional `subtitle`, `start` slot for the back button on sub pages, `actions` slot). Title, `actions` and (on pages without nav pill) `start` share one title row; with the nav pill `start` sits at its left end. The edge swipe presses `start`, so every back button belongs in `start`; an empty `start` (sort mode) blocks the swipe. Badges of the page (e.g. day and status of the running workout) go into the `badges` slot under the title, elements floating above the bottom edge (e.g. the rest `UiRestTimer`) into the `floating` slot. Pages never build their own header or fixed bottom elements and never set safe-area padding themselves.
 - Pages that need the full height (e.g. the unsent entries page, the plan sort mode `/plans/:id/order`) set `meta: { hideNav: true }` on their route; `appRoot.vue` then hides the nav pill. A mode of a page that hides the pill is its own route, not a page state.
 - Toasts: `appRoot.vue` places one `UiToast` in the default slot of `UiAppFrame`; pages and components call `useUiToast().show({ message, actionLabel, onAction, ... })` (e.g. "Rückgängig" in the plan sort mode) and never render their own toast.
 - Fixed elements outside the frame respect `env(safe-area-inset-*)`.
@@ -171,7 +171,7 @@ Statistics are computed on the device from the local history; there is no server
 
 - `src/outbox/unsentEntries.js`: `failedCount` (ref, refreshed at start, after every sync run and after every outbox change, e.g. a patch merged into a failed entry offline), `loadFailedEntries()` (failed entries with their label), `failureTextKey(entry)` → `unsent.reasons.<CODE | status | unknown | generic>`. Domain codes with their own reason (e.g. `EXERCISE_IN_USE`) are listed there; add new ones together with the i18n text.
 - Page `/unsent` (`unsentEntriesPage.vue`, without the nav pill): entries grouped by domain with the label icon, per entry "Erneut senden" / "Verwerfen", plus "Alle erneut senden". The page calls `retryEntries(ids)` / `discardEntries(ids)` of `src/offline/outbox.js` directly; there are no wrappers. Discarding restores the server state with the next pull.
-- The frame shows `failedCount` on the menu button and as a side menu item. Domain list pages place `unsentNotice.vue` (no props) at the top and mark affected records with a "Nicht übertragen" badge.
+- The frame shows `failedCount` as a side menu item. Domain list pages place `unsentNotice.vue` (no props) at the top and mark affected records with a "Nicht übertragen" badge.
 
 ## 7. i18n
 

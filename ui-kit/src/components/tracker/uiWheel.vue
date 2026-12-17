@@ -149,8 +149,8 @@ export default defineComponent({
   right: 0;
   left: 0;
   height: 36px;
-  border-radius: var(--ui-radius-button);
-  background: color-mix(in srgb, var(--ui-slate-300) 12%, transparent);
+  border-radius: var(--ui-radius);
+  background: color-mix(in srgb, var(--ui-slate-500) 16%, transparent);
   box-shadow: inset 0 0 0 1px var(--ui-line);
 }
 
@@ -163,7 +163,7 @@ export default defineComponent({
   align-items: center;
   justify-content: center;
   height: 36px;
-  padding: 0 var(--ui-space-2);
+  padding: 0 var(--ui-space-small);
   color: var(--ui-text-muted);
   font-family: var(--ui-font-family);
   transition: transform 0.18s ease, opacity 0.18s ease;
@@ -175,33 +175,33 @@ export default defineComponent({
 
 .ui-wheel__row--d0 {
   color: var(--ui-accent-text);
-  font-size: var(--ui-font-20);
+  font-size: var(--ui-font-text);
   font-weight: var(--ui-weight-medium);
 }
 
 .ui-wheel__row--d1 {
-  font-size: var(--ui-font-17);
+  font-size: var(--ui-font-text);
   opacity: 0.8;
 }
 
 .ui-wheel__row--d2 {
-  font-size: var(--ui-font-15);
+  font-size: var(--ui-font-text);
   opacity: 0.4;
 }
 
 .ui-wheel__row--d3 {
-  font-size: var(--ui-font-14);
+  font-size: var(--ui-font-text);
   opacity: 0;
 }
 
 .ui-wheel__label {
   position: absolute;
   top: calc(2 * 36px);
-  right: var(--ui-space-4);
+  right: var(--ui-space-large);
   display: flex;
   align-items: center;
   height: 36px;
   color: var(--ui-text-muted);
-  font-size: var(--ui-font-15);
+  font-size: var(--ui-font-text);
 }
 </style>

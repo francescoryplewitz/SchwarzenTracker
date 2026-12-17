@@ -1,8 +1,8 @@
-import { beforeEach, describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { flushPromises } from '@vue/test-utils'
 import { createMemoryHistory } from 'vue-router'
 import AppRoot from '../src/appRoot.vue'
-import { createAppRouter } from '../src/router.js'
+import { createAppRouter, scrollBehavior } from '../src/router.js'
 import { syncBlocked } from '../src/offline/sync.js'
 import { mountWithQuasar } from './setup/mountWithQuasar.js'
 
@@ -22,6 +22,27 @@ beforeEach(() => {
 })
 
 describe('router', () => {
+  it('starts a new page at the top', async () => {
+    expect(await scrollBehavior({}, {}, null)).toEqual({ top: 0 })
+  })
+
+  it('returns to the saved position on back once the page is tall enough', async () => {
+    Object.defineProperty(document.documentElement, 'scrollHeight', { value: 3000, configurable: true })
+
+    expect(await scrollBehavior({}, {}, { left: 0, top: 640 })).toEqual({ left: 0, top: 640 })
+    delete document.documentElement.scrollHeight
+  })
+
+  it('gives up waiting for the height after one second', async () => {
+    vi.useFakeTimers()
+    const position = scrollBehavior({}, {}, { left: 0, top: 5000 })
+
+    await vi.advanceTimersByTimeAsync(1100)
+
+    expect(await position).toEqual({ left: 0, top: 5000 })
+    vi.useRealTimers()
+  })
+
   it('redirects the start path to training', async () => {
     const { wrapper, router } = await mountApp('/')
 

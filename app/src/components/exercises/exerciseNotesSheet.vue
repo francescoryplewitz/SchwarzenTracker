@@ -18,7 +18,7 @@
     />
     <ui-list-group
       v-if="exercise.notes.length > 0"
-      class="q-mt-md"
+      class="ui-mt-large"
       :caption="t('notes.history', exercise.notes.length)"
     >
       <ui-list-row

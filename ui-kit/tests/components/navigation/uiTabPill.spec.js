@@ -29,7 +29,7 @@ describe('UiTabPill', () => {
 
     const root = wrapper.get('[data-test="ui-tab-pill"]')
     expect(root.attributes('role')).toBe('tablist')
-    expect(root.classes()).toContain('ui-glass--liquid')
+    expect(root.classes()).toContain('ui-glass')
     expect(wrapper.findAll('[role="tab"]')).toHaveLength(3)
     expect(tab(wrapper, 'all').text()).toContain('Alle')
     expect(wrapper.get('[data-test="ui-tab-pill-favorites-count"]').text()).toBe('12')

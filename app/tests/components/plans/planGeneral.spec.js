@@ -60,7 +60,6 @@ describe('PlanGeneral', () => {
       expect(text('[data-test="plan-field-description-label"]')).toBe('Beschreibung')
       expect(text('[data-test="plan-field-description-description"]')).toBe('Push-Plan nach Vorgabe.')
       expect(query('[data-test="plan-field-description-description"]').classList).toContain('ui-list-row__description--wrap')
-      expect(query('[data-test="plan-field-description-value"]')).toBe(null)
       expect(query('[data-test="plan-field-description-chevron"]')).toBe(null)
       expect(query('[data-test="plan-field-name"]')).toBe(null)
     })
@@ -68,8 +67,7 @@ describe('PlanGeneral', () => {
     it('shows the estimated duration with its formula', async () => {
       await mountGeneral(systemPlan.id)
 
-      expect(text('[data-test="plan-field-duration-value"]')).toBe('ca. 12 min')
-      expect(text('[data-test="plan-field-duration-description"]')).toBe('5 Sätze × 45 s + Pausen')
+      expect(text('[data-test="plan-field-duration-description"]')).toBe('ca. 12 min · 5 Sätze × 45 s + Pausen')
     })
   })
 
@@ -77,7 +75,7 @@ describe('PlanGeneral', () => {
     it('shows the name and a missing description as "–"', async () => {
       await mountGeneral(ownPlan.id)
 
-      expect(text('[data-test="plan-field-name-value"]')).toBe('Oberkörper A/B')
+      expect(text('[data-test="plan-field-name-description"]')).toBe('Oberkörper A/B')
       expect(text('[data-test="plan-field-description-description"]')).toBe('–')
       expect(query('[data-test="plan-field-description-chevron"]')).not.toBe(null)
     })
@@ -90,7 +88,7 @@ describe('PlanGeneral', () => {
       await pressEnter('[data-test="plan-field-name-input"]')
 
       expect(plan.name).toBe('Oberkörper')
-      expect(text('[data-test="plan-field-name-value"]')).toBe('Oberkörper')
+      expect(text('[data-test="plan-field-name-description"]')).toBe('Oberkörper')
       expect((await getPlan(ownPlan.id)).name).toBe('Oberkörper')
       expect(await outboxEntries()).toEqual([{ kind: 'planPatch', entityId: ownPlan.id, payload: { name: 'Oberkörper' } }])
     })

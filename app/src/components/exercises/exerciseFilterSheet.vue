@@ -6,25 +6,22 @@
     test-id="exercise-filter-sheet"
     @update:model-value="$emit('update:modelValue', $event)"
   >
-    <section
+    <ui-inline-group
       v-for="group in groups"
       :key="group.section"
-      class="q-mb-md"
+      class="ui-mb-large"
+      :caption="group.title"
+      :test-id="`exercise-filter-group-${group.section}`"
     >
-      <div class="ui-eyebrow q-mb-sm">
-        {{ group.title }}
-      </div>
-      <div class="row q-gutter-sm">
-        <ui-choice-chip
-          v-for="value in group.values"
-          :key="value"
-          :label="t(`${group.section}.${value}`)"
-          :selected="group.selected.includes(value)"
-          :data-test="`exercise-filter-${value}`"
-          @update:selected="toggleValue(group.selected, value)"
-        />
-      </div>
-    </section>
+      <ui-choice-chip
+        v-for="value in group.values"
+        :key="value"
+        :label="t(`${group.section}.${value}`)"
+        :selected="group.selected.includes(value)"
+        :data-test="`exercise-filter-${value}`"
+        @update:selected="toggleValue(group.selected, value)"
+      />
+    </ui-inline-group>
     <ui-toggle-input
       v-model="state.onlyFavorites"
       :label="t('exercises.filters.onlyFavorites')"
@@ -50,14 +47,14 @@
 <script>
 import { computed, defineComponent, toRef } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { UiActionButton, UiChoiceChip, UiSheet, UiToggleInput } from '@schwarzentracker/ui-kit'
+import { UiActionButton, UiChoiceChip, UiInlineGroup, UiSheet, UiToggleInput } from '@schwarzentracker/ui-kit'
 import { categories, equipments, muscleGroups } from './exerciseOptions.js'
 import { resetFilters, toggleValue } from './exerciseFilters.js'
 
 export default defineComponent({
   name: 'ExerciseFilterSheet',
 
-  components: { UiActionButton, UiChoiceChip, UiSheet, UiToggleInput },
+  components: { UiActionButton, UiChoiceChip, UiInlineGroup, UiSheet, UiToggleInput },
 
   props: {
     modelValue: { type: Boolean, default: false },

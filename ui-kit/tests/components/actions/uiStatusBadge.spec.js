@@ -4,18 +4,12 @@ import { icons } from '../../../src/constants/icons.js'
 import { mountWithQuasar } from '../../setup/mountWithQuasar.js'
 
 describe('UiStatusBadge', () => {
-  it('renders the label with the neutral tone by default', () => {
-    const { wrapper } = mountWithQuasar(UiStatusBadge, { props: { label: 'Entwurf' } })
+  it('renders the label with the info tone by default', () => {
+    const { wrapper } = mountWithQuasar(UiStatusBadge, { props: { label: 'Tag A' } })
 
-    expect(wrapper.text()).toBe('Entwurf')
-    expect(wrapper.classes()).toContain('ui-status-badge--neutral')
+    expect(wrapper.text()).toBe('Tag A')
+    expect(wrapper.classes()).toContain('ui-status-badge--info')
     expect(wrapper.classes()).toContain('ui-status-badge--dot')
-  })
-
-  it('renders without the dot when dot is false', () => {
-    const { wrapper } = mountWithQuasar(UiStatusBadge, { props: { label: 'Eigene', tone: 'info', dot: false } })
-
-    expect(wrapper.classes()).not.toContain('ui-status-badge--dot')
   })
 
   it.each(['positive', 'warning', 'negative', 'info', 'accent'])('applies the %s tone class', (tone) => {
@@ -23,8 +17,9 @@ describe('UiStatusBadge', () => {
 
     expect(wrapper.classes()).toContain(`ui-status-badge--${tone}`)
   })
+
   it('shows an icon instead of the dot', () => {
-    const { wrapper } = mountWithQuasar(UiStatusBadge, { props: { label: '+2,5 kg', tone: 'accent', icon: icons.tracker.record } })
+    const { wrapper } = mountWithQuasar(UiStatusBadge, { props: { label: '+2,5 kg', tone: 'positive', icon: icons.tracker.record } })
 
     expect(wrapper.text()).toBe('+2,5 kg')
     expect(wrapper.classes()).not.toContain('ui-status-badge--dot')

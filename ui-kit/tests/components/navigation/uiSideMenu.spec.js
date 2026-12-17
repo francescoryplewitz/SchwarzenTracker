@@ -27,7 +27,7 @@ const Host = defineComponent({
     <button data-test="host-open" @click="open = true">Menü</button>
     <span data-test="host-state">{{ open }}</span>
     <span data-test="host-selected">{{ selected }}</span>
-    <ui-side-menu v-model="open" title="SchwarzenTracker" close-label="Menü schließen" :items="items" @select="selected = $event">
+    <ui-side-menu v-model="open" title="SchwarzenTracker" :items="items" @select="selected = $event">
       <template v-if="withSlots" #header><p data-test="host-header">Hallo Alex</p></template>
       <template v-if="withSlots" #footer><p data-test="host-footer">Version 1.0</p></template>
     </ui-side-menu>
@@ -60,13 +60,13 @@ const drag = (target, distanceX, distanceY, endEvent = 'touchend') => {
 
 describe('UiSideMenu', () => {
   describe('Rendering', () => {
-    it('opens as a liquid glass panel from the left with title, close button and items', async () => {
+    it('opens as a glass panel from the left with title and items, without a close button', async () => {
       await openMenu()
 
       expect(query('.ui-side-menu-dialog .q-dialog__inner--left')).not.toBe(null)
-      expect(query('[data-test="ui-side-menu"]').classList).toContain('ui-glass--liquid')
+      expect(query('[data-test="ui-side-menu"]').classList).toContain('ui-glass')
       expect(query('[data-test="ui-side-menu-title"]').textContent.trim()).toBe('SchwarzenTracker')
-      expect(query('[data-test="ui-side-menu-close"]').getAttribute('aria-label')).toBe('Menü schließen')
+      expect(query('[data-test="ui-side-menu-close"]')).toBe(null)
       expect(query('nav[aria-label="SchwarzenTracker"]')).not.toBe(null)
       expect(query('[data-test="ui-side-menu-training-label"]').textContent).toBe('Training')
       expect(query(`[data-test="ui-side-menu-history"] .${icons.navigation.history}`)).not.toBe(null)
@@ -96,15 +96,6 @@ describe('UiSideMenu', () => {
 
       await vi.waitFor(() => expect(isOpen(wrapper)).toBe(false))
       expect(wrapper.find('[data-test="host-selected"]').text()).toBe('history')
-    })
-
-    it('closes with the close button', async () => {
-      const wrapper = await openMenu()
-
-      query('[data-test="ui-side-menu-close"]').click()
-
-      await vi.waitFor(() => expect(isOpen(wrapper)).toBe(false))
-      await vi.waitFor(() => expect(query('[data-test="ui-side-menu"]')).toBe(null))
     })
 
     it('closes with the escape key', async () => {
@@ -196,7 +187,7 @@ describe('UiSideMenu', () => {
     it('springs back when the parent keeps the menu open', async () => {
       const { wrapper } = mountWithQuasar(UiSideMenu, {
         attachTo: document.body,
-        props: { modelValue: true, title: 'Menü', closeLabel: 'Schließen', items }
+        props: { modelValue: true, title: 'Menü', items }
       })
       await vi.waitFor(() => expect(query('[data-test="ui-side-menu"]')).not.toBe(null))
       const panel = query('[data-test="ui-side-menu"]')

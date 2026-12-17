@@ -37,7 +37,7 @@ describe('UiActionButton', () => {
     expect(wrapper.classes()).not.toContain('ui-action-button--block')
   })
 
-  it.each(['secondary', 'negative', 'link'])('applies the %s tone class', (tone) => {
+  it.each(['secondary', 'warning', 'negative'])('applies the %s tone class', (tone) => {
     const wrapper = mountButton({ tone })
 
     expect(wrapper.classes()).toContain(`ui-action-button--${tone}`)

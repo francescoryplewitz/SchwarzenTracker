@@ -12,7 +12,7 @@ import { mountWithQuasar } from '../../setup/mountWithQuasar.js'
 const [systemExercise, ownExercise] = exerciseSnapshot
 
 const query = selector => document.querySelector(selector)
-const steps = wrapper => wrapper.findAll('[data-test="exercise-execution-steps"] li').map(step => step.text())
+const steps = wrapper => wrapper.findAll('[data-test^="exercise-execution-step-"][data-test$="-description"]').map(step => step.text())
 
 const mountExecution = async (exercise) => {
   const { wrapper } = mountWithQuasar(ExerciseExecution, { props: { exercise: reactive(exercise) }, attachTo: document.body })
@@ -38,6 +38,8 @@ describe('ExerciseExecution', () => {
       'Drücke die Stange explosiv nach oben',
       'Halte die Schulterblätter stabil'
     ])
+    expect(wrapper.find('[data-test="exercise-execution-step-4-label"]').text()).toBe('Schritt 4')
+    expect(wrapper.find('[data-test="exercise-execution-step-1"]').element.tagName).toBe('DIV')
     expect(wrapper.find('[data-test="exercise-execution-edit"]').exists()).toBe(false)
   })
 
@@ -50,7 +52,7 @@ describe('ExerciseExecution', () => {
   it('invites to describe the steps of an own exercise without description', async () => {
     const wrapper = await mountExecution(await getExercise(ownExercise.id))
 
-    expect(wrapper.find('[data-test="exercise-execution-steps"]').exists()).toBe(false)
+    expect(steps(wrapper)).toEqual([])
     expect(wrapper.find('[data-test="exercise-execution-edit-description"]').text()).toBe('Noch keine Schritte beschrieben')
   })
 

@@ -41,6 +41,7 @@ export const icons = {
     warningOutline: 'mdi-alert-outline',
     negative: 'mdi-close-circle',
     error: 'mdi-alert-circle-outline',
+    exclamation: 'mdi-exclamation',
     info: 'mdi-information',
     infoOutline: 'mdi-information-outline',
     finished: 'mdi-flag-checkered'
@@ -79,20 +80,5 @@ export const icons = {
     feedbackIssue: 'mdi-thumb-down-outline',
     record: 'mdi-trophy-outline',
     finish: 'mdi-flag-checkered'
-  },
-  richText: {
-    bold: 'mdi-format-bold',
-    italic: 'mdi-format-italic',
-    heading: 'mdi-format-header-3',
-    bulletList: 'mdi-format-list-bulleted',
-    orderedList: 'mdi-format-list-numbered',
-    link: 'mdi-link-variant',
-    unlink: 'mdi-link-variant-off',
-    table: 'mdi-table-plus',
-    addRow: 'mdi-table-row-plus-after',
-    addColumn: 'mdi-table-column-plus-after',
-    deleteRow: 'mdi-table-row-remove',
-    deleteColumn: 'mdi-table-column-remove',
-    deleteTable: 'mdi-table-remove'
   }
 }

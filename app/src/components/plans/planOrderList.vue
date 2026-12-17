@@ -17,7 +17,6 @@
           <ui-status-badge
             v-if="item.dayType !== 'BOTH'"
             tone="info"
-            :dot="false"
             :label="t(`dayTypes.${item.dayType}`)"
           />
         </template>
@@ -29,7 +28,7 @@
 <script>
 import { defineComponent, onBeforeUnmount } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { UiListRow, UiSortableList, UiStatusBadge, icons, useUiToast } from '@schwarzentracker/ui-kit'
+import { UiListRow, UiSortableList, UiStatusBadge, useUiToast } from '@schwarzentracker/ui-kit'
 import { reorderPlanExercises } from '../../plans/planStore.js'
 
 export default defineComponent({
@@ -51,7 +50,7 @@ export default defineComponent({
       await reorderPlanExercises(props.plan, ids)
       toast.show({
         message: t('plans.order.moved', { name: props.plan.exercises[index].exercise.name, position: index + 1 }),
-        icon: icons.status.positive,
+        tone: 'positive',
         actionLabel: t('plans.undo'),
         onAction: () => reorderPlanExercises(props.plan, previous)
       })

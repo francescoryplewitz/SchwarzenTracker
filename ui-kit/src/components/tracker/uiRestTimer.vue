@@ -1,6 +1,46 @@
 <template>
+  <button
+    v-if="!expanded"
+    type="button"
+    class="ui-rest-timer ui-rest-timer--pill ui-glass"
+    data-test="ui-rest-timer"
+    @click="$emit('update:expanded', true)"
+  >
+    <svg
+      viewBox="0 0 26 26"
+      class="ui-rest-timer__mini-ring"
+      aria-hidden="true"
+    >
+      <circle
+        cx="13"
+        cy="13"
+        :r="PILL_RADIUS"
+        class="ui-rest-timer__track"
+      />
+      <circle
+        cx="13"
+        cy="13"
+        :r="PILL_RADIUS"
+        class="ui-rest-timer__progress"
+        transform="rotate(-90 13 13)"
+        :stroke-dasharray="ringCircumference(PILL_RADIUS)"
+        :stroke-dashoffset="dashOffset(PILL_RADIUS)"
+        data-test="ui-rest-timer-progress"
+      />
+    </svg>
+    <span class="ui-rest-timer__label">{{ label }}</span>
+    <span
+      class="ui-num"
+      data-test="ui-rest-timer-value"
+    >{{ remainingText }}</span>
+    <q-icon
+      :name="icons.navigation.chevronUp"
+      class="ui-rest-timer__chevron"
+    />
+  </button>
   <div
-    class="ui-rest-timer ui-glass--liquid"
+    v-else
+    class="ui-rest-timer ui-rest-timer--panel ui-glass"
     data-test="ui-rest-timer"
   >
     <div class="ui-rest-timer__top">
@@ -19,42 +59,38 @@
           <circle
             cx="28"
             cy="28"
-            :r="RADIUS"
+            :r="PANEL_RADIUS"
             class="ui-rest-timer__track"
           />
           <circle
             cx="28"
             cy="28"
-            :r="RADIUS"
+            :r="PANEL_RADIUS"
             class="ui-rest-timer__progress"
             transform="rotate(-90 28 28)"
-            :stroke-dasharray="circumference"
-            :stroke-dashoffset="dashOffset"
+            :stroke-dasharray="ringCircumference(PANEL_RADIUS)"
+            :stroke-dashoffset="dashOffset(PANEL_RADIUS)"
             data-test="ui-rest-timer-progress"
           />
         </svg>
-        <q-icon
-          :name="running ? icons.action.pause : icons.action.play"
-          class="ui-rest-timer__ring-icon"
-        />
+        <q-icon :name="running ? icons.action.pause : icons.action.play" />
       </button>
       <div class="ui-rest-timer__time">
-        <div class="ui-eyebrow">
-          {{ label }}
-        </div>
-        <div
-          class="ui-rest-timer__value ui-num"
+        <span
+          class="ui-num"
           data-test="ui-rest-timer-value"
-        >
-          {{ remainingText }}
-        </div>
+        >{{ remainingText }}</span>
+        <span
+          class="ui-rest-timer__total ui-num"
+          data-test="ui-rest-timer-total"
+        >{{ totalLabel }} {{ formatDuration(totalSeconds) }}</span>
       </div>
-      <div
-        class="ui-rest-timer__total ui-num"
-        data-test="ui-rest-timer-total"
-      >
-        {{ totalLabel }} {{ formatDuration(totalSeconds) }}
-      </div>
+      <ui-icon-button
+        :icon="icons.form.dropdown"
+        :label="collapseLabel"
+        data-test="ui-rest-timer-collapse"
+        @click="$emit('update:expanded', false)"
+      />
     </div>
     <div class="ui-rest-timer__actions">
       <ui-action-button
@@ -84,68 +120,100 @@ import { computed, defineComponent } from 'vue'
 import { useUiFormat } from '../../composables/useUiFormat.js'
 import { icons } from '../../constants/icons.js'
 import UiActionButton from '../actions/uiActionButton.vue'
-import { padDuration, ringCircumference, ringDashOffset } from './chartMath.js'
+import UiIconButton from '../actions/uiIconButton.vue'
+import { padDuration, ringCircumference, ringDashOffset } from './ringMath.js'
 
-const RADIUS = 26
+const PILL_RADIUS = 11
+const PANEL_RADIUS = 25
 const ADJUST_STEP = 15
 
 export default defineComponent({
   name: 'UiRestTimer',
 
-  components: { UiActionButton },
+  components: { UiActionButton, UiIconButton },
 
   props: {
     remainingSeconds: { type: Number, required: true },
     totalSeconds: { type: Number, required: true },
     running: { type: Boolean, required: true },
+    // Collapsed: a floating capsule, tapping it expands the panel with ring and controls (v-model:expanded)
+    expanded: { type: Boolean, required: true },
+    // In the capsule, e.g. "Pause"
     label: { type: String, required: true },
     totalLabel: { type: String, required: true },
     minusLabel: { type: String, required: true },
     plusLabel: { type: String, required: true },
     skipLabel: { type: String, required: true },
     pauseLabel: { type: String, required: true },
-    resumeLabel: { type: String, required: true }
+    resumeLabel: { type: String, required: true },
+    collapseLabel: { type: String, required: true }
   },
 
-  emits: ['pause', 'resume', 'adjust', 'skip'],
+  emits: ['update:expanded', 'pause', 'resume', 'adjust', 'skip'],
 
   setup (props) {
     const { formatDuration } = useUiFormat()
     const remainingText = computed(() => padDuration(formatDuration(props.remainingSeconds)))
-    const dashOffset = computed(() => ringDashOffset(props.remainingSeconds, props.totalSeconds, RADIUS))
+    const dashOffset = radius => ringDashOffset(props.remainingSeconds, props.totalSeconds, radius)
 
     return {
-      icons,
-      RADIUS,
-      ADJUST_STEP,
-      circumference: ringCircumference(RADIUS),
-      dashOffset,
-      remainingText,
-      formatDuration
+      icons, PILL_RADIUS, PANEL_RADIUS, ADJUST_STEP, ringCircumference, dashOffset, remainingText, formatDuration
     }
   }
 })
 </script>
 
 <style lang="scss">
+// The only rest display: a floating glass capsule like the nav, expanding into a glass panel
 .ui-rest-timer {
-  padding: var(--ui-space-3);
-  border-radius: var(--ui-radius-menu);
   color: var(--ui-text);
   font-family: var(--ui-font-family);
+  font-size: var(--ui-font-text);
+}
+
+.ui-rest-timer--pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ui-space-small);
+  height: var(--ui-touch-min);
+  padding: 0 var(--ui-space-large) 0 var(--ui-space-small);
+  border: 0;
+  border-radius: var(--ui-radius-round);
+  cursor: pointer;
+}
+
+.ui-rest-timer__mini-ring {
+  width: 26px;
+  height: 26px;
+}
+
+.ui-rest-timer__label,
+.ui-rest-timer__chevron,
+.ui-rest-timer__total {
+  color: var(--ui-text-muted);
+}
+
+.ui-rest-timer__chevron {
+  font-size: 18px;
+}
+
+.ui-rest-timer--panel {
+  width: 100%;
+  padding: var(--ui-space-large);
+  border-radius: var(--ui-radius-large);
 }
 
 .ui-rest-timer__top {
   display: flex;
   align-items: center;
-  gap: var(--ui-space-3);
+  gap: var(--ui-space-large);
 }
 
 .ui-rest-timer__ring {
   position: relative;
   display: grid;
-  place-items: center;
   flex: none;
+  place-items: center;
   width: 56px;
   height: 56px;
   padding: 0;
@@ -153,6 +221,7 @@ export default defineComponent({
   border-radius: 50%;
   background: transparent;
   color: var(--ui-accent);
+  font-size: 22px;
   cursor: pointer;
 }
 
@@ -179,40 +248,28 @@ export default defineComponent({
   transition: stroke-dashoffset 0.3s linear;
 }
 
-.ui-rest-timer__ring-icon {
-  font-size: 22px;
-}
-
 .ui-rest-timer__time {
+  display: flex;
   flex: 1;
+  align-items: baseline;
+  gap: var(--ui-space-small);
   min-width: 0;
-}
-
-.ui-rest-timer__value {
-  font-size: var(--ui-font-28);
-  font-weight: var(--ui-weight-light);
+  font-size: var(--ui-font-title);
   line-height: 1.15;
-  letter-spacing: -0.01em;
 }
 
 .ui-rest-timer__total {
-  align-self: flex-end;
-  margin-bottom: 6px;
-  color: var(--ui-text-muted);
-  font-size: var(--ui-font-13);
-  font-weight: var(--ui-weight-regular);
+  font-size: var(--ui-font-text);
 }
 
 .ui-rest-timer__actions {
   display: grid;
   grid-template-columns: 1fr 1fr 1.6fr;
-  gap: var(--ui-space-2);
-  margin-top: 10px;
+  gap: var(--ui-space-small);
+  margin-top: var(--ui-space-large);
 
   .q-btn.ui-action-button {
-    min-height: var(--ui-touch-min);
-    padding: 0 var(--ui-space-2);
-    font-size: var(--ui-font-14);
+    white-space: nowrap;
   }
 }
 </style>

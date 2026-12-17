@@ -8,7 +8,7 @@
   >
     <!-- Quasar enables pointer events only for a div as direct child of the dialog -->
     <div
-      class="ui-sheet ui-glass--liquid"
+      class="ui-sheet"
       :class="{ 'ui-sheet--dragging': dragging === true }"
       :style="dragStyle"
       :data-test="testId"
@@ -17,9 +17,13 @@
       @touchend="endDrag"
       @touchcancel="cancelDrag"
     >
-      <div
+      <!-- The grip closes like the swipe; it is the close button for taps, keyboards and screen readers -->
+      <button
+        type="button"
         class="ui-sheet__handle"
-        aria-hidden="true"
+        :aria-label="closeLabel"
+        :data-test="`${testId}-close`"
+        @click="requestClose"
       />
       <header class="ui-sheet__header">
         <div class="ui-sheet__heading">
@@ -37,7 +41,7 @@
             {{ subtitle }}
           </p>
         </div>
-        <!-- Actions like "Fertig" replace the close button (UI-04) -->
+        <!-- Actions like "Fertig" sit top right (UI-04) -->
         <div
           v-if="$slots['header-actions']"
           class="ui-sheet__header-actions"
@@ -45,14 +49,6 @@
         >
           <slot name="header-actions" />
         </div>
-        <ui-icon-button
-          v-else
-          class="ui-sheet__close"
-          :label="closeLabel"
-          :icon="icons.action.close"
-          :data-test="`${testId}-close`"
-          @click="requestClose"
-        />
       </header>
       <div
         ref="body"
@@ -74,14 +70,10 @@
 
 <script>
 import { defineComponent, useTemplateRef } from 'vue'
-import { icons } from '../../constants/icons.js'
 import { useSwipeToClose } from '../../composables/useSwipeToClose.js'
-import UiIconButton from '../actions/uiIconButton.vue'
 
 export default defineComponent({
   name: 'UiSheet',
-
-  components: { UiIconButton },
 
   props: {
     modelValue: { type: Boolean, default: false },
@@ -112,7 +104,7 @@ export default defineComponent({
       canStart: () => body.value.scrollTop === 0
     })
 
-    return { icons, requestClose, ...swipe }
+    return { requestClose, ...swipe }
   }
 })
 </script>
@@ -121,10 +113,15 @@ export default defineComponent({
 // The dialog root and inner wrapper are rendered by Quasar, so the sheet is styled unscoped
 .ui-sheet-dialog .q-dialog__backdrop {
   background: var(--ui-scrim);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
 }
 
+// Floats a small space above the bottom like the confirm dialog
 .ui-sheet-dialog .q-dialog__inner.q-dialog__inner--bottom {
-  padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
+  padding:
+    env(safe-area-inset-top) calc(env(safe-area-inset-right) + var(--ui-space-small))
+    max(var(--ui-space-small), env(safe-area-inset-bottom)) calc(env(safe-area-inset-left) + var(--ui-space-small));
 }
 
 .ui-sheet-dialog .q-dialog__inner > .ui-sheet {
@@ -134,14 +131,26 @@ export default defineComponent({
   width: 100%;
   max-width: 560px;
   // dvh is the space left above an open keyboard; the status bar stays free
-  max-height: min(90dvh, calc(100dvh - env(safe-area-inset-top) - var(--ui-space-6)));
-  padding: var(--ui-space-2) var(--ui-space-4) calc(var(--ui-space-4) + env(safe-area-inset-bottom));
+  max-height: min(90dvh, calc(100dvh - env(safe-area-inset-top) - var(--ui-space-large)));
+  padding: var(--ui-space-small) var(--ui-space-large) var(--ui-space-large);
   overflow: hidden;
-  border-radius: var(--ui-radius-sheet) var(--ui-radius-sheet) 0 0;
+  border-radius: var(--ui-radius-large);
+  // Darkest navy like the page, set apart by its edge and the blurred scrim; no glass
+  background: var(--ui-bg);
+  box-shadow:
+    inset 0 0 0 0.5px color-mix(in srgb, var(--ui-text) 14%, transparent),
+    var(--ui-glass-shadow);
   color: var(--ui-text);
   font-family: var(--ui-font-family);
   // Springs back after a short swipe
   transition: transform 0.2s ease;
+}
+
+.body--light .ui-sheet-dialog .q-dialog__inner > .ui-sheet {
+  background: var(--ui-white);
+  box-shadow:
+    inset 0 0 0 0.5px color-mix(in srgb, var(--ui-text) 8%, transparent),
+    var(--ui-glass-shadow);
 }
 
 // Follows the finger without delay while swiped
@@ -149,21 +158,36 @@ export default defineComponent({
   transition: none;
 }
 
+// 36 × 5 grip inside a larger touch area
 .ui-sheet__handle {
+  display: grid;
   flex: none;
-  width: 40px;
-  height: 5px;
-  margin: 0 auto var(--ui-space-2);
-  border-radius: var(--ui-radius-pill);
-  background: var(--ui-line-strong);
+  place-items: center;
+  width: 64px;
+  height: 21px;
+  margin: -8px auto 4px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--ui-radius-round);
+  background: transparent;
+  cursor: pointer;
+
+  &::before {
+    content: '';
+    width: 36px;
+    height: 5px;
+    border-radius: var(--ui-radius-round);
+    background: color-mix(in srgb, var(--ui-text) 22%, transparent);
+  }
 }
 
 .ui-sheet__header {
   display: flex;
   flex: none;
   align-items: center;
-  gap: var(--ui-space-3);
-  padding: 0 0 var(--ui-space-3) var(--ui-space-1);
+  gap: var(--ui-space-small);
+  min-height: 44px;
+  padding-bottom: var(--ui-space-large);
 }
 
 .ui-sheet__heading {
@@ -173,27 +197,22 @@ export default defineComponent({
 
 .ui-sheet__title {
   margin: 0;
-  font-size: var(--ui-font-20);
-  font-weight: var(--ui-weight-regular);
+  font-size: var(--ui-font-text);
+  font-weight: var(--ui-weight-medium);
   line-height: 1.25;
-  letter-spacing: normal;
 }
 
 .ui-sheet__subtitle {
-  margin: 2px 0 0;
+  margin: 0 0 0;
   color: var(--ui-text-muted);
-  font-size: var(--ui-font-13);
+  font-size: var(--ui-font-text);
 }
 
 .ui-sheet__header-actions {
   display: flex;
   flex: none;
   align-items: center;
-  gap: var(--ui-space-2);
-}
-
-.q-btn.ui-sheet__close {
-  background: color-mix(in srgb, var(--ui-text-muted) 14%, transparent);
+  gap: var(--ui-space-small);
 }
 
 .ui-sheet__body {
@@ -206,7 +225,7 @@ export default defineComponent({
 .ui-sheet__footer {
   display: flex;
   flex: none;
-  gap: var(--ui-space-3);
-  padding-top: var(--ui-space-3);
+  gap: var(--ui-space-small);
+  padding-top: var(--ui-space-small);
 }
 </style>

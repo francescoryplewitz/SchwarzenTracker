@@ -83,7 +83,9 @@ describe('TrainingPage', () => {
       expect(text(wrapper, 'training-active-duration')).toBe('42:15')
       expect(text(wrapper, 'training-active-sets')).toBe('0/6 Sätze')
       expect(text(wrapper, 'training-active-next')).toBe('Als Nächstes: Kurzhantel-Curls · Satz 1 von 3')
-      expect(text(wrapper, 'training-active-started')).toMatch(/^gestartet \d{1,2}:\d{2} Uhr$/)
+      expect(text(wrapper, 'training-active-meta')).toMatch(/^gestartet \d{1,2}:\d{2} Uhr$/)
+      expect(wrapper.find('[data-test="training-active-bar"]').attributes()).toMatchObject({ 'aria-label': 'Sätze', 'aria-valuenow': '0', 'aria-valuemax': '6' })
+      expect(wrapper.find('[data-test="training-active-bar"]').classes()).not.toContain('ui-progress-bar--muted')
 
       vi.advanceTimersByTime(1000)
       await flushPromises()
@@ -109,6 +111,7 @@ describe('TrainingPage', () => {
       expect(text(wrapper, 'training-active-duration')).toBe('42:15')
       expect(text(wrapper, 'training-active-paused')).toMatch(/^Uhr angehalten seit \d{1,2}:\d{2} Uhr$/)
       expect(exists(wrapper, 'training-active-next')).toBe(false)
+      expect(wrapper.find('[data-test="training-active-bar"]').classes()).toContain('ui-progress-bar--muted')
     })
 
     it('stops the ticking when the page closes', async () => {
@@ -129,6 +132,7 @@ describe('TrainingPage', () => {
       const { wrapper } = await mountPage()
 
       expect(text(wrapper, 'training-active-sets')).toBe('6/6 Sätze')
+      expect(wrapper.find('[data-test="training-active-bar-fill"]').attributes('style')).toBe('width: 100%;')
       expect(exists(wrapper, 'training-active-next')).toBe(false)
     })
   })

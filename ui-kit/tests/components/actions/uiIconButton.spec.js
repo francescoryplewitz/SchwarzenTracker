@@ -31,10 +31,10 @@ describe('UiIconButton', () => {
     })
   })
 
-  it('uses the plain variant by default without a count badge', () => {
+  it('uses the outline variant by default without a count badge', () => {
     const wrapper = mountButton()
 
-    expect(wrapper.classes()).toContain('ui-icon-button--plain')
+    expect(wrapper.classes()).toContain('ui-icon-button--outline')
     expect(wrapper.find('[data-test="ui-icon-button-count"]').exists()).toBe(false)
   })
 
@@ -42,14 +42,13 @@ describe('UiIconButton', () => {
     const wrapper = mountButton({ variant })
 
     expect(wrapper.classes()).toContain(`ui-icon-button--${variant}`)
-    expect(wrapper.classes()).not.toContain('ui-glass--liquid')
   })
 
-  it('renders the glass variant as liquid glass', () => {
-    const wrapper = mountButton({ variant: 'glass' })
+  it('accepts only tint and outline as variant', () => {
+    const { validator } = UiIconButton.props.variant
 
-    expect(wrapper.classes()).toContain('ui-icon-button--glass')
-    expect(wrapper.classes()).toContain('ui-glass--liquid')
+    expect(['tint', 'outline'].map(validator)).toEqual([true, true])
+    expect(['soft', 'glass'].map(validator)).toEqual([false, false])
   })
 
   it('shows the count badge', () => {

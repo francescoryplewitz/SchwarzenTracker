@@ -15,7 +15,7 @@
       <ui-field-row
         :label="t('plans.detail.name')"
         :icon="icons.action.edit"
-        :value="plan.name"
+        :description="plan.name"
         editable
         :sheet-title="t('plans.detail.name')"
         :close-label="t('plans.close')"
@@ -53,8 +53,7 @@
     <ui-list-row
       :label="t('plans.detail.duration')"
       :icon="icons.data.duration"
-      :description="t('plans.detail.durationFormula', { count: totalSets(plan) })"
-      :value="t('plans.duration', { minutes: planDurationMinutes(plan.exercises) })"
+      :description="`${t('plans.duration', { minutes: planDurationMinutes(plan.exercises) })} · ${t('plans.detail.durationFormula', { count: totalSets(plan) })}`"
       :clickable="false"
       test-id="plan-field-duration"
     />

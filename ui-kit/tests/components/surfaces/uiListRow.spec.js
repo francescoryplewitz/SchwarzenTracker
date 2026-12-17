@@ -14,12 +14,11 @@ describe('UiListRow', () => {
 
     expect(wrapper.find('[data-test="ui-list-row-label"]').text()).toBe('Bankdrücken')
     expect(wrapper.find('.ui-list-row__icon').exists()).toBe(false)
-    expect(wrapper.find('[data-test="ui-list-row-value"]').exists()).toBe(false)
     expect(wrapper.find('[data-test="ui-list-row-chevron"]').exists()).toBe(false)
     expect(wrapper.find('[data-test="ui-list-row-description"]').exists()).toBe(false)
     expect(wrapper.attributes('role')).toBe('button')
-    expect(wrapper.classes()).toContain('ui-list-row--default')
     expect(wrapper.classes()).not.toContain('ui-list-row--selected')
+    expect(wrapper.find('[data-test="ui-list-row-check"]').exists()).toBe(false)
     expect(wrapper.attributes('aria-current')).toBeUndefined()
 
     await wrapper.trigger('click')
@@ -27,15 +26,14 @@ describe('UiListRow', () => {
     expect(wrapper.emitted('click')).toHaveLength(1)
   })
 
-  it('renders icon, value, chevron and the end slot', () => {
+  it('renders icon, chevron and the end slot', () => {
     const wrapper = mountRow(
-      { icon: icons.tracker.exercise, value: 'Brust', chevron: true, testId: 'bench' },
+      { icon: icons.tracker.exercise, chevron: true, testId: 'bench' },
       { slots: { end: '<span data-test="check">✓</span>' } }
     )
 
     expect(wrapper.classes()).toContain('ui-list-row--icon')
     expect(wrapper.find('.ui-list-row__icon .q-icon').classes()).toContain(icons.tracker.exercise)
-    expect(wrapper.find('[data-test="bench-value"]').text()).toBe('Brust')
     expect(wrapper.find('[data-test="check"]').exists()).toBe(true)
     expect(wrapper.find('[data-test="bench-chevron"]').classes()).toContain(icons.navigation.chevronRight)
   })
@@ -46,13 +44,6 @@ describe('UiListRow', () => {
     expect(wrapper.classes()).toContain('ui-list-row--icon')
     expect(wrapper.find('[data-test="plan-exercise-number"]').text()).toBe('2')
     expect(wrapper.find('.ui-list-row__icon .q-icon').exists()).toBe(false)
-  })
-
-  it('dims the value with valueMuted', () => {
-    const wrapper = mountRow({ value: 'Standard · 1:30', valueMuted: true })
-
-    expect(wrapper.find('[data-test="ui-list-row-value"]').classes()).toContain('ui-list-row__value--muted')
-    expect(mountRow({ value: '4' }).find('[data-test="ui-list-row-value"]').classes()).not.toContain('ui-list-row__value--muted')
   })
 
   it('renders a description line and a badge next to the label', () => {
@@ -93,29 +84,18 @@ describe('UiListRow', () => {
     expect(wrapper.emitted('click')).toBeUndefined()
   })
 
-  it('renders a numeric zero value', () => {
-    const wrapper = mountRow({ value: 0 })
-
-    expect(wrapper.find('[data-test="ui-list-row-value"]').text()).toBe('0')
-  })
-
-  it('marks the selected row', () => {
+  it('marks the selected row with a check at the end', () => {
     const wrapper = mountRow({ selected: true })
 
     expect(wrapper.classes()).toContain('ui-list-row--selected')
     expect(wrapper.attributes('aria-current')).toBe('true')
-  })
-
-  it('applies the negative and the accent tone', () => {
-    expect(mountRow({ tone: 'negative' }).classes()).toContain('ui-list-row--negative')
-    expect(mountRow({ label: 'Übung hinzufügen', icon: icons.action.add, tone: 'accent', chevron: true }).classes()).toContain('ui-list-row--accent')
+    expect(wrapper.find('[data-test="ui-list-row-check"]').classes()).toContain(icons.form.check)
   })
 
   it.each(['positive', 'negative', 'warning'])('colors only the icon field with iconTone %s', (iconTone) => {
     const wrapper = mountRow({ icon: icons.status.positive, iconTone })
 
     expect(wrapper.find('[data-test="ui-list-row-icon"]').classes()).toContain(`ui-list-row__icon--${iconTone}`)
-    expect(wrapper.classes()).toContain('ui-list-row--default')
   })
 
   it('renders the icon field without a tone by default', () => {
@@ -129,13 +109,6 @@ describe('UiListRow', () => {
 
     expect(['positive', 'negative', 'warning'].map(validator)).toEqual([true, true, true])
     expect(validator('accent')).toBe(false)
-  })
-
-  it('accepts only default, accent and negative as tone', () => {
-    const { validator } = UiListRow.props.tone
-
-    expect(['default', 'accent', 'negative'].map(validator)).toEqual([true, true, true])
-    expect(validator('positive')).toBe(false)
   })
 
   it('renders a router link when to is set and navigates on click', async () => {

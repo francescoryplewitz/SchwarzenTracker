@@ -2,7 +2,6 @@
   <ui-icon-button
     :label="label"
     :icon="icons.action.more"
-    :variant="variant"
     :data-test="`${testId}-trigger`"
   >
     <q-menu
@@ -10,8 +9,10 @@
       anchor="bottom right"
       self="top right"
       :offset="[0, 8]"
+      transition-show="scale"
+      transition-hide="scale"
     >
-      <div class="ui-action-menu__panel ui-glass--liquid">
+      <div class="ui-action-menu__panel">
         <button
           v-for="action in actions"
           :key="action.key"
@@ -22,11 +23,11 @@
           :data-test="`${testId}-item-${action.key}`"
           @click="$emit('select', action.key)"
         >
+          <span>{{ action.label }}</span>
           <q-icon
             :name="action.icon"
             class="ui-action-menu__icon"
           />
-          <span>{{ action.label }}</span>
         </button>
       </div>
     </q-menu>
@@ -46,7 +47,6 @@ export default defineComponent({
   props: {
     label: { type: String, required: true },
     actions: { type: Array, required: true },
-    variant: { type: String, default: 'plain' },
     testId: { type: String, default: 'ui-action-menu' }
   },
 
@@ -59,9 +59,10 @@ export default defineComponent({
 </script>
 
 <style lang="scss">
+// Solid panel that opens out of the trigger; labels left, icons right, a destructive action set apart below
 .q-menu.ui-action-menu {
-  min-width: 196px;
-  border-radius: var(--ui-radius-menu);
+  min-width: 236px;
+  border-radius: var(--ui-radius-large);
   background: transparent;
   box-shadow: none;
 }
@@ -69,27 +70,39 @@ export default defineComponent({
 .ui-action-menu__panel {
   display: flex;
   flex-direction: column;
-  padding: 6px;
-  border-radius: var(--ui-radius-menu);
+  padding: var(--ui-space-small);
+  border-radius: var(--ui-radius-large);
+  background: color-mix(in srgb, var(--ui-white) 9%, var(--ui-bg));
+  box-shadow:
+    inset 0 0 0 0.5px color-mix(in srgb, var(--ui-text) 14%, transparent),
+    var(--ui-glass-shadow);
+}
+
+.body--light .ui-action-menu__panel {
+  background: var(--ui-white);
+  box-shadow:
+    inset 0 0 0 0.5px color-mix(in srgb, var(--ui-text) 10%, transparent),
+    var(--ui-glass-shadow);
 }
 
 .ui-action-menu__item {
   display: flex;
   align-items: center;
-  gap: var(--ui-space-3);
-  min-height: var(--ui-touch-min);
-  padding: 0 var(--ui-space-3);
+  justify-content: space-between;
+  gap: var(--ui-space-large);
+  min-height: 46px;
+  padding: 0 var(--ui-space-large);
   border: 0;
-  border-radius: var(--ui-radius-button);
+  border-radius: var(--ui-radius);
   background: transparent;
   color: var(--ui-text);
-  font: var(--ui-weight-regular) var(--ui-font-15) var(--ui-font-family);
+  font: var(--ui-weight-regular) var(--ui-font-text) var(--ui-font-family);
   text-align: left;
   cursor: pointer;
 
   &:hover,
   &:focus-visible {
-    background: var(--ui-line);
+    background: var(--ui-lens);
     outline: none;
   }
 }
@@ -102,5 +115,10 @@ export default defineComponent({
 .ui-action-menu__item--negative,
 .ui-action-menu__item--negative .ui-action-menu__icon {
   color: var(--ui-negative);
+}
+
+.ui-action-menu__item--default + .ui-action-menu__item--negative {
+  margin-top: var(--ui-space-small);
+  box-shadow: 0 -6px 0 -5.5px var(--ui-divider);
 }
 </style>

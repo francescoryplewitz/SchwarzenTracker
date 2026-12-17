@@ -77,7 +77,7 @@ export default defineComponent({
 .ui-toggle-input .q-toggle {
   display: flex;
   justify-content: space-between;
-  gap: var(--ui-space-3);
+  gap: var(--ui-space-small);
   width: 100%;
   min-height: var(--ui-touch-min);
 }
@@ -89,13 +89,13 @@ export default defineComponent({
 .ui-toggle-input__label {
   display: block;
   color: var(--ui-text);
-  font-size: var(--ui-font-15);
+  font-size: var(--ui-font-text);
 }
 
 .ui-toggle-input__description {
   display: block;
   color: var(--ui-text-muted);
-  font-size: var(--ui-font-13);
+  font-size: var(--ui-font-text);
 }
 
 // iOS-like switch: 51 × 31 track, 27px white thumb
@@ -110,13 +110,16 @@ export default defineComponent({
 .ui-toggle-input .q-toggle__track {
   height: 31px;
   margin: 0;
-  border-radius: var(--ui-radius-pill);
-  background: var(--ui-line-strong);
+  border-radius: var(--ui-radius-round);
+  background: color-mix(in srgb, var(--ui-text) 16%, transparent);
+  box-shadow: inset 0 0 0 0.5px color-mix(in srgb, var(--ui-text) 12%, transparent);
   opacity: 1;
+  transition: background-color 0.2s ease;
 }
 
 .ui-toggle-input .q-toggle__inner--truthy .q-toggle__track {
   background: var(--ui-accent);
+  box-shadow: none;
 }
 
 .ui-toggle-input .q-toggle__thumb {
@@ -127,7 +130,7 @@ export default defineComponent({
 
   &::after {
     background: var(--ui-white);
-    box-shadow: 0 2px 4px rgba(4, 13, 22, 0.25);
+    box-shadow: 0 2px 4px color-mix(in srgb, var(--ui-navy-900) 25%, transparent);
   }
 
   &::before {
@@ -140,8 +143,8 @@ export default defineComponent({
 }
 
 .ui-toggle-input__error {
-  margin-top: 6px;
+  margin-top: var(--ui-space-small);
   color: var(--ui-negative);
-  font-size: var(--ui-font-12);
+  font-size: var(--ui-font-text);
 }
 </style>

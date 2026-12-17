@@ -17,41 +17,39 @@
         <ui-status-badge
           v-if="planExercise.dayType !== 'BOTH'"
           tone="info"
-          :dot="false"
           :label="t(`dayTypes.${planExercise.dayType}`)"
           :data-test="`plan-exercise-row-${planExercise.id}-day`"
         />
-        <q-icon
+        <ui-icon
           v-if="planExercise.notes"
           :name="icons.data.note"
-          :aria-label="t('plans.detail.note')"
-          role="img"
+          :label="t('plans.detail.note')"
           :data-test="`plan-exercise-row-${planExercise.id}-note`"
         />
       </template>
     </ui-list-row>
-    <ui-list-row
-      v-if="!plan.isSystem"
-      :label="t('plans.detail.addExercise')"
-      :icon="icons.action.add"
-      tone="accent"
-      chevron
-      test-id="plan-exercise-add"
-      @click="$emit('add')"
-    />
   </ui-list-group>
+  <ui-action-button
+    v-if="!plan.isSystem"
+    tone="secondary"
+    block
+    :icon="icons.action.add"
+    :label="t('plans.detail.addExercise')"
+    data-test="plan-exercise-add"
+    @click="$emit('add')"
+  />
 </template>
 
 <script>
 import { defineComponent } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { UiListGroup, UiListRow, UiStatusBadge, icons, useUiFormat } from '@schwarzentracker/ui-kit'
+import { UiActionButton, UiIcon, UiListGroup, UiListRow, UiStatusBadge, icons, useUiFormat } from '@schwarzentracker/ui-kit'
 import { targetsSummary } from './planOptions.js'
 
 export default defineComponent({
   name: 'PlanExerciseList',
 
-  components: { UiListGroup, UiListRow, UiStatusBadge },
+  components: { UiActionButton, UiIcon, UiListGroup, UiListRow, UiStatusBadge },
 
   props: {
     plan: { type: Object, required: true }

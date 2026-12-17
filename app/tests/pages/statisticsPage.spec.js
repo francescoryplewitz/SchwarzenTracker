@@ -58,9 +58,9 @@ describe('StatisticsPage', () => {
       expect(find(wrapper, 'statistics-volume-unit').text()).toBe('kg')
       const workoutBars = find(wrapper, 'statistics-workouts-chart').findAll('rect')
       expect(workoutBars).toHaveLength(12)
-      expect(find(wrapper, 'statistics-workouts-chart').find('[data-test="ui-bar-chart-bar-2026-12-07"]').classes())
-        .toContain('ui-bar-chart__bar--highlight')
-      expect(find(wrapper, 'statistics-volume-chart').find('[data-test="ui-bar-chart-value"]').text()).toBe('1.547,5')
+      expect(find(wrapper, 'statistics-workouts-chart').find('[data-test="bar-chart-bar-2026-12-07"]').classes())
+        .toContain('bar-chart__bar--highlight')
+      expect(find(wrapper, 'statistics-volume-chart').find('[data-test="bar-chart-value"]').text()).toBe('1.547,5')
       expect(find(wrapper, 'statistics-workouts-chart').text()).toContain('KW 50')
     })
 
@@ -109,9 +109,9 @@ describe('StatisticsPage', () => {
 
       await click(wrapper, 'statistics-tab-exercises')
 
-      expect(find(wrapper, 'statistics-exercise-value').text()).toBe(benchPress.name)
-      expect(texts(wrapper, 'ui-line-chart-x-label')).toEqual(['01.12.', '08.12.'])
-      expect(find(wrapper, 'ui-line-chart-svg').attributes('aria-label')).toBe(`Top-Satz und e1RM von ${benchPress.name}`)
+      expect(find(wrapper, 'statistics-exercise-description').text()).toBe(benchPress.name)
+      expect(texts(wrapper, 'line-chart-x-label')).toEqual(['01.12.', '08.12.'])
+      expect(find(wrapper, 'line-chart-svg').attributes('aria-label')).toBe(`Top-Satz und e1RM von ${benchPress.name}`)
     })
 
     it('offers only exercises with a completed set and switches the trend', async () => {
@@ -126,22 +126,22 @@ describe('StatisticsPage', () => {
       document.querySelector(`[data-test="statistics-exercise-option-${curls.id}"]`).click()
       await flushPromises()
 
-      expect(find(wrapper, 'statistics-exercise-value').text()).toBe(curls.name)
-      expect(texts(wrapper, 'ui-line-chart-x-label')).toEqual(['01.12.'])
+      expect(find(wrapper, 'statistics-exercise-description').text()).toBe(curls.name)
+      expect(texts(wrapper, 'line-chart-x-label')).toEqual(['01.12.'])
     })
 
     it('opens the trend of the exercise of the link', async () => {
       const { wrapper } = await mountPage(`/statistics?exercise=${curls.id}`)
 
       expect(find(wrapper, 'statistics-tab-exercises').attributes('aria-selected')).toBe('true')
-      expect(find(wrapper, 'statistics-exercise-value').text()).toBe(curls.name)
+      expect(find(wrapper, 'statistics-exercise-description').text()).toBe(curls.name)
     })
   })
 
   it('falls back to the latest trained exercise for a link to an exercise without history', async () => {
     const { wrapper } = await mountPage(`/statistics?exercise=${exerciseSnapshot[2].id}`)
 
-    expect(find(wrapper, 'statistics-exercise-value').text()).toBe(benchPress.name)
+    expect(find(wrapper, 'statistics-exercise-description').text()).toBe(benchPress.name)
   })
 
   describe('Muscle groups', () => {
@@ -150,7 +150,7 @@ describe('StatisticsPage', () => {
       await click(wrapper, 'statistics-tab-muscles')
 
       expect(find(wrapper, 'statistics-muscle-chart-title').text()).toBe('Sätze pro Woche – Brust')
-      expect(find(wrapper, 'statistics-muscle-chart').find('[data-test="ui-bar-chart-value"]').text()).toBe('3')
+      expect(find(wrapper, 'statistics-muscle-chart').find('[data-test="bar-chart-value"]').text()).toBe('3')
 
       await click(wrapper, 'statistics-muscles-front-BICEPS')
 

@@ -33,8 +33,32 @@ export const routes = [
   { path: '/statistics', name: 'statistics', component: StatisticsPage }
 ]
 
+// Pages load their entries from the local store after the switch, so back waits (at most 1 s)
+// until the page is tall enough for the saved position
+const waitForHeight = top => new Promise((resolve) => {
+  const started = Date.now()
+  const check = () => {
+    const tallEnough = document.documentElement.scrollHeight - window.innerHeight >= top
+    if (tallEnough || Date.now() - started > 1000) {
+      resolve()
+      return
+    }
+    requestAnimationFrame(check)
+  }
+  check()
+})
+
+// A new page starts at the top with its large title; back returns to the position left there, like iOS
+export const scrollBehavior = async (to, from, savedPosition) => {
+  if (!savedPosition) {
+    return { top: 0 }
+  }
+  await waitForHeight(savedPosition.top)
+  return savedPosition
+}
+
 export function createAppRouter (history) {
-  return createRouter({ history, routes })
+  return createRouter({ history, routes, scrollBehavior })
 }
 
 export const router = createAppRouter(createWebHashHistory())

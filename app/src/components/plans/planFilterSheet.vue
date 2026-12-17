@@ -6,21 +6,20 @@
     test-id="plan-filter-sheet"
     @update:model-value="$emit('update:modelValue', $event)"
   >
-    <section class="q-mb-md">
-      <div class="ui-eyebrow q-mb-sm">
-        {{ t('plans.filters.muscleGroups') }}
-      </div>
-      <div class="row q-gutter-sm">
-        <ui-choice-chip
-          v-for="value in muscleGroups"
-          :key="value"
-          :label="t(`muscleGroups.${value}`)"
-          :selected="state.muscleGroups.includes(value)"
-          :data-test="`plan-filter-${value}`"
-          @update:selected="toggleValue(state.muscleGroups, value)"
-        />
-      </div>
-    </section>
+    <ui-inline-group
+      class="ui-mb-large"
+      :caption="t('plans.filters.muscleGroups')"
+      test-id="plan-filter-muscle-groups"
+    >
+      <ui-choice-chip
+        v-for="value in muscleGroups"
+        :key="value"
+        :label="t(`muscleGroups.${value}`)"
+        :selected="state.muscleGroups.includes(value)"
+        :data-test="`plan-filter-${value}`"
+        @update:selected="toggleValue(state.muscleGroups, value)"
+      />
+    </ui-inline-group>
     <ui-toggle-input
       v-model="state.onlyFavorites"
       :label="t('plans.filters.onlyFavorites')"
@@ -53,7 +52,7 @@
 <script>
 import { defineComponent, toRef } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { UiActionButton, UiChoiceChip, UiSheet, UiToggleInput } from '@schwarzentracker/ui-kit'
+import { UiActionButton, UiChoiceChip, UiInlineGroup, UiSheet, UiToggleInput } from '@schwarzentracker/ui-kit'
 import { muscleGroups } from '../exercises/exerciseOptions.js'
 import { toggleValue } from '../exercises/exerciseFilters.js'
 import { resetFilters } from './planFilters.js'
@@ -61,7 +60,7 @@ import { resetFilters } from './planFilters.js'
 export default defineComponent({
   name: 'PlanFilterSheet',
 
-  components: { UiActionButton, UiChoiceChip, UiSheet, UiToggleInput },
+  components: { UiActionButton, UiChoiceChip, UiInlineGroup, UiSheet, UiToggleInput },
 
   props: {
     modelValue: { type: Boolean, default: false },

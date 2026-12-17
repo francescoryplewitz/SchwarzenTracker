@@ -10,9 +10,7 @@ export default {
     profile: 'Profile'
   },
   frame: {
-    menu: 'Open menu',
     menuTitle: 'Menu',
-    closeMenu: 'Close menu',
     offline: 'Offline',
     syncing: 'Updating …'
   },
@@ -37,8 +35,7 @@ export default {
     back: 'Back',
     notice: {
       title: 'One change not sent | {count} changes not sent',
-      description: 'The server rejected it. Check it before you continue. | The server rejected them. Check them before you continue.',
-      show: 'Show'
+      description: 'The server rejected it. Check it before you continue. | The server rejected them. Check them before you continue.'
     },
     discardHint: {
       title: 'Discarding restores the server state',
@@ -163,7 +160,6 @@ export default {
       onlyOwn: 'Own exercises only',
       favoritesChip: 'Favorites',
       ownChip: 'Own',
-      remove: 'Remove filter {filter}',
       reset: 'Reset',
       resetAll: 'Reset filters'
     },
@@ -184,7 +180,6 @@ export default {
       deleteTitle: 'Delete exercise?',
       deleteMessage: '“{name}” will be deleted. You cannot undo this.',
       cancel: 'Cancel',
-      system: 'System exercise',
       own: 'Own exercise',
       muscleMap: 'Trained muscle groups',
       front: 'Front',
@@ -208,6 +203,7 @@ export default {
       editExecution: 'Edit',
       executionEmpty: 'No steps described yet',
       executionHint: 'One step per line',
+      executionStep: 'Step {number}',
       video: 'Watch video',
       progress: 'Progress',
       missingTitle: 'Exercise not found',
@@ -223,7 +219,6 @@ export default {
     done: 'Done',
     undo: 'Undo',
     own: 'Own',
-    system: 'System',
     unsent: 'Not sent',
     favorite: 'Mark as favorite',
     unfavorite: 'Remove favorite',
@@ -243,7 +238,6 @@ export default {
       favoritesChip: 'Favorites',
       ownChip: 'Own',
       systemChip: 'System',
-      remove: 'Remove filter {filter}',
       reset: 'Reset',
       resetAll: 'Reset filters'
     },
@@ -264,7 +258,6 @@ export default {
       deleteTitle: 'Delete plan?',
       deleteMessage: '“{name}” will be deleted. Your training history is kept.',
       cancel: 'Cancel',
-      system: 'System plan',
       own: 'Own plan',
       totalSets: 'No sets | One set | {count} sets',
       muscleMap: 'Trained muscle groups',

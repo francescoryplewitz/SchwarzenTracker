@@ -1,14 +1,13 @@
 <template>
-  <!-- Row and sheet without wrapper, so UiListGroup keeps its separators between the rows -->
+  <!-- Row and sheet without wrapper, so UiListGroup keeps its separators between the rows; a single choice is always a row -->
   <ui-list-row
-    v-if="appearance === 'row'"
+    v-if="appearance === 'row' || !multiple"
     v-bind="$attrs"
     class="ui-select-field ui-select-field--row"
     :class="{ 'ui-select-field--error': errorMessage !== '' }"
     :label="label"
     :icon="icon"
-    :value="pending ? undefined : rowValue"
-    :description="errorMessage || undefined"
+    :description="errorMessage || (pending ? undefined : rowValue) || undefined"
     chevron
     :clickable="!disable"
     :test-id="testId"
@@ -34,18 +33,17 @@
     :test-id="testId"
   >
     <div
-      v-if="multiple"
       class="ui-select-field__chips"
       :class="{ 'ui-select-field__chips--disabled': disable }"
       :data-test="testId"
     >
-      <ui-filter-chip
+      <ui-choice-chip
         v-for="option in selectedOptions"
         :key="option.value"
+        selected
         :label="option.label"
-        :remove-label="removeLabel"
-        :test-id="`${testId}-chip-${option.value}`"
-        @remove="removeValue(option.value)"
+        :data-test="`${testId}-chip-${option.value}`"
+        @update:selected="removeValue(option.value)"
       />
       <button
         :id="inputId"
@@ -64,33 +62,6 @@
         :data-test="`${testId}-pending`"
       />
     </div>
-    <!-- The whole field opens the sheet, including the arrow outside the native input -->
-    <div
-      v-else
-      @click="disable || openSheet()"
-      @keydown.enter="openSheet"
-    >
-      <q-input
-        :for="inputId"
-        :model-value="selectedLabel"
-        borderless
-        hide-bottom-space
-        readonly
-        :disable="disable"
-        :loading="pending"
-        :data-test="testId"
-      >
-        <template
-          v-if="!pending"
-          #append
-        >
-          <q-icon
-            :name="icons.form.dropdown"
-            :data-test="`${testId}-arrow`"
-          />
-        </template>
-      </q-input>
-    </div>
   </ui-field-frame>
   <ui-sheet
     :model-value="sheetOpen"
@@ -99,20 +70,13 @@
     :test-id="`${testId}-sheet`"
     @update:model-value="closeSheet"
   >
-    <q-input
+    <ui-search-bar
       v-if="searchable"
       v-model="search"
-      borderless
-      dense
       class="ui-select-field__search"
       :placeholder="searchPlaceholder"
-      :aria-label="searchPlaceholder"
-      :data-test="`${testId}-search`"
-    >
-      <template #prepend>
-        <q-icon :name="icons.form.search" />
-      </template>
-    </q-input>
+      :test-id="`${testId}-search`"
+    />
     <ui-list-group
       v-if="visibleOptions.length > 0"
       role="listbox"
@@ -126,13 +90,12 @@
         role="option"
         :aria-selected="isSelected(option.value) ? 'true' : 'false'"
         :label="option.label"
-        :value="option.meta"
+        :description="option.meta"
         :class="{ 'ui-select-field__option--selected': isSelected(option.value) }"
         :test-id="`${testId}-option-${option.value}`"
         @click="pick(option.value)"
       >
         <template #end>
-          <!-- Hidden instead of removed, so the meta values stay aligned -->
           <q-icon
             class="ui-select-field__check"
             :class="{ 'ui-select-field__check--visible': isSelected(option.value) }"
@@ -156,17 +119,18 @@
 import { computed, defineComponent, ref, useId } from 'vue'
 import { icons } from '../../constants/icons.js'
 import UiFieldFrame from '../inputs/uiFieldFrame.vue'
-import UiFilterChip from '../actions/uiFilterChip.vue'
+import UiChoiceChip from '../actions/uiChoiceChip.vue'
 import UiListGroup from '../surfaces/uiListGroup.vue'
 import UiListRow from '../surfaces/uiListRow.vue'
 import UiSheet from '../surfaces/uiSheet.vue'
+import UiSearchBar from './uiSearchBar.vue'
 
 const sameValues = (first, second) => first.length === second.length && first.every(value => second.includes(value))
 
 export default defineComponent({
   name: 'UiSelectField',
 
-  components: { UiFieldFrame, UiFilterChip, UiListGroup, UiListRow, UiSheet },
+  components: { UiChoiceChip, UiFieldFrame, UiListGroup, UiListRow, UiSearchBar, UiSheet },
 
   // Two root nodes (field or row plus sheet): attributes go to the visible field
   inheritAttrs: false,
@@ -177,13 +141,13 @@ export default defineComponent({
     label: { type: String, required: true },
     options: { type: Array, required: true },
     multiple: { type: Boolean, default: false },
-    // 'row' renders a list row (icon, label left, chosen values right) for UiListGroup
+    // Only for multiple: 'field' shows the chosen values as chips, 'row' as a list row for UiListGroup; a single choice is always a row
     appearance: {
       type: String,
       default: 'field',
       validator: value => ['field', 'row'].includes(value)
     },
-    // Only used with appearance 'row'
+    // Only used for the row
     icon: { type: String, default: undefined },
     searchable: { type: Boolean, default: false },
     sheetTitle: { type: String, required: true },
@@ -192,7 +156,6 @@ export default defineComponent({
     // Only used with searchable
     searchPlaceholder: { type: String, default: undefined },
     // Only used with multiple
-    removeLabel: { type: String, default: undefined },
     addLabel: { type: String, default: undefined },
     disable: { type: Boolean, default: false },
     // Shows a spinner while the parent saves, e.g. from useFieldPatch().bind
@@ -266,7 +229,6 @@ export default defineComponent({
       sheetOpen,
       search,
       isSelected,
-      selectedLabel,
       selectedOptions,
       rowValue,
       visibleOptions,
@@ -280,21 +242,17 @@ export default defineComponent({
 </script>
 
 <style lang="scss">
-.ui-select-field .q-field__native {
-  cursor: pointer;
-}
-
 .ui-select-field__chips {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
+  gap: var(--ui-space-small);
   box-sizing: border-box;
   min-height: 48px;
-  padding: 7px;
+  padding: var(--ui-space-small);
   border: 1px solid var(--ui-line);
-  border-radius: var(--ui-radius-button);
-  background: var(--ui-surface-raised);
+  border-radius: var(--ui-radius);
+  background: var(--ui-surface);
 }
 
 .ui-select-field__chips--disabled {
@@ -305,16 +263,16 @@ export default defineComponent({
 .ui-select-field__add {
   display: inline-flex;
   align-items: center;
-  gap: var(--ui-space-1);
+  gap: var(--ui-space-small);
   height: 32px;
-  padding: 0 var(--ui-space-3);
+  padding: 0 var(--ui-space-small);
   border: 1px dashed var(--ui-line-strong);
   position: relative;
-  border-radius: var(--ui-radius-pill);
+  border-radius: var(--ui-radius);
   background: transparent;
   color: var(--ui-accent-text);
   font-family: var(--ui-font-family);
-  font-size: var(--ui-font-13);
+  font-size: var(--ui-font-text);
   cursor: pointer;
 
   .q-icon {
@@ -350,31 +308,7 @@ export default defineComponent({
 }
 
 .ui-select-field__search {
-  margin-bottom: var(--ui-space-3);
-  padding: 0 14px;
-  border-radius: var(--ui-radius-button);
-  background: color-mix(in srgb, var(--ui-text-muted) 14%, transparent);
-
-  .q-field__control,
-  .q-field__marginal {
-    height: 44px;
-  }
-
-  .q-field__native {
-    color: var(--ui-text);
-    font-family: var(--ui-font-family);
-    font-size: var(--ui-font-15);
-  }
-
-  .q-field__native::placeholder {
-    color: var(--ui-text-muted);
-    opacity: 1;
-  }
-
-  .q-field__prepend {
-    color: var(--ui-text-muted);
-    font-size: 20px;
-  }
+  margin-bottom: var(--ui-space-large);
 }
 
 // Selected options show only the check and an accent label, no row tint (UI-03)
@@ -394,9 +328,9 @@ export default defineComponent({
 }
 
 .ui-select-field__empty {
-  margin: var(--ui-space-4) var(--ui-space-1);
+  margin: var(--ui-space-large) var(--ui-space-small);
   color: var(--ui-text-muted);
-  font-size: var(--ui-font-14);
+  font-size: var(--ui-font-text);
   text-align: center;
 }
 </style>

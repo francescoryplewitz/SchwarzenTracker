@@ -4,23 +4,22 @@
       <ui-field-row
         label="Kategorie"
         :icon="icons.tracker.category"
-        value="Verbund"
+        description="Verbund"
       />
       <ui-field-row
         label="Ausrüstung"
         :icon="icons.tracker.equipment"
-        value="Langhantel"
+        description="Langhantel"
       />
       <ui-field-row
         label="Empfohlene Pause"
         :icon="icons.tracker.rest"
-        value="3:00 min"
+        description="3:00 min"
       />
       <ui-field-row
         label="Pause im Plan"
         :icon="icons.tracker.rest"
-        value="Standard · 3:00"
-        muted
+        description="Standard · 3:00"
       />
       <ui-field-row
         label="Beschreibung"
@@ -37,7 +36,7 @@
       <ui-field-row
         label="Name"
         :icon="icons.action.edit"
-        :value="exercise.name"
+        :description="exercise.name"
         editable
         sheet-title="Name"
         close-label="Schließen"
@@ -147,11 +146,11 @@ export default defineComponent({
 
 <style lang="scss">
 .field-rows-section__group {
-  margin-top: var(--ui-space-5);
+  margin-top: var(--ui-space-large);
 }
 
 .field-rows-section__event {
-  margin: var(--ui-space-2) 4px 0;
-  font-size: var(--ui-font-12);
+  margin: var(--ui-space-small) var(--ui-space-small) 0;
+  font-size: var(--ui-font-text);
 }
 </style>

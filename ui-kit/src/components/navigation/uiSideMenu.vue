@@ -8,7 +8,7 @@
   >
     <!-- Quasar enables pointer events only for a div as direct child of the dialog -->
     <div
-      class="ui-side-menu ui-glass--liquid"
+      class="ui-side-menu ui-glass"
       :class="{ 'ui-side-menu--dragging': dragging === true }"
       :style="dragStyle"
       :data-test="testId"
@@ -17,48 +17,44 @@
       @touchend="endDrag"
       @touchcancel="cancelDrag"
     >
-      <header class="ui-side-menu__header">
-        <h2
-          class="ui-side-menu__title"
-          :data-test="`${testId}-title`"
-        >
-          {{ title }}
-        </h2>
-        <ui-icon-button
-          class="ui-side-menu__close"
-          :label="closeLabel"
-          :icon="icons.action.close"
-          :data-test="`${testId}-close`"
-          @click="$emit('update:modelValue', false)"
-        />
-      </header>
+      <h2
+        class="ui-side-menu__title"
+        :data-test="`${testId}-title`"
+      >
+        {{ title }}
+      </h2>
       <div class="ui-side-menu__body">
         <slot name="header" />
-        <nav :aria-label="title">
-          <ui-list-group>
-            <ui-list-row
-              v-for="item in items"
-              :key="item.value"
-              :label="item.label"
-              :icon="item.icon"
-              :to="item.to"
-              :test-id="`${testId}-${item.value}`"
-              @click="select(item.value)"
+        <nav
+          class="ui-side-menu__items"
+          :aria-label="title"
+        >
+          <component
+            :is="item.to ? 'router-link' : 'button'"
+            v-for="item in items"
+            :key="item.value"
+            :to="item.to"
+            :type="item.to ? undefined : 'button'"
+            class="ui-side-menu__item"
+            :data-test="`${testId}-${item.value}`"
+            @click="select(item.value)"
+          >
+            <q-icon
+              class="ui-side-menu__icon"
+              :name="item.icon"
+            />
+            <span
+              class="ui-side-menu__label"
+              :data-test="`${testId}-${item.value}-label`"
+            >{{ item.label }}</span>
+            <span
+              v-if="item.count"
+              class="ui-side-menu__count ui-num"
+              :data-test="`${testId}-${item.value}-count`"
             >
-              <template
-                v-if="item.count"
-                #end
-              >
-                <q-badge
-                  rounded
-                  class="ui-side-menu__count ui-num"
-                  :data-test="`${testId}-${item.value}-count`"
-                >
-                  {{ item.count }}
-                </q-badge>
-              </template>
-            </ui-list-row>
-          </ui-list-group>
+              {{ item.count }}
+            </span>
+          </component>
         </nav>
       </div>
       <footer
@@ -74,21 +70,15 @@
 
 <script>
 import { defineComponent } from 'vue'
-import { icons } from '../../constants/icons.js'
 import { useSwipeToClose } from '../../composables/useSwipeToClose.js'
-import UiIconButton from '../actions/uiIconButton.vue'
-import UiListGroup from '../surfaces/uiListGroup.vue'
-import UiListRow from '../surfaces/uiListRow.vue'
 
+// Closes by a swipe to the left, a tap beside the panel or the system back gesture; no close button
 export default defineComponent({
   name: 'UiSideMenu',
-
-  components: { UiIconButton, UiListGroup, UiListRow },
 
   props: {
     modelValue: { type: Boolean, default: false },
     title: { type: String, required: true },
-    closeLabel: { type: String, required: true },
     items: { type: Array, required: true },
     testId: { type: String, default: 'ui-side-menu' }
   },
@@ -108,7 +98,7 @@ export default defineComponent({
       isOpen: () => props.modelValue
     })
 
-    return { icons, select, ...swipe }
+    return { select, ...swipe }
   }
 })
 </script>
@@ -121,23 +111,23 @@ export default defineComponent({
 
 .ui-side-menu-dialog .q-dialog__inner.q-dialog__inner--left {
   align-items: stretch;
-  padding: 0;
+  padding:
+    calc(env(safe-area-inset-top) + var(--ui-space-small))
+    0
+    calc(env(safe-area-inset-bottom) + var(--ui-space-small))
+    calc(env(safe-area-inset-left) + var(--ui-space-small));
 }
 
 .ui-side-menu-dialog .q-dialog__inner > .ui-side-menu {
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
-  width: min(320px, calc(100vw - 56px));
+  width: min(300px, calc(100vw - 56px));
   height: 100%;
   max-height: none;
-  padding:
-    calc(var(--ui-space-3) + env(safe-area-inset-top))
-    var(--ui-space-3)
-    calc(var(--ui-space-4) + env(safe-area-inset-bottom))
-    calc(var(--ui-space-3) + env(safe-area-inset-left));
+  padding: var(--ui-space-large) var(--ui-space-small);
   overflow: hidden;
-  border-radius: 0 var(--ui-radius-panel) var(--ui-radius-panel) 0;
+  border-radius: var(--ui-radius-large);
   color: var(--ui-text);
   font-family: var(--ui-font-family);
   // Springs back after a short swipe
@@ -149,54 +139,96 @@ export default defineComponent({
   transition: none;
 }
 
-.ui-side-menu__header {
-  display: flex;
-  flex: none;
-  align-items: center;
-  gap: var(--ui-space-3);
-  padding: 0 0 var(--ui-space-3) var(--ui-space-2);
-}
-
 .ui-side-menu__title {
-  flex: 1;
-  min-width: 0;
+  flex: none;
   margin: 0;
+  padding: var(--ui-space-small) var(--ui-space-large) var(--ui-space-large);
   overflow: hidden;
-  font-size: var(--ui-font-20);
-  font-weight: var(--ui-weight-regular);
+  font-size: var(--ui-font-text);
+  font-weight: var(--ui-weight-medium);
   line-height: 1.25;
-  letter-spacing: normal;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-
-.q-btn.ui-side-menu__close {
-  background: color-mix(in srgb, var(--ui-text-muted) 14%, transparent);
 }
 
 .ui-side-menu__body {
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: var(--ui-space-4);
+  gap: var(--ui-space-large);
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
 }
 
-// Same counter as UiIconButton count
-.ui-side-menu__count.q-badge {
-  min-width: 20px;
-  height: 20px;
-  justify-content: center;
-  padding: 0 6px;
+// Entries sit directly on the glass; the current page is a lens capsule
+.ui-side-menu__items {
+  display: flex;
+  flex-direction: column;
+}
+
+.ui-side-menu__item {
+  display: flex;
+  align-items: center;
+  gap: var(--ui-space-large);
+  min-height: 50px;
+  padding: 0 var(--ui-space-large);
+  border: 0;
+  border-radius: var(--ui-radius-round);
+  background: transparent;
+  color: var(--ui-text);
+  font: inherit;
+  font-size: var(--ui-font-text);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+
+  &.router-link-active {
+    background: var(--ui-lens);
+
+    .ui-side-menu__icon {
+      color: var(--ui-accent-text);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--ui-accent);
+    outline-offset: -2px;
+  }
+}
+
+.ui-side-menu__icon {
+  flex: none;
+  color: var(--ui-text-muted);
+  font-size: 22px;
+}
+
+.ui-side-menu__label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ui-side-menu__count {
+  display: grid;
+  flex: none;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  box-sizing: border-box;
+  padding: 0 var(--ui-space-small);
+  border-radius: var(--ui-radius-round);
   background: var(--ui-primary-bg);
   color: var(--ui-primary-on);
-  font-size: var(--ui-font-12);
+  font-size: var(--ui-font-label);
+  font-weight: var(--ui-weight-medium);
 }
 
 .ui-side-menu__footer {
   flex: none;
-  padding-top: var(--ui-space-3);
+  padding-top: var(--ui-space-small);
+  text-align: center;
 }
 </style>

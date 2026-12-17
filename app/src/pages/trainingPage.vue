@@ -19,7 +19,7 @@
       />
       <ui-list-group
         v-if="quickStarts.length > 0"
-        class="q-mt-md"
+        class="ui-mt-large"
         :caption="t('training.quickStart')"
         test-id="training-quick-start"
       >

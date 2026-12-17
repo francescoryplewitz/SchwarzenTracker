@@ -7,20 +7,20 @@
     data-test="statistics-training-empty"
   />
   <template v-else>
-    <ui-stat-grid>
-      <ui-stat-tile
+    <stat-grid>
+      <stat-tile
         :label="t('statistics.training.average')"
         :value="formatNumber(workouts.length / weeks.length, { decimals: 1 })"
         :icon="icons.navigation.calendar"
         test-id="statistics-average"
       />
-      <ui-stat-tile
+      <stat-tile
         :label="t('statistics.training.workouts')"
         :value="formatNumber(workouts.length)"
         :icon="icons.tracker.workout"
         test-id="statistics-workouts"
       />
-      <ui-stat-tile
+      <stat-tile
         wide
         :label="t('statistics.training.volume')"
         :value="formatNumber(totalVolume)"
@@ -28,13 +28,13 @@
         :icon="icons.tracker.weight"
         test-id="statistics-volume"
       />
-    </ui-stat-grid>
+    </stat-grid>
     <ui-card
-      class="q-mt-md"
+      class="ui-mt-large"
       :title="t('statistics.training.workoutsChart')"
       test-id="statistics-workouts-chart"
     >
-      <ui-bar-chart
+      <bar-chart
         :bars="weekBars(t, workoutPoints)"
         :highlight-key="currentWeek"
         :empty-text="t('statistics.emptyChart')"
@@ -42,11 +42,11 @@
       />
     </ui-card>
     <ui-card
-      class="q-mt-md"
+      class="ui-mt-large"
       :title="t('statistics.training.volumeChart')"
       test-id="statistics-volume-chart"
     >
-      <ui-bar-chart
+      <bar-chart
         :bars="weekBars(t, volumePoints)"
         :highlight-key="currentWeek"
         :empty-text="t('statistics.emptyChart')"
@@ -59,14 +59,17 @@
 <script>
 import { computed, defineComponent } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { UiBarChart, UiCard, UiEmptyState, UiStatGrid, UiStatTile, icons, useUiFormat } from '@schwarzentracker/ui-kit'
+import { UiCard, UiEmptyState, icons, useUiFormat } from '@schwarzentracker/ui-kit'
 import { volumePerWeek, workoutsPerWeek } from '../../statistics/statisticsMetrics.js'
 import { weekBars } from './statisticsFormat.js'
+import BarChart from '../display/barChart.vue'
+import StatGrid from '../display/statGrid.vue'
+import StatTile from '../display/statTile.vue'
 
 export default defineComponent({
   name: 'StatisticsTraining',
 
-  components: { UiBarChart, UiCard, UiEmptyState, UiStatGrid, UiStatTile },
+  components: { BarChart, UiCard, UiEmptyState, StatGrid, StatTile },
 
   props: {
     // Local Mondays of the range, the last one is the current week

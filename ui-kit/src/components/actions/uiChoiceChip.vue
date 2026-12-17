@@ -7,19 +7,15 @@
     data-test="ui-choice-chip"
     @click="$emit('update:selected', !selected)"
   >
-    <q-icon
-      v-if="selected"
-      :name="icons.form.check"
-      class="ui-choice-chip__check"
-    />
     {{ label }}
   </button>
 </template>
 
 <script>
 import { defineComponent } from 'vue'
-import { icons } from '../../constants/icons.js'
 
+// The one chip of the kit: a capsule, mint fill and edge while selected. An active filter is a selected chip,
+// tapping it again removes the filter.
 export default defineComponent({
   name: 'UiChoiceChip',
 
@@ -28,11 +24,7 @@ export default defineComponent({
     selected: { type: Boolean, default: false }
   },
 
-  emits: ['update:selected'],
-
-  setup () {
-    return { icons }
-  }
+  emits: ['update:selected']
 })
 </script>
 
@@ -41,32 +33,28 @@ export default defineComponent({
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  height: 32px;
-  padding: 0 var(--ui-space-3);
+  height: 36px;
+  padding: 0 var(--ui-space-large);
   border: 0;
-  border-radius: var(--ui-radius-pill);
-  background: transparent;
-  box-shadow: inset 0 0 0 1px var(--ui-line-strong);
+  border-radius: var(--ui-radius-round);
+  background: color-mix(in srgb, var(--ui-text) 6%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ui-text) 14%, transparent);
   color: var(--ui-text);
-  font: var(--ui-weight-regular) var(--ui-font-13) var(--ui-font-family);
+  font: var(--ui-weight-regular) var(--ui-font-text) var(--ui-font-family);
   cursor: pointer;
+  transition: background 0.18s ease, box-shadow 0.18s ease, color 0.18s ease;
 
   // Extends the hit area to the 44px touch minimum without growing the chip
   &::after {
     content: '';
     position: absolute;
-    inset: -6px 0;
+    inset: -4px 0;
   }
 }
 
 .ui-choice-chip--selected {
-  background: var(--ui-accent-soft);
-  box-shadow: inset 0 0 0 1px var(--ui-accent);
+  background: color-mix(in srgb, var(--ui-accent) 20%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ui-accent) 55%, transparent);
   color: var(--ui-accent-text);
-}
-
-.ui-choice-chip__check {
-  font-size: 16px;
 }
 </style>

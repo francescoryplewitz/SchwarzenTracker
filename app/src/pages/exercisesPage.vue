@@ -5,7 +5,6 @@
   >
     <template #actions>
       <ui-icon-button
-        variant="glass"
         :label="t('exercises.create.title')"
         :icon="icons.action.add"
         data-test="exercises-create"
@@ -21,19 +20,19 @@
       test-id="exercises-search"
       @filter="filterOpen = true"
     />
-    <div
+    <ui-inline-group
       v-if="chips.length > 0"
-      class="row q-gutter-sm"
+      test-id="exercises-chips"
     >
-      <ui-filter-chip
+      <ui-choice-chip
         v-for="chip in chips"
         :key="chip.key"
+        selected
         :label="chip.label"
-        :remove-label="t('exercises.filters.remove', { filter: chip.label })"
-        :test-id="`exercises-chip-${chip.key}`"
-        @remove="chip.remove"
+        :data-test="`exercises-chip-${chip.key}`"
+        @update:selected="chip.remove"
       />
-    </div>
+    </ui-inline-group>
     <exercise-list
       v-if="visibleExercises.length > 0"
       :exercises="visibleExercises"
@@ -77,7 +76,7 @@
 import { computed, defineComponent, reactive, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import { UiActionButton, UiAppPage, UiEmptyState, UiFilterChip, UiIconButton, UiSearchBar, icons } from '@schwarzentracker/ui-kit'
+import { UiActionButton, UiAppPage, UiEmptyState, UiChoiceChip, UiIconButton, UiInlineGroup, UiSearchBar, icons } from '@schwarzentracker/ui-kit'
 import { failedExerciseIds, listExercises } from '../exercises/exerciseStore.js'
 import { lastSyncedAt } from '../offline/sync.js'
 import { failedCount } from '../outbox/unsentEntries.js'
@@ -94,8 +93,9 @@ export default defineComponent({
     UiActionButton,
     UiAppPage,
     UiEmptyState,
-    UiFilterChip,
+    UiChoiceChip,
     UiIconButton,
+    UiInlineGroup,
     UiSearchBar,
     UnsentNotice,
     ExerciseList,

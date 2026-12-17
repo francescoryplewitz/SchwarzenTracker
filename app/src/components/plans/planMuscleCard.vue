@@ -5,12 +5,13 @@
   >
     <template #badge>
       <ui-status-badge
-        :tone="plan.isSystem ? 'neutral' : 'info'"
-        :label="t(plan.isSystem ? 'plans.detail.system' : 'plans.detail.own')"
+        v-if="!plan.isSystem"
+        tone="info"
+        :label="t('plans.detail.own')"
         data-test="plan-kind"
       />
     </template>
-    <ui-muscle-map
+    <muscle-map
       :labels="muscleLabels(t)"
       :aria-label="t('plans.detail.muscleMap')"
       :front-label="t('plans.detail.front')"
@@ -29,15 +30,16 @@
 <script>
 import { computed, defineComponent } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { UiCard, UiMuscleMap, UiStatusBadge } from '@schwarzentracker/ui-kit'
+import { UiCard, UiStatusBadge } from '@schwarzentracker/ui-kit'
 import { setsPerMuscleGroup } from '../../plans/planMetrics.js'
 import { muscleLabels } from '../exercises/exerciseOptions.js'
 import { totalSets } from './planOptions.js'
+import MuscleMap from '../display/muscleMap.vue'
 
 export default defineComponent({
   name: 'PlanMuscleCard',
 
-  components: { UiCard, UiMuscleMap, UiStatusBadge },
+  components: { UiCard, MuscleMap, UiStatusBadge },
 
   props: {
     plan: { type: Object, required: true }

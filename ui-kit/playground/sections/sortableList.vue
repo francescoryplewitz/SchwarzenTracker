@@ -31,7 +31,6 @@
             <ui-status-badge
               :label="item.day"
               tone="info"
-              :dot="false"
             />
           </template>
         </ui-list-row>
@@ -60,7 +59,7 @@
       class="sortable-list-section__toast-button"
       tone="secondary"
       label="Toast ohne Aktion zeigen"
-      @click="toast.show({ message: 'Gespeichert', icon: icons.status.positive })"
+      @click="toast.show({ message: 'Gespeichert', tone: 'positive' })"
     />
 
     <ui-toast />
@@ -72,7 +71,6 @@ import { defineComponent, reactive, ref } from 'vue'
 import { UiActionButton, UiStatusBadge, UiToast } from '../../src/components/actions/index.js'
 import { UiListGroup, UiListRow, UiSortableList } from '../../src/components/surfaces/index.js'
 import { useUiToast } from '../../src/composables/useUiToast.js'
-import { icons } from '../../src/constants/icons.js'
 
 export default defineComponent({
   name: 'SortableListSection',
@@ -100,7 +98,7 @@ export default defineComponent({
       lastEvent.value = `reorder(${ids.join(', ')})`
       toast.show({
         message: `${exercises[moved.index].name} auf Platz ${moved.index + 1}`,
-        icon: icons.status.positive,
+        tone: 'positive',
         actionLabel: 'Rückgängig',
         onAction: () => {
           applyOrder(previous)
@@ -109,7 +107,7 @@ export default defineComponent({
       })
     }
 
-    return { icons, toast, lastEvent, exercises, reorder }
+    return { toast, lastEvent, exercises, reorder }
   }
 })
 </script>
@@ -119,7 +117,7 @@ export default defineComponent({
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  margin-bottom: var(--ui-space-4);
+  margin-bottom: var(--ui-space-large);
 
   > :last-child {
     justify-self: end;
@@ -127,18 +125,18 @@ export default defineComponent({
 }
 
 .sortable-list-section__head-title {
-  font-size: var(--ui-font-16);
+  font-size: var(--ui-font-text);
   font-weight: var(--ui-weight-medium);
 }
 
 .sortable-list-section__event {
-  margin: var(--ui-space-2) 4px 0;
+  margin: var(--ui-space-small) var(--ui-space-small) 0;
   color: var(--ui-text-muted);
-  font-size: var(--ui-font-12);
+  font-size: var(--ui-font-text);
 }
 
 .sortable-list-section__rows,
 .sortable-list-section__toast-button {
-  margin-top: var(--ui-space-5);
+  margin-top: var(--ui-space-large);
 }
 </style>

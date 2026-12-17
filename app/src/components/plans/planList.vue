@@ -10,9 +10,9 @@
     >
       <template #badge>
         <ui-status-badge
-          :tone="plan.isSystem ? 'neutral' : 'info'"
-          :dot="false"
-          :label="t(plan.isSystem ? 'plans.system' : 'plans.own')"
+          v-if="!plan.isSystem"
+          tone="info"
+          :label="t('plans.own')"
           :data-test="`plan-row-${plan.id}-kind`"
         />
         <ui-status-badge

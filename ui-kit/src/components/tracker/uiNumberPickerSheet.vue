@@ -319,16 +319,16 @@ export default defineComponent({
   display: flex;
   justify-content: center;
   min-height: 52px;
-  padding-top: var(--ui-space-1);
+  padding-top: var(--ui-space-small);
 }
 
 .ui-number-picker-sheet__value,
 .ui-number-picker-sheet__range {
   display: inline-flex;
   align-items: baseline;
-  gap: var(--ui-space-2);
+  gap: var(--ui-space-small);
   min-height: var(--ui-touch-min);
-  padding: 0 var(--ui-space-2);
+  padding: 0 var(--ui-space-small);
   border: 0;
   background: none;
   color: var(--ui-text);
@@ -337,15 +337,15 @@ export default defineComponent({
 }
 
 .ui-number-picker-sheet__number {
-  padding: 0 2px;
+  padding: 0 0;
   border-bottom: 1.5px dashed var(--ui-accent);
-  font-size: var(--ui-font-28);
-  font-weight: var(--ui-weight-light);
+  font-size: var(--ui-font-title);
+  font-weight: var(--ui-weight-regular);
 }
 
 .ui-number-picker-sheet__unit {
   color: var(--ui-text-muted);
-  font-size: var(--ui-font-17);
+  font-size: var(--ui-font-text);
 }
 
 .ui-number-picker-sheet__range {
@@ -358,34 +358,34 @@ export default defineComponent({
 
 .ui-number-picker-sheet__dash {
   color: var(--ui-text-muted);
-  font-size: var(--ui-font-20);
-  font-weight: var(--ui-weight-light);
+  font-size: var(--ui-font-text);
+  font-weight: var(--ui-weight-regular);
 }
 
 .ui-number-picker-sheet__edit {
   color: var(--ui-accent-text);
-  font-size: var(--ui-font-16);
+  font-size: var(--ui-font-text);
 }
 
 .ui-number-picker-sheet__input {
   width: 10ch;
   min-height: var(--ui-touch-min);
-  padding: 0 var(--ui-space-2);
+  padding: 0 var(--ui-space-small);
   border: 0;
   border-bottom: 1.5px solid var(--ui-accent);
   outline: none;
   background: none;
   color: var(--ui-text);
   font-family: var(--ui-font-family);
-  font-size: var(--ui-font-28);
-  font-weight: var(--ui-weight-light);
+  font-size: var(--ui-font-title);
+  font-weight: var(--ui-weight-regular);
   text-align: center;
 }
 
 .ui-number-picker-sheet__hint {
-  margin: 0 0 var(--ui-space-2);
+  margin: 0 0 var(--ui-space-small);
   color: var(--ui-text-muted);
-  font-size: var(--ui-font-12);
+  font-size: var(--ui-font-text);
   text-align: center;
 }
 
@@ -403,8 +403,8 @@ export default defineComponent({
 .ui-number-picker-sheet__heads {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 40px;
-  margin-bottom: var(--ui-space-1);
+  gap: var(--ui-space-large);
+  margin-bottom: var(--ui-space-small);
   padding: 0 64px;
   color: var(--ui-text-muted);
   text-align: center;
@@ -419,11 +419,11 @@ export default defineComponent({
   align-items: center;
   justify-content: center;
   color: var(--ui-accent-text);
-  font-size: var(--ui-font-15);
+  font-size: var(--ui-font-text);
 }
 
 .ui-number-picker-sheet__wheels .ui-wheel:focus-visible {
-  border-radius: var(--ui-radius-button);
+  border-radius: var(--ui-radius);
   outline: 2px solid var(--ui-accent);
   outline-offset: -2px;
 }
@@ -443,17 +443,17 @@ export default defineComponent({
 .ui-number-picker-sheet__band {
   right: 0;
   left: 0;
-  border-radius: var(--ui-radius-button);
-  background: color-mix(in srgb, var(--ui-slate-300) 12%, transparent);
+  border-radius: var(--ui-radius);
+  background: color-mix(in srgb, var(--ui-slate-500) 16%, transparent);
   box-shadow: inset 0 0 0 1px var(--ui-line);
 }
 
 .ui-number-picker-sheet__band-unit {
-  right: var(--ui-space-5);
+  right: var(--ui-space-large);
   display: flex;
   align-items: center;
   color: var(--ui-text-muted);
-  font-size: var(--ui-font-15);
+  font-size: var(--ui-font-text);
   pointer-events: none;
 }
 
@@ -470,7 +470,7 @@ export default defineComponent({
   align-items: center;
   justify-content: center;
   color: var(--ui-accent-text);
-  font-size: var(--ui-font-20);
+  font-size: var(--ui-font-text);
   font-weight: var(--ui-weight-medium);
 }
 </style>

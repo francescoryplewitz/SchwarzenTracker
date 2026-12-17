@@ -52,11 +52,11 @@ describe('PlanExerciseList', () => {
       expect(query(`[data-test="plan-exercise-row-${firstBench.id}-chevron"]`)).not.toBe(null)
     })
 
-    it('offers "Übung hinzufügen" as accent row and reports the tap', async () => {
+    it('offers "Übung hinzufügen" as a button below the list and reports the tap', async () => {
       const wrapper = await mountList(ownPlan.id)
 
-      expect(text('[data-test="plan-exercise-add-label"]')).toBe('Übung hinzufügen')
-      expect(query('[data-test="plan-exercise-add"]').classList).toContain('ui-list-row--accent')
+      expect(text('[data-test="plan-exercise-add"]')).toBe('Übung hinzufügen')
+      expect(query('[data-test="plan-exercises"] [data-test="plan-exercise-add"]')).toBe(null)
       query('[data-test="plan-exercise-add"]').click()
       await flushPromises()
 

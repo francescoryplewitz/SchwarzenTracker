@@ -1,15 +1,28 @@
 <template>
   <q-dialog
     :model-value="modelValue"
-    persistent
+    position="bottom"
     class="ui-confirm-dialog-root"
+    @update:model-value="cancel"
+    @before-show="offset = 0"
   >
+    <!-- Quasar enables pointer events only for a div as direct child of the dialog -->
     <div
-      class="ui-confirm-dialog ui-glass--liquid"
+      class="ui-confirm-dialog"
+      :class="{ 'ui-confirm-dialog--dragging': dragging === true }"
+      :style="dragStyle"
       role="alertdialog"
       :aria-label="title"
       :data-test="testId"
+      @touchstart="startDrag"
+      @touchmove="moveDrag"
+      @touchend="endDrag"
+      @touchcancel="cancelDrag"
     >
+      <div
+        class="ui-confirm-dialog__grip"
+        aria-hidden="true"
+      />
       <div
         class="ui-confirm-dialog__icon"
         :class="`ui-confirm-dialog__icon--${tone}`"
@@ -38,20 +51,21 @@
       </div>
       <div
         class="ui-confirm-dialog__actions"
-        :class="{ 'ui-confirm-dialog__actions--stacked': stacked }"
         :data-test="`${testId}-actions`"
       >
         <ui-action-button
-          :label="cancelLabel"
-          tone="secondary"
-          :data-test="`${testId}-cancel`"
-          @click="$emit('update:modelValue', false)"
-        />
-        <ui-action-button
           :label="confirmLabel"
           :tone="tone"
+          block
           :data-test="`${testId}-confirm`"
           @click="confirm"
+        />
+        <ui-action-button
+          :label="cancelLabel"
+          tone="secondary"
+          block
+          :data-test="`${testId}-cancel`"
+          @click="cancel"
         />
       </div>
     </div>
@@ -61,6 +75,10 @@
 <script>
 import { defineComponent } from 'vue'
 import UiActionButton from '../actions/uiActionButton.vue'
+import { useSwipeToClose } from '../../composables/useSwipeToClose.js'
+
+// Confirmation as a sheet from the bottom: solid surface, tone icon, confirm above cancel.
+// Swiping it down, tapping beside it or the system back gesture cancel.
 
 export default defineComponent({
   name: 'UiConfirmDialog',
@@ -76,23 +94,23 @@ export default defineComponent({
     tone: {
       type: String,
       default: 'negative',
-      validator: value => ['negative', 'primary'].includes(value)
+      validator: value => ['negative', 'warning', 'primary'].includes(value)
     },
     icon: { type: String, required: true },
-    // Actions below each other, confirm on top (long labels like "Trotzdem beenden")
-    stacked: { type: Boolean, default: false },
     testId: { type: String, default: 'ui-confirm-dialog' }
   },
 
   emits: ['update:modelValue', 'confirm'],
 
   setup (props, { emit }) {
+    const cancel = () => emit('update:modelValue', false)
     const confirm = () => {
       emit('confirm')
-      emit('update:modelValue', false)
+      cancel()
     }
+    const swipe = useSwipeToClose({ direction: 'down', close: cancel, isOpen: () => props.modelValue })
 
-    return { confirm }
+    return { cancel, confirm, ...swipe }
   }
 })
 </script>
@@ -101,84 +119,95 @@ export default defineComponent({
 // The dialog root and inner wrapper are rendered by Quasar, so the dialog is styled unscoped
 .ui-confirm-dialog-root .q-dialog__backdrop {
   background: var(--ui-scrim);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
 }
 
-.ui-confirm-dialog-root .q-dialog__inner.q-dialog__inner--minimized {
-  padding:
-    max(var(--ui-space-5), env(safe-area-inset-top))
-    max(var(--ui-space-5), env(safe-area-inset-right))
-    max(var(--ui-space-5), env(safe-area-inset-bottom))
-    max(var(--ui-space-5), env(safe-area-inset-left));
+.ui-confirm-dialog-root .q-dialog__inner--bottom {
+  padding: 0 var(--ui-space-small) max(var(--ui-space-small), env(safe-area-inset-bottom));
 }
 
 .ui-confirm-dialog-root .q-dialog__inner > .ui-confirm-dialog {
   box-sizing: border-box;
   width: 100%;
-  max-width: 400px;
-  padding: var(--ui-space-6) var(--ui-space-5) var(--ui-space-5);
-  border-radius: var(--ui-radius-panel);
+  max-width: 480px;
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: var(--ui-space-small) var(--ui-space-large) var(--ui-space-large);
+  border-radius: var(--ui-radius-large);
+  background: var(--ui-bg);
+  box-shadow:
+    inset 0 0 0 0.5px color-mix(in srgb, var(--ui-text) 14%, transparent),
+    var(--ui-glass-shadow);
   color: var(--ui-text);
   font-family: var(--ui-font-family);
-  text-align: center;
+  transition: transform 0.25s ease;
+}
+
+.body--light .ui-confirm-dialog-root .q-dialog__inner > .ui-confirm-dialog {
+  background: var(--ui-white);
+  box-shadow:
+    inset 0 0 0 0.5px color-mix(in srgb, var(--ui-text) 8%, transparent),
+    var(--ui-glass-shadow);
+}
+
+.ui-confirm-dialog-root .q-dialog__inner > .ui-confirm-dialog--dragging {
+  transition: none;
+}
+
+.ui-confirm-dialog__grip {
+  width: 36px;
+  height: 5px;
+  margin: 0 auto var(--ui-space-large);
+  border-radius: var(--ui-radius-round);
+  background: color-mix(in srgb, var(--ui-text) 22%, transparent);
 }
 
 .ui-confirm-dialog__icon {
+  --ui-dialog-tone: var(--ui-negative);
+
   display: grid;
   place-items: center;
   width: 52px;
   height: 52px;
-  margin: 0 auto var(--ui-space-3);
+  margin-bottom: var(--ui-space-small);
   border-radius: 50%;
+  background: color-mix(in srgb, var(--ui-dialog-tone) 16%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ui-dialog-tone) 35%, transparent);
+  color: var(--ui-dialog-tone);
   font-size: 26px;
 }
 
-.ui-confirm-dialog__icon--negative {
-  background: var(--ui-negative-soft);
-  color: var(--ui-negative);
+.ui-confirm-dialog__icon--warning {
+  --ui-dialog-tone: var(--ui-warning);
 }
 
 .ui-confirm-dialog__icon--primary {
-  background: var(--ui-accent-soft);
-  color: var(--ui-accent-text);
+  --ui-dialog-tone: var(--ui-accent);
 }
 
 .ui-confirm-dialog__title {
   margin: 0;
-  font-size: var(--ui-font-20);
-  font-weight: var(--ui-weight-regular);
+  font-size: var(--ui-font-text);
+  font-weight: var(--ui-weight-medium);
   line-height: 1.25;
-  letter-spacing: normal;
 }
 
 .ui-confirm-dialog__message {
-  margin: 6px 0 0;
+  margin: var(--ui-space-small) 0 0;
   color: var(--ui-text-muted);
-  font-size: var(--ui-font-14);
+  font-size: var(--ui-font-text);
   line-height: 20px;
 }
 
 .ui-confirm-dialog__content {
-  margin-top: var(--ui-space-3);
-  text-align: left;
+  margin-top: var(--ui-space-large);
 }
 
 .ui-confirm-dialog__actions {
   display: flex;
-  gap: var(--ui-space-3);
-  margin-top: var(--ui-space-5);
-
-  > .q-btn {
-    flex: 1;
-  }
-
-  // A destructive confirmation is filled red, unlike the soft negative button elsewhere (UI-03)
-  > .q-btn.ui-action-button--negative {
-    background: var(--ui-negative);
-    color: var(--ui-on-tone);
-  }
-}
-
-.ui-confirm-dialog__actions--stacked {
-  flex-direction: column-reverse;
+  flex-direction: column;
+  gap: var(--ui-space-small);
+  margin-top: var(--ui-space-large);
 }
 </style>

@@ -4,24 +4,21 @@
     :test-id="testId"
   >
     <template #badge>
-      <span class="row items-center no-wrap q-gutter-x-sm">
-        <ui-icon-button
-          v-if="exercise?.executionFeedback"
-          :label="t(`summary.feedback.${exercise.executionFeedback}`)"
-          :icon="feedbackIcons[exercise.executionFeedback]"
-          :tone="feedbackTones[exercise.executionFeedback]"
-          :data-test="`${testId}-feedback`"
-          @click="toggleFeedback"
-        />
-        <ui-status-badge
-          tone="neutral"
-          :dot="false"
-          :label="`${progress.done}/${progress.total}`"
-          :data-test="`${testId}-progress`"
-        />
-      </span>
+      <ui-icon-button
+        v-if="exercise?.executionFeedback"
+        :label="t(`summary.feedback.${exercise.executionFeedback}`)"
+        :icon="feedbackIcons[exercise.executionFeedback]"
+        :tone="feedbackTones[exercise.executionFeedback]"
+        :data-test="`${testId}-feedback`"
+        @click="toggleFeedback"
+      />
+      <ui-status-badge
+        :tone="progress.done === progress.total ? 'positive' : 'info'"
+        :label="`${progress.done}/${progress.total}`"
+        :data-test="`${testId}-progress`"
+      />
     </template>
-    <ui-set-row
+    <workout-set-row
       v-for="(set, index) in sets"
       :key="set.id"
       readonly
@@ -40,11 +37,11 @@
       v-if="note"
       #footer
     >
-      <span :data-test="`${testId}-note`">
-        <q-icon
-          class="q-mr-sm"
-          :name="icons.data.note"
-        />{{ note }}
+      <span
+        class="workout-summary-exercise__note"
+        :data-test="`${testId}-note`"
+      >
+        <ui-icon :name="icons.data.note" />{{ note }}
       </span>
     </template>
   </ui-card>
@@ -53,10 +50,11 @@
 <script>
 import { computed, defineComponent } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { UiCard, UiIconButton, UiSetRow, UiStatusBadge, icons, useUiFormat } from '@schwarzentracker/ui-kit'
+import { UiCard, UiIcon, UiIconButton, UiStatusBadge, icons, useUiFormat } from '@schwarzentracker/ui-kit'
 import { setExecutionFeedback } from '../../exercises/exerciseStore.js'
 import { setProgress } from '../../workouts/workoutMetrics.js'
 import { repsText, weightText } from './workoutFormat.js'
+import WorkoutSetRow from './workoutSetRow.vue'
 
 const feedbackIcons = { POSITIVE: icons.tracker.feedbackClean, NEGATIVE: icons.tracker.feedbackIssue }
 const feedbackTones = { POSITIVE: 'positive', NEGATIVE: 'warning' }
@@ -66,7 +64,7 @@ const feedbackTones = { POSITIVE: 'positive', NEGATIVE: 'warning' }
 export default defineComponent({
   name: 'WorkoutSummaryExercise',
 
-  components: { UiCard, UiIconButton, UiSetRow, UiStatusBadge },
+  components: { UiCard, UiIcon, UiIconButton, UiStatusBadge, WorkoutSetRow },
 
   props: {
     // Local exercise record, null when it is not stored ("Unbekannte Übung")
@@ -90,3 +88,11 @@ export default defineComponent({
   }
 })
 </script>
+
+<style lang="scss">
+.workout-summary-exercise__note {
+  display: flex;
+  align-items: center;
+  gap: var(--ui-space-small);
+}
+</style>

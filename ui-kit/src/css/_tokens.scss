@@ -1,31 +1,25 @@
 // Dark is the default: plain body and body.body--dark share the dark values
 body,
 body.body--dark {
-  // Brand palette (Corporate Design)
+  // Brand palette (Corporate Design): three base colours and one mint; shades only through transparency
   --ui-navy-900: #040D16;
-  --ui-navy-800: #0E1B2A;
   --ui-slate-500: #5B6B7D;
-  --ui-slate-300: #8FA0B3;
-  --ui-paper: #F4F6F8;
   --ui-white: #FFFFFF;
-  --ui-mint-signal: #00FFC2;
-  --ui-mint-600: #00A884;
-  --ui-mint-deep: #007A62;
+  --ui-mint: #00A884;
 
   // Roles
   --ui-bg: var(--ui-navy-900);
-  --ui-surface: var(--ui-navy-800);
-  --ui-surface-raised: color-mix(in srgb, var(--ui-slate-300) 8%, var(--ui-navy-800));
+  --ui-surface: color-mix(in srgb, var(--ui-white) 6%, var(--ui-navy-900));
   --ui-text: var(--ui-white);
-  --ui-text-muted: var(--ui-slate-300);
-  --ui-line: rgba(143, 160, 179, 0.16);
-  --ui-line-strong: rgba(143, 160, 179, 0.4);
-  --ui-accent: var(--ui-mint-signal);
-  --ui-accent-text: var(--ui-mint-signal);
-  --ui-accent-soft: rgba(0, 255, 194, 0.12);
-  --ui-primary-bg: var(--ui-mint-signal);
+  // Slate 500 on Navy reaches only 3.5:1, so muted text is white at 64 %
+  --ui-text-muted: color-mix(in srgb, var(--ui-white) 64%, var(--ui-navy-900));
+  --ui-line: color-mix(in srgb, var(--ui-slate-500) 40%, transparent);
+  --ui-line-strong: color-mix(in srgb, var(--ui-slate-500) 70%, transparent);
+  --ui-accent: var(--ui-mint);
+  --ui-accent-text: var(--ui-mint);
+  --ui-accent-soft: color-mix(in srgb, var(--ui-mint) 14%, transparent);
+  --ui-primary-bg: var(--ui-mint);
   --ui-primary-on: var(--ui-navy-900);
-  --ui-on-tone: var(--ui-navy-900);
 
   // Status (app colours, not part of the brand)
   --ui-positive: #7CD992;
@@ -40,42 +34,35 @@ body.body--dark {
   // Backdrop behind sheets, side menu and dialogs
   --ui-scrim: color-mix(in srgb, var(--ui-navy-900) 62%, transparent);
 
-  // Glass
-  --ui-glass-surface: rgba(4, 13, 22, 0.82);
-  --ui-glass-tint: var(--ui-navy-800);
-  --ui-glass-blur: blur(18px) saturate(1.2);
-  --ui-glass-highlight: rgba(255, 255, 255, 0.14);
-  --ui-glass-edge: rgba(255, 255, 255, 0.08);
-  --ui-glass-shadow: 0 0 0 0.5px var(--ui-line), 0 10px 30px rgba(4, 13, 22, 0.45), 0 2px 6px rgba(4, 13, 22, 0.25);
+  // Floating elements (nav, search bar, side menu): one flat fill, blurred behind, a hairline
+  // edge and a soft shadow; no gradient, no light effects
+  --ui-glass-fill: color-mix(in srgb, color-mix(in srgb, var(--ui-slate-500) 22%, var(--ui-navy-900)) 82%, transparent);
+  --ui-glass-blur: blur(20px);
+  --ui-glass-edge: color-mix(in srgb, var(--ui-white) 10%, transparent);
+  --ui-glass-shadow: 0 12px 32px color-mix(in srgb, var(--ui-navy-900) 60%, transparent), 0 2px 6px color-mix(in srgb, var(--ui-navy-900) 40%, transparent);
 
-  // Shape
-  --ui-radius-sm: 8px;
-  --ui-radius-button: 10px;
-  --ui-radius-card: 14px;
-  --ui-radius-menu: 18px;
-  --ui-radius-sheet: 24px;
-  --ui-radius-panel: 28px;
-  --ui-radius-pill: 999px;
-  --ui-space-1: 4px;
-  --ui-space-2: 8px;
-  --ui-space-3: 12px;
-  --ui-space-4: 16px;
-  --ui-space-5: 20px;
-  --ui-space-6: 24px;
-  --ui-space-7: 32px;
+  // Calm surface of cards, groups and tiles in the page flow, a hairline edge and dividers
+  --ui-group: color-mix(in srgb, var(--ui-white) 5.5%, transparent);
+  --ui-group-edge: color-mix(in srgb, var(--ui-white) 7%, transparent);
+  --ui-divider: color-mix(in srgb, var(--ui-white) 8%, transparent);
+  // Selected item inside glass (active tab, active menu entry, close button)
+  --ui-lens: color-mix(in srgb, var(--ui-white) 13%, transparent);
 
-  // Type
+  // Shape: 10 for fields and small controls, large for cards, groups and panels, round for buttons,
+  // chips and the nav capsule (circles and capsules)
+  --ui-radius: 10px;
+  --ui-radius-large: 26px;
+  --ui-radius-round: 999px;
+
+  // Space: small between neighbouring elements, large for visual distance
+  --ui-space-small: 8px;
+  --ui-space-large: 16px;
+
+  // Type: two sizes, two weights; the small label exists only under the nav capsule icons
   --ui-font-family: 'Jost', system-ui, sans-serif;
-  --ui-font-11: 11px;
-  --ui-font-12: 12px;
-  --ui-font-13: 13px;
-  --ui-font-14: 14px;
-  --ui-font-15: 15px;
-  --ui-font-16: 16px;
-  --ui-font-17: 17.5px;
-  --ui-font-20: 20px;
-  --ui-font-28: 28px;
-  --ui-weight-light: 300;
+  --ui-font-text: 15px;
+  --ui-font-title: 28px;
+  --ui-font-label: 11px;
   --ui-weight-regular: 400;
   --ui-weight-medium: 500;
 
@@ -84,25 +71,22 @@ body.body--dark {
   --ui-row-height: 52px;
 
   // Quasar
-  --q-primary: var(--ui-mint-signal);
+  --q-primary: var(--ui-mint);
   --q-dark-page: var(--ui-navy-900);
-  --q-dark: var(--ui-navy-800);
+  --q-dark: var(--ui-surface);
 }
 
 body.body--light {
-  --ui-bg: var(--ui-white);
-  --ui-surface: var(--ui-paper);
-  --ui-surface-raised: var(--ui-white);
+  // Slightly grey ground, so white surfaces stand out
+  --ui-bg: color-mix(in srgb, var(--ui-slate-500) 7%, var(--ui-white));
+  --ui-surface: var(--ui-white);
   --ui-text: var(--ui-navy-900);
   --ui-text-muted: var(--ui-slate-500);
-  --ui-line: rgba(4, 13, 22, 0.1);
-  --ui-line-strong: rgba(91, 107, 125, 0.45);
-  --ui-accent: var(--ui-mint-600);
-  --ui-accent-text: var(--ui-mint-deep);
-  --ui-accent-soft: rgba(0, 168, 132, 0.1);
-  --ui-primary-bg: var(--ui-navy-900);
-  --ui-primary-on: var(--ui-white);
-  --ui-on-tone: var(--ui-white);
+  --ui-line: color-mix(in srgb, var(--ui-slate-500) 30%, transparent);
+  --ui-line-strong: color-mix(in srgb, var(--ui-slate-500) 55%, transparent);
+  // Mint on white reaches only 3:1, so accent text is navy in light mode
+  --ui-accent-text: var(--ui-navy-900);
+  --ui-accent-soft: color-mix(in srgb, var(--ui-mint) 12%, transparent);
 
   --ui-positive: #237A38;
   --ui-positive-soft: #E4F3E7;
@@ -115,12 +99,12 @@ body.body--light {
 
   --ui-scrim: color-mix(in srgb, var(--ui-navy-900) 32%, transparent);
 
-  --ui-glass-surface: rgba(255, 255, 255, 0.72);
-  --ui-glass-tint: var(--ui-white);
-  --ui-glass-blur: blur(18px) saturate(1.6);
-  --ui-glass-highlight: rgba(255, 255, 255, 0.95);
-  --ui-glass-edge: rgba(255, 255, 255, 0.55);
-  --ui-glass-shadow: 0 0 0 0.5px var(--ui-line), 0 10px 30px rgba(4, 13, 22, 0.16), 0 2px 6px rgba(4, 13, 22, 0.06);
+  --ui-glass-fill: color-mix(in srgb, var(--ui-white) 85%, transparent);
+  --ui-glass-edge: color-mix(in srgb, var(--ui-navy-900) 8%, transparent);
+  --ui-glass-shadow: 0 12px 32px color-mix(in srgb, var(--ui-navy-900) 12%, transparent), 0 2px 6px color-mix(in srgb, var(--ui-navy-900) 6%, transparent);
 
-  --q-primary: var(--ui-mint-600);
+  --ui-group: color-mix(in srgb, var(--ui-white) 75%, transparent);
+  --ui-group-edge: color-mix(in srgb, var(--ui-white) 90%, transparent);
+  --ui-divider: color-mix(in srgb, var(--ui-navy-900) 7%, transparent);
+  --ui-lens: color-mix(in srgb, var(--ui-navy-900) 7%, transparent);
 }

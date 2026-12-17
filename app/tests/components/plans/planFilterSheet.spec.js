@@ -23,6 +23,7 @@ describe('PlanFilterSheet', () => {
     const filters = reactive(createFilters())
     await mountSheet(filters)
 
+    expect(document.querySelector('[data-test="plan-filter-muscle-groups-caption"]').textContent.trim()).toBe('Muskelgruppe')
     await click('[data-test="plan-filter-CHEST"]')
     await click('[data-test="plan-filter-BACK"]')
     await click('[data-test="plan-filter-CHEST"]')

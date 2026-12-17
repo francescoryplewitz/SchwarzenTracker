@@ -11,7 +11,7 @@ const hide = () => {
   toastState.current = null
 }
 
-// toast: { message, actionLabel?, onAction?, icon?, timeout? }; a new toast replaces the shown one
+// toast: { message, tone? ('positive' | 'negative', shows the result icon), actionLabel?, onAction?, timeout? }; a new toast replaces the shown one
 const show = (toast) => {
   clearTimeout(timer)
   toastState.current = toast
