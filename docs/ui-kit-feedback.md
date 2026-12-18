@@ -93,9 +93,10 @@ Entscheidungen 2026-12-17:
 | Komponente | Wo in der App | Feedback |
 | --- | --- | --- |
 | `UiWorkoutStatusCard` | Trainingsseite, laufendes Workout | Gehört nicht ins Kit: fachliche Karte, liegt jetzt in der App (`trainingActiveCard.vue`). Gestaltet wird sie mit der App. Umgesetzt 2026-12-17. |
-| `UiDurationDisplay` | Workout-Kopf | Bleibt, ohne Satzanzahl darunter. Umgesetzt 2026-12-17. |
+| `UiDurationDisplay` | Workout-Kopf | Bleibt, ohne Satzanzahl darunter. Umgesetzt 2026-12-17. Abgelöst 2026-12-18: entfernt, die Laufzeit steht dauerhaft in `UiTimerBar`. |
 | `UiSetRow` / `UiSetLegend` | Sätze im Workout und in der Zusammenfassung | Gehören nicht ins Kit, liegen jetzt in der App (`workoutSetRow.vue`, `workoutSetLegend.vue`). Neu im Kit sind ihre Bausteine: `UiValueButton` (Wertfeld als Kapsel, eingetragen oder vorbelegt, bewusst kein Badge, weil es eine Eingabe mit Tippfläche ist) und `UiCheckButton` (runder Haken, Mint). Umgesetzt 2026-12-17. |
-| `UiRestTimer` / `UiTimerPill` | Pausen-Sheet und schwebende Pause | Nur noch eine Pausenanzeige: die schwebende Kapsel wie die Navigation, antippen klappt sie zum Panel mit Ring, −15 s, +15 s und Überspringen auf. Großer Countdown, Pausen-Sheet und `UiTimerPill` entfallen. Umgesetzt 2026-12-17. |
+| `UiRestTimer` / `UiTimerPill` | Pausen-Sheet und schwebende Pause | Nur noch eine Pausenanzeige: die schwebende Kapsel wie die Navigation, antippen klappt sie zum Panel mit Ring, −15 s, +15 s und Überspringen auf. Großer Countdown, Pausen-Sheet und `UiTimerPill` entfallen. Umgesetzt 2026-12-17. Abgelöst 2026-12-18: `UiRestTimer` ist in `UiTimerBar` aufgegangen (nächste Zeile). |
+| `UiTimerBar` | Workout-Seite, schwebend unten | Neu (Feature Pausentimer, 2026-12-18), die einzige Timer-Anzeige: dauerhafte Kapsel mit Laufzeit und Workout-Pause; in der Pause volle Breite mit Ring, Bezeichnung und Countdown, aufgeklappt das Panel mit Ring, nächstem Satz, −15 s, +15 s, Überspringen und der Laufzeit. Umgesetzt im Worktree `pausentimer`, noch nicht committet. |
 
 Grundsatz: Das Kit enthält nur allgemeine Bausteine. Fachliche Zusammensetzungen (Karten, Satzzeilen) gehören in die App und werden erst mit ihr gestaltet.
 

@@ -1,23 +1,5 @@
 <template>
   <div class="tracker-workout-section">
-    <div>
-      <ui-choice-chip
-        label="Pausiert"
-        :selected="paused"
-        @update:selected="paused = $event"
-      />
-    </div>
-
-    <div class="tracker-workout-section__head">
-      <ui-duration-display
-        duration="0:24:37"
-        :paused="paused"
-        pause-label="Pausieren"
-        resume-label="Fortsetzen"
-        @toggle="paused = !paused"
-      />
-    </div>
-
     <div class="ui-eyebrow tracker-workout-section__caption">
       Wertfeld · eingetragen, vorbelegt, leer
     </div>
@@ -103,10 +85,9 @@
 <script>
 import { defineComponent, reactive, ref } from 'vue'
 import { icons } from '../../src/constants/icons.js'
-import { UiActionButton, UiChoiceChip } from '../../src/components/actions/index.js'
+import { UiActionButton } from '../../src/components/actions/index.js'
 import { UiCheckButton, UiValueButton } from '../../src/components/inputs/index.js'
 import { UiConfirmDialog, UiListGroup, UiListRow } from '../../src/components/surfaces/index.js'
-import { UiDurationDisplay } from '../../src/components/tracker/index.js'
 
 export default defineComponent({
   name: 'TrackerWorkoutSection',
@@ -114,15 +95,12 @@ export default defineComponent({
   components: {
     UiActionButton,
     UiCheckButton,
-    UiChoiceChip,
     UiConfirmDialog,
-    UiDurationDisplay,
     UiListGroup,
     UiListRow,
     UiValueButton
   },
   setup () {
-    const paused = ref(false)
     const finishOpen = ref(false)
     const log = reactive([])
     const fields = reactive([
@@ -136,7 +114,7 @@ export default defineComponent({
       { label: 'Trizeps Pushdown', value: 'Satz 3' }
     ]
 
-    return { icons, paused, finishOpen, log, fields, checks, openSets }
+    return { icons, finishOpen, log, fields, checks, openSets }
   }
 })
 </script>
@@ -146,11 +124,6 @@ export default defineComponent({
   display: flex;
   flex-direction: column;
   gap: var(--ui-space-large);
-}
-
-.tracker-workout-section__head {
-  display: flex;
-  justify-content: flex-end;
 }
 
 .tracker-workout-section__row {

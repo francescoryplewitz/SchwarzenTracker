@@ -146,6 +146,41 @@ describe('PlanExerciseTargets', () => {
       expect(text('[data-test="plan-exercise-rest-description"]')).toBe('1:45')
     })
 
+    it('shows an own warm-up rest and an unset one with the rest between the sets', async () => {
+      await mountTargets(ownPlan.id, firstBench.id)
+
+      expect(text('[data-test="plan-exercise-warmup-label"]')).toBe('Aufwärm-Pause')
+      expect(text('[data-test="plan-exercise-warmup-description"]')).toBe('1:00')
+      expect(query('[data-test="plan-exercise-rest"]').nextElementSibling).toBe(query('[data-test="plan-exercise-warmup"]'))
+
+      await click('[data-test="plan-exercise-warmup"]')
+      expect(text('[data-test="plan-exercise-warmup-picker-empty"]')).toBe('Standard')
+      await click('[data-test="plan-exercise-warmup-picker-empty"]')
+
+      expect(await patches()).toEqual([{ parentId: ownPlan.id, payload: { warmupRestSeconds: null } }])
+      expect(text('[data-test="plan-exercise-warmup-description"]')).toBe('Standard · 2:30')
+    })
+
+    it('starts an unset warm-up rest at the rest between the sets and saves it in steps of 15 seconds', async () => {
+      const planExercise = await mountTargets(ownPlan.id, ownCurls.id)
+      expect(text('[data-test="plan-exercise-warmup-description"]')).toBe('Standard · 1:30')
+
+      await click('[data-test="plan-exercise-warmup"]')
+      expect(text('[data-test="plan-exercise-warmup-picker-display"]')).toBe('1:30min')
+      await click('[data-test="plan-exercise-warmup-picker-done"]')
+      expect(await patches()).toEqual([])
+
+      await click('[data-test="plan-exercise-warmup"]')
+      await keydown('[data-test="plan-exercise-warmup-picker-wheel"]', 'ArrowDown')
+      await click('[data-test="plan-exercise-warmup-picker-done"]')
+
+      expect(await patches()).toEqual([{ parentId: ownPlan.id, payload: { warmupRestSeconds: 105 } }])
+      expect(planExercise.warmupRestSeconds).toBe(105)
+      expect(text('[data-test="plan-exercise-warmup-description"]')).toBe('1:45')
+      expect(text('[data-test="plan-exercise-rest-description"]')).toBe('Standard · 1:30')
+      expect((await storedPlanExercise(ownPlan.id, ownCurls.id)).warmupRestSeconds).toBe(105)
+    })
+
     it('starts an unset weight at 0', async () => {
       await mountTargets(ownPlan.id, ownCurls.id)
 

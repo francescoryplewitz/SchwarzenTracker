@@ -10,6 +10,10 @@ const WORKOUT_SET_LIMITS = {
   restSeconds: { min: 0, max: 600, step: 1 }
 }
 
+const WORKOUT_EXERCISE_LIMITS = {
+  warmupRestSeconds: { min: 0, max: 600, step: 1 }
+}
+
 // totalPausedMs is stored as a 32 bit integer
 const WORKOUT_LIMITS = {
   totalPausedMs: { min: 0, max: 2147483647, step: 1 }
@@ -17,5 +21,6 @@ const WORKOUT_LIMITS = {
 
 module.exports = {
   WORKOUT_SET_LIMITS,
+  WORKOUT_EXERCISE_LIMITS,
   WORKOUT_LIMITS
 }

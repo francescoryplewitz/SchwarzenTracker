@@ -43,6 +43,24 @@
         "completedAt": null,
         "updatedAt": "2026-12-09T07:00:00.433Z"
       }
+    ],
+    "exercises": [
+      {
+        "id": "4a9f2e1d-0c3b-4d5a-8e7f-8b9c0d1e2f3a",
+        "workoutId": "5d0c3b2a-1f4e-4a6d-9b8c-7e6f5a4b3c2d",
+        "exerciseId": "cmiv1q2xk0003u8l4h9f2a7bd",
+        "warmupRestSeconds": 180,
+        "warmupCompletedAt": "2026-12-09T07:02:00.000Z",
+        "updatedAt": "2026-12-09T07:02:00.365Z"
+      },
+      {
+        "id": "5b0a3f2e-1d4c-4e6b-9f8a-9c0d1e2f3a4b",
+        "workoutId": "5d0c3b2a-1f4e-4a6d-9b8c-7e6f5a4b3c2d",
+        "exerciseId": "cmiv1q2xm0007u8l4c3d9e1fa",
+        "warmupRestSeconds": 120,
+        "warmupCompletedAt": null,
+        "updatedAt": "2026-12-09T07:00:00.433Z"
+      }
     ]
   },
   {
@@ -121,7 +139,8 @@
         "completedAt": null,
         "updatedAt": "2026-12-08T17:00:00.725Z"
       }
-    ]
+    ],
+    "exercises": []
   },
   {
     "id": "2a8f7e6d-5c4b-4a3f-9e2d-1c0b9a8f7e6d",
@@ -167,6 +186,7 @@
         "completedAt": "2026-12-01T16:10:00.000Z",
         "updatedAt": "2026-12-01T16:10:00.590Z"
       }
-    ]
+    ],
+    "exercises": []
   }
 ]

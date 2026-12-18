@@ -7,6 +7,8 @@ export default {
     paused: 'Pausiert',
     pause: 'Workout pausieren',
     resume: 'Workout fortsetzen',
+    durationRunning: 'Workout läuft seit',
+    durationPaused: 'Workout pausiert bei',
     legendPrefilled: 'vorbelegt',
     legendEntered: 'eingetragen',
     unknownExercise: 'Unbekannte Übung',
@@ -48,15 +50,23 @@ export default {
       integer: 'Ganze Zahl',
       fraction: 'Nachkommastelle'
     },
+    warmup: {
+      label: 'Aufwärmen',
+      rest: 'Pause {time}',
+      complete: 'Aufwärmen abhaken'
+    },
     rest: {
-      pill: 'Pause',
-      collapse: 'Satzpause zuklappen',
+      set: 'Pause',
+      warmup: 'Aufwärmen',
+      setNext: 'Pause · danach Satz {number} · {exercise}',
+      warmupNext: 'Aufwärm-Pause · danach Satz {number} · {exercise}',
+      collapse: 'Pause zuklappen',
       total: 'von',
       minus: '−15 s',
       plus: '+15 s',
       skip: 'Überspringen',
-      pause: 'Satzpause anhalten',
-      resume: 'Satzpause fortsetzen'
+      pause: 'Pause anhalten',
+      resume: 'Pause fortsetzen'
     },
     feedback: {
       title: 'Wie war Deine Ausführung bei {exercise}?',

@@ -5,13 +5,15 @@ import planSnapshot from '../fixtures/planSnapshot.json'
 import exerciseSnapshot from '../fixtures/exerciseSnapshot.json'
 import workoutSnapshot from '../fixtures/workoutSnapshot.json'
 import { scheduledNotifications } from '../mocks/capacitor/localNotifications.js'
+import { activityCalls } from '../mocks/capacitor/workoutActivity.js'
 import AppRoot from '../../src/appRoot.vue'
 import { createAppRouter } from '../../src/router.js'
 import '../../src/session/currentUser.js'
 import { getExercise } from '../../src/exercises/exerciseStore.js'
+import { runStatement } from '../../src/offline/database.js'
 import { listEntries } from '../../src/offline/outbox.js'
 import { stopSync, syncNow } from '../../src/offline/sync.js'
-import { getPlan } from '../../src/plans/planStore.js'
+import { getPlan, patchPlanExercise } from '../../src/plans/planStore.js'
 import { clearRest, restState } from '../../src/workouts/restTimer.js'
 import { getWorkout, patchWorkoutSet, startWorkout } from '../../src/workouts/workoutStore.js'
 import { mountWithQuasar } from '../setup/mountWithQuasar.js'
@@ -49,6 +51,11 @@ async function startDayB (doneSets = 0) {
   return workout
 }
 
+const warmupPayloads = async () => (await listEntries()).filter(entry => entry.kind === 'workoutExercisePatch').map(entry => entry.payload)
+const storedWarmup = async (workout, exercise) => (await getWorkout(workout.id)).exercises.find(item => item.exerciseId === exercise.id)
+const pressed = selector => query(selector).getAttribute('aria-pressed')
+const warmupOf = exercise => `[data-test="workout-exercise-${exercise.id}-warmup"]`
+const warmupToggleOf = exercise => `[data-test="workout-exercise-${exercise.id}-warmup-toggle"]`
 const setPayloads = async () => (await listEntries()).filter(entry => entry.kind === 'workoutSetPatch').map(entry => entry.payload)
 const workoutPayloads = async () => (await listEntries()).filter(entry => entry.kind === 'workoutPatch').map(entry => entry.payload)
 
@@ -73,7 +80,9 @@ describe('WorkoutPage', () => {
       expect(text('[data-test="ui-app-page-header-title"]')).toBe(ownPlan.name)
       expect(text('[data-test="ui-app-page-header-badges"] [data-test="workout-day"]')).toBe('Tag B')
       expect(text('[data-test="ui-app-page-header-badges"] [data-test="workout-status"]')).toBe('Läuft')
-      expect(text('[data-test="workout-duration-time"]')).toBe('0:00')
+      expect(text('[data-test="ui-app-page-floating"] [data-test="ui-timer-bar-duration"]')).toBe('0:00')
+      expect(query('[data-test="ui-timer-bar-toggle"]').getAttribute('aria-label')).toBe('Workout pausieren')
+      expect(query('[data-test="ui-timer-bar-rest"]')).toBe(null)
       expect(text('[data-test="workout-set-legend-prefilled"]')).toBe('80kgvorbelegt')
       expect(query('[data-test="workout-set-legend-prefilled-sample"]').classList).toContain('ui-value-button--prefilled')
       expect(text('[data-test="workout-set-legend-entered"]')).toBe('80kgeingetragen')
@@ -82,7 +91,7 @@ describe('WorkoutPage', () => {
 
       await pass(65)
 
-      expect(text('[data-test="workout-duration-time"]')).toBe('1:05')
+      expect(text('[data-test="ui-timer-bar-duration"]')).toBe('1:05')
       expect(text(`[data-test="workout-exercise-${curls.id}-title"]`)).toBe(curls.name)
       expect(text(`[data-test="workout-exercise-${curls.id}-meta"]`)).toBe('3 Sätze · Pause 1:30')
       expect(text(`[data-test="workout-exercise-${curls.id}-progress"]`)).toBe('0/3')
@@ -160,30 +169,36 @@ describe('WorkoutPage', () => {
       expect(await setPayloads()).toEqual([{ completedAt: startTime.toISOString() }])
       expect(query(`[data-test="workout-set-${firstCurl.id}-toggle"]`).getAttribute('aria-pressed')).toBe('true')
       expect(text(`[data-test="workout-exercise-${curls.id}-progress"]`)).toBe('1/3')
-      expect(text('[data-test="ui-app-page-floating"] [data-test="ui-rest-timer-value"]')).toBe('01:30')
-      expect(text('[data-test="ui-rest-timer-total"]')).toBe('von 1:30')
-      expect(scheduledNotifications()[0].body).toBe(`Zeit für Satz ${secondCurl.setNumber} · ${curls.name}`)
+      expect(text('[data-test="ui-app-page-floating"] [data-test="ui-timer-bar-value"]')).toBe('01:30')
+      expect(text('[data-test="ui-timer-bar-total"]')).toBe('von 1:30')
+      expect(text('[data-test="ui-timer-bar-next"]')).toBe(`Pause · danach Satz ${secondCurl.setNumber} · ${curls.name}`)
+      expect(text('[data-test="ui-timer-bar-duration"]')).toBe('0:00')
+      expect(restState.value).toMatchObject({ kind: 'set', setId: firstCurl.id, next: { setNumber: secondCurl.setNumber, exerciseName: curls.name } })
+      expect(scheduledNotifications()[0]).toMatchObject({ title: 'Pause vorbei', body: `Zeit für Satz ${secondCurl.setNumber} · ${curls.name}` })
 
-      await click('[data-test="ui-rest-timer-toggle"]')
+      await click('[data-test="ui-timer-bar-rest-toggle"]')
       await pass(30)
-      expect(text('[data-test="ui-rest-timer-value"]')).toBe('01:30')
+      expect(text('[data-test="ui-timer-bar-value"]')).toBe('01:30')
       expect(scheduledNotifications()).toEqual([])
-      await click('[data-test="ui-rest-timer-toggle"]')
+      await click('[data-test="ui-timer-bar-rest-toggle"]')
 
-      await click('[data-test="ui-rest-timer-plus"]')
+      await click('[data-test="ui-timer-bar-plus"]')
       expect(restState.value.totalSeconds).toBe(105)
-      await click('[data-test="ui-rest-timer-minus"]')
+      await click('[data-test="ui-timer-bar-minus"]')
       expect(restState.value.totalSeconds).toBe(90)
-      await click('[data-test="ui-rest-timer-collapse"]')
+      await click('[data-test="ui-timer-bar-collapse"]')
       await pass(5)
 
-      expect(text('[data-test="ui-rest-timer-value"]')).toBe('01:25')
-      expect(query('[data-test="ui-rest-timer-skip"]')).toBe(null)
-      await click('[data-test="ui-rest-timer"]')
+      expect(text('[data-test="ui-timer-bar-rest"]')).toBe('Pause01:25')
+      expect(text('[data-test="ui-timer-bar-duration"]')).toBe('0:35')
+      expect(query('[data-test="ui-timer-bar-skip"]')).toBe(null)
+      await click('[data-test="ui-timer-bar-rest"]')
 
-      await click('[data-test="ui-rest-timer-skip"]')
+      await click('[data-test="ui-timer-bar-skip"]')
       expect(restState.value).toBe(null)
-      expect(query('[data-test="ui-rest-timer"]')).toBe(null)
+      // The bar stays with the duration
+      expect(query('[data-test="ui-timer-bar-rest"]')).toBe(null)
+      expect(text('[data-test="ui-timer-bar-duration"]')).toBe('0:35')
     })
 
     it('removes the check again', async () => {
@@ -207,6 +222,168 @@ describe('WorkoutPage', () => {
       expect(restState.value).toBe(null)
       expect(text('[data-test="workout-feedback-title"]')).toBe(`Wie war Deine Ausführung bei ${benchPress.name}?`)
     })
+
+    it('ends a rest that still runs when the last open set is completed', async () => {
+      const workout = await startDayB(4)
+      await mountPage(workout.id)
+      await click(`[data-test="workout-set-${workout.sets[4].id}-toggle"]`)
+      expect(restState.value).toMatchObject({ kind: 'set', next: { setNumber: 3, exerciseName: benchPress.name } })
+
+      await click(`[data-test="workout-set-${workout.sets[5].id}-toggle"]`)
+
+      expect(restState.value).toBe(null)
+      expect(scheduledNotifications()).toEqual([])
+      expect(query('[data-test="ui-timer-bar-rest"]')).toBe(null)
+    })
+  })
+
+  describe('Warm-up', () => {
+    it('shows an open warm-up row with its rest above the sets of every exercise, outside the progress', async () => {
+      const workout = await startDayB()
+      await mountPage(workout.id)
+
+      expect(text(`${warmupOf(curls)} [data-test$="-warmup-label"]`)).toBe('Aufwärmen')
+      expect(text(`${warmupOf(curls)} [data-test$="-warmup-rest"]`)).toBe('Pause 1:30')
+      expect(pressed(warmupToggleOf(curls))).toBe('false')
+      expect(query(warmupToggleOf(curls)).getAttribute('aria-label')).toBe('Aufwärmen abhaken')
+      expect(query(warmupOf(curls)).nextElementSibling).toBe(query(`[data-test="workout-set-${workout.sets[0].id}"]`))
+      expect(query(warmupOf(benchPress))).not.toBe(null)
+      expect(text(`[data-test="workout-exercise-${curls.id}-progress"]`)).toBe('0/3')
+    })
+
+    it('stores the warm-up and starts the expanded warm-up rest to the first set, removing the check ends it', async () => {
+      const workout = await startDayB()
+      const [curlsExercise] = workout.exercises
+      await mountPage(workout.id)
+
+      await click(warmupToggleOf(curls))
+
+      expect(await warmupPayloads()).toEqual([{ warmupCompletedAt: startTime.toISOString() }])
+      expect(pressed(warmupToggleOf(curls))).toBe('true')
+      expect(text(`[data-test="workout-exercise-${curls.id}-progress"]`)).toBe('0/3')
+      expect(restState.value).toMatchObject({
+        kind: 'warmup', workoutExerciseId: curlsExercise.id, setId: null, totalSeconds: 90, next: { setNumber: 1, exerciseName: curls.name }
+      })
+      expect(text('[data-test="ui-timer-bar-value"]')).toBe('01:30')
+      expect(text('[data-test="ui-timer-bar-next"]')).toBe(`Aufwärm-Pause · danach Satz 1 · ${curls.name}`)
+      expect(scheduledNotifications()[0]).toMatchObject({ title: 'Aufwärm-Pause vorbei', body: `Zeit für Satz 1 · ${curls.name}` })
+      await click('[data-test="ui-timer-bar-collapse"]')
+      expect(text('[data-test="ui-timer-bar-rest"]')).toBe('Aufwärmen01:30')
+
+      await click(warmupToggleOf(curls))
+
+      // The outbox merges both patches into one
+      expect(await warmupPayloads()).toEqual([{ warmupCompletedAt: null }])
+      expect((await storedWarmup(workout, curls)).warmupCompletedAt).toBe(null)
+      expect(pressed(warmupToggleOf(curls))).toBe('false')
+      expect(restState.value).toBe(null)
+      expect(query('[data-test="ui-timer-bar-rest"]')).toBe(null)
+    })
+
+    it('hides the open warm-up row once a set of the exercise is completed without it', async () => {
+      const workout = await startDayB()
+      await mountPage(workout.id)
+
+      await click(`[data-test="workout-set-${workout.sets[0].id}-toggle"]`)
+
+      expect(query(warmupOf(curls))).toBe(null)
+      expect(query(warmupOf(benchPress))).not.toBe(null)
+      expect(await warmupPayloads()).toEqual([])
+    })
+
+    it('keeps a completed warm-up visible after a set, removing it then keeps the rest of the set', async () => {
+      const workout = await startDayB()
+      await mountPage(workout.id)
+      await click(warmupToggleOf(curls))
+
+      await click(`[data-test="workout-set-${workout.sets[0].id}-toggle"]`)
+
+      expect(pressed(warmupToggleOf(curls))).toBe('true')
+      expect(restState.value).toMatchObject({ kind: 'set', workoutExerciseId: null })
+
+      await click(warmupToggleOf(curls))
+
+      expect(query(warmupOf(curls))).toBe(null)
+      expect(restState.value).toMatchObject({ kind: 'set', setId: workout.sets[0].id })
+      expect((await storedWarmup(workout, curls)).warmupCompletedAt).toBe(null)
+    })
+
+    it('stores a warm-up with a rest of 0 seconds without starting a timer', async () => {
+      const plan = await getPlan(ownPlan.id)
+      await patchPlanExercise(plan.exercises.find(planExercise => planExercise.exerciseId === curls.id), { warmupRestSeconds: 0 })
+      const workout = await startDayB()
+      await mountPage(workout.id)
+      expect(text(`${warmupOf(curls)} [data-test$="-warmup-rest"]`)).toBe('Pause 0:00')
+
+      await click(warmupToggleOf(curls))
+
+      expect(await warmupPayloads()).toEqual([{ warmupCompletedAt: startTime.toISOString() }])
+      expect(pressed(warmupToggleOf(curls))).toBe('true')
+      expect(restState.value).toBe(null)
+      expect(query('[data-test="ui-timer-bar-rest"]')).toBe(null)
+    })
+
+    it('keeps the expanded rest of a set when a warm-up with a rest of 0 seconds is checked', async () => {
+      const plan = await getPlan(ownPlan.id)
+      await patchPlanExercise(plan.exercises.find(planExercise => planExercise.exerciseId === curls.id), { warmupRestSeconds: 0 })
+      const workout = await startDayB()
+      await mountPage(workout.id)
+      await click(`[data-test="workout-set-${workout.sets[3].id}-toggle"]`)
+      expect(query('[data-test="ui-timer-bar-skip"]')).not.toBe(null)
+
+      await click(warmupToggleOf(curls))
+
+      expect(pressed(warmupToggleOf(curls))).toBe('true')
+      expect(restState.value).toMatchObject({ kind: 'set', setId: workout.sets[3].id })
+      expect(query('[data-test="ui-timer-bar-skip"]')).not.toBe(null)
+    })
+
+    it('stores the warm-up of a paused workout without starting a rest', async () => {
+      const workout = await startDayB()
+      await mountPage(workout.id)
+      await click('[data-test="ui-timer-bar-toggle"]')
+
+      await click(warmupToggleOf(curls))
+
+      expect((await storedWarmup(workout, curls)).warmupCompletedAt).toBe(startTime.toISOString())
+      expect(pressed(warmupToggleOf(curls))).toBe('true')
+      expect(restState.value).toBe(null)
+    })
+
+    it('shows no warm-up row in a workout started before the warm-up was stored', async () => {
+      const workout = await startDayB()
+      await runStatement('DELETE FROM workoutExercises WHERE workoutId = ?', [workout.id])
+      await mountPage(workout.id)
+
+      expect(query(`[data-test="workout-set-${workout.sets[0].id}"]`)).not.toBe(null)
+      expect(query(warmupOf(curls))).toBe(null)
+      expect(query(warmupOf(benchPress))).toBe(null)
+    })
+  })
+
+  describe('Live Activity', () => {
+    it('follows the running workout, keeps it when the page is left and ends it when the workout is finished', async () => {
+      const workout = await startDayB(1)
+      const router = await mountPage(workout.id)
+
+      await click(`[data-test="workout-set-${workout.sets[1].id}-toggle"]`)
+
+      expect(activityCalls().at(-1)).toMatchObject({
+        method: 'show', payload: { setsText: '2/6 Sätze', elapsedTitle: 'Training', nextText: `Satz 3 · ${curls.name}`, rest: { label: 'Pause' } }
+      })
+
+      await click('[data-test="ui-timer-bar-collapse"]')
+      await click('[data-test="workout-back"]')
+
+      expect(activityCalls().map(({ method }) => method)).not.toContain('end')
+
+      await router.push(`/training/workouts/${workout.id}`)
+      await flushPromises()
+      await click('[data-test="workout-abandon"]')
+      await click('[data-test="workout-abandon-dialog-confirm"]')
+
+      expect(activityCalls().at(-1)).toEqual({ method: 'end' })
+    })
   })
 
   describe('Feedback', () => {
@@ -216,8 +393,8 @@ describe('WorkoutPage', () => {
 
       await click(`[data-test="workout-set-${workout.sets[2].id}-toggle"]`)
 
-      expect(query('[data-test="ui-rest-timer"]')).not.toBe(null)
-      expect(query('[data-test="ui-rest-timer-collapse"]')).toBe(null)
+      expect(query('[data-test="ui-timer-bar-rest"]')).not.toBe(null)
+      expect(query('[data-test="ui-timer-bar-collapse"]')).toBe(null)
       await click('[data-test="workout-feedback-NEGATIVE"]')
 
       expect((await getExercise(curls.id)).executionFeedback).toBe('NEGATIVE')
@@ -271,16 +448,18 @@ describe('WorkoutPage', () => {
       const workout = await startDayB()
       await mountPage(workout.id)
       await click(`[data-test="workout-set-${workout.sets[0].id}-toggle"]`)
-      await click('[data-test="ui-rest-timer-collapse"]')
+      await click('[data-test="ui-timer-bar-collapse"]')
 
-      await click('[data-test="workout-duration-toggle"]')
+      await click('[data-test="ui-timer-bar-toggle"]')
 
       expect(restState.value).toBe(null)
-      expect(query('[data-test="ui-rest-timer"]')).toBe(null)
+      expect(query('[data-test="ui-timer-bar-rest"]')).toBe(null)
       expect(text('[data-test="workout-status"]')).toBe('Pausiert')
       expect(text('[data-test="workout-paused"]')).toContain('Workout pausiert')
+      expect(query('[data-test="ui-timer-bar"]').classList).toContain('ui-timer-bar--paused')
+      expect(query('[data-test="ui-timer-bar-toggle"]').getAttribute('aria-label')).toBe('Workout fortsetzen')
       await pass(60)
-      expect(text('[data-test="workout-duration-time"]')).toBe('0:00')
+      expect(text('[data-test="ui-timer-bar-duration"]')).toBe('0:00')
 
       await click('[data-test="workout-paused-resume"]')
 
@@ -288,6 +467,24 @@ describe('WorkoutPage', () => {
       expect(query('[data-test="workout-paused"]')).toBe(null)
       // The outbox merges both patches into one
       expect(await workoutPayloads()).toEqual([{ status: 'IN_PROGRESS', pausedAt: null, totalPausedMs: 60000 }])
+    })
+
+    it('pauses the workout from the expanded rest and resumes from the timer bar', async () => {
+      const workout = await startDayB()
+      await mountPage(workout.id)
+      await click(`[data-test="workout-set-${workout.sets[0].id}-toggle"]`)
+
+      await click('[data-test="ui-timer-bar-toggle"]')
+
+      expect(restState.value).toBe(null)
+      expect(text('[data-test="workout-status"]')).toBe('Pausiert')
+      await pass(30)
+      await click('[data-test="ui-timer-bar-toggle"]')
+      await pass(5)
+
+      expect(text('[data-test="workout-status"]')).toBe('Läuft')
+      expect(text('[data-test="ui-timer-bar-duration"]')).toBe('0:05')
+      expect(query('[data-test="ui-timer-bar"]').classList).not.toContain('ui-timer-bar--paused')
     })
   })
 
@@ -307,7 +504,7 @@ describe('WorkoutPage', () => {
     it('abandons a paused workout from the banner', async () => {
       const workout = await startDayB()
       await mountPage(workout.id)
-      await click('[data-test="workout-duration-toggle"]')
+      await click('[data-test="ui-timer-bar-toggle"]')
 
       await click('[data-test="workout-paused-abandon"]')
       await click('[data-test="workout-abandon-dialog-confirm"]')

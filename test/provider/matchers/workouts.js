@@ -26,7 +26,17 @@ const workoutSetRecordMatcher = {
   updatedAt: isString
 }
 
-// Matcher for a workout record (snapshot, create and patch responses), sets are checked separately
+// Matcher for a workout exercise record (part of the workout record and workout exercise patch response)
+const workoutExerciseRecordMatcher = {
+  id: isString,
+  workoutId: isString,
+  exerciseId: isString,
+  warmupRestSeconds: isNumber,
+  warmupCompletedAt: isOptionalString,
+  updatedAt: isString
+}
+
+// Matcher for a workout record (snapshot, create and patch responses), sets and exercises are checked separately
 const workoutRecordMatcher = {
   id: isString,
   planId: isOptionalString,
@@ -38,10 +48,12 @@ const workoutRecordMatcher = {
   pausedAt: isOptionalString,
   totalPausedMs: isNumber,
   updatedAt: isString,
-  sets: Array.isArray
+  sets: Array.isArray,
+  exercises: Array.isArray
 }
 
 module.exports = {
   workoutRecordMatcher,
-  workoutSetRecordMatcher
+  workoutSetRecordMatcher,
+  workoutExerciseRecordMatcher
 }

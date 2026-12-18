@@ -5,7 +5,7 @@ const { GET, POST, PATCH, PUT, DELETE } = server.httpOperations()
 const RECORD_KEYS = ['id', 'name', 'description', 'isSystem', 'createdById', 'isFavorite', 'updatedAt', 'exercises']
 const EXERCISE_RECORD_KEYS = [
   'id', 'planId', 'exerciseId', 'dayType', 'sortOrder', 'sets', 'minReps', 'maxReps',
-  'targetWeight', 'restSeconds', 'notes', 'updatedAt'
+  'targetWeight', 'restSeconds', 'warmupRestSeconds', 'notes', 'updatedAt'
 ]
 
 const expectApiError = (result, status, code) => {
@@ -73,7 +73,7 @@ describe('Plan endpoints', () => {
       expect(push.exercises).to.have.length(6)
       push.exercises.forEach(planExercise => expect(planExercise).to.have.all.keys(EXERCISE_RECORD_KEYS))
       expect(push.exercises.map(planExercise => planExercise.sortOrder)).to.deep.equal([0, 1, 2, 3, 4, 5])
-      expect(push.exercises[0]).to.include({ planId: push.id, dayType: 'BOTH', sets: 3, minReps: 12, maxReps: 15, targetWeight: 59, restSeconds: 180, notes: null })
+      expect(push.exercises[0]).to.include({ planId: push.id, dayType: 'BOTH', sets: 3, minReps: 12, maxReps: 15, targetWeight: 59, restSeconds: 180, warmupRestSeconds: null, notes: null })
     })
 
     it('should translate system plans into the user locale', async () => {
@@ -103,7 +103,7 @@ describe('Plan endpoints', () => {
 
     it('should create a copy with all plan exercises in one request', async () => {
       const exercises = systemPlan.exercises.map(({ exerciseId, dayType, sortOrder, sets, minReps, maxReps, targetWeight, restSeconds, notes }) => ({
-        id: randomUUID(), exerciseId, dayType, sortOrder, sets, minReps, maxReps, targetWeight, restSeconds, notes
+        id: randomUUID(), exerciseId, dayType, sortOrder, sets, minReps, maxReps, targetWeight, restSeconds, warmupRestSeconds: 240, notes
       }))
       const result = await POST('/plans', planBody({ name: `${systemPlan.name} (Copy)`, exercises: [...exercises].reverse() }))
       expect(result.status).to.equal(201)
@@ -115,7 +115,14 @@ describe('Plan endpoints', () => {
     it('should fill the default targets of copied plan exercises', async () => {
       const result = await POST('/plans', planBody({ exercises: [planExerciseBody(ownExerciseId)] }))
       expect(result.status).to.equal(201)
-      expect(result.data.exercises[0]).to.include({ dayType: 'BOTH', sets: 3, minReps: 8, maxReps: 12, targetWeight: null, restSeconds: null })
+      expect(result.data.exercises[0]).to.include({ dayType: 'BOTH', sets: 3, minReps: 8, maxReps: 12, targetWeight: null, restSeconds: null, warmupRestSeconds: null })
+    })
+
+    it('should return 422 for a warmup rest of a plan exercise out of range or off step', async () => {
+      const range = await POST('/plans', planBody({ exercises: [planExerciseBody(ownExerciseId, { warmupRestSeconds: 615 })] }))
+      expectFieldErrors(range, { 'exercises[0].warmupRestSeconds': 'OUT_OF_RANGE' })
+      const step = await POST('/plans', planBody({ exercises: [planExerciseBody(ownExerciseId, { warmupRestSeconds: 20 })] }))
+      expectFieldErrors(step, { 'exercises[0].warmupRestSeconds': 'OUT_OF_RANGE' })
     })
 
     it('should return 409 CONFLICT for the id of a foreign plan', async () => {
@@ -237,7 +244,7 @@ describe('Plan endpoints', () => {
       const result = await POST(`/plans/${createdPlanId}/exercises`, body)
       expect(result.status).to.equal(201)
       expect(result.data).to.have.all.keys(EXERCISE_RECORD_KEYS)
-      expect(result.data).to.include({ id: body.id, planId: createdPlanId, exerciseId: systemExerciseId, dayType: 'BOTH', sets: 3, minReps: 8, maxReps: 12 })
+      expect(result.data).to.include({ id: body.id, planId: createdPlanId, exerciseId: systemExerciseId, dayType: 'BOTH', sets: 3, minReps: 8, maxReps: 12, warmupRestSeconds: null })
       planExerciseId = body.id
     })
 
@@ -249,10 +256,10 @@ describe('Plan endpoints', () => {
 
     it('should add the same exercise twice with other targets', async () => {
       const result = await POST(`/plans/${createdPlanId}/exercises`, planExerciseBody(systemExerciseId, {
-        sortOrder: 1, dayType: 'B', sets: 4, minReps: 6, maxReps: 6, targetWeight: 82.5, restSeconds: 150, notes: 'Heavy'
+        sortOrder: 1, dayType: 'B', sets: 4, minReps: 6, maxReps: 6, targetWeight: 82.5, restSeconds: 150, warmupRestSeconds: 0, notes: 'Heavy'
       }))
       expect(result.status).to.equal(201)
-      expect(result.data).to.include({ dayType: 'B', sets: 4, minReps: 6, maxReps: 6, targetWeight: 82.5, restSeconds: 150, notes: 'Heavy' })
+      expect(result.data).to.include({ dayType: 'B', sets: 4, minReps: 6, maxReps: 6, targetWeight: 82.5, restSeconds: 150, warmupRestSeconds: 0, notes: 'Heavy' })
     })
 
     it('should return 409 CONFLICT for an id of another plan', async () => {
@@ -275,6 +282,17 @@ describe('Plan endpoints', () => {
       })
       const steps = await POST(`/plans/${createdPlanId}/exercises`, planExerciseBody(ownExerciseId, { restSeconds: 20, sortOrder: 1.5, sets: 2.5 }))
       expectFieldErrors(steps, { restSeconds: 'OUT_OF_RANGE', sortOrder: 'OUT_OF_RANGE', sets: 'OUT_OF_RANGE' })
+    })
+
+    it('should return 422 for a warmup rest out of range or off step', async () => {
+      const range = await POST(`/plans/${createdPlanId}/exercises`, planExerciseBody(ownExerciseId, { warmupRestSeconds: 615 }))
+      expectFieldErrors(range, { warmupRestSeconds: 'OUT_OF_RANGE' })
+      const negative = await POST(`/plans/${createdPlanId}/exercises`, planExerciseBody(ownExerciseId, { warmupRestSeconds: -15 }))
+      expectFieldErrors(negative, { warmupRestSeconds: 'OUT_OF_RANGE' })
+      const step = await POST(`/plans/${createdPlanId}/exercises`, planExerciseBody(ownExerciseId, { warmupRestSeconds: 100 }))
+      expectFieldErrors(step, { warmupRestSeconds: 'OUT_OF_RANGE' })
+      const type = await POST(`/plans/${createdPlanId}/exercises`, planExerciseBody(ownExerciseId, { warmupRestSeconds: '90' }))
+      expectFieldErrors(type, { warmupRestSeconds: 'INVALID_TYPE' })
     })
 
     it('should return 422 for a sort order above the maximum', async () => {
@@ -303,6 +321,18 @@ describe('Plan endpoints', () => {
       expect(result.status).to.equal(200)
       expect(result.data).to.have.all.keys(EXERCISE_RECORD_KEYS)
       expect(result.data).to.include({ id: planExerciseId, targetWeight: null, restSeconds: 90, notes: null, dayType: 'A', sets: 3 })
+    })
+
+    it('should set and clear the warmup rest', async () => {
+      const set = await PATCH(`/plans/${createdPlanId}/exercises/${planExerciseId}`, { warmupRestSeconds: 600 })
+      expect(set.status).to.equal(200)
+      expect(set.data).to.include({ warmupRestSeconds: 600, restSeconds: 90 })
+      expect((await findPlan(createdPlanId)).exercises.find(planExercise => planExercise.id === planExerciseId).warmupRestSeconds).to.equal(600)
+      const offStep = await PATCH(`/plans/${createdPlanId}/exercises/${planExerciseId}`, { warmupRestSeconds: 50 })
+      expectFieldErrors(offStep, { warmupRestSeconds: 'OUT_OF_RANGE' })
+      const cleared = await PATCH(`/plans/${createdPlanId}/exercises/${planExerciseId}`, { warmupRestSeconds: null })
+      expect(cleared.status).to.equal(200)
+      expect(cleared.data.warmupRestSeconds).to.equal(null)
     })
 
     it('should check min reps against the stored max reps', async () => {

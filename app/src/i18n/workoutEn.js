@@ -7,6 +7,8 @@ export default {
     paused: 'Paused',
     pause: 'Pause workout',
     resume: 'Resume workout',
+    durationRunning: 'Workout running for',
+    durationPaused: 'Workout paused at',
     legendPrefilled: 'prefilled',
     legendEntered: 'entered',
     unknownExercise: 'Unknown exercise',
@@ -48,8 +50,16 @@ export default {
       integer: 'Whole number',
       fraction: 'Decimal place'
     },
+    warmup: {
+      label: 'Warm-up',
+      rest: 'Rest {time}',
+      complete: 'Complete warm-up'
+    },
     rest: {
-      pill: 'Rest',
+      set: 'Rest',
+      warmup: 'Warm-up',
+      setNext: 'Rest · then set {number} · {exercise}',
+      warmupNext: 'Warm-up rest · then set {number} · {exercise}',
       collapse: 'Collapse rest',
       total: 'of',
       minus: '−15 s',

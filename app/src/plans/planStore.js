@@ -1,8 +1,8 @@
 // Plan domain: reads the local tables, writes locally and through the outbox, sends the writes and pulls the snapshot.
 //
 // Plan = { id, name, description, isSystem, createdById, isFavorite, updatedAt, exercises: PlanExercise[] } (server PlanRecord)
-// PlanExercise = { id, planId, exerciseId, dayType, sortOrder, sets, minReps, maxReps, targetWeight, restSeconds, notes, updatedAt,
-//                  exercise } (server PlanExerciseRecord plus the local exercise record of exerciseStore)
+// PlanExercise = { id, planId, exerciseId, dayType, sortOrder, sets, minReps, maxReps, targetWeight, restSeconds, warmupRestSeconds, notes,
+//                  updatedAt, exercise } (server PlanExerciseRecord plus the local exercise record of exerciseStore)
 // listPlans()                              all plans with their exercises, sorted by name in the app language
 // getPlan(id)                              one plan with its exercises in sortOrder, null when it is not stored
 // failedPlanIds()                          Set of the plan ids with a failed entry of the plan or one of its plan exercises
@@ -48,11 +48,13 @@ const planKinds = Object.keys(planKindIcons)
 const planExerciseKinds = Object.keys(planExerciseKindIcons)
 const planColumns = ['id', 'name', 'description', 'isSystem', 'isFavorite', 'createdById', 'updatedAt']
 const planExerciseColumns = ['id', 'planId', 'exerciseId', 'dayType', 'sortOrder', 'sets', 'minReps', 'maxReps', 'targetWeight',
-  'restSeconds', 'notes', 'updatedAt']
+  'restSeconds', 'warmupRestSeconds', 'notes', 'updatedAt']
 const planExerciseCreateFields = ['id', 'exerciseId', 'dayType', 'sortOrder', 'sets', 'minReps', 'maxReps', 'targetWeight',
-  'restSeconds', 'notes']
-// Targets of an added exercise (#19); restSeconds null uses the rest of the exercise
-const planExerciseDefaults = { dayType: 'BOTH', sets: 3, minReps: 8, maxReps: 12, targetWeight: null, restSeconds: null, notes: null }
+  'restSeconds', 'warmupRestSeconds', 'notes']
+// Targets of an added exercise (#19); restSeconds null uses the rest of the exercise, warmupRestSeconds null the rest between two sets
+const planExerciseDefaults = {
+  dayType: 'BOTH', sets: 3, minReps: 8, maxReps: 12, targetWeight: null, restSeconds: null, warmupRestSeconds: null, notes: null
+}
 
 const pick = (record, fields) => Object.fromEntries(fields.map(field => [field, record[field]]))
 

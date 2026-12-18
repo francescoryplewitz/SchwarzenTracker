@@ -15,3 +15,6 @@ ui-kit/dist
 
 # Database dumps (production data)
 *.dump
+
+# Feature plans and mockups (local planning state)
+.ai/features

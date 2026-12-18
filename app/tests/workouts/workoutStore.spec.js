@@ -18,7 +18,7 @@ import { getPlan } from '../../src/plans/planStore.js'
 import { suggestedDayType } from '../../src/workouts/workoutMetrics.js'
 import {
   completedSetsOfExercises, completedSetsSince, completedWorkoutsSince, deleteWorkout, failedWorkoutIds, finishWorkout, getActiveWorkout, getWorkout, lastCompletedWorkoutOfPlan,
-  listWorkouts, patchWorkoutSet, pauseWorkout, resumeWorkout, startWorkout, trainedExerciseIds, workoutIdsUsingExercise
+  listWorkouts, patchWorkoutExercise, patchWorkoutSet, pauseWorkout, resumeWorkout, startWorkout, trainedExerciseIds, workoutIdsUsingExercise
 } from '../../src/workouts/workoutStore.js'
 
 const [abandonedPush, completedUpperA, completedWithoutPlan] = workoutSnapshot
@@ -55,10 +55,18 @@ async function syncWithoutPull () {
 const outboxEntries = async () => (await listEntries()).map(({ kind, entityId, parentId, payload, state }) => ({ kind, entityId, parentId, payload, state }))
 const pick = (record, fields) => Object.fromEntries(fields.map(field => [field, record[field]]))
 const withoutSets = workout => pick(workout, ['id', 'planId', 'planName', 'dayType', 'status', 'startedAt', 'completedAt', 'pausedAt', 'totalPausedMs', 'updatedAt'])
-// Body fields of POST /workouts and of its sets
+// Body fields of POST /workouts, of its sets and of its exercises
 const workoutCreateFields = ['id', 'planId', 'planName', 'dayType', 'status', 'startedAt', 'completedAt', 'pausedAt', 'totalPausedMs']
 const setCreateFields = ['id', 'planExerciseId', 'exerciseId', 'setNumber', 'sortOrder', 'weight', 'reps', 'targetWeight', 'targetMinReps',
   'targetMaxReps', 'restSeconds', 'completedAt']
+const workoutExerciseCreateFields = ['id', 'exerciseId', 'warmupRestSeconds']
+const createBody = workout => ({
+  ...pick(workout, workoutCreateFields),
+  sets: workout.sets.map(set => pick(set, setCreateFields)),
+  exercises: workout.exercises.map(workoutExercise => pick(workoutExercise, workoutExerciseCreateFields))
+})
+// getWorkout returns the workout exercises in no particular order
+const exercisesById = workout => ({ ...workout, exercises: workout.exercises.toSorted((a, b) => a.id.localeCompare(b.id)) })
 const prefilled = workout => workout.sets.map(({ exerciseId, setNumber, weight, reps }) => [exerciseId, setNumber, weight, reps])
 
 // Starts a workout of the own plan at the start time
@@ -195,6 +203,15 @@ describe('Workout store', () => {
         updatedAt: startTime,
         exercise: await getExercise(benchPress.id)
       })
+      // Own warm-up rest of the plan exercise of day A
+      expect(workout.exercises).toEqual([{
+        id: expect.stringMatching(uuidPattern),
+        workoutId: workout.id,
+        exerciseId: benchPress.id,
+        warmupRestSeconds: 60,
+        warmupCompletedAt: null,
+        updatedAt: startTime
+      }])
       expect(await getWorkout(workout.id)).toEqual(workout)
       expect(await getActiveWorkout()).toEqual(workout)
 
@@ -203,7 +220,7 @@ describe('Workout store', () => {
         entityId: workout.id,
         parentId: null,
         state: 'pending',
-        payload: { ...pick(workout, workoutCreateFields), sets: workout.sets.map(set => pick(set, setCreateFields)) }
+        payload: createBody(workout)
       }])
     })
 
@@ -216,6 +233,9 @@ describe('Workout store', () => {
       ])
       expect(workout.sets.map(set => set.restSeconds)).toEqual([90, 90, 90, 180, 180, 180])
       expect(workout.sets.map(set => set.sortOrder)).toEqual([0, 1, 2, 3, 4, 5])
+      // Without an own warm-up rest the rest between two sets of the plan exercise of the day counts
+      expect(workout.exercises.map(({ exerciseId, warmupRestSeconds }) => [exerciseId, warmupRestSeconds])).toEqual([[curls.id, 90], [benchPress.id, 180]])
+      expect(exercisesById(await getWorkout(workout.id))).toEqual(exercisesById(workout))
     })
 
     it('takes all exercises of a plan without days', async () => {
@@ -245,10 +265,13 @@ describe('Workout store', () => {
 
       await syncWithoutPull()
 
+      expect(requests[0].body).toEqual(createBody(workout))
       expect(requests[0].body.sets).toHaveLength(4)
-      expect(requests[0].body).toMatchObject({ id: workout.id, planName: ownPlan.name, status: 'IN_PROGRESS', totalPausedMs: 0 })
+      expect(requests[0].body.exercises).toHaveLength(1)
       const stored = await getWorkout(workout.id)
-      expect([stored.updatedAt, ...stored.sets.map(set => set.updatedAt)]).toEqual(Array(5).fill(workoutServerUpdatedAt))
+      expect([stored.updatedAt, ...stored.sets.map(set => set.updatedAt), ...stored.exercises.map(workoutExercise => workoutExercise.updatedAt)])
+        .toEqual(Array(6).fill(workoutServerUpdatedAt))
+      expect(stored.exercises).toEqual([{ ...workout.exercises[0], updatedAt: workoutServerUpdatedAt }])
       expect(await listEntries()).toEqual([])
     })
   })
@@ -489,7 +512,7 @@ describe('Workout store', () => {
 
       await syncNow()
 
-      expect(await getWorkout(workout.id)).toEqual(workout)
+      expect(exercisesById(await getWorkout(workout.id))).toEqual(exercisesById(workout))
     })
 
     it('keeps the sets of an exercise that is not stored anymore', async () => {
@@ -504,15 +527,17 @@ describe('Workout store', () => {
   describe('Labels', () => {
     const labels = async () => Promise.all((await listEntries()).map(labelEntry))
 
-    it('labels workout entries with the plan name and set entries with exercise and set number', async () => {
+    it('labels workout entries with the plan name, set entries with exercise and set number and workout exercise entries with the exercise', async () => {
       const workout = await startOwnPlan('B')
       await patchWorkoutSet(workout.sets[1], { completedAt: startTime })
       await pauseWorkout(workout)
+      await patchWorkoutExercise(workout.exercises[1], { warmupCompletedAt: startTime })
 
       expect(await labels()).toEqual([
         { domain: 'workouts', title: ownPlan.name, action: 'unsent.actions.workoutCreate', icon: icons.tracker.workout },
         { domain: 'workouts', title: `${curls.name} · Satz 2`, action: 'unsent.actions.workoutSetPatch', icon: icons.action.edit },
-        { domain: 'workouts', title: ownPlan.name, action: 'unsent.actions.workoutPatch', icon: icons.action.edit }
+        { domain: 'workouts', title: ownPlan.name, action: 'unsent.actions.workoutPatch', icon: icons.action.edit },
+        { domain: 'workouts', title: benchPress.name, action: 'unsent.actions.workoutExercisePatch', icon: icons.action.edit }
       ])
     })
 

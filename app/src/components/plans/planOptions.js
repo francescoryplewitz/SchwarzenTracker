@@ -8,7 +8,8 @@ export const planExerciseLimits = {
   sets: { min: 1, max: 10, step: 1 },
   reps: { min: 1, max: 50, step: 1 },
   targetWeight: { min: 0, max: 500, step: 0.5 },
-  restSeconds: { min: 0, max: 600, step: 15 }
+  restSeconds: { min: 0, max: 600, step: 15 },
+  warmupRestSeconds: { min: 0, max: 600, step: 15 }
 }
 
 export const dayTypeOptions = t => toOptions(t, 'dayTypes', dayTypes)

@@ -464,7 +464,23 @@ describe('Exercise endpoints', () => {
         id: randomUUID(),
         planName: 'Workout History Plan',
         startedAt: new Date().toISOString(),
-        sets: [{ id: randomUUID(), exerciseId: exercise.data.id, setNumber: 1, sortOrder: 0, targetMinReps: 8, targetMaxReps: 12, restSeconds: 90 }]
+        sets: [{ id: randomUUID(), exerciseId: exercise.data.id, setNumber: 1, sortOrder: 0, targetMinReps: 8, targetMaxReps: 12, restSeconds: 90 }],
+        exercises: []
+      })
+      expect(workout.status).to.equal(201)
+
+      const result = await DELETE(`/exercises/${exercise.data.id}`)
+      expectApiError(result, 409, 'EXERCISE_IN_USE')
+    })
+
+    it('should return 409 EXERCISE_IN_USE for an exercise that is only a workout exercise', async () => {
+      const exercise = await POST('/exercises', exerciseBody({ name: 'Warmed Up Exercise' }))
+      const workout = await POST('/workouts', {
+        id: randomUUID(),
+        planName: 'Warmup Only Plan',
+        startedAt: new Date().toISOString(),
+        sets: [],
+        exercises: [{ id: randomUUID(), exerciseId: exercise.data.id, warmupRestSeconds: 90 }]
       })
       expect(workout.status).to.equal(201)
 

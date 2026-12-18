@@ -72,7 +72,8 @@ export default {
       workoutCreate: 'Workout started',
       workoutPatch: 'Workout changed',
       workoutDelete: 'Workout deleted',
-      workoutSetPatch: 'Set changed'
+      workoutSetPatch: 'Set changed',
+      workoutExercisePatch: 'Warm-up changed'
     },
     titles: {
       workoutSet: '{exercise} · Set {number}'
@@ -312,6 +313,7 @@ export default {
       restUnit: 'min',
       restDefault: 'Default',
       restDefaultValue: 'Default · {time}',
+      warmupRest: 'Warm-up rest',
       day: 'Training day',
       note: 'Note',
       view: 'View exercise',
@@ -408,7 +410,20 @@ export default {
   ...statisticsTexts,
   restTimer: {
     notificationTitle: 'Rest is over',
+    warmupNotificationTitle: 'Warm-up rest is over',
     notificationBody: 'Time for set {number} · {exercise}'
+  },
+  workoutActivity: {
+    running: 'Workout running',
+    paused: 'Workout paused',
+    elapsed: 'Workout',
+    sets: '{done}/{total} sets',
+    next: 'Next set',
+    nextSet: 'Set {number} · {exercise}',
+    rest: 'Rest',
+    warmupRest: 'Warm-up rest',
+    restDone: 'Rest is over',
+    restDoneNext: 'Up now'
   },
   errors: {
     AUTHENTICATION_REQUIRED: 'Please sign in.',

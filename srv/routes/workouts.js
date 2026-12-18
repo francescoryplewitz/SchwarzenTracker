@@ -2,7 +2,7 @@ const { validate } = require('../server/input-validation')
 const { authorize } = require('../server/authentication/authorization')
 const { USER_ROLES } = require('../constants/user-roles')
 const { WORKOUT_STATUSES, WORKOUT_DAY_TYPES } = require('../constants/exercise-options')
-const { WORKOUT_SET_LIMITS, WORKOUT_LIMITS } = require('../constants/workout-options')
+const { WORKOUT_SET_LIMITS, WORKOUT_EXERCISE_LIMITS, WORKOUT_LIMITS } = require('../constants/workout-options')
 const service = require('../services/workouts')
 
 const { setNumber, sortOrder, weight, reps, targetWeight, targetMinReps, targetMaxReps, restSeconds } = WORKOUT_SET_LIMITS
@@ -33,6 +33,12 @@ const setCreateFields = {
   restSeconds: { type: 'NUMBER', required: true, ...restSeconds }
 }
 
+const exerciseCreateFields = {
+  id: { type: 'UUID', required: true },
+  exerciseId: { type: 'STRING', required: true },
+  warmupRestSeconds: { type: 'NUMBER', required: true, ...WORKOUT_EXERCISE_LIMITS.warmupRestSeconds }
+}
+
 module.exports = (app) => {
   app.get('/api/workouts/snapshot', authorize([USER_ROLES.USER]), service.getWorkoutSnapshot)
 
@@ -43,7 +49,8 @@ module.exports = (app) => {
     planName: { type: 'STRING', required: true, minLength: 1 },
     dayType: { type: 'STRING', values: WORKOUT_DAY_TYPES },
     startedAt: { type: 'TIMESTAMP', required: true },
-    sets: Object.assign([setCreateFields], { required: true })
+    sets: Object.assign([setCreateFields], { required: true }),
+    exercises: Object.assign([exerciseCreateFields], { required: true })
   }), service.createWorkout)
 
   app.patch('/api/workouts/:id', authorize([USER_ROLES.USER]), validate(workoutFields), service.updateWorkout)
@@ -51,4 +58,8 @@ module.exports = (app) => {
   app.delete('/api/workouts/:id', authorize([USER_ROLES.USER]), service.deleteWorkout)
 
   app.patch('/api/workouts/:id/sets/:setId', authorize([USER_ROLES.USER]), validate(setFields), service.updateWorkoutSet)
+
+  app.patch('/api/workouts/:id/exercises/:workoutExerciseId', authorize([USER_ROLES.USER]), validate({
+    warmupCompletedAt: { type: 'TIMESTAMP' }
+  }), service.updateWorkoutExercise)
 }

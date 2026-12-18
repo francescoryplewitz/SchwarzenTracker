@@ -3,12 +3,14 @@ const { GET, POST, PATCH, DELETE } = server.httpOperations()
 
 const RECORD_KEYS = [
   'id', 'planId', 'planName', 'dayType', 'status', 'startedAt', 'completedAt', 'pausedAt',
-  'totalPausedMs', 'updatedAt', 'sets'
+  'totalPausedMs', 'updatedAt', 'sets', 'exercises'
 ]
 const SET_RECORD_KEYS = [
   'id', 'workoutId', 'planExerciseId', 'exerciseId', 'setNumber', 'sortOrder', 'weight', 'reps',
   'targetWeight', 'targetMinReps', 'targetMaxReps', 'restSeconds', 'completedAt', 'updatedAt'
 ]
+
+const EXERCISE_RECORD_KEYS = ['id', 'workoutId', 'exerciseId', 'warmupRestSeconds', 'warmupCompletedAt', 'updatedAt']
 
 const expectApiError = (result, status, code) => {
   expect(result.status).to.equal(status)
@@ -31,6 +33,8 @@ const setBody = (exerciseId, overrides = {}) => ({
   ...overrides
 })
 
+const workoutExerciseBody = (exerciseId, overrides = {}) => ({ id: randomUUID(), exerciseId, warmupRestSeconds: 120, ...overrides })
+
 const workoutBody = (sets, overrides = {}) => ({
   id: randomUUID(),
   planId: null,
@@ -38,6 +42,7 @@ const workoutBody = (sets, overrides = {}) => ({
   dayType: null,
   startedAt: '2026-12-10T08:00:00.000Z',
   sets,
+  exercises: [],
   ...overrides
 })
 
@@ -65,7 +70,7 @@ describe('Workout endpoints', () => {
     server.setAuth('standard')
     foreignExerciseId = (await POST('/exercises', { id: randomUUID(), name: 'Foreign Exercise', category: 'COMPOUND' })).data.id
     foreignPlanId = (await POST('/plans', { id: randomUUID(), name: 'Foreign Plan' })).data.id
-    const foreignWorkout = await POST('/workouts', workoutBody([setBody(foreignExerciseId)]))
+    const foreignWorkout = await POST('/workouts', workoutBody([setBody(foreignExerciseId)], { exercises: [workoutExerciseBody(foreignExerciseId)] }))
     expect(foreignWorkout.status).to.equal(201)
     foreignWorkoutId = foreignWorkout.data.id
     server.setAuth('admin')
@@ -81,7 +86,13 @@ describe('Workout endpoints', () => {
         setBody(exerciseId, { planExerciseId, setNumber: 2, sortOrder: 1, weight: 0, reps: 0 }),
         setBody(exerciseId, { planExerciseId, sortOrder: 0, targetWeight: 42.5 }),
         setBody(systemExerciseId, { setNumber: 1, sortOrder: 2, restSeconds: 0 })
-      ], { planId, planName: 'Own Plan', dayType: 'A', totalPausedMs: 0 })
+      ], {
+        planId,
+        planName: 'Own Plan',
+        dayType: 'A',
+        totalPausedMs: 0,
+        exercises: [workoutExerciseBody(exerciseId), workoutExerciseBody(systemExerciseId, { warmupRestSeconds: 0 })]
+      })
       const result = await POST('/workouts', body)
       expect(result.status).to.equal(201)
       expect(result.data).to.have.all.keys(RECORD_KEYS)
@@ -94,6 +105,15 @@ describe('Workout endpoints', () => {
       expect(result.data.sets[0]).to.include({ workoutId: body.id, planExerciseId, targetWeight: 42.5, weight: null, reps: null, completedAt: null })
       expect(result.data.sets[1]).to.include({ weight: 0, reps: 0 })
       expect(result.data.sets[2]).to.include({ planExerciseId: null, restSeconds: 0 })
+      // Workout exercises are sorted by id
+      result.data.exercises.forEach(workoutExercise => expect(workoutExercise).to.have.all.keys(EXERCISE_RECORD_KEYS))
+      expect(result.data.exercises.map(workoutExercise => workoutExercise.id)).to.deep.equal(body.exercises.map(workoutExercise => workoutExercise.id).sort())
+      expect(result.data.exercises.find(workoutExercise => workoutExercise.id === body.exercises[0].id)).to.include({
+        workoutId: body.id, exerciseId, warmupRestSeconds: 120, warmupCompletedAt: null
+      })
+      expect(result.data.exercises.find(workoutExercise => workoutExercise.id === body.exercises[1].id)).to.include({
+        exerciseId: systemExerciseId, warmupRestSeconds: 0
+      })
       workout = result.data
     })
 
@@ -135,6 +155,59 @@ describe('Workout endpoints', () => {
       expectFieldErrors(result, { sets: 'DUPLICATE_VALUE' })
     })
 
+    it('should return 409 CONFLICT for a workout exercise id that already exists', async () => {
+      const result = await POST('/workouts', workoutBody([setBody(exerciseId)], {
+        exercises: [workoutExerciseBody(exerciseId, { id: workout.exercises[0].id })]
+      }))
+      expectApiError(result, 409, 'CONFLICT')
+    })
+
+    it('should reject duplicate workout exercise ids', async () => {
+      const workoutExercise = workoutExerciseBody(exerciseId)
+      const result = await POST('/workouts', workoutBody([], {
+        exercises: [workoutExercise, { ...workoutExercise, exerciseId: systemExerciseId }]
+      }))
+      expectFieldErrors(result, { exercises: 'DUPLICATE_VALUE' })
+    })
+
+    it('should reject two workout exercises for the same exercise', async () => {
+      const result = await POST('/workouts', workoutBody([], {
+        exercises: [workoutExerciseBody(exerciseId), workoutExerciseBody(exerciseId)]
+      }))
+      expectFieldErrors(result, { exercises: 'DUPLICATE_VALUE' })
+    })
+
+    it('should reject a workout exercise with an exercise that is not visible', async () => {
+      const result = await POST('/workouts', workoutBody([setBody(exerciseId)], {
+        exercises: [workoutExerciseBody(exerciseId), workoutExerciseBody(foreignExerciseId)]
+      }))
+      expectFieldErrors(result, { exercises: 'INVALID_OPTION' })
+    })
+
+    it('should reject a warmup rest out of range or fractional', async () => {
+      const range = await POST('/workouts', workoutBody([], {
+        exercises: [
+          workoutExerciseBody(exerciseId, { warmupRestSeconds: 601 }),
+          workoutExerciseBody(systemExerciseId, { warmupRestSeconds: -1 })
+        ]
+      }))
+      expectFieldErrors(range, {
+        'exercises[0].warmupRestSeconds': 'OUT_OF_RANGE',
+        'exercises[1].warmupRestSeconds': 'OUT_OF_RANGE'
+      })
+      const step = await POST('/workouts', workoutBody([], { exercises: [workoutExerciseBody(exerciseId, { warmupRestSeconds: 1.5 })] }))
+      expectFieldErrors(step, { 'exercises[0].warmupRestSeconds': 'OUT_OF_RANGE' })
+    })
+
+    it('should require the workout exercise fields', async () => {
+      const result = await POST('/workouts', workoutBody([], { exercises: [{ id: 'not-a-uuid', warmupRestSeconds: null }] }))
+      expectFieldErrors(result, {
+        'exercises[0].id': 'INVALID_TYPE',
+        'exercises[0].exerciseId': 'REQUIRED',
+        'exercises[0].warmupRestSeconds': 'REQUIRED'
+      })
+    })
+
     it('should reject a set with an exercise that is not visible', async () => {
       const result = await POST('/workouts', workoutBody([setBody(exerciseId), setBody(foreignExerciseId)]))
       expectFieldErrors(result, { sets: 'INVALID_OPTION' })
@@ -166,9 +239,9 @@ describe('Workout endpoints', () => {
       expect(result.data.sets[0].planExerciseId).to.equal(null)
     })
 
-    it('should require id, planName, startedAt and sets', async () => {
+    it('should require id, planName, startedAt, sets and exercises', async () => {
       const result = await POST('/workouts', { planName: '' })
-      expectFieldErrors(result, { id: 'REQUIRED', planName: 'TOO_SHORT', startedAt: 'REQUIRED', sets: 'REQUIRED' })
+      expectFieldErrors(result, { id: 'REQUIRED', planName: 'TOO_SHORT', startedAt: 'REQUIRED', sets: 'REQUIRED', exercises: 'REQUIRED' })
     })
 
     it('should reject invalid workout fields', async () => {
@@ -216,11 +289,12 @@ describe('Workout endpoints', () => {
   })
 
   describe('GET /workouts/snapshot', () => {
-    it('should return only own workouts with their sets', async () => {
+    it('should return only own workouts with their sets and exercises', async () => {
       const snapshot = await loadSnapshot()
       expect(snapshot.map(item => item.id)).to.include(workout.id).and.not.include(foreignWorkoutId)
       snapshot.forEach(item => expect(item).to.have.all.keys(RECORD_KEYS))
       expect(snapshot.find(item => item.id === workout.id)).to.deep.equal(workout)
+      expect(snapshot.find(item => item.id === workout.id).exercises).to.have.length(2)
     })
   })
 
@@ -231,6 +305,7 @@ describe('Workout endpoints', () => {
       expect(result.data).to.have.all.keys(RECORD_KEYS)
       expect(result.data).to.include({ status: 'PAUSED', pausedAt: '2026-12-10T08:30:00.000Z', totalPausedMs: 0, planName: 'Own Plan' })
       expect(result.data.sets).to.have.length(3)
+      expect(result.data.exercises).to.deep.equal(workout.exercises)
     })
 
     it('should accept null for timestamps', async () => {
@@ -292,13 +367,71 @@ describe('Workout endpoints', () => {
     })
   })
 
+  describe('PATCH /workouts/:id/exercises/:workoutExerciseId', () => {
+    it('should set the warmup timestamp', async () => {
+      const workoutExercise = workout.exercises[0]
+      const result = await PATCH(`/workouts/${workout.id}/exercises/${workoutExercise.id}`, { warmupCompletedAt: '2026-12-10T08:03:00.000Z' })
+      expect(result.status).to.equal(200)
+      expect(result.data).to.have.all.keys(EXERCISE_RECORD_KEYS)
+      expect(result.data).to.include({
+        id: workoutExercise.id,
+        workoutId: workout.id,
+        exerciseId: workoutExercise.exerciseId,
+        warmupRestSeconds: workoutExercise.warmupRestSeconds,
+        warmupCompletedAt: '2026-12-10T08:03:00.000Z'
+      })
+      const stored = (await loadSnapshot()).find(item => item.id === workout.id).exercises[0]
+      expect(stored).to.deep.equal(result.data)
+    })
+
+    it('should accept null to reset the warmup', async () => {
+      const result = await PATCH(`/workouts/${workout.id}/exercises/${workout.exercises[0].id}`, { warmupCompletedAt: null })
+      expect(result.status).to.equal(200)
+      expect(result.data.warmupCompletedAt).to.equal(null)
+    })
+
+    it('should not change the stored warmup rest', async () => {
+      const workoutExercise = workout.exercises[0]
+      const result = await PATCH(`/workouts/${workout.id}/exercises/${workoutExercise.id}`, { warmupRestSeconds: 5 })
+      expect(result.status).to.equal(200)
+      expect(result.data.warmupRestSeconds).to.equal(workoutExercise.warmupRestSeconds)
+    })
+
+    it('should reject an invalid timestamp', async () => {
+      const result = await PATCH(`/workouts/${workout.id}/exercises/${workout.exercises[0].id}`, { warmupCompletedAt: 'now' })
+      expectFieldErrors(result, { warmupCompletedAt: 'INVALID_TYPE' })
+    })
+
+    it('should return 404 for a workout exercise of another workout', async () => {
+      const other = await POST('/workouts', workoutBody([], { exercises: [workoutExerciseBody(exerciseId)] }))
+      expect(other.status).to.equal(201)
+      const result = await PATCH(`/workouts/${workout.id}/exercises/${other.data.exercises[0].id}`, { warmupCompletedAt: null })
+      expectApiError(result, 404, 'NOT_FOUND')
+    })
+
+    it('should return 404 for an unknown workout exercise and an unknown workout', async () => {
+      const unknownExercise = await PATCH(`/workouts/${workout.id}/exercises/${randomUUID()}`, { warmupCompletedAt: null })
+      expectApiError(unknownExercise, 404, 'NOT_FOUND')
+      const unknownWorkout = await PATCH(`/workouts/${randomUUID()}/exercises/${workout.exercises[0].id}`, { warmupCompletedAt: null })
+      expectApiError(unknownWorkout, 404, 'NOT_FOUND')
+    })
+
+    it('should return 404 for a workout exercise of a foreign workout', async () => {
+      server.setAuth('standard')
+      const foreignWorkoutExerciseId = (await loadSnapshot())[0].exercises[0].id
+      server.setAuth('admin')
+      const result = await PATCH(`/workouts/${foreignWorkoutId}/exercises/${foreignWorkoutExerciseId}`, { warmupCompletedAt: null })
+      expectApiError(result, 404, 'NOT_FOUND')
+    })
+  })
+
   describe('DELETE /workouts/:id', () => {
     it('should return 404 for a workout of another user', async () => {
       const result = await DELETE(`/workouts/${foreignWorkoutId}`)
       expectApiError(result, 404, 'NOT_FOUND')
     })
 
-    it('should delete the workout with its sets', async () => {
+    it('should delete the workout with its sets and exercises', async () => {
       const result = await DELETE(`/workouts/${workout.id}`)
       expect(result.status).to.equal(204)
       expect((await loadSnapshot()).map(item => item.id)).to.not.include(workout.id)

@@ -163,9 +163,10 @@ const deleteExercise = async (req, res, next) => {
     if (!(await findOwnExercise(req, res))) return
 
     const planUsages = await prisma.planExercise.count({ where: { exerciseId: id } })
-    const workoutUsages = await prisma.workoutSet.count({ where: { exerciseId: id } })
+    const workoutUsages = await prisma.workoutSet.count({ where: { exerciseId: id } }) +
+      await prisma.workoutExercise.count({ where: { exerciseId: id } })
     if (planUsages > 0 || workoutUsages > 0) {
-      LOG.info(`Exercise ${id} is used in ${planUsages} plan exercises and ${workoutUsages} workout sets`)
+      LOG.info(`Exercise ${id} is used in ${planUsages} plan exercises and ${workoutUsages} workout sets or workout exercises`)
       return sendExerciseInUseError(res)
     }
 

@@ -6,7 +6,8 @@ const PLAN_EXERCISE_LIMITS = {
   minReps: { min: 1, max: 50, step: 1 },
   maxReps: { min: 1, max: 50, step: 1 },
   targetWeight: { min: 0, max: 500, step: 0.5 },
-  restSeconds: { min: 0, max: 600, step: 15 }
+  restSeconds: { min: 0, max: 600, step: 15 },
+  warmupRestSeconds: { min: 0, max: 600, step: 15 }
 }
 
 const PLAN_EXERCISE_DEFAULTS = {
