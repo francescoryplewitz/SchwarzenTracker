@@ -1,0 +1,1398 @@
+[
+  {
+    "key": "barbell-romanian-deadlift",
+    "name": {
+      "de": "Rumänisches Kreuzheben (Langhantel)",
+      "en": "Barbell Romanian deadlift"
+    },
+    "searchTerms": {
+      "de": [
+        "RDL",
+        "Romanian Deadlift"
+      ],
+      "en": [
+        "RDL",
+        "Romanian deadlift"
+      ]
+    },
+    "summary": {
+      "de": "Hüftbeuge-Grundübung, die die hintere Oberschenkelmuskulatur und das Gesäß unter Dehnung kräftigt, unterstützt vom unteren Rücken.",
+      "en": "Hip hinge staple that strengthens the hamstrings and glutes under stretch, assisted by the lower back."
+    },
+    "instructions": {
+      "de": [
+        "Stelle dich hüftbreit hin, greife die Langhantel knapp außerhalb der Oberschenkel und hebe sie aus dem Rack oder vom Boden, bis du aufrecht stehst.",
+        "Beuge die Knie leicht, ziehe die Schulterblätter nach hinten unten und spanne den Rumpf an.",
+        "Atme ein und schiebe die Hüfte nach hinten, während die Stange eng an den Oberschenkeln entlang nach unten gleitet; der Rücken bleibt gerade.",
+        "Senke die Stange, bis du eine deutliche Dehnung in der hinteren Oberschenkelmuskulatur spürst, meist knapp unter den Knien, ohne den Rücken zu runden.",
+        "Drücke die Hüfte nach vorn, bis du wieder aufrecht stehst, und atme oben aus.",
+        "Halte den Kniewinkel während der ganzen Bewegung gleich; wenn du die Knie stärker beugst, wird daraus ein normales Kreuzheben.",
+        "Lass die Stange nicht nach vorn wegwandern und lehne dich oben nicht ins Hohlkreuz zurück."
+      ],
+      "en": [
+        "Stand with your feet hip-width apart, grip the barbell just outside your thighs and lift it from the rack or floor until you stand tall.",
+        "Unlock your knees slightly, pull your shoulder blades back and down and brace your core.",
+        "Breathe in and push your hips back while the bar slides down close to your thighs; your back stays flat.",
+        "Lower the bar until you feel a strong stretch in your hamstrings, usually just below the knees, without rounding your back.",
+        "Drive your hips forward until you stand tall again and breathe out at the top.",
+        "Keep the knee angle the same throughout; bending the knees further turns it into a regular deadlift.",
+        "Do not let the bar drift away from your legs and do not lean back into an arched lower back at the top."
+      ]
+    },
+    "primaryMuscles": [
+      "HAMSTRINGS",
+      "GLUTES"
+    ],
+    "secondaryMuscles": [
+      "LOWER_BACK",
+      "FOREARMS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "BARBELL",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        1700,
+        507,
+        2710,
+        1578
+      ],
+      "freeExerciseDb": [
+        "Romanian_Deadlift"
+      ]
+    }
+  },
+  {
+    "key": "dumbbell-romanian-deadlift",
+    "name": {
+      "de": "Rumänisches Kreuzheben (Kurzhantel)",
+      "en": "Dumbbell Romanian deadlift"
+    },
+    "searchTerms": {
+      "de": [
+        "Dumbbell RDL",
+        "Dumbbell Romanian Deadlift"
+      ],
+      "en": [
+        "Dumbbell RDL",
+        "DB RDL"
+      ]
+    },
+    "summary": {
+      "de": "Hüftbeuge mit zwei Kurzhanteln für hintere Oberschenkelmuskulatur und Gesäß, die sich auch zu Hause gut umsetzen lässt.",
+      "en": "Hip hinge with two dumbbells for the hamstrings and glutes that works well at home too."
+    },
+    "instructions": {
+      "de": [
+        "Stelle dich hüftbreit hin und halte je eine Kurzhantel vor den Oberschenkeln, die Handflächen zeigen zu dir.",
+        "Beuge die Knie leicht, ziehe die Schultern nach hinten unten und spanne den Rumpf an.",
+        "Atme ein und schiebe die Hüfte nach hinten, während die Hanteln nah an den Beinen nach unten gleiten.",
+        "Senke die Hanteln bis etwa zur Mitte der Schienbeine oder so weit, wie dein Rücken gerade bleibt und du eine kräftige Dehnung spürst.",
+        "Bring die Hüfte nach vorn, bis du aufrecht stehst, und atme dabei aus.",
+        "Halte den Nacken in Verlängerung der Wirbelsäule und schau nicht nach vorn oben.",
+        "Lass die Hanteln nicht vor dem Körper baumeln; sie bleiben die ganze Zeit dicht an den Beinen."
+      ],
+      "en": [
+        "Stand with your feet hip-width apart, holding a dumbbell in each hand in front of your thighs with palms facing you.",
+        "Unlock your knees slightly, pull your shoulders back and down and brace your core.",
+        "Breathe in and push your hips back while the dumbbells slide down close to your legs.",
+        "Lower the dumbbells to about mid-shin, or as far as your back stays flat and you feel a strong stretch.",
+        "Bring your hips forward until you stand tall, breathing out.",
+        "Keep your neck in line with your spine and do not look forward and up.",
+        "Do not let the dumbbells hang away from your body; keep them close to your legs the whole time."
+      ]
+    },
+    "primaryMuscles": [
+      "HAMSTRINGS",
+      "GLUTES"
+    ],
+    "secondaryMuscles": [
+      "LOWER_BACK",
+      "FOREARMS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "DUMBBELL",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        1652
+      ],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "kettlebell-romanian-deadlift",
+    "name": {
+      "de": "Rumänisches Kreuzheben (Kettlebell)",
+      "en": "Kettlebell Romanian deadlift"
+    },
+    "searchTerms": {
+      "de": [
+        "Kettlebell RDL",
+        "Kettlebell Romanian Deadlift"
+      ],
+      "en": [
+        "Kettlebell RDL",
+        "KB RDL"
+      ]
+    },
+    "summary": {
+      "de": "Hüftbeuge mit einer Kettlebell in beiden Händen für hintere Oberschenkelmuskulatur und Gesäß, gut zum Erlernen der Hüftbewegung.",
+      "en": "Hip hinge with one kettlebell held in both hands for the hamstrings and glutes, well suited to learning the hip hinge."
+    },
+    "instructions": {
+      "de": [
+        "Stelle dich hüftbreit hin und halte eine Kettlebell mit beiden Händen am Griff vor den Oberschenkeln.",
+        "Beuge die Knie leicht, ziehe die Schultern nach hinten unten und spanne den Rumpf an.",
+        "Atme ein und schiebe die Hüfte nach hinten, während die Kettlebell senkrecht nah an den Beinen nach unten wandert.",
+        "Halte an, sobald du eine deutliche Dehnung in der hinteren Oberschenkelmuskulatur spürst und der Rücken noch gerade ist.",
+        "Drücke die Hüfte nach vorn und spanne oben das Gesäß an, ohne dich zurückzulehnen; atme dabei aus.",
+        "Die Bewegung kommt aus der Hüfte, nicht aus dem Rücken: Die Brust bleibt offen, die Arme hängen locker.",
+        "Schwinge die Kettlebell nicht; jede Wiederholung ist langsam und kontrolliert."
+      ],
+      "en": [
+        "Stand with your feet hip-width apart, holding one kettlebell by the handle with both hands in front of your thighs.",
+        "Unlock your knees slightly, pull your shoulders back and down and brace your core.",
+        "Breathe in and push your hips back while the kettlebell travels straight down close to your legs.",
+        "Stop as soon as you feel a strong stretch in your hamstrings while your back is still flat.",
+        "Drive your hips forward and squeeze your glutes at the top without leaning back, breathing out.",
+        "The movement comes from the hips, not the back: keep your chest open and your arms hanging loosely.",
+        "Do not swing the kettlebell; every rep is slow and controlled."
+      ]
+    },
+    "primaryMuscles": [
+      "HAMSTRINGS",
+      "GLUTES"
+    ],
+    "secondaryMuscles": [
+      "LOWER_BACK",
+      "FOREARMS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "KETTLEBELL",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "smith-machine-romanian-deadlift",
+    "name": {
+      "de": "Rumänisches Kreuzheben (Multipresse)",
+      "en": "Smith machine Romanian deadlift"
+    },
+    "searchTerms": {
+      "de": [
+        "Smith Machine RDL",
+        "Smith Machine Romanian Deadlift",
+        "RDL an der Multipresse"
+      ],
+      "en": [
+        "Smith machine RDL",
+        "Smith RDL"
+      ]
+    },
+    "summary": {
+      "de": "Hüftbeuge an der geführten Stange, bei der du dich ganz auf hintere Oberschenkelmuskulatur und Gesäß konzentrieren kannst.",
+      "en": "Hip hinge on the guided bar that lets you focus fully on the hamstrings and glutes."
+    },
+    "instructions": {
+      "de": [
+        "Stelle die Ablagen der Multipresse auf Hüfthöhe, stelle dich hüftbreit direkt hinter die Stange und greife sie etwas breiter als hüftbreit.",
+        "Entriegle die Stange, stehe aufrecht, beuge die Knie leicht und spanne den Rumpf an.",
+        "Atme ein und schiebe die Hüfte nach hinten, während die Stange an den Oberschenkeln entlang nach unten fährt.",
+        "Senke die Stange, bis du eine kräftige Dehnung in der hinteren Oberschenkelmuskulatur spürst und der Rücken noch gerade ist.",
+        "Drücke die Hüfte nach vorn, bis du aufrecht stehst, und atme dabei aus.",
+        "Da die Stange senkrecht läuft, stehst du etwas weiter vorn als bei der freien Langhantel; probiere die Fußposition mit leichtem Gewicht aus.",
+        "Stelle die Sicherheitsanschläge knapp unter deinen tiefsten Punkt."
+      ],
+      "en": [
+        "Set the Smith machine hooks at hip height, stand hip-width apart right behind the bar and grip it slightly wider than hip width.",
+        "Unhook the bar, stand tall, unlock your knees slightly and brace your core.",
+        "Breathe in and push your hips back while the bar travels down along your thighs.",
+        "Lower the bar until you feel a strong stretch in your hamstrings while your back is still flat.",
+        "Drive your hips forward until you stand tall, breathing out.",
+        "Because the bar runs vertically, your feet sit a little further forward than with a free barbell; find the position with a light weight first.",
+        "Set the safety stops just below your lowest point."
+      ]
+    },
+    "primaryMuscles": [
+      "HAMSTRINGS",
+      "GLUTES"
+    ],
+    "secondaryMuscles": [
+      "LOWER_BACK"
+    ],
+    "category": "COMPOUND",
+    "equipment": "SMITH_MACHINE",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [],
+      "freeExerciseDb": [
+        "Smith_Machine_Stiff-Legged_Deadlift"
+      ]
+    }
+  },
+  {
+    "key": "cable-romanian-deadlift",
+    "name": {
+      "de": "Rumänisches Kreuzheben (Kabelzug)",
+      "en": "Cable Romanian deadlift"
+    },
+    "searchTerms": {
+      "de": [
+        "Cable RDL",
+        "Cable Romanian Deadlift",
+        "RDL am Kabelzug"
+      ],
+      "en": [
+        "Cable RDL"
+      ]
+    },
+    "summary": {
+      "de": "Hüftbeuge am unteren Kabelzug, die hintere Oberschenkelmuskulatur und Gesäß mit gleichmäßiger Spannung trainiert.",
+      "en": "Hip hinge on a low cable that trains the hamstrings and glutes under constant tension."
+    },
+    "instructions": {
+      "de": [
+        "Stelle die Rolle ganz nach unten, hänge eine gerade Stange oder ein Seil ein und stelle dich mit dem Gesicht zur Maschine etwa einen Schritt entfernt hin.",
+        "Greife den Griff, stehe hüftbreit und aufrecht, beuge die Knie leicht und spanne den Rumpf an.",
+        "Atme ein und schiebe die Hüfte nach hinten, während der Griff nah an den Beinen Richtung Rolle wandert.",
+        "Senke den Oberkörper, bis du eine deutliche Dehnung in der hinteren Oberschenkelmuskulatur spürst.",
+        "Drücke die Hüfte nach vorn, bis du aufrecht stehst, spanne oben das Gesäß an und atme dabei aus.",
+        "Lass dich nicht vom Kabel nach vorn ziehen; das Gewicht liegt auf der Fußmitte bis zur Ferse."
+      ],
+      "en": [
+        "Set the pulley to the lowest position, attach a straight bar or rope and stand facing the machine about one step away.",
+        "Grip the handle, stand tall with feet hip-width apart, unlock your knees slightly and brace your core.",
+        "Breathe in and push your hips back while the handle travels down close to your legs towards the pulley.",
+        "Lower your torso until you feel a strong stretch in your hamstrings.",
+        "Drive your hips forward until you stand tall, squeeze your glutes at the top and breathe out.",
+        "Do not let the cable pull you forward; keep your weight between mid-foot and heel."
+      ]
+    },
+    "primaryMuscles": [
+      "HAMSTRINGS",
+      "GLUTES"
+    ],
+    "secondaryMuscles": [
+      "LOWER_BACK"
+    ],
+    "category": "COMPOUND",
+    "equipment": "CABLE",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "barbell-stiff-leg-deadlift",
+    "name": {
+      "de": "Kreuzheben mit gestreckten Beinen (Langhantel)",
+      "en": "Barbell stiff-leg deadlift"
+    },
+    "searchTerms": {
+      "de": [
+        "Stiff Leg Deadlift",
+        "Stiff-Legged Deadlift",
+        "SLDL",
+        "Straight Leg Deadlift",
+        "Gestrecktes Kreuzheben"
+      ],
+      "en": [
+        "Stiff-legged deadlift",
+        "Stiff leg deadlift",
+        "SLDL",
+        "Straight-leg deadlift"
+      ]
+    },
+    "summary": {
+      "de": "Kreuzheben mit nahezu gestreckten Beinen, bei dem die Stange jede Wiederholung am Boden startet, für hintere Oberschenkelmuskulatur, Gesäß und unteren Rücken.",
+      "en": "Deadlift with nearly straight legs where every rep starts from the floor, for the hamstrings, glutes and lower back."
+    },
+    "instructions": {
+      "de": [
+        "Stelle dich hüftbreit mit den Schienbeinen nah an die Langhantel und greife sie schulterbreit.",
+        "Strecke die Beine bis auf eine leichte Kniebeugung, bringe den Rücken gerade und spanne den Rumpf an, bevor du ziehst.",
+        "Atme ein und hebe die Stange, indem du die Hüfte nach vorn bringst, bis du aufrecht stehst; die Knie bleiben dabei fast gestreckt.",
+        "Stehe oben kurz aufrecht, ohne dich nach hinten zu lehnen, und atme aus.",
+        "Schiebe die Hüfte nach hinten und senke die Stange nah an den Beinen kontrolliert zurück auf den Boden.",
+        "Gehe nur so tief, wie du den Rücken gerade halten kannst; nutze bei eingeschränkter Beweglichkeit eine erhöhte Ablage.",
+        "Beginne mit deutlich weniger Gewicht als beim normalen Kreuzheben, da die Beine kaum mithelfen."
+      ],
+      "en": [
+        "Stand hip-width apart with your shins close to the barbell and grip it at shoulder width.",
+        "Straighten your legs except for a slight knee bend, flatten your back and brace your core before you pull.",
+        "Breathe in and lift the bar by bringing your hips forward until you stand tall; your knees stay almost straight.",
+        "Stand tall for a moment without leaning back and breathe out.",
+        "Push your hips back and lower the bar under control close to your legs back to the floor.",
+        "Only go as low as you can keep your back flat; if your mobility is limited, pull from raised blocks.",
+        "Start with clearly less weight than for the regular deadlift, as your legs help very little."
+      ]
+    },
+    "primaryMuscles": [
+      "HAMSTRINGS",
+      "GLUTES"
+    ],
+    "secondaryMuscles": [
+      "LOWER_BACK",
+      "FOREARMS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "BARBELL",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        627
+      ],
+      "freeExerciseDb": [
+        "Stiff-Legged_Barbell_Deadlift"
+      ]
+    }
+  },
+  {
+    "key": "dumbbell-stiff-leg-deadlift",
+    "name": {
+      "de": "Kreuzheben mit gestreckten Beinen (Kurzhantel)",
+      "en": "Dumbbell stiff-leg deadlift"
+    },
+    "searchTerms": {
+      "de": [
+        "Dumbbell Stiff Leg Deadlift",
+        "Dumbbell SLDL",
+        "Gestrecktes Kreuzheben mit Kurzhanteln"
+      ],
+      "en": [
+        "Dumbbell stiff-legged deadlift",
+        "Dumbbell SLDL",
+        "Dumbbell straight-leg deadlift"
+      ]
+    },
+    "summary": {
+      "de": "Kreuzheben mit fast gestreckten Beinen und zwei Kurzhanteln, das hintere Oberschenkelmuskulatur und Gesäß über einen großen Bewegungsweg dehnt und kräftigt.",
+      "en": "Nearly straight-legged deadlift with two dumbbells that stretches and strengthens the hamstrings and glutes over a long range of motion."
+    },
+    "instructions": {
+      "de": [
+        "Stelle dich hüftbreit hin, halte je eine Kurzhantel vor den Oberschenkeln und strecke die Beine bis auf eine leichte Kniebeugung.",
+        "Ziehe die Schultern nach hinten unten und spanne den Rumpf an.",
+        "Atme ein und beuge dich aus der Hüfte nach vorn, während die Hanteln an den Beinen entlang Richtung Füße wandern.",
+        "Senke die Hanteln, bis die Dehnung in der hinteren Oberschenkelmuskulatur am größten ist und der Rücken noch gerade bleibt.",
+        "Richte dich über die Hüfte wieder auf und atme dabei aus.",
+        "Halte die Knie während des ganzen Satzes fast gestreckt, aber nie durchgedrückt.",
+        "Runde den Rücken nicht, um tiefer zu kommen; die Tiefe bestimmt deine Beweglichkeit."
+      ],
+      "en": [
+        "Stand hip-width apart holding a dumbbell in each hand in front of your thighs and straighten your legs except for a slight knee bend.",
+        "Pull your shoulders back and down and brace your core.",
+        "Breathe in and bend forward from the hips while the dumbbells travel down along your legs towards your feet.",
+        "Lower the dumbbells to the point of greatest hamstring stretch while your back still stays flat.",
+        "Rise back up through your hips, breathing out.",
+        "Keep your knees almost straight throughout the set, but never locked.",
+        "Do not round your back to get lower; your mobility sets the depth."
+      ]
+    },
+    "primaryMuscles": [
+      "HAMSTRINGS",
+      "GLUTES"
+    ],
+    "secondaryMuscles": [
+      "LOWER_BACK",
+      "FOREARMS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "DUMBBELL",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [],
+      "freeExerciseDb": [
+        "Stiff-Legged_Dumbbell_Deadlift"
+      ]
+    }
+  },
+  {
+    "key": "dumbbell-single-leg-romanian-deadlift",
+    "name": {
+      "de": "Einbeiniges rumänisches Kreuzheben (Kurzhantel)",
+      "en": "Dumbbell single-leg Romanian deadlift"
+    },
+    "searchTerms": {
+      "de": [
+        "Single Leg RDL",
+        "Single Leg Deadlift",
+        "Einbeiniges RDL",
+        "Einbeiniges Kreuzheben mit Kurzhantel"
+      ],
+      "en": [
+        "Single-leg RDL",
+        "Single leg RDL",
+        "Single-leg deadlift",
+        "One-leg RDL"
+      ]
+    },
+    "summary": {
+      "de": "Einbeinige Hüftbeuge mit Kurzhantel, die hintere Oberschenkelmuskulatur und Gesäß jeder Seite einzeln kräftigt und das Gleichgewicht schult.",
+      "en": "Single-leg hip hinge with a dumbbell that strengthens the hamstrings and glutes of each side separately and trains balance."
+    },
+    "instructions": {
+      "de": [
+        "Stelle dich auf ein Bein, beuge das Standknie leicht und halte die Kurzhantel in der Hand auf der Seite des freien Beins.",
+        "Spanne den Rumpf an und richte die Hüfte gerade nach vorn aus.",
+        "Atme ein und kippe den Oberkörper aus der Hüfte nach vorn, während das freie Bein gestreckt nach hinten steigt; Kopf, Rücken und hinteres Bein bilden eine Linie.",
+        "Senke die Hantel, bis du eine deutliche Dehnung in der hinteren Oberschenkelmuskulatur des Standbeins spürst.",
+        "Richte dich über die Hüfte des Standbeins wieder auf, spanne das Gesäß an und atme dabei aus.",
+        "Lass die Hüfte des freien Beins nicht nach außen aufdrehen; beide Hüftknochen zeigen zum Boden.",
+        "Halte dich anfangs mit der freien Hand leicht an einer Ablage fest, bis das Gleichgewicht sicher ist.",
+        "Mache alle Wiederholungen auf einer Seite und wechsle dann das Bein."
+      ],
+      "en": [
+        "Stand on one leg with a slight bend in the knee and hold the dumbbell in the hand on the side of the free leg.",
+        "Brace your core and square your hips to the front.",
+        "Breathe in and tip your torso forward from the hip while the free leg rises straight behind you; head, back and rear leg form one line.",
+        "Lower the dumbbell until you feel a strong stretch in the hamstrings of the standing leg.",
+        "Rise back up through the hip of the standing leg, squeeze your glutes and breathe out.",
+        "Do not let the hip of the free leg open out to the side; both hip bones face the floor.",
+        "At first, lightly hold on to a support with your free hand until your balance is secure.",
+        "Do all reps on one side, then switch legs."
+      ]
+    },
+    "primaryMuscles": [
+      "HAMSTRINGS",
+      "GLUTES"
+    ],
+    "secondaryMuscles": [
+      "LOWER_BACK"
+    ],
+    "category": "COMPOUND",
+    "equipment": "DUMBBELL",
+    "laterality": "UNILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        1388,
+        1736
+      ],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "kettlebell-single-leg-romanian-deadlift",
+    "name": {
+      "de": "Einbeiniges rumänisches Kreuzheben (Kettlebell)",
+      "en": "Kettlebell single-leg Romanian deadlift"
+    },
+    "searchTerms": {
+      "de": [
+        "Kettlebell Single Leg RDL",
+        "Kettlebell Single Leg Deadlift",
+        "Einbeiniges Kreuzheben mit Kettlebell"
+      ],
+      "en": [
+        "Kettlebell single-leg RDL",
+        "Kettlebell single-leg deadlift",
+        "Kettlebell one-legged deadlift"
+      ]
+    },
+    "summary": {
+      "de": "Einbeinige Hüftbeuge mit Kettlebell für hintere Oberschenkelmuskulatur und Gesäß, die zusätzlich Gleichgewicht und Hüftstabilität fordert.",
+      "en": "Single-leg hip hinge with a kettlebell for the hamstrings and glutes that also challenges balance and hip stability."
+    },
+    "instructions": {
+      "de": [
+        "Stelle dich auf ein Bein, beuge das Standknie leicht und halte die Kettlebell in der Hand auf der Seite des freien Beins.",
+        "Spanne den Rumpf an, ziehe die Schulter der Hantelseite nach hinten unten und richte die Hüfte gerade nach vorn aus.",
+        "Atme ein, schiebe die Hüfte nach hinten und neige den Oberkörper nach vorn, während das freie Bein gestreckt nach hinten steigt.",
+        "Senke die Kettlebell senkrecht unter der Schulter, bis du eine deutliche Dehnung in der hinteren Oberschenkelmuskulatur des Standbeins spürst.",
+        "Richte dich über die Hüfte des Standbeins auf, spanne das Gesäß an und atme dabei aus.",
+        "Lass die Kettlebell nicht pendeln und das Standknie nicht nach innen fallen.",
+        "Mache alle Wiederholungen auf einer Seite und wechsle dann das Bein."
+      ],
+      "en": [
+        "Stand on one leg with a slight bend in the knee and hold the kettlebell in the hand on the side of the free leg.",
+        "Brace your core, pull the shoulder on the weighted side back and down and square your hips to the front.",
+        "Breathe in, push your hips back and tilt your torso forward while the free leg rises straight behind you.",
+        "Lower the kettlebell straight down under your shoulder until you feel a strong stretch in the hamstrings of the standing leg.",
+        "Rise up through the hip of the standing leg, squeeze your glutes and breathe out.",
+        "Do not let the kettlebell swing or the standing knee cave inward.",
+        "Do all reps on one side, then switch legs."
+      ]
+    },
+    "primaryMuscles": [
+      "HAMSTRINGS",
+      "GLUTES"
+    ],
+    "secondaryMuscles": [
+      "LOWER_BACK"
+    ],
+    "category": "COMPOUND",
+    "equipment": "KETTLEBELL",
+    "laterality": "UNILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        1641
+      ],
+      "freeExerciseDb": [
+        "Kettlebell_One-Legged_Deadlift"
+      ]
+    }
+  },
+  {
+    "key": "dumbbell-kickstand-romanian-deadlift",
+    "name": {
+      "de": "Rumänisches Kreuzheben im Kickstand (Kurzhantel)",
+      "en": "Dumbbell kickstand Romanian deadlift"
+    },
+    "searchTerms": {
+      "de": [
+        "Kickstand RDL",
+        "B-Stance RDL",
+        "B-Stance Romanian Deadlift",
+        "Staggered Stance RDL"
+      ],
+      "en": [
+        "Kickstand RDL",
+        "B-stance RDL",
+        "B-stance Romanian deadlift",
+        "Staggered-stance RDL"
+      ]
+    },
+    "summary": {
+      "de": "Rumänisches Kreuzheben in versetzter Fußstellung, das ein Bein stärker belastet und so hintere Oberschenkelmuskulatur und Gesäß einseitig trainiert, ohne viel Gleichgewicht zu verlangen.",
+      "en": "Romanian deadlift in a staggered stance that loads one leg more, training the hamstrings and glutes one side at a time without much balance demand."
+    },
+    "instructions": {
+      "de": [
+        "Stelle ein Bein fest auf, setze den anderen Fuß etwa eine halbe Fußlänge dahinter nur mit dem Fußballen auf und halte je eine Kurzhantel vor den Oberschenkeln.",
+        "Verlagere etwa 80 Prozent des Gewichts auf das vordere Bein, beuge dessen Knie leicht und spanne den Rumpf an.",
+        "Atme ein und schiebe die Hüfte nach hinten, während die Hanteln nah am vorderen Bein nach unten gleiten.",
+        "Senke die Hanteln, bis du eine deutliche Dehnung in der hinteren Oberschenkelmuskulatur des vorderen Beins spürst.",
+        "Drücke die Hüfte nach vorn, bis du aufrecht stehst, und atme dabei aus.",
+        "Das hintere Bein dient nur als Stütze für das Gleichgewicht; drücke dich nicht damit hoch.",
+        "Halte die Hüfte gerade und lass sie nicht zur Seite des hinteren Beins aufdrehen.",
+        "Mache alle Wiederholungen auf einer Seite und wechsle dann das Bein."
+      ],
+      "en": [
+        "Plant one foot firmly, place the other foot about half a foot-length behind it on the ball of the foot only and hold a dumbbell in each hand in front of your thighs.",
+        "Shift about 80 percent of your weight onto the front leg, bend that knee slightly and brace your core.",
+        "Breathe in and push your hips back while the dumbbells slide down close to the front leg.",
+        "Lower the dumbbells until you feel a strong stretch in the hamstrings of the front leg.",
+        "Drive your hips forward until you stand tall, breathing out.",
+        "The rear leg only acts as a kickstand for balance; do not push yourself up with it.",
+        "Keep your hips square and do not let them rotate towards the side of the rear leg.",
+        "Do all reps on one side, then switch legs."
+      ]
+    },
+    "primaryMuscles": [
+      "HAMSTRINGS",
+      "GLUTES"
+    ],
+    "secondaryMuscles": [
+      "LOWER_BACK"
+    ],
+    "category": "COMPOUND",
+    "equipment": "DUMBBELL",
+    "laterality": "UNILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        1688
+      ],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "barbell-good-morning",
+    "name": {
+      "de": "Good Morning (Langhantel)",
+      "en": "Barbell good morning"
+    },
+    "searchTerms": {
+      "de": [
+        "Good Mornings",
+        "Barbell Good Morning"
+      ],
+      "en": [
+        "Good morning",
+        "Good mornings"
+      ]
+    },
+    "summary": {
+      "de": "Hüftbeuge mit der Langhantel auf dem Rücken, die hintere Oberschenkelmuskulatur, Gesäß und unteren Rücken kräftigt.",
+      "en": "Hip hinge with the barbell on your back that strengthens the hamstrings, glutes and lower back."
+    },
+    "instructions": {
+      "de": [
+        "Lege die Langhantel wie bei der Kniebeuge auf den oberen Rücken, greife sie fest und tritt mit hüftbreitem Stand aus dem Rack.",
+        "Beuge die Knie leicht, ziehe die Schulterblätter zusammen und spanne den Rumpf mit einem tiefen Atemzug an.",
+        "Schiebe die Hüfte nach hinten und neige den Oberkörper mit geradem Rücken nach vorn.",
+        "Gehe so weit, bis der Oberkörper fast waagerecht ist oder du eine kräftige Dehnung in der hinteren Oberschenkelmuskulatur spürst.",
+        "Richte dich über die Hüfte wieder auf, bis du aufrecht stehst, und atme oben aus.",
+        "Halte den Rücken die ganze Zeit gerade; ein runder Rücken unter der Stange belastet die Lendenwirbelsäule stark.",
+        "Wähle deutlich weniger Gewicht als bei der Kniebeuge und stelle die Sicherheitsablagen knapp unter die Endposition."
+      ],
+      "en": [
+        "Place the barbell on your upper back as for a squat, grip it firmly and step out of the rack with your feet hip-width apart.",
+        "Unlock your knees slightly, squeeze your shoulder blades together and brace your core with a deep breath.",
+        "Push your hips back and tilt your torso forward with a flat back.",
+        "Go down until your torso is almost horizontal or you feel a strong stretch in your hamstrings.",
+        "Rise back up through your hips until you stand tall and breathe out at the top.",
+        "Keep your back flat throughout; a rounded back under the bar puts heavy stress on the lumbar spine.",
+        "Use much less weight than for the squat and set the safety arms just below the end position."
+      ]
+    },
+    "primaryMuscles": [
+      "HAMSTRINGS",
+      "GLUTES"
+    ],
+    "secondaryMuscles": [
+      "LOWER_BACK"
+    ],
+    "category": "COMPOUND",
+    "equipment": "BARBELL",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        1392
+      ],
+      "freeExerciseDb": [
+        "Good_Morning",
+        "Good_Morning_off_Pins",
+        "Hanging_Bar_Good_Morning",
+        "Stiff_Leg_Barbell_Good_Morning"
+      ]
+    }
+  },
+  {
+    "key": "smith-machine-good-morning",
+    "name": {
+      "de": "Good Morning (Multipresse)",
+      "en": "Smith machine good morning"
+    },
+    "searchTerms": {
+      "de": [
+        "Smith Machine Good Morning"
+      ],
+      "en": [
+        "Smith good morning"
+      ]
+    },
+    "summary": {
+      "de": "Good Morning an der geführten Stange, das hintere Oberschenkelmuskulatur, Gesäß und unteren Rücken ohne Balancieren der Last trainiert.",
+      "en": "Good morning on the guided bar that trains the hamstrings, glutes and lower back without balancing the load."
+    },
+    "instructions": {
+      "de": [
+        "Stelle die Stange der Multipresse auf Schulterhöhe, tritt darunter und lege sie auf den oberen Rücken.",
+        "Stelle die Füße hüftbreit direkt unter die Stange, entriegle sie, beuge die Knie leicht und spanne den Rumpf an.",
+        "Atme ein und schiebe die Hüfte nach hinten, während sich der Oberkörper mit geradem Rücken nach vorn neigt.",
+        "Senke den Oberkörper, bis du eine deutliche Dehnung in der hinteren Oberschenkelmuskulatur spürst.",
+        "Richte dich über die Hüfte wieder auf und atme oben aus.",
+        "Die Stange läuft senkrecht, deshalb wandert die Hüfte nur wenig nach hinten; gehe nicht tiefer, als es dein gerader Rücken zulässt.",
+        "Stelle die Sicherheitsanschläge auf Höhe deiner tiefsten Position."
+      ],
+      "en": [
+        "Set the Smith machine bar at shoulder height, step under it and place it on your upper back.",
+        "Place your feet hip-width apart directly under the bar, unhook it, unlock your knees slightly and brace your core.",
+        "Breathe in and push your hips back while your torso tilts forward with a flat back.",
+        "Lower your torso until you feel a strong stretch in your hamstrings.",
+        "Rise back up through your hips and breathe out at the top.",
+        "The bar runs vertically, so your hips only travel back a little; do not go lower than your flat back allows.",
+        "Set the safety stops at the height of your lowest position."
+      ]
+    },
+    "primaryMuscles": [
+      "HAMSTRINGS",
+      "GLUTES"
+    ],
+    "secondaryMuscles": [
+      "LOWER_BACK"
+    ],
+    "category": "COMPOUND",
+    "equipment": "SMITH_MACHINE",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "band-good-morning",
+    "name": {
+      "de": "Good Morning (Band)",
+      "en": "Band good morning"
+    },
+    "searchTerms": {
+      "de": [
+        "Banded Good Morning",
+        "Good Morning mit Widerstandsband"
+      ],
+      "en": [
+        "Banded good morning",
+        "Resistance band good morning"
+      ]
+    },
+    "summary": {
+      "de": "Good Morning mit Widerstandsband für hintere Oberschenkelmuskulatur, Gesäß und unteren Rücken, gut für zu Hause und zum Aufwärmen.",
+      "en": "Good morning with a resistance band for the hamstrings, glutes and lower back, well suited to home training and warm-ups."
+    },
+    "instructions": {
+      "de": [
+        "Stelle dich hüftbreit mit beiden Füßen auf das Band und lege die obere Schlaufe hinter dem Nacken über die Schultern.",
+        "Halte das Band vorn an den Schultern fest, beuge die Knie leicht und spanne den Rumpf an.",
+        "Atme ein und schiebe die Hüfte nach hinten, während sich der Oberkörper mit geradem Rücken nach vorn neigt.",
+        "Senke den Oberkörper, bis du eine deutliche Dehnung in der hinteren Oberschenkelmuskulatur spürst.",
+        "Richte dich gegen den Zug des Bandes über die Hüfte auf und atme dabei aus.",
+        "Der Widerstand ist oben am größten: Strecke die Hüfte vollständig und spanne das Gesäß an, ohne ins Hohlkreuz zu gehen."
+      ],
+      "en": [
+        "Stand hip-width apart on the band with both feet and loop the upper end behind your neck over your shoulders.",
+        "Hold the band at the front of your shoulders, unlock your knees slightly and brace your core.",
+        "Breathe in and push your hips back while your torso tilts forward with a flat back.",
+        "Lower your torso until you feel a strong stretch in your hamstrings.",
+        "Rise up through your hips against the pull of the band, breathing out.",
+        "Resistance is highest at the top: fully extend your hips and squeeze your glutes without arching your lower back."
+      ]
+    },
+    "primaryMuscles": [
+      "HAMSTRINGS",
+      "GLUTES"
+    ],
+    "secondaryMuscles": [
+      "LOWER_BACK"
+    ],
+    "category": "COMPOUND",
+    "equipment": "BAND",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [],
+      "freeExerciseDb": [
+        "Band_Good_Morning",
+        "Band_Good_Morning_Pull_Through"
+      ]
+    }
+  },
+  {
+    "key": "lying-leg-curl",
+    "name": {
+      "de": "Beinbeuger liegend (Maschine)",
+      "en": "Lying leg curl"
+    },
+    "searchTerms": {
+      "de": [
+        "Lying Leg Curl",
+        "Leg Curl",
+        "Beincurl liegend",
+        "Beinbeugen liegend",
+        "Liegender Beinbeuger"
+      ],
+      "en": [
+        "Leg curl",
+        "Prone leg curl",
+        "Lying hamstring curl",
+        "Hamstring curl"
+      ]
+    },
+    "summary": {
+      "de": "Isolationsübung an der Maschine, die die hintere Oberschenkelmuskulatur über die Kniebeugung gezielt trainiert.",
+      "en": "Machine isolation exercise that targets the hamstrings through knee flexion."
+    },
+    "instructions": {
+      "de": [
+        "Stelle die Maschine so ein, dass deine Knie knapp über der Polsterkante liegen und die Fußrolle oberhalb der Fersen auf den Waden aufliegt.",
+        "Lege dich bäuchlings auf die Bank, greife die Haltegriffe und drücke die Hüfte fest ins Polster.",
+        "Beuge die Knie und ziehe die Rolle in Richtung Gesäß, atme dabei aus.",
+        "Halte die oberste Position kurz und spanne die hintere Oberschenkelmuskulatur an.",
+        "Senke die Rolle langsam, bis die Beine fast gestreckt sind, und atme dabei ein.",
+        "Hebe die Hüfte nicht vom Polster ab; sonst übernimmt der untere Rücken die Arbeit.",
+        "Einbeinig arbeitest du mit nur einem Bein unter der Rolle und lässt das andere entspannt liegen."
+      ],
+      "en": [
+        "Adjust the machine so your knees sit just over the edge of the pad and the roller rests on your calves above the heels.",
+        "Lie face down on the bench, grip the handles and press your hips firmly into the pad.",
+        "Bend your knees and pull the roller towards your glutes, breathing out.",
+        "Hold the top position briefly and squeeze your hamstrings.",
+        "Lower the roller slowly until your legs are almost straight, breathing in.",
+        "Do not lift your hips off the pad; otherwise your lower back takes over the work.",
+        "For the single-leg version, work with only one leg under the roller and let the other one rest."
+      ]
+    },
+    "primaryMuscles": [
+      "HAMSTRINGS"
+    ],
+    "secondaryMuscles": [
+      "CALVES"
+    ],
+    "category": "ISOLATION",
+    "equipment": "MACHINE",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        365,
+        364
+      ],
+      "freeExerciseDb": [
+        "Lying_Leg_Curls"
+      ]
+    }
+  },
+  {
+    "key": "seated-leg-curl",
+    "name": {
+      "de": "Beinbeuger sitzend (Maschine)",
+      "en": "Seated leg curl"
+    },
+    "searchTerms": {
+      "de": [
+        "Seated Leg Curl",
+        "Beincurl sitzend",
+        "Beinbeugen sitzend",
+        "Sitzender Beinbeuger"
+      ],
+      "en": [
+        "Seated hamstring curl"
+      ]
+    },
+    "summary": {
+      "de": "Isolationsübung im Sitzen, die die hintere Oberschenkelmuskulatur durch die gebeugte Hüfte in gedehnter Position besonders stark fordert.",
+      "en": "Seated isolation exercise that challenges the hamstrings especially hard in the stretched position thanks to the bent hips."
+    },
+    "instructions": {
+      "de": [
+        "Stelle die Rückenlehne so ein, dass deine Knie auf Höhe der Drehachse liegen, und setze die Fußrolle oberhalb der Fersen an.",
+        "Senke das Oberschenkelpolster fest auf die Oberschenkel knapp über den Knien und greife die Haltegriffe.",
+        "Beuge die Knie und drücke die Rolle so weit wie möglich nach unten hinten, atme dabei aus.",
+        "Halte die Endposition kurz und spanne die hintere Oberschenkelmuskulatur an.",
+        "Lass die Rolle langsam zurückkommen, bis die Beine fast gestreckt sind, und atme dabei ein.",
+        "Bleib mit dem Rücken an der Lehne und neige den Oberkörper eher leicht nach vorn als nach hinten.",
+        "Einbeinig beugst du nur ein Bein und nimmst das andere von der Rolle."
+      ],
+      "en": [
+        "Adjust the backrest so your knees line up with the pivot point and set the roller above your heels.",
+        "Lower the thigh pad firmly onto your thighs just above the knees and grip the handles.",
+        "Bend your knees and push the roller down and back as far as possible, breathing out.",
+        "Hold the end position briefly and squeeze your hamstrings.",
+        "Let the roller return slowly until your legs are almost straight, breathing in.",
+        "Keep your back against the backrest and lean slightly forward rather than back.",
+        "For the single-leg version, bend only one leg and take the other one off the roller."
+      ]
+    },
+    "primaryMuscles": [
+      "HAMSTRINGS"
+    ],
+    "secondaryMuscles": [
+      "CALVES"
+    ],
+    "category": "ISOLATION",
+    "equipment": "MACHINE",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        366,
+        2708
+      ],
+      "freeExerciseDb": [
+        "Seated_Leg_Curl"
+      ]
+    }
+  },
+  {
+    "key": "standing-leg-curl",
+    "name": {
+      "de": "Beinbeuger stehend (Maschine)",
+      "en": "Standing leg curl"
+    },
+    "searchTerms": {
+      "de": [
+        "Standing Leg Curl",
+        "Beincurl stehend",
+        "Beinbeugen stehend",
+        "Stehender Beinbeuger"
+      ],
+      "en": [
+        "Standing hamstring curl"
+      ]
+    },
+    "summary": {
+      "de": "Einbeinige Isolationsübung an der Maschine, die die hintere Oberschenkelmuskulatur jeder Seite einzeln trainiert.",
+      "en": "Single-leg machine isolation exercise that trains the hamstrings of each side separately."
+    },
+    "instructions": {
+      "de": [
+        "Stelle die Maschine so ein, dass dein Knie auf Höhe der Drehachse liegt und die Rolle oberhalb der Ferse an der Wade anliegt.",
+        "Stelle dich auf das Standbein, lehne den Oberkörper an das Polster und greife die Haltegriffe.",
+        "Beuge das Arbeitsbein und ziehe die Ferse in Richtung Gesäß, atme dabei aus.",
+        "Halte die oberste Position kurz, ohne den Oberschenkel nach vorn zu schieben.",
+        "Senke die Rolle langsam, bis das Bein fast gestreckt ist, und atme dabei ein.",
+        "Halte die Hüfte am Polster und dreh sie nicht auf, um mehr Gewicht zu bewegen.",
+        "Mache alle Wiederholungen auf einer Seite und wechsle dann das Bein."
+      ],
+      "en": [
+        "Adjust the machine so your knee lines up with the pivot point and the roller sits on your calf above the heel.",
+        "Stand on your supporting leg, lean your torso against the pad and grip the handles.",
+        "Bend the working leg and pull your heel towards your glutes, breathing out.",
+        "Hold the top position briefly without pushing your thigh forward.",
+        "Lower the roller slowly until the leg is almost straight, breathing in.",
+        "Keep your hips against the pad and do not twist them to move more weight.",
+        "Do all reps on one side, then switch legs."
+      ]
+    },
+    "primaryMuscles": [
+      "HAMSTRINGS"
+    ],
+    "secondaryMuscles": [
+      "CALVES"
+    ],
+    "category": "ISOLATION",
+    "equipment": "MACHINE",
+    "laterality": "UNILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        367
+      ],
+      "freeExerciseDb": [
+        "Standing_Leg_Curl"
+      ]
+    }
+  },
+  {
+    "key": "cable-standing-leg-curl",
+    "name": {
+      "de": "Beinbeuger stehend (Kabelzug)",
+      "en": "Cable standing leg curl"
+    },
+    "searchTerms": {
+      "de": [
+        "Cable Leg Curl",
+        "Standing Cable Leg Curl",
+        "Beincurl am Kabelzug"
+      ],
+      "en": [
+        "Cable leg curl",
+        "Standing cable leg curl",
+        "Cable hamstring curl"
+      ]
+    },
+    "summary": {
+      "de": "Einbeiniger Beinbeuger mit Fußschlaufe am unteren Kabelzug für die hintere Oberschenkelmuskulatur, wenn keine Beinbeuger-Maschine frei ist.",
+      "en": "Single-leg curl with an ankle strap on the low cable for the hamstrings when no leg curl machine is available."
+    },
+    "instructions": {
+      "de": [
+        "Stelle die Rolle ganz nach unten, befestige die Fußschlaufe am Knöchel und stelle dich mit dem Gesicht zur Maschine.",
+        "Halte dich am Gestell fest, verlagere das Gewicht auf das Standbein und schiebe das Arbeitsbein leicht nach hinten, bis das Kabel gespannt ist.",
+        "Beuge das Knie und ziehe die Ferse in Richtung Gesäß, atme dabei aus; der Oberschenkel bleibt senkrecht.",
+        "Halte die oberste Position kurz und spanne die hintere Oberschenkelmuskulatur an.",
+        "Strecke das Bein langsam wieder und atme dabei ein.",
+        "Schwinge nicht mit der Hüfte und geh nicht ins Hohlkreuz; nur der Unterschenkel bewegt sich.",
+        "Mache alle Wiederholungen auf einer Seite und wechsle dann das Bein."
+      ],
+      "en": [
+        "Set the pulley to the lowest position, attach the ankle strap and stand facing the machine.",
+        "Hold on to the frame, shift your weight onto the standing leg and move the working leg slightly back until the cable is taut.",
+        "Bend the knee and pull your heel towards your glutes, breathing out; the thigh stays vertical.",
+        "Hold the top position briefly and squeeze your hamstrings.",
+        "Straighten the leg slowly again, breathing in.",
+        "Do not swing your hips or arch your lower back; only the lower leg moves.",
+        "Do all reps on one side, then switch legs."
+      ]
+    },
+    "primaryMuscles": [
+      "HAMSTRINGS"
+    ],
+    "secondaryMuscles": [
+      "CALVES"
+    ],
+    "category": "ISOLATION",
+    "equipment": "CABLE",
+    "laterality": "UNILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "dumbbell-lying-leg-curl",
+    "name": {
+      "de": "Beinbeuger liegend (Kurzhantel)",
+      "en": "Dumbbell lying leg curl"
+    },
+    "searchTerms": {
+      "de": [
+        "Dumbbell Leg Curl",
+        "Beincurl mit Kurzhantel"
+      ],
+      "en": [
+        "Dumbbell leg curl",
+        "Dumbbell hamstring curl"
+      ]
+    },
+    "summary": {
+      "de": "Beinbeuger auf der Flachbank mit einer Kurzhantel zwischen den Füßen, der die hintere Oberschenkelmuskulatur ohne Maschine trainiert.",
+      "en": "Leg curl on a flat bench with a dumbbell between your feet that trains the hamstrings without a machine."
+    },
+    "instructions": {
+      "de": [
+        "Lege dich bäuchlings auf eine Flachbank, sodass die Knie knapp über dem Bankende liegen, und halte dich vorn an der Bank fest.",
+        "Lass dir eine Kurzhantel zwischen die Füße geben oder klemme sie selbst fest zwischen die Fußsohlen, das obere Hantelende liegt an den Fersen.",
+        "Beuge die Knie und führe die Hantel in einem Bogen nach oben, bis die Unterschenkel fast senkrecht stehen, und atme dabei aus.",
+        "Halte kurz an, bevor die Hantel über den Knien steht, damit die Spannung bleibt.",
+        "Senke die Hantel langsam, bis die Beine fast gestreckt sind, und atme dabei ein.",
+        "Halte die Füße die ganze Zeit fest zusammen und beginne mit leichtem Gewicht, damit die Hantel nicht verrutscht."
+      ],
+      "en": [
+        "Lie face down on a flat bench with your knees just past the end of the bench and hold on to the front of the bench.",
+        "Have someone place a dumbbell between your feet or clamp it firmly between your soles yourself, with the upper plate resting against your heels.",
+        "Bend your knees and bring the dumbbell up in an arc until your lower legs are almost vertical, breathing out.",
+        "Stop briefly before the dumbbell is directly over your knees so the tension stays on.",
+        "Lower the dumbbell slowly until your legs are almost straight, breathing in.",
+        "Keep your feet pressed together the whole time and start with a light weight so the dumbbell does not slip."
+      ]
+    },
+    "primaryMuscles": [
+      "HAMSTRINGS"
+    ],
+    "secondaryMuscles": [
+      "CALVES"
+    ],
+    "category": "ISOLATION",
+    "equipment": "DUMBBELL",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "band-leg-curl",
+    "name": {
+      "de": "Beinbeuger (Band)",
+      "en": "Band leg curl"
+    },
+    "searchTerms": {
+      "de": [
+        "Banded Leg Curl",
+        "Beincurl mit Band",
+        "Beinbeuger mit Widerstandsband"
+      ],
+      "en": [
+        "Banded leg curl",
+        "Band hamstring curl",
+        "Resistance band leg curl"
+      ]
+    },
+    "summary": {
+      "de": "Beinbeuger in Bauchlage mit Widerstandsband für die hintere Oberschenkelmuskulatur, ideal für das Training zu Hause.",
+      "en": "Lying leg curl with a resistance band for the hamstrings, ideal for training at home."
+    },
+    "instructions": {
+      "de": [
+        "Befestige das Band in Bodennähe an einem festen Punkt, lege dich bäuchlings davor und schlinge das andere Ende um beide Knöchel.",
+        "Rutsche so weit nach vorn, dass das Band bei gestreckten Beinen leicht gespannt ist, und lege die Stirn auf die Hände.",
+        "Beuge die Knie und ziehe die Fersen gegen den Zug des Bandes zum Gesäß, atme dabei aus.",
+        "Halte die oberste Position kurz und spanne die hintere Oberschenkelmuskulatur an.",
+        "Strecke die Beine langsam wieder und atme dabei ein.",
+        "Drücke die Hüfte die ganze Zeit in den Boden und lass das Band nicht zurückschnellen.",
+        "Einbeinig legst du das Band nur um einen Knöchel und beugst nur dieses Bein."
+      ],
+      "en": [
+        "Anchor the band to a fixed point near the floor, lie face down in front of it and loop the other end around both ankles.",
+        "Move forward until the band is slightly taut with your legs straight and rest your forehead on your hands.",
+        "Bend your knees and pull your heels towards your glutes against the band, breathing out.",
+        "Hold the top position briefly and squeeze your hamstrings.",
+        "Straighten your legs slowly again, breathing in.",
+        "Keep your hips pressed into the floor the whole time and do not let the band snap back.",
+        "For the single-leg version, loop the band around one ankle only and bend just that leg."
+      ]
+    },
+    "primaryMuscles": [
+      "HAMSTRINGS"
+    ],
+    "secondaryMuscles": [
+      "CALVES"
+    ],
+    "category": "ISOLATION",
+    "equipment": "BAND",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        1603
+      ],
+      "freeExerciseDb": [
+        "Seated_Band_Hamstring_Curl"
+      ]
+    }
+  },
+  {
+    "key": "nordic-curl",
+    "name": {
+      "de": "Nordic Curl",
+      "en": "Nordic curl"
+    },
+    "searchTerms": {
+      "de": [
+        "Nordic Hamstring Curl",
+        "Nordic Ham Curl",
+        "Nordics",
+        "Nordic Hamstrings"
+      ],
+      "en": [
+        "Nordic hamstring curl",
+        "Nordic ham curl",
+        "Nordics",
+        "Natural glute-ham raise"
+      ]
+    },
+    "summary": {
+      "de": "Anspruchsvolle Körpergewichtsübung, die die hintere Oberschenkelmuskulatur exzentrisch beim langsamen Absenken des Oberkörpers kräftigt.",
+      "en": "Demanding bodyweight exercise that strengthens the hamstrings eccentrically as you slowly lower your torso."
+    },
+    "instructions": {
+      "de": [
+        "Knie dich auf eine gepolsterte Unterlage und fixiere die Fersen unter einer Sprossenwand, einem Polster oder mit einem Partner.",
+        "Richte den Körper von den Knien bis zum Kopf gerade auf, spanne Gesäß und Rumpf an und halte die Hände vor der Brust.",
+        "Lass dich langsam nach vorn sinken und bremse den Fall so lange wie möglich mit der hinteren Oberschenkelmuskulatur; atme dabei gleichmäßig.",
+        "Wenn du die Bewegung nicht mehr halten kannst, fang dich mit den Händen am Boden ab.",
+        "Drücke dich mit den Händen nur so viel ab wie nötig und zieh dich mit der hinteren Oberschenkelmuskulatur in die Ausgangsposition zurück.",
+        "Knick nicht in der Hüfte ein; Knie, Hüfte und Schultern bleiben in einer Linie.",
+        "Steigere dich langsam, denn die Übung erzeugt anfangs starken Muskelkater."
+      ],
+      "en": [
+        "Kneel on a padded surface and anchor your heels under a wall bar or a pad, or have a partner hold them down.",
+        "Hold your body straight from knees to head, squeeze your glutes and core and keep your hands in front of your chest.",
+        "Lower yourself slowly forward and resist the fall with your hamstrings for as long as possible, breathing steadily.",
+        "When you can no longer hold the movement, catch yourself with your hands on the floor.",
+        "Push off with your hands only as much as needed and pull yourself back to the start with your hamstrings.",
+        "Do not bend at the hips; knees, hips and shoulders stay in one line.",
+        "Progress slowly, as the exercise causes strong muscle soreness at first."
+      ]
+    },
+    "primaryMuscles": [
+      "HAMSTRINGS"
+    ],
+    "secondaryMuscles": [
+      "GLUTES",
+      "CALVES"
+    ],
+    "category": "ISOLATION",
+    "equipment": "BODYWEIGHT",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        910
+      ],
+      "freeExerciseDb": [
+        "Natural_Glute_Ham_Raise",
+        "Floor_Glute-Ham_Raise"
+      ]
+    }
+  },
+  {
+    "key": "glute-ham-raise",
+    "name": {
+      "de": "Glute-Ham Raise",
+      "en": "Glute-ham raise"
+    },
+    "searchTerms": {
+      "de": [
+        "GHR",
+        "Glute Ham Raise",
+        "GHD Raise"
+      ],
+      "en": [
+        "GHR",
+        "Glute ham raise",
+        "GHD raise"
+      ]
+    },
+    "summary": {
+      "de": "Übung an der Glute-Ham-Bank, die Hüftstreckung und Kniebeugung verbindet und so die hintere Oberschenkelmuskulatur über beide Gelenke kräftigt, unterstützt vom Gesäß.",
+      "en": "Exercise on the glute-ham bench that combines hip extension and knee flexion to strengthen the hamstrings across both joints, assisted by the glutes."
+    },
+    "instructions": {
+      "de": [
+        "Stelle die Fußplatte so ein, dass deine Knie knapp hinter dem Polster liegen, und klemme die Füße fest unter die Fersenrollen.",
+        "Beginne mit dem Oberkörper nach unten hängend oder waagerecht nach vorn gestreckt, die Hände vor der Brust verschränkt.",
+        "Drücke die Zehen gegen die Platte, strecke die Hüfte und ziehe dich dann über die Knie hoch, bis der Oberkörper aufrecht steht; atme dabei aus.",
+        "Spanne oben Gesäß und hintere Oberschenkelmuskulatur kurz an.",
+        "Senke den Oberkörper langsam über die Knie und dann über die Hüfte zurück in die Ausgangsposition und atme dabei ein.",
+        "Halte Gesäß und Rumpf angespannt, damit du nicht in der Hüfte einknickst.",
+        "Ist die volle Bewegung zu schwer, hilf dir anfangs mit den Händen an einem Band oder dem Gestell."
+      ],
+      "en": [
+        "Adjust the foot plate so your knees sit just behind the pad and lock your feet firmly under the heel rollers.",
+        "Start with your torso hanging down or extended straight forward, hands crossed in front of your chest.",
+        "Press your toes into the plate, extend your hips and then pull yourself up over your knees until your torso is upright, breathing out.",
+        "Briefly squeeze your glutes and hamstrings at the top.",
+        "Lower your torso slowly over the knees and then the hips back to the start, breathing in.",
+        "Keep your glutes and core tight so you do not bend at the hips.",
+        "If the full movement is too hard, help yourself at first with a band or your hands on the frame."
+      ]
+    },
+    "primaryMuscles": [
+      "HAMSTRINGS"
+    ],
+    "secondaryMuscles": [
+      "GLUTES",
+      "CALVES"
+    ],
+    "category": "COMPOUND",
+    "equipment": "BODYWEIGHT",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        2478
+      ],
+      "freeExerciseDb": [
+        "Glute_Ham_Raise"
+      ]
+    }
+  },
+  {
+    "key": "stability-ball-leg-curl",
+    "name": {
+      "de": "Beinbeuger (Gymnastikball)",
+      "en": "Stability ball leg curl"
+    },
+    "searchTerms": {
+      "de": [
+        "Stability Ball Leg Curl",
+        "Swiss Ball Leg Curl",
+        "Beincurl auf dem Gymnastikball",
+        "Beinbeuger auf dem Pezziball"
+      ],
+      "en": [
+        "Swiss ball leg curl",
+        "Stability ball hamstring curl",
+        "Physio ball leg curl",
+        "Exercise ball leg curl"
+      ]
+    },
+    "summary": {
+      "de": "Beinbeuger in Rückenlage mit den Fersen auf dem Gymnastikball, der die hintere Oberschenkelmuskulatur trainiert und dabei Gesäß und Rumpf mitfordert.",
+      "en": "Leg curl on your back with your heels on a stability ball that trains the hamstrings while also working the glutes and core."
+    },
+    "instructions": {
+      "de": [
+        "Lege dich auf den Rücken, lege die Fersen auf den Gymnastikball und die Arme seitlich mit den Handflächen nach unten auf den Boden.",
+        "Hebe die Hüfte an, bis Schultern, Hüfte und Füße eine Linie bilden, und spanne Gesäß und Rumpf an.",
+        "Ziehe den Ball mit den Fersen zum Gesäß, während die Hüfte oben bleibt, und atme dabei aus.",
+        "Halte die Endposition kurz, die Fußsohlen stehen dann fast flach auf dem Ball.",
+        "Rolle den Ball langsam wieder weg, bis die Beine gestreckt sind, und atme dabei ein.",
+        "Lass die Hüfte während der ganzen Bewegung nicht absinken.",
+        "Einbeinig hebst du ein Bein senkrecht an und rollst den Ball nur mit der Ferse des anderen Beins."
+      ],
+      "en": [
+        "Lie on your back, rest your heels on the stability ball and place your arms out to the sides, palms down.",
+        "Lift your hips until shoulders, hips and feet form one line and squeeze your glutes and core.",
+        "Pull the ball towards your glutes with your heels while your hips stay up, breathing out.",
+        "Hold the end position briefly, with the soles of your feet almost flat on the ball.",
+        "Roll the ball slowly away again until your legs are straight, breathing in.",
+        "Do not let your hips sag at any point during the movement.",
+        "For the single-leg version, raise one leg straight up and roll the ball with the heel of the other leg only."
+      ]
+    },
+    "primaryMuscles": [
+      "HAMSTRINGS"
+    ],
+    "secondaryMuscles": [
+      "GLUTES",
+      "CALVES"
+    ],
+    "category": "ISOLATION",
+    "equipment": "STABILITY_BALL",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [],
+      "freeExerciseDb": [
+        "Ball_Leg_Curl"
+      ]
+    }
+  },
+  {
+    "key": "slider-leg-curl",
+    "name": {
+      "de": "Beinbeuger (Slider)",
+      "en": "Slider leg curl"
+    },
+    "searchTerms": {
+      "de": [
+        "Slider Leg Curl",
+        "Sliding Leg Curl",
+        "Slider Hamstring Curl",
+        "Beinbeuger mit Handtuch",
+        "Beinbeuger mit Glidern"
+      ],
+      "en": [
+        "Sliding leg curl",
+        "Slider hamstring curl",
+        "Towel leg curl",
+        "Glider hamstring curl"
+      ]
+    },
+    "summary": {
+      "de": "Beinbeuger am Boden mit Slidern oder einem Handtuch unter den Fersen, der die hintere Oberschenkelmuskulatur und das Gesäß ohne Maschine trainiert.",
+      "en": "Floor leg curl with sliders or a towel under your heels that trains the hamstrings and glutes without a machine."
+    },
+    "instructions": {
+      "de": [
+        "Lege dich auf einem glatten Boden auf den Rücken, stelle die Fersen auf Slider oder ein Handtuch und beuge die Knie, bis die Füße nah am Gesäß stehen.",
+        "Drücke die Fersen in den Boden und hebe die Hüfte an, bis Schultern, Hüfte und Knie eine Linie bilden.",
+        "Schiebe die Fersen langsam nach vorn, bis die Beine fast gestreckt sind, und halte die Hüfte dabei so hoch wie möglich; atme dabei ein.",
+        "Halte kurz an, bevor das Gesäß den Boden berührt.",
+        "Ziehe die Fersen mit Druck in den Boden zurück zum Gesäß und atme dabei aus.",
+        "Die langsame Streckphase ist der schwerste Teil; lass die Beine nicht einfach wegrutschen.",
+        "Einbeinig hebst du ein Bein an und bewegst nur den Slider unter der anderen Ferse."
+      ],
+      "en": [
+        "Lie on your back on a smooth floor, place your heels on sliders or a towel and bend your knees until your feet are close to your glutes.",
+        "Press your heels into the floor and lift your hips until shoulders, hips and knees form one line.",
+        "Slide your heels slowly forward until your legs are almost straight while keeping your hips as high as possible, breathing in.",
+        "Pause briefly before your glutes touch the floor.",
+        "Pull your heels back to your glutes while pressing them into the floor, breathing out.",
+        "The slow lengthening phase is the hardest part; do not just let your legs slide away.",
+        "For the single-leg version, lift one leg and move only the slider under the other heel."
+      ]
+    },
+    "primaryMuscles": [
+      "HAMSTRINGS"
+    ],
+    "secondaryMuscles": [
+      "GLUTES"
+    ],
+    "category": "ISOLATION",
+    "equipment": "BODYWEIGHT",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        1833,
+        1294
+      ],
+      "freeExerciseDb": [
+        "Platform_Hamstring_Slides"
+      ]
+    }
+  }
+]

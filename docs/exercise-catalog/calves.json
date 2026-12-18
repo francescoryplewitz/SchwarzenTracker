@@ -1,0 +1,587 @@
+[
+  {
+    "key": "machine-standing-calf-raise",
+    "name": {
+      "de": "Wadenheben stehend (Maschine)",
+      "en": "Machine standing calf raise"
+    },
+    "searchTerms": {
+      "de": [
+        "Standing Calf Raise",
+        "Calf Raises",
+        "Wadenheben im Stehen",
+        "Stehendes Wadenheben",
+        "Wadenmaschine stehend"
+      ],
+      "en": [
+        "Standing calf raise",
+        "Calf raise",
+        "Standing calf raise machine"
+      ]
+    },
+    "summary": {
+      "de": "Standardübung an der Wadenmaschine im Stehen, die mit gestreckten Knien vor allem den Zwillingswadenmuskel kräftigt.",
+      "en": "Standard standing calf machine exercise that mainly strengthens the gastrocnemius with straight knees."
+    },
+    "instructions": {
+      "de": [
+        "Stelle die Schulterpolster so ein, dass du mit leicht gebeugten Knien darunter passt, und stelle dich mit den Fußballen auf die Kante des Trittblocks.",
+        "Richte dich mit den Schultern unter den Polstern ganz auf, strecke die Knie fast vollständig und halte den Rumpf fest.",
+        "Atme ein und senke die Fersen langsam so tief wie möglich ab, bis du eine deutliche Dehnung in den Waden spürst.",
+        "Halte die tiefe Position kurz, ohne nachzufedern.",
+        "Drücke dich über die Fußballen so hoch wie möglich auf die Zehenspitzen und atme dabei aus.",
+        "Halte oben eine Sekunde die Spannung und lass die Knie während des ganzen Satzes in derselben Position.",
+        "Für die einbeinige Ausführung stellst du nur einen Fuß auf den Block und hältst den anderen locker hinter dem Standbein."
+      ],
+      "en": [
+        "Adjust the shoulder pads so you fit under them with slightly bent knees and stand with the balls of your feet on the edge of the step.",
+        "Stand fully upright with your shoulders under the pads, knees almost fully straight and your core tight.",
+        "Breathe in and lower your heels slowly as far as possible until you feel a clear stretch in your calves.",
+        "Hold the bottom position briefly without bouncing.",
+        "Push up through the balls of your feet onto your toes as high as possible and breathe out.",
+        "Hold the squeeze at the top for a second and keep your knees in the same position for the whole set.",
+        "For the single-leg version, place only one foot on the step and keep the other relaxed behind the working leg."
+      ]
+    },
+    "primaryMuscles": [
+      "CALVES"
+    ],
+    "secondaryMuscles": [],
+    "category": "ISOLATION",
+    "equipment": "MACHINE",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        622
+      ],
+      "freeExerciseDb": [
+        "Standing_Calf_Raises"
+      ]
+    }
+  },
+  {
+    "key": "machine-seated-calf-raise",
+    "name": {
+      "de": "Wadenheben sitzend (Maschine)",
+      "en": "Machine seated calf raise"
+    },
+    "searchTerms": {
+      "de": [
+        "Seated Calf Raise",
+        "Wadenheben im Sitzen",
+        "Sitzendes Wadenheben",
+        "Wadenmaschine sitzend"
+      ],
+      "en": [
+        "Seated calf raise",
+        "Seated calf raise machine",
+        "Sitting calf raise"
+      ]
+    },
+    "summary": {
+      "de": "Wadenheben im Sitzen mit gebeugten Knien, das vor allem den tiefer liegenden Schollenmuskel trainiert.",
+      "en": "Calf raise seated with bent knees that mainly trains the deeper soleus muscle."
+    },
+    "instructions": {
+      "de": [
+        "Setze dich in die Maschine, stelle die Fußballen auf die Kante der Trittplatte und stelle das Polster so ein, dass es fest auf den unteren Oberschenkeln knapp über den Knien liegt.",
+        "Drücke das Gewicht leicht an und löse die Sicherung.",
+        "Atme ein und senke die Fersen langsam so tief wie möglich ab, bis du eine Dehnung in den Waden spürst.",
+        "Halte die tiefe Position kurz, ohne nachzufedern.",
+        "Drücke dich über die Fußballen so hoch wie möglich nach oben und atme dabei aus.",
+        "Halte oben eine Sekunde die Spannung, bevor du wieder absenkst, und drücke nicht mit den Händen am Polster mit.",
+        "Für die einbeinige Ausführung stellst du nur einen Fuß auf die Platte und setzt den anderen daneben ab."
+      ],
+      "en": [
+        "Sit in the machine, place the balls of your feet on the edge of the foot plate and adjust the pad so it rests firmly on your lower thighs just above the knees.",
+        "Push the weight up slightly and release the safety catch.",
+        "Breathe in and lower your heels slowly as far as possible until you feel a stretch in your calves.",
+        "Hold the bottom position briefly without bouncing.",
+        "Push up through the balls of your feet as high as possible and breathe out.",
+        "Hold the squeeze at the top for a second before lowering again, and do not push the pad up with your hands.",
+        "For the single-leg version, place only one foot on the plate and rest the other next to it."
+      ]
+    },
+    "primaryMuscles": [
+      "CALVES"
+    ],
+    "secondaryMuscles": [],
+    "category": "ISOLATION",
+    "equipment": "MACHINE",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        590
+      ],
+      "freeExerciseDb": [
+        "Seated_Calf_Raise"
+      ]
+    }
+  },
+  {
+    "key": "leg-press-calf-raise",
+    "name": {
+      "de": "Wadenheben (Beinpresse)",
+      "en": "Leg press calf raise"
+    },
+    "searchTerms": {
+      "de": [
+        "Calf Press",
+        "Wadendrücken",
+        "Wadendrücken an der Beinpresse",
+        "Wadenheben an der Beinpresse",
+        "Leg Press Calf Raise"
+      ],
+      "en": [
+        "Calf press",
+        "Leg press calf press",
+        "Calf press on the leg press",
+        "Toe press"
+      ]
+    },
+    "summary": {
+      "de": "Wadenübung an der Beinpresse, die mit gestreckten Knien schwere Lasten für die Waden erlaubt, ohne die Wirbelsäule zu belasten.",
+      "en": "Calf exercise on the leg press that allows heavy loads for the calves with straight knees without loading the spine."
+    },
+    "instructions": {
+      "de": [
+        "Setze dich in die Beinpresse und stelle die Fußballen hüftbreit an die untere Kante der Fußplatte, sodass die Fersen frei sind.",
+        "Strecke die Beine fast vollständig, lass die Sicherung aber eingehängt oder in Reichweite und halte die Knie leicht entriegelt.",
+        "Atme ein und lass die Platte langsam auf dich zukommen, sodass die Fußspitzen Richtung Schienbeine wandern, bis du eine deutliche Dehnung in den Waden spürst.",
+        "Halte die gedehnte Position kurz, ohne nachzufedern.",
+        "Drücke die Platte über die Fußballen so weit wie möglich weg und atme dabei aus.",
+        "Lass die Knie während des ganzen Satzes in derselben Position und rutsche mit den Füßen nicht von der Kante.",
+        "Für die einbeinige Ausführung stellst du nur einen Fuß an die Platte und nimmst deutlich weniger Gewicht."
+      ],
+      "en": [
+        "Sit in the leg press and place the balls of your feet hip-width apart on the lower edge of the platform so your heels are free.",
+        "Straighten your legs almost fully, keep the safety catch engaged or within reach and keep your knees slightly unlocked.",
+        "Breathe in and let the platform come slowly towards you so your toes move towards your shins until you feel a clear stretch in your calves.",
+        "Hold the stretched position briefly without bouncing.",
+        "Press the platform away through the balls of your feet as far as possible and breathe out.",
+        "Keep your knees in the same position for the whole set and do not let your feet slip off the edge.",
+        "For the single-leg version, place only one foot on the platform and use clearly less weight."
+      ]
+    },
+    "primaryMuscles": [
+      "CALVES"
+    ],
+    "secondaryMuscles": [],
+    "category": "ISOLATION",
+    "equipment": "MACHINE",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        146,
+        1515
+      ],
+      "freeExerciseDb": [
+        "Calf_Press_On_The_Leg_Press_Machine",
+        "Calf_Press"
+      ]
+    }
+  },
+  {
+    "key": "hack-squat-machine-calf-raise",
+    "name": {
+      "de": "Wadenheben (Hackenschmidt-Maschine)",
+      "en": "Hack squat machine calf raise"
+    },
+    "searchTerms": {
+      "de": [
+        "Hack Squat Calf Raise",
+        "Wadenheben an der Hackenschmidt",
+        "Wadenheben Hack Squat"
+      ],
+      "en": [
+        "Hack squat calf raise",
+        "Hack machine calf raise"
+      ]
+    },
+    "summary": {
+      "de": "Wadenheben an der Hackenschmidt-Maschine, die über die Schulterpolster hohe Lasten bei stabilem Oberkörper erlaubt.",
+      "en": "Calf raise on the hack squat machine that allows heavy loads through the shoulder pads with a stable torso."
+    },
+    "instructions": {
+      "de": [
+        "Stelle dich mit dem Rücken an das Polster der Hackenschmidt-Maschine und setze die Fußballen hüftbreit auf die untere Kante der Fußplatte.",
+        "Drücke das Gewicht mit gestreckten Beinen hoch, löse die Sicherung und halte die Knie leicht entriegelt.",
+        "Atme ein und senke die Fersen langsam so tief wie möglich ab, bis du eine deutliche Dehnung in den Waden spürst.",
+        "Halte die tiefe Position kurz, ohne nachzufedern.",
+        "Drücke dich über die Fußballen so hoch wie möglich auf die Zehenspitzen und atme dabei aus.",
+        "Halte oben eine Sekunde die Spannung und beuge die Knie nicht, um das Gewicht mit den Beinen hochzudrücken.",
+        "Lege die Sicherung am Satzende wieder ein, bevor du aus der Maschine steigst."
+      ],
+      "en": [
+        "Stand with your back against the pad of the hack squat machine and place the balls of your feet hip-width apart on the lower edge of the platform.",
+        "Push the weight up with straight legs, release the safety catch and keep your knees slightly unlocked.",
+        "Breathe in and lower your heels slowly as far as possible until you feel a clear stretch in your calves.",
+        "Hold the bottom position briefly without bouncing.",
+        "Push up through the balls of your feet onto your toes as high as possible and breathe out.",
+        "Hold the squeeze at the top for a second and do not bend your knees to push the weight up with your legs.",
+        "Engage the safety catch again at the end of the set before you step out of the machine."
+      ]
+    },
+    "primaryMuscles": [
+      "CALVES"
+    ],
+    "secondaryMuscles": [],
+    "category": "ISOLATION",
+    "equipment": "MACHINE",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        148,
+        1466
+      ],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "smith-machine-standing-calf-raise",
+    "name": {
+      "de": "Wadenheben stehend (Multipresse)",
+      "en": "Smith machine standing calf raise"
+    },
+    "searchTerms": {
+      "de": [
+        "Smith Machine Calf Raise",
+        "Wadenheben an der Multipresse"
+      ],
+      "en": [
+        "Smith calf raise"
+      ]
+    },
+    "summary": {
+      "de": "Stehendes Wadenheben an der Multipresse, bei dem die geführte Stange schwere Lasten für die Waden sicher macht.",
+      "en": "Standing calf raise in the Smith machine where the guided bar makes heavy loads for the calves safe."
+    },
+    "instructions": {
+      "de": [
+        "Stelle einen Trittblock oder eine Hantelscheibe unter die Multipresse und stelle die Stange etwa auf Schulterhöhe ein.",
+        "Lege die Stange wie bei der Kniebeuge auf den oberen Rücken, stelle die Fußballen hüftbreit auf die Kante, richte dich auf und entriegle die Stange.",
+        "Atme ein und senke die Fersen langsam so tief wie möglich ab, bis du eine deutliche Dehnung in den Waden spürst.",
+        "Halte die tiefe Position kurz, ohne nachzufedern.",
+        "Drücke dich über die Fußballen so hoch wie möglich auf die Zehenspitzen und atme dabei aus.",
+        "Halte die Knie fast gestreckt und den Oberkörper aufrecht, damit die Kraft nur aus den Waden kommt.",
+        "Stelle die Sicherungen so ein, dass du die Stange jederzeit sicher ablegen kannst."
+      ],
+      "en": [
+        "Place a calf block or weight plate under the Smith machine and set the bar at about shoulder height.",
+        "Rest the bar on your upper back as for a squat, place the balls of your feet hip-width apart on the edge, stand up and unlock the bar.",
+        "Breathe in and lower your heels slowly as far as possible until you feel a clear stretch in your calves.",
+        "Hold the bottom position briefly without bouncing.",
+        "Push up through the balls of your feet onto your toes as high as possible and breathe out.",
+        "Keep your knees almost straight and your torso upright so the force comes only from your calves.",
+        "Set the safety stops so you can rack the bar safely at any time."
+      ]
+    },
+    "primaryMuscles": [
+      "CALVES"
+    ],
+    "secondaryMuscles": [],
+    "category": "ISOLATION",
+    "equipment": "SMITH_MACHINE",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [],
+      "freeExerciseDb": [
+        "Smith_Machine_Calf_Raise"
+      ]
+    }
+  },
+  {
+    "key": "barbell-standing-calf-raise",
+    "name": {
+      "de": "Wadenheben stehend (Langhantel)",
+      "en": "Barbell standing calf raise"
+    },
+    "searchTerms": {
+      "de": [
+        "Barbell Calf Raise",
+        "Standing Barbell Calf Raise",
+        "Wadenheben mit Langhantel"
+      ],
+      "en": [
+        "Barbell calf raise",
+        "Standing barbell calf raise"
+      ]
+    },
+    "summary": {
+      "de": "Stehendes Wadenheben mit der Langhantel auf dem Rücken, das die Waden kräftigt und zusätzlich Gleichgewicht verlangt.",
+      "en": "Standing calf raise with the barbell on your back that strengthens the calves and also demands balance."
+    },
+    "instructions": {
+      "de": [
+        "Nimm die Langhantel wie bei der Kniebeuge aus dem Rack auf den oberen Rücken und stelle dich mit den Fußballen hüftbreit auf eine flache Hantelscheibe oder einen Trittblock.",
+        "Richte dich auf, spanne den Rumpf an und halte die Knie fast gestreckt.",
+        "Atme ein und senke die Fersen langsam so tief ab, wie du das Gleichgewicht sicher halten kannst.",
+        "Halte die tiefe Position kurz, ohne nachzufedern.",
+        "Drücke dich über die Fußballen so hoch wie möglich auf die Zehenspitzen und atme dabei aus.",
+        "Arbeite langsam und kontrolliert, damit du nicht nach vorne oder hinten kippst.",
+        "Bleibe im Rack mit eingestellten Sicherungen oder nutze die Multipresse, wenn du schwerer trainieren willst."
+      ],
+      "en": [
+        "Take the barbell out of the rack onto your upper back as for a squat and stand with the balls of your feet hip-width apart on a flat plate or calf block.",
+        "Stand upright, brace your core and keep your knees almost straight.",
+        "Breathe in and lower your heels slowly as far as you can while keeping your balance safely.",
+        "Hold the bottom position briefly without bouncing.",
+        "Push up through the balls of your feet onto your toes as high as possible and breathe out.",
+        "Move slowly and under control so you do not tip forward or backward.",
+        "Stay inside the rack with the safety arms set, or use the Smith machine if you want to train heavier."
+      ]
+    },
+    "primaryMuscles": [
+      "CALVES"
+    ],
+    "secondaryMuscles": [],
+    "category": "ISOLATION",
+    "equipment": "BARBELL",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [],
+      "freeExerciseDb": [
+        "Standing_Barbell_Calf_Raise",
+        "Rocking_Standing_Calf_Raise"
+      ]
+    }
+  },
+  {
+    "key": "dumbbell-standing-calf-raise",
+    "name": {
+      "de": "Wadenheben stehend (Kurzhantel)",
+      "en": "Dumbbell standing calf raise"
+    },
+    "searchTerms": {
+      "de": [
+        "Dumbbell Calf Raise",
+        "Standing Dumbbell Calf Raise",
+        "Wadenheben mit Kurzhanteln"
+      ],
+      "en": [
+        "Dumbbell calf raise",
+        "Standing dumbbell calf raise"
+      ]
+    },
+    "summary": {
+      "de": "Stehendes Wadenheben mit Kurzhanteln auf einer Stufe, das die Waden mit vollem Bewegungsumfang trainiert.",
+      "en": "Standing calf raise with dumbbells on a step that trains the calves through a full range of motion."
+    },
+    "instructions": {
+      "de": [
+        "Stelle dich mit den Fußballen hüftbreit auf eine Stufe oder einen Trittblock und halte in jeder Hand eine Kurzhantel seitlich am Körper.",
+        "Richte dich auf, spanne den Rumpf an und halte die Knie fast gestreckt.",
+        "Atme ein und senke die Fersen langsam so tief wie möglich unter die Kante ab, bis du eine deutliche Dehnung in den Waden spürst.",
+        "Halte die tiefe Position kurz, ohne nachzufedern.",
+        "Drücke dich über die Fußballen so hoch wie möglich auf die Zehenspitzen und atme dabei aus.",
+        "Halte oben eine Sekunde die Spannung und rolle nicht über die Außenkante der Füße ab.",
+        "Für die einbeinige Ausführung stellst du nur einen Fuß auf die Stufe, hältst die Hantel auf der Seite des Standbeins und stützt dich mit der freien Hand an einer Wand oder Stange ab."
+      ],
+      "en": [
+        "Stand with the balls of your feet hip-width apart on a step or calf block and hold a dumbbell in each hand at your sides.",
+        "Stand upright, brace your core and keep your knees almost straight.",
+        "Breathe in and lower your heels slowly as far below the edge as possible until you feel a clear stretch in your calves.",
+        "Hold the bottom position briefly without bouncing.",
+        "Push up through the balls of your feet onto your toes as high as possible and breathe out.",
+        "Hold the squeeze at the top for a second and do not roll onto the outer edge of your feet.",
+        "For the single-leg version, place only one foot on the step, hold the dumbbell on the side of the working leg and steady yourself with your free hand on a wall or rail."
+      ]
+    },
+    "primaryMuscles": [
+      "CALVES"
+    ],
+    "secondaryMuscles": [],
+    "category": "ISOLATION",
+    "equipment": "DUMBBELL",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        2661
+      ],
+      "freeExerciseDb": [
+        "Standing_Dumbbell_Calf_Raise"
+      ]
+    }
+  },
+  {
+    "key": "bodyweight-calf-raise",
+    "name": {
+      "de": "Wadenheben (Körpergewicht)",
+      "en": "Bodyweight calf raise"
+    },
+    "searchTerms": {
+      "de": [
+        "Bodyweight Calf Raise",
+        "Wadenheben ohne Gewicht",
+        "Wadenheben auf der Stufe",
+        "Wadenheben an der Treppe"
+      ],
+      "en": [
+        "Calf raise on a step",
+        "Stair calf raise",
+        "Unweighted calf raise"
+      ]
+    },
+    "summary": {
+      "de": "Wadenheben ohne Zusatzgewicht auf einer Stufe, das sich als Einstieg und für das Training zu Hause eignet.",
+      "en": "Calf raise without extra weight on a step that suits beginners and training at home."
+    },
+    "instructions": {
+      "de": [
+        "Stelle dich mit den Fußballen hüftbreit auf eine Stufe und halte dich leicht an einer Wand oder einem Geländer fest.",
+        "Richte dich auf, spanne den Rumpf an und halte die Knie fast gestreckt.",
+        "Atme ein und senke die Fersen langsam so tief wie möglich unter die Kante ab.",
+        "Halte die tiefe Position kurz, ohne nachzufedern.",
+        "Drücke dich über die Fußballen so hoch wie möglich auf die Zehenspitzen und atme dabei aus.",
+        "Halte oben eine Sekunde die Spannung und arbeite langsam, statt schnell auf und ab zu wippen.",
+        "Für die einbeinige Ausführung stellst du nur einen Fuß auf die Stufe und legst den anderen hinter die Ferse des Standbeins; so wird die Übung deutlich schwerer."
+      ],
+      "en": [
+        "Stand with the balls of your feet hip-width apart on a step and hold on lightly to a wall or railing.",
+        "Stand upright, brace your core and keep your knees almost straight.",
+        "Breathe in and lower your heels slowly as far below the edge as possible.",
+        "Hold the bottom position briefly without bouncing.",
+        "Push up through the balls of your feet onto your toes as high as possible and breathe out.",
+        "Hold the squeeze at the top for a second and move slowly instead of bouncing up and down quickly.",
+        "For the single-leg version, place only one foot on the step and hook the other behind the heel of the working leg; this makes the exercise much harder."
+      ]
+    },
+    "primaryMuscles": [
+      "CALVES"
+    ],
+    "secondaryMuscles": [],
+    "category": "ISOLATION",
+    "equipment": "BODYWEIGHT",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        1243,
+        702,
+        1203,
+        1021
+      ],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "dumbbell-seated-calf-raise",
+    "name": {
+      "de": "Wadenheben sitzend (Kurzhantel)",
+      "en": "Dumbbell seated calf raise"
+    },
+    "searchTerms": {
+      "de": [
+        "Seated Dumbbell Calf Raise",
+        "Wadenheben im Sitzen mit Kurzhanteln",
+        "Sitzendes Wadenheben mit Kurzhantel"
+      ],
+      "en": [
+        "Seated dumbbell calf raise"
+      ]
+    },
+    "summary": {
+      "de": "Wadenheben im Sitzen mit Kurzhanteln auf den Knien, das ohne Maschine gezielt den Schollenmuskel trainiert.",
+      "en": "Seated calf raise with dumbbells on your knees that targets the soleus without a machine."
+    },
+    "instructions": {
+      "de": [
+        "Setze dich auf eine Bank, stelle die Fußballen auf eine Hantelscheibe oder einen Trittblock und lege je eine Kurzhantel aufrecht auf die Oberschenkel knapp über den Knien.",
+        "Halte die Hanteln mit den Händen fest und sitze aufrecht mit etwa rechtwinklig gebeugten Knien.",
+        "Atme ein und senke die Fersen langsam so tief wie möglich ab, bis du eine Dehnung in den Waden spürst.",
+        "Halte die tiefe Position kurz, ohne nachzufedern.",
+        "Drücke dich über die Fußballen so hoch wie möglich nach oben und atme dabei aus.",
+        "Halte die Hanteln nur fest und drücke sie nicht mit den Armen nach oben.",
+        "Für die einbeinige Ausführung legst du eine schwerere Hantel auf nur ein Knie und setzt den anderen Fuß flach daneben ab."
+      ],
+      "en": [
+        "Sit on a bench, place the balls of your feet on a weight plate or calf block and rest a dumbbell upright on each thigh just above the knees.",
+        "Hold the dumbbells in place with your hands and sit upright with your knees bent at about a right angle.",
+        "Breathe in and lower your heels slowly as far as possible until you feel a stretch in your calves.",
+        "Hold the bottom position briefly without bouncing.",
+        "Push up through the balls of your feet as high as possible and breathe out.",
+        "Only hold the dumbbells in place and do not push them up with your arms.",
+        "For the single-leg version, rest a heavier dumbbell on one knee only and place the other foot flat next to it."
+      ]
+    },
+    "primaryMuscles": [
+      "CALVES"
+    ],
+    "secondaryMuscles": [],
+    "category": "ISOLATION",
+    "equipment": "DUMBBELL",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        1620
+      ],
+      "freeExerciseDb": [
+        "Dumbbell_Seated_One-Leg_Calf_Raise"
+      ]
+    }
+  },
+  {
+    "key": "donkey-calf-raise",
+    "name": {
+      "de": "Donkey Calf Raise",
+      "en": "Donkey calf raise"
+    },
+    "searchTerms": {
+      "de": [
+        "Donkey Calf Raises",
+        "Donkey-Wadenheben",
+        "Wadenheben vorgebeugt"
+      ],
+      "en": [
+        "Donkey calf raises",
+        "Donkey raise"
+      ]
+    },
+    "summary": {
+      "de": "Wadenheben mit vorgebeugtem Oberkörper, das den Zwillingswadenmuskel in starker Dehnung belastet.",
+      "en": "Calf raise with your torso bent forward that loads the gastrocnemius in a deep stretch."
+    },
+    "instructions": {
+      "de": [
+        "Stelle dich mit den Fußballen hüftbreit auf den Trittblock der Donkey-Maschine und lege die Hüfte bzw. den unteren Rücken unter das Polster.",
+        "Beuge den Oberkörper mit geradem Rücken nach vorne, stütze die Unterarme auf die Ablage und halte die Knie fast gestreckt.",
+        "Atme ein und senke die Fersen langsam so tief wie möglich ab, bis du eine deutliche Dehnung in den Waden spürst.",
+        "Halte die tiefe Position kurz, ohne nachzufedern.",
+        "Drücke dich über die Fußballen so hoch wie möglich auf die Zehenspitzen und atme dabei aus.",
+        "Halte oben eine Sekunde die Spannung und drücke nicht mit Rücken oder Armen mit.",
+        "Ohne Maschine geht die Übung auch vorgebeugt an einer Bank mit einem Trainingspartner auf der Hüfte oder einem Gewichtsgürtel."
+      ],
+      "en": [
+        "Stand with the balls of your feet hip-width apart on the step of the donkey machine and place your hips or lower back under the pad.",
+        "Bend your torso forward with a straight back, rest your forearms on the support and keep your knees almost straight.",
+        "Breathe in and lower your heels slowly as far as possible until you feel a clear stretch in your calves.",
+        "Hold the bottom position briefly without bouncing.",
+        "Push up through the balls of your feet onto your toes as high as possible and breathe out.",
+        "Hold the squeeze at the top for a second and do not push with your back or arms.",
+        "Without a machine, you can do the exercise bent over a bench with a training partner on your hips or a weight belt."
+      ]
+    },
+    "primaryMuscles": [
+      "CALVES"
+    ],
+    "secondaryMuscles": [],
+    "category": "ISOLATION",
+    "equipment": "MACHINE",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [],
+      "freeExerciseDb": [
+        "Donkey_Calf_Raises"
+      ]
+    }
+  }
+]

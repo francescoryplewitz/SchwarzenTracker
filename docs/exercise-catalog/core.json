@@ -1,0 +1,2254 @@
+[
+  {
+    "key": "crunch",
+    "name": {
+      "de": "Crunch",
+      "en": "Crunch"
+    },
+    "searchTerms": {
+      "de": [
+        "Crunches",
+        "Bauchpresse",
+        "Bauchcrunch",
+        "Ab Crunch"
+      ],
+      "en": [
+        "Crunches",
+        "Ab crunch",
+        "Abdominal crunch"
+      ]
+    },
+    "summary": {
+      "de": "Klassische Bauchübung am Boden, die den geraden Bauchmuskel durch Einrollen des Oberkörpers trainiert.",
+      "en": "Classic floor exercise that trains the rectus abdominis by curling the upper body."
+    },
+    "instructions": {
+      "de": [
+        "Lege dich auf den Rücken, stelle die Füße hüftbreit auf und lege die Fingerspitzen locker an die Schläfen oder verschränke die Arme vor der Brust.",
+        "Drücke den unteren Rücken leicht in den Boden und spanne den Bauch an, bevor du startest.",
+        "Rolle den Oberkörper Wirbel für Wirbel ein, bis sich die Schulterblätter vom Boden lösen, und atme dabei aus.",
+        "Halte oben eine Sekunde und drücke den Bauch bewusst zusammen; der untere Rücken bleibt am Boden.",
+        "Rolle dich kontrolliert zurück, bis die Schultern den Boden fast berühren, und atme dabei ein.",
+        "Zieh nicht mit den Händen am Kopf und halte zwischen Kinn und Brust etwa eine Faust Abstand.",
+        "Für mehr Widerstand hältst du eine Hantelscheibe oder Kurzhantel vor der Brust."
+      ],
+      "en": [
+        "Lie on your back, place your feet hip-width apart and rest your fingertips lightly at your temples or cross your arms over your chest.",
+        "Press your lower back gently into the floor and brace your abs before you start.",
+        "Curl your upper body up one vertebra at a time until your shoulder blades leave the floor, breathing out.",
+        "Pause for a second at the top and squeeze your abs; your lower back stays on the floor.",
+        "Roll back down under control until your shoulders almost touch the floor, breathing in.",
+        "Do not pull on your head with your hands and keep about a fist of space between chin and chest.",
+        "For more resistance, hold a weight plate or dumbbell against your chest."
+      ]
+    },
+    "primaryMuscles": [
+      "ABS"
+    ],
+    "secondaryMuscles": [],
+    "category": "ISOLATION",
+    "equipment": "BODYWEIGHT",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        167,
+        1933,
+        1924,
+        2704,
+        1415,
+        1648,
+        174
+      ],
+      "freeExerciseDb": [
+        "Crunches",
+        "Weighted_Crunches",
+        "Crunch_-_Hands_Overhead"
+      ]
+    }
+  },
+  {
+    "key": "kneeling-cable-crunch",
+    "name": {
+      "de": "Crunch kniend (Kabelzug)",
+      "en": "Kneeling cable crunch"
+    },
+    "searchTerms": {
+      "de": [
+        "Cable Crunch",
+        "Kabelcrunch",
+        "Crunch am Kabelzug",
+        "Crunch am Seil",
+        "Rope Crunch"
+      ],
+      "en": [
+        "Cable crunch",
+        "Rope crunch"
+      ]
+    },
+    "summary": {
+      "de": "Kniender Crunch am oberen Kabelzug, mit dem du den geraden Bauchmuskel schwer und messbar belasten kannst.",
+      "en": "Kneeling crunch on a high cable that lets you load the rectus abdominis heavily and progressively."
+    },
+    "instructions": {
+      "de": [
+        "Befestige ein Seil am oberen Kabelzug, knie dich etwa eine halbe Körperlänge davor und halte die Seilenden neben dem Kopf.",
+        "Neige den Oberkörper leicht nach vorn, sodass das Gewicht abhebt, und halte die Hüfte über den Knien.",
+        "Rolle den Oberkörper ein und ziehe die Ellbogen Richtung Oberschenkel, während du ausatmest.",
+        "Halte unten kurz und spanne den Bauch maximal an; der Rücken ist dabei rund.",
+        "Rolle dich kontrolliert auf, bis du eine Dehnung im Bauch spürst, und atme ein.",
+        "Bewege die Hüfte nicht nach hinten und vorn; die Kraft kommt aus dem Bauch, nicht aus den Armen oder dem Körpergewicht."
+      ],
+      "en": [
+        "Attach a rope to the high pulley, kneel about half a body length in front of it and hold the rope ends next to your head.",
+        "Lean your torso slightly forward so the weight lifts off the stack, keeping your hips over your knees.",
+        "Curl your torso down and drive your elbows towards your thighs while breathing out.",
+        "Pause briefly at the bottom and squeeze your abs hard; your back is rounded.",
+        "Uncurl under control until you feel a stretch in your abs, breathing in.",
+        "Do not rock your hips back and forth; the work comes from your abs, not your arms or body weight."
+      ]
+    },
+    "primaryMuscles": [
+      "ABS"
+    ],
+    "secondaryMuscles": [],
+    "category": "ISOLATION",
+    "equipment": "CABLE",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        173,
+        2705
+      ],
+      "freeExerciseDb": [
+        "Cable_Crunch",
+        "Rope_Crunch"
+      ]
+    }
+  },
+  {
+    "key": "machine-crunch",
+    "name": {
+      "de": "Crunch (Maschine)",
+      "en": "Machine crunch"
+    },
+    "searchTerms": {
+      "de": [
+        "Bauchmaschine",
+        "Machine Crunch",
+        "Ab Crunch Machine",
+        "Crunch an der Maschine"
+      ],
+      "en": [
+        "Ab crunch machine",
+        "Ab machine"
+      ]
+    },
+    "summary": {
+      "de": "Geführter Crunch an der Bauchmaschine, der den geraden Bauchmuskel mit einstellbarem Gewicht trainiert.",
+      "en": "Guided crunch on the ab machine that trains the rectus abdominis with adjustable weight."
+    },
+    "instructions": {
+      "de": [
+        "Stelle den Sitz so ein, dass die Brustpolster oder Griffe auf Schulterhöhe liegen, und hake die Füße unter die Fußrolle.",
+        "Greife die Griffe oder lege die Arme auf die Polster und spanne den Bauch an.",
+        "Rolle den Oberkörper nach vorn unten ein und bringe die Brust Richtung Becken, während du ausatmest.",
+        "Halte die maximale Kontraktion eine Sekunde.",
+        "Lass das Gewicht kontrolliert zurück, bis kurz vor dem Ablegen, und atme ein.",
+        "Drücke nicht mit Armen oder Beinen nach; bewege dich nur so weit, wie der Bauch die Bewegung führt."
+      ],
+      "en": [
+        "Adjust the seat so the chest pads or handles are at shoulder height and hook your feet under the foot roller.",
+        "Grab the handles or rest your arms on the pads and brace your abs.",
+        "Curl your torso forward and down, bringing your chest towards your pelvis while breathing out.",
+        "Hold the full contraction for a second.",
+        "Let the weight return under control until just before it touches the stack, breathing in.",
+        "Do not push with your arms or legs; only move as far as your abs drive the movement."
+      ]
+    },
+    "primaryMuscles": [
+      "ABS"
+    ],
+    "secondaryMuscles": [],
+    "category": "ISOLATION",
+    "equipment": "MACHINE",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        172
+      ],
+      "freeExerciseDb": [
+        "Ab_Crunch_Machine"
+      ]
+    }
+  },
+  {
+    "key": "decline-crunch",
+    "name": {
+      "de": "Crunch (Negativbank)",
+      "en": "Decline crunch"
+    },
+    "searchTerms": {
+      "de": [
+        "Decline Crunch",
+        "Negativ-Crunch",
+        "Crunch auf der Negativbank"
+      ],
+      "en": [
+        "Decline bench crunch"
+      ]
+    },
+    "summary": {
+      "de": "Crunch auf der Negativbank, der den geraden Bauchmuskel durch den größeren Bewegungsweg gegen die Schwerkraft stärker fordert.",
+      "en": "Crunch on a decline bench that works the rectus abdominis harder through a longer range against gravity."
+    },
+    "instructions": {
+      "de": [
+        "Stelle die Negativbank auf eine moderate Neigung ein, hake die Füße unter die Polster und lege dich zurück.",
+        "Verschränke die Arme vor der Brust oder lege die Fingerspitzen an die Schläfen und spanne den Bauch an.",
+        "Rolle den Oberkörper ein, bis die Schulterblätter deutlich von der Bank abheben, und atme dabei aus.",
+        "Halte oben kurz, ohne dich ganz aufzusetzen; so bleibt die Spannung im Bauch.",
+        "Rolle dich langsam zurück, bis die Schultern die Bank fast berühren, und atme ein.",
+        "Je steiler die Bank, desto schwerer die Übung; steigere den Winkel erst, wenn du sauber 15 Wiederholungen schaffst."
+      ],
+      "en": [
+        "Set the decline bench to a moderate angle, hook your feet under the pads and lie back.",
+        "Cross your arms over your chest or rest your fingertips at your temples and brace your abs.",
+        "Curl your torso up until your shoulder blades clearly leave the bench, breathing out.",
+        "Pause briefly at the top without sitting all the way up so the tension stays in your abs.",
+        "Roll back down slowly until your shoulders almost touch the bench, breathing in.",
+        "The steeper the bench, the harder the exercise; only increase the angle once you can do 15 clean reps."
+      ]
+    },
+    "primaryMuscles": [
+      "ABS"
+    ],
+    "secondaryMuscles": [],
+    "category": "ISOLATION",
+    "equipment": "BODYWEIGHT",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        427,
+        171
+      ],
+      "freeExerciseDb": [
+        "Decline_Crunch"
+      ]
+    }
+  },
+  {
+    "key": "stability-ball-crunch",
+    "name": {
+      "de": "Crunch (Gymnastikball)",
+      "en": "Stability ball crunch"
+    },
+    "searchTerms": {
+      "de": [
+        "Stability Ball Crunch",
+        "Swiss Ball Crunch",
+        "Ball Crunch",
+        "Crunch auf dem Pezziball"
+      ],
+      "en": [
+        "Swiss ball crunch",
+        "Exercise ball crunch",
+        "Ball crunch"
+      ]
+    },
+    "summary": {
+      "de": "Crunch auf dem Gymnastikball, der den geraden Bauchmuskel über einen größeren Bewegungsweg mit Dehnung trainiert.",
+      "en": "Crunch on a stability ball that trains the rectus abdominis through a longer range with a stretch."
+    },
+    "instructions": {
+      "de": [
+        "Setze dich auf den Ball und rolle nach vorn, bis der untere und mittlere Rücken auf dem Ball liegen; die Füße stehen hüftbreit am Boden.",
+        "Lege die Fingerspitzen an die Schläfen und lass den Oberkörper leicht über den Ball nach hinten sinken.",
+        "Rolle den Oberkörper ein, bis die Schulterblätter vom Ball abheben, und atme dabei aus.",
+        "Halte oben kurz und spanne den Bauch fest an.",
+        "Senke den Oberkörper kontrolliert zurück über den Ball, bis du eine leichte Dehnung im Bauch spürst, und atme ein.",
+        "Halte die Hüfte ruhig und den Ball an seinem Platz; je weiter die Füße auseinander stehen, desto stabiler bist du."
+      ],
+      "en": [
+        "Sit on the ball and walk forward until your lower and middle back rest on it, feet hip-width on the floor.",
+        "Place your fingertips at your temples and let your torso sink slightly back over the ball.",
+        "Curl your torso up until your shoulder blades leave the ball, breathing out.",
+        "Pause briefly at the top and squeeze your abs hard.",
+        "Lower your torso under control back over the ball until you feel a light stretch in your abs, breathing in.",
+        "Keep your hips still and the ball in place; a wider stance makes you more stable."
+      ]
+    },
+    "primaryMuscles": [
+      "ABS"
+    ],
+    "secondaryMuscles": [],
+    "category": "ISOLATION",
+    "equipment": "STABILITY_BALL",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        165
+      ],
+      "freeExerciseDb": [
+        "Exercise_Ball_Crunch"
+      ]
+    }
+  },
+  {
+    "key": "reverse-crunch",
+    "name": {
+      "de": "Reverse Crunch",
+      "en": "Reverse crunch"
+    },
+    "searchTerms": {
+      "de": [
+        "Umgekehrter Crunch",
+        "Reverse Crunches"
+      ],
+      "en": [
+        "Reverse crunches"
+      ]
+    },
+    "summary": {
+      "de": "Crunch, bei dem du das Becken zur Brust rollst, mit Schwerpunkt auf dem unteren Teil des geraden Bauchmuskels.",
+      "en": "Crunch in which you roll your pelvis towards your chest, emphasising the lower part of the rectus abdominis."
+    },
+    "instructions": {
+      "de": [
+        "Lege dich auf den Rücken, die Arme liegen neben dem Körper, und hebe die Beine an, bis die Oberschenkel senkrecht und die Knie etwa 90 Grad gebeugt sind.",
+        "Drücke die Handflächen in den Boden und spanne den Bauch an.",
+        "Rolle das Becken vom Boden ab und ziehe die Knie Richtung Brust, während du ausatmest.",
+        "Halte oben kurz, wenn das Gesäß vom Boden abgehoben ist.",
+        "Senke das Becken Wirbel für Wirbel ab, bis die Oberschenkel wieder senkrecht stehen, und atme ein.",
+        "Hol keinen Schwung mit den Beinen; der Kniewinkel bleibt gleich und die Bewegung entsteht durch das Einrollen des Beckens."
+      ],
+      "en": [
+        "Lie on your back with your arms by your sides and lift your legs until your thighs are vertical and your knees are bent about 90 degrees.",
+        "Press your palms into the floor and brace your abs.",
+        "Roll your pelvis off the floor and draw your knees towards your chest while breathing out.",
+        "Pause briefly at the top once your glutes have left the floor.",
+        "Lower your pelvis one vertebra at a time until your thighs are vertical again, breathing in.",
+        "Do not swing your legs; the knee angle stays the same and the movement comes from curling the pelvis."
+      ]
+    },
+    "primaryMuscles": [
+      "ABS"
+    ],
+    "secondaryMuscles": [
+      "HIP_FLEXORS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "BODYWEIGHT",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        1772
+      ],
+      "freeExerciseDb": [
+        "Reverse_Crunch"
+      ]
+    }
+  },
+  {
+    "key": "bicycle-crunch",
+    "name": {
+      "de": "Bicycle Crunch",
+      "en": "Bicycle crunch"
+    },
+    "searchTerms": {
+      "de": [
+        "Fahrrad-Crunch",
+        "Bicycle Crunches"
+      ],
+      "en": [
+        "Bicycle crunches",
+        "Bicycles"
+      ]
+    },
+    "summary": {
+      "de": "Crunch mit gegengleicher Rumpfdrehung, der den seitlichen und den geraden Bauchmuskel gemeinsam trainiert.",
+      "en": "Crunch with an alternating twist that trains the obliques and rectus abdominis together."
+    },
+    "instructions": {
+      "de": [
+        "Lege dich auf den Rücken, lege die Fingerspitzen an die Schläfen und hebe die Beine an, sodass Hüfte und Knie etwa 90 Grad gebeugt sind.",
+        "Hebe die Schultern leicht vom Boden ab und drücke den unteren Rücken in den Boden.",
+        "Drehe den Oberkörper und führe den rechten Ellbogen zum linken Knie, während du das rechte Bein nach vorn streckst, und atme dabei aus.",
+        "Halte die Drehung kurz, bis du die seitliche Bauchmuskulatur deutlich spürst.",
+        "Wechsle kontrolliert die Seite: linker Ellbogen zum rechten Knie, das linke Bein streckt sich; atme beim Wechsel ein.",
+        "Drehe aus dem Rumpf, nicht aus dem Nacken, und arbeite langsam statt hektisch zu treten."
+      ],
+      "en": [
+        "Lie on your back, place your fingertips at your temples and lift your legs so hips and knees are bent about 90 degrees.",
+        "Lift your shoulders slightly off the floor and press your lower back into it.",
+        "Rotate your torso and bring your right elbow towards your left knee while extending your right leg forward, breathing out.",
+        "Hold the twist briefly until you clearly feel your obliques working.",
+        "Switch sides under control: left elbow to right knee while the left leg extends; breathe in during the switch.",
+        "Twist from your torso, not your neck, and move slowly instead of pedalling frantically."
+      ]
+    },
+    "primaryMuscles": [
+      "OBLIQUES",
+      "ABS"
+    ],
+    "secondaryMuscles": [
+      "HIP_FLEXORS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "BODYWEIGHT",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        1412
+      ],
+      "freeExerciseDb": [
+        "Cross-Body_Crunch"
+      ]
+    }
+  },
+  {
+    "key": "oblique-crunch",
+    "name": {
+      "de": "Seitlicher Crunch",
+      "en": "Oblique crunch"
+    },
+    "searchTerms": {
+      "de": [
+        "Side Crunch",
+        "Oblique Crunch"
+      ],
+      "en": [
+        "Side crunch",
+        "Side-lying crunch"
+      ]
+    },
+    "summary": {
+      "de": "Crunch in Seitlage, der gezielt den seitlichen Bauchmuskel einer Seite trainiert.",
+      "en": "Crunch lying on your side that targets the obliques of one side."
+    },
+    "instructions": {
+      "de": [
+        "Lege dich auf die Seite, beuge die Knie leicht und drehe den Oberkörper etwas zur Decke; die obere Hand liegt an der Schläfe.",
+        "Lege den unteren Arm quer über den Bauch, um die Spannung zu spüren, und spanne den Rumpf an.",
+        "Ziehe den oberen Ellbogen seitlich Richtung Hüfte, sodass sich der Oberkörper vom Boden hebt, und atme dabei aus.",
+        "Halte oben kurz und drücke die seitliche Bauchmuskulatur zusammen.",
+        "Senke den Oberkörper kontrolliert zurück und atme ein.",
+        "Mache alle Wiederholungen auf einer Seite, bevor du wechselst, und zieh nicht mit der Hand am Kopf."
+      ],
+      "en": [
+        "Lie on your side, bend your knees slightly and turn your upper body a little towards the ceiling; your top hand rests at your temple.",
+        "Place your bottom arm across your abs to feel the tension and brace your core.",
+        "Draw your top elbow sideways towards your hip so your upper body lifts off the floor, breathing out.",
+        "Pause briefly at the top and squeeze your obliques.",
+        "Lower your upper body under control and breathe in.",
+        "Finish all reps on one side before switching and do not pull on your head with your hand."
+      ]
+    },
+    "primaryMuscles": [
+      "OBLIQUES"
+    ],
+    "secondaryMuscles": [
+      "ABS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "BODYWEIGHT",
+    "laterality": "UNILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        576
+      ],
+      "freeExerciseDb": [
+        "Oblique_Crunches",
+        "Oblique_Crunches_-_On_The_Floor"
+      ]
+    }
+  },
+  {
+    "key": "sit-up",
+    "name": {
+      "de": "Sit-up",
+      "en": "Sit-up"
+    },
+    "searchTerms": {
+      "de": [
+        "Situp",
+        "Sit-ups",
+        "Sit Up",
+        "Rumpfbeugen"
+      ],
+      "en": [
+        "Situp",
+        "Sit-ups",
+        "Sit up"
+      ]
+    },
+    "summary": {
+      "de": "Aufrichten vom Boden bis zum Sitzen, das den geraden Bauchmuskel und die Hüftbeuger über den vollen Bewegungsweg trainiert.",
+      "en": "Full rise from lying to sitting that trains the rectus abdominis and hip flexors through the whole range."
+    },
+    "instructions": {
+      "de": [
+        "Lege dich auf den Rücken, stelle die Füße auf und fixiere sie bei Bedarf unter einem Polster oder lass sie halten.",
+        "Verschränke die Arme vor der Brust und spanne den Bauch an.",
+        "Rolle zuerst den Oberkörper ein und richte dich dann bis zum aufrechten Sitz auf, während du ausatmest.",
+        "Halte oben kurz, ohne dich nach hinten fallen zu lassen.",
+        "Rolle dich Wirbel für Wirbel kontrolliert ab, bis die Schultern den Boden berühren, und atme ein.",
+        "Reiß dich nicht mit Schwung oder den Armen hoch; bei Druck im unteren Rücken weiche auf den Crunch aus."
+      ],
+      "en": [
+        "Lie on your back, plant your feet and anchor them under a pad or have someone hold them if needed.",
+        "Cross your arms over your chest and brace your abs.",
+        "First curl your upper body, then sit all the way up to an upright position while breathing out.",
+        "Pause briefly at the top without falling back.",
+        "Roll down one vertebra at a time under control until your shoulders touch the floor, breathing in.",
+        "Do not jerk up with momentum or your arms; if your lower back feels strained, switch to the crunch."
+      ]
+    },
+    "primaryMuscles": [
+      "ABS"
+    ],
+    "secondaryMuscles": [
+      "HIP_FLEXORS",
+      "OBLIQUES"
+    ],
+    "category": "ISOLATION",
+    "equipment": "BODYWEIGHT",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        591,
+        1479
+      ],
+      "freeExerciseDb": [
+        "Sit-Up",
+        "3_4_Sit-Up"
+      ]
+    }
+  },
+  {
+    "key": "decline-sit-up",
+    "name": {
+      "de": "Sit-up (Negativbank)",
+      "en": "Decline sit-up"
+    },
+    "searchTerms": {
+      "de": [
+        "Decline Sit-up",
+        "Negativ-Sit-up",
+        "Sit-up auf der Negativbank"
+      ],
+      "en": [
+        "Decline bench sit-up",
+        "Decline situp"
+      ]
+    },
+    "summary": {
+      "de": "Sit-up auf der Negativbank, der geraden Bauchmuskel und Hüftbeuger durch die Neigung stärker belastet.",
+      "en": "Sit-up on a decline bench that loads the rectus abdominis and hip flexors more because of the angle."
+    },
+    "instructions": {
+      "de": [
+        "Stelle die Negativbank auf die gewünschte Neigung ein, hake die Füße unter die Polster und lege dich zurück.",
+        "Verschränke die Arme vor der Brust und spanne den Bauch an.",
+        "Rolle den Oberkörper ein und richte dich auf, bis der Oberkörper fast senkrecht steht, und atme dabei aus.",
+        "Halte oben kurz.",
+        "Rolle dich langsam ab, bis der untere Rücken die Bank berührt, und atme ein; lege die Schultern nicht ab, um die Spannung zu halten.",
+        "Für mehr Widerstand hältst du eine Hantelscheibe vor der Brust; hol keinen Schwung aus dem Nacken."
+      ],
+      "en": [
+        "Set the decline bench to the desired angle, hook your feet under the pads and lie back.",
+        "Cross your arms over your chest and brace your abs.",
+        "Curl your torso and sit up until your upper body is almost vertical, breathing out.",
+        "Pause briefly at the top.",
+        "Roll down slowly until your lower back touches the bench, breathing in; keep your shoulders up to maintain tension.",
+        "For more resistance, hold a weight plate against your chest; do not swing from your neck."
+      ]
+    },
+    "primaryMuscles": [
+      "ABS"
+    ],
+    "secondaryMuscles": [
+      "HIP_FLEXORS",
+      "OBLIQUES"
+    ],
+    "category": "ISOLATION",
+    "equipment": "BODYWEIGHT",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "v-up",
+    "name": {
+      "de": "V-Up",
+      "en": "V-up"
+    },
+    "searchTerms": {
+      "de": [
+        "Klappmesser",
+        "Jackknife",
+        "V-Sit-up",
+        "V Up"
+      ],
+      "en": [
+        "Jackknife",
+        "Jackknife sit-up",
+        "V-sit-up",
+        "V up"
+      ]
+    },
+    "summary": {
+      "de": "Anspruchsvolle Bodenübung, bei der Oberkörper und gestreckte Beine gleichzeitig zum V zusammenkommen, für geraden Bauchmuskel und Hüftbeuger.",
+      "en": "Demanding floor exercise in which torso and straight legs meet in a V at the same time, for the rectus abdominis and hip flexors."
+    },
+    "instructions": {
+      "de": [
+        "Lege dich gestreckt auf den Rücken, die Arme liegen gestreckt hinter dem Kopf am Boden.",
+        "Spanne den Bauch an und drücke den unteren Rücken in den Boden.",
+        "Hebe Oberkörper und gestreckte Beine gleichzeitig an und führe die Hände Richtung Füße, während du ausatmest.",
+        "Balanciere oben kurz auf dem Gesäß, wenn Hände und Schienbeine sich treffen.",
+        "Senke Oberkörper und Beine gleichzeitig kontrolliert ab, ohne sie ganz abzulegen, und atme ein.",
+        "Wenn der untere Rücken ins Hohlkreuz geht, beuge die Knie leicht oder verkürze den Bewegungsweg."
+      ],
+      "en": [
+        "Lie flat on your back with your arms extended behind your head on the floor.",
+        "Brace your abs and press your lower back into the floor.",
+        "Lift your torso and straight legs at the same time and reach your hands towards your feet, breathing out.",
+        "Balance briefly on your glutes at the top when hands and shins meet.",
+        "Lower torso and legs together under control without fully resting them, breathing in.",
+        "If your lower back arches, bend your knees slightly or shorten the range."
+      ]
+    },
+    "primaryMuscles": [
+      "ABS"
+    ],
+    "secondaryMuscles": [
+      "HIP_FLEXORS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "BODYWEIGHT",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        2689
+      ],
+      "freeExerciseDb": [
+        "Jackknife_Sit-Up"
+      ]
+    }
+  },
+  {
+    "key": "hanging-leg-raise",
+    "name": {
+      "de": "Beinheben im Hang",
+      "en": "Hanging leg raise"
+    },
+    "searchTerms": {
+      "de": [
+        "Hanging Leg Raise",
+        "Hängendes Beinheben",
+        "Beinheben an der Klimmzugstange"
+      ],
+      "en": [
+        "Hanging leg raises",
+        "Hanging straight leg raise"
+      ]
+    },
+    "summary": {
+      "de": "Beinheben an der Klimmzugstange mit gestreckten Beinen, das den unteren Bauch und die Hüftbeuger stark fordert.",
+      "en": "Straight-leg raise hanging from a pull-up bar that heavily works the lower abs and hip flexors."
+    },
+    "instructions": {
+      "de": [
+        "Hänge dich mit schulterbreitem Griff an die Klimmzugstange, ziehe die Schultern leicht nach unten und halte die Beine gestreckt und geschlossen.",
+        "Spanne den Bauch an und bring den Körper zur Ruhe, bevor du startest.",
+        "Hebe die gestreckten Beine nach vorn oben, bis sie mindestens waagerecht sind, und kippe dabei das Becken leicht nach hinten; atme aus.",
+        "Halte oben eine Sekunde, ohne die Beine fallen zu lassen.",
+        "Senke die Beine langsam ab, bis sie wieder senkrecht hängen, und atme ein.",
+        "Vermeide Schwingen: Stoppe jede Wiederholung unten kurz und senke die Beine immer langsamer, als du sie hebst."
+      ],
+      "en": [
+        "Hang from the pull-up bar with a shoulder-width grip, pull your shoulders slightly down and keep your legs straight and together.",
+        "Brace your abs and stop any swinging before you start.",
+        "Raise your straight legs forward and up until they are at least horizontal, tilting your pelvis slightly back; breathe out.",
+        "Hold for a second at the top without letting your legs drop.",
+        "Lower your legs slowly until they hang vertically again, breathing in.",
+        "Avoid swinging: pause briefly at the bottom of each rep and always lower your legs slower than you raise them."
+      ]
+    },
+    "primaryMuscles": [
+      "ABS",
+      "HIP_FLEXORS"
+    ],
+    "secondaryMuscles": [
+      "FOREARMS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "BODYWEIGHT",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        283,
+        979,
+        2707
+      ],
+      "freeExerciseDb": [
+        "Hanging_Leg_Raise",
+        "Hanging_Pike"
+      ]
+    }
+  },
+  {
+    "key": "hanging-knee-raise",
+    "name": {
+      "de": "Knieheben im Hang",
+      "en": "Hanging knee raise"
+    },
+    "searchTerms": {
+      "de": [
+        "Hanging Knee Raise",
+        "Hängendes Knieheben",
+        "Knieheben an der Klimmzugstange"
+      ],
+      "en": [
+        "Hanging knee raises",
+        "Hanging knee tuck"
+      ]
+    },
+    "summary": {
+      "de": "Leichtere Variante des Beinhebens im Hang mit gebeugten Knien für unteren Bauch und Hüftbeuger.",
+      "en": "Easier version of the hanging leg raise with bent knees for the lower abs and hip flexors."
+    },
+    "instructions": {
+      "de": [
+        "Hänge dich mit schulterbreitem Griff an die Klimmzugstange und ziehe die Schultern leicht nach unten.",
+        "Spanne den Bauch an und bring den Körper zur Ruhe.",
+        "Ziehe die Knie Richtung Brust und rolle das Becken am Ende nach oben ein, während du ausatmest.",
+        "Halte oben eine Sekunde.",
+        "Senke die Beine kontrolliert ab, bis sie wieder gestreckt hängen, und atme ein.",
+        "Nutze keinen Schwung aus dem Oberkörper; erst das Einrollen des Beckens bringt den Bauch voll ins Spiel."
+      ],
+      "en": [
+        "Hang from the pull-up bar with a shoulder-width grip and pull your shoulders slightly down.",
+        "Brace your abs and stop any swinging.",
+        "Draw your knees towards your chest and curl your pelvis up at the end while breathing out.",
+        "Hold for a second at the top.",
+        "Lower your legs under control until they hang straight again, breathing in.",
+        "Do not use momentum from your upper body; curling the pelvis is what fully engages the abs."
+      ]
+    },
+    "primaryMuscles": [
+      "ABS",
+      "HIP_FLEXORS"
+    ],
+    "secondaryMuscles": [
+      "FOREARMS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "BODYWEIGHT",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        978
+      ],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "captains-chair-knee-raise",
+    "name": {
+      "de": "Knieheben (Beinhebestation)",
+      "en": "Captain's chair knee raise"
+    },
+    "searchTerms": {
+      "de": [
+        "Captain's Chair Knee Raise",
+        "Knieheben im Stütz",
+        "Vertical Knee Raise"
+      ],
+      "en": [
+        "Vertical knee raise",
+        "Power tower knee raise",
+        "Captains chair knee raise"
+      ]
+    },
+    "summary": {
+      "de": "Knieheben im Stütz an der Beinhebestation, das unteren Bauch und Hüftbeuger ohne Griffbelastung trainiert.",
+      "en": "Knee raise supported on the captain's chair that trains the lower abs and hip flexors without taxing your grip."
+    },
+    "instructions": {
+      "de": [
+        "Stelle dich in die Beinhebestation, lege die Unterarme auf die Polster, greife die Griffe und drücke den Rücken an das Rückenpolster.",
+        "Lass die Beine gestreckt hängen und spanne den Bauch an; die Schultern bleiben tief.",
+        "Ziehe die Knie Richtung Brust und rolle das Becken vom Polster ein, während du ausatmest.",
+        "Halte oben eine Sekunde.",
+        "Senke die Beine kontrolliert ab, bis sie wieder senkrecht hängen, und atme ein.",
+        "Schwinge nicht; wenn das leicht fällt, strecke die Beine für das Beinheben an der Station."
+      ],
+      "en": [
+        "Step into the captain's chair, rest your forearms on the pads, grab the handles and press your back against the back pad.",
+        "Let your legs hang straight and brace your abs; your shoulders stay down.",
+        "Draw your knees towards your chest and curl your pelvis off the pad while breathing out.",
+        "Hold for a second at the top.",
+        "Lower your legs under control until they hang vertically again, breathing in.",
+        "Do not swing; once this gets easy, straighten your legs for a captain's chair leg raise."
+      ]
+    },
+    "primaryMuscles": [
+      "ABS",
+      "HIP_FLEXORS"
+    ],
+    "secondaryMuscles": [],
+    "category": "ISOLATION",
+    "equipment": "BODYWEIGHT",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        2674
+      ],
+      "freeExerciseDb": [
+        "Knee_Hip_Raise_On_Parallel_Bars"
+      ]
+    }
+  },
+  {
+    "key": "lying-leg-raise",
+    "name": {
+      "de": "Beinheben (liegend)",
+      "en": "Lying leg raise"
+    },
+    "searchTerms": {
+      "de": [
+        "Lying Leg Raise",
+        "Leg Raises",
+        "Liegendes Beinheben",
+        "Beinheben am Boden",
+        "Beinheben in Rückenlage"
+      ],
+      "en": [
+        "Leg raise",
+        "Leg raises",
+        "Floor leg raise"
+      ]
+    },
+    "summary": {
+      "de": "Beinheben in Rückenlage, das unteren Bauch und Hüftbeuger ohne Geräte trainiert.",
+      "en": "Leg raise lying on your back that trains the lower abs and hip flexors without equipment."
+    },
+    "instructions": {
+      "de": [
+        "Lege dich auf den Rücken auf eine Matte oder Flachbank, lege die Hände unter das Gesäß oder halte dich hinter dem Kopf an der Bank fest.",
+        "Strecke die Beine, schließe sie und drücke den unteren Rücken in die Unterlage.",
+        "Hebe die gestreckten Beine an, bis sie senkrecht stehen, und atme dabei aus.",
+        "Hebe am Ende das Gesäß ein kleines Stück an, um den Bauch voll anzuspannen.",
+        "Senke die Beine langsam ab, bis sie knapp über dem Boden schweben, und atme ein.",
+        "Senke die Beine nur so tief, wie der untere Rücken am Boden bleibt; bei Hohlkreuz beuge die Knie leicht."
+      ],
+      "en": [
+        "Lie on your back on a mat or flat bench, place your hands under your glutes or hold the bench behind your head.",
+        "Straighten your legs, keep them together and press your lower back into the surface.",
+        "Raise your straight legs until they are vertical, breathing out.",
+        "At the top, lift your glutes slightly to fully contract your abs.",
+        "Lower your legs slowly until they hover just above the floor, breathing in.",
+        "Only lower your legs as far as your lower back stays down; if it arches, bend your knees slightly."
+      ]
+    },
+    "primaryMuscles": [
+      "ABS",
+      "HIP_FLEXORS"
+    ],
+    "secondaryMuscles": [],
+    "category": "ISOLATION",
+    "equipment": "BODYWEIGHT",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        377,
+        376
+      ],
+      "freeExerciseDb": [
+        "Flat_Bench_Lying_Leg_Raise"
+      ]
+    }
+  },
+  {
+    "key": "decline-bench-leg-raise",
+    "name": {
+      "de": "Beinheben (Negativbank)",
+      "en": "Decline bench leg raise"
+    },
+    "searchTerms": {
+      "de": [
+        "Decline Leg Raise",
+        "Beinheben auf der Negativbank"
+      ],
+      "en": [
+        "Decline leg raise"
+      ]
+    },
+    "summary": {
+      "de": "Beinheben auf der Negativbank mit Kopf oben, das unteren Bauch und Hüftbeuger durch den längeren Weg gegen die Schwerkraft fordert.",
+      "en": "Leg raise on a decline bench with your head at the top that works the lower abs and hip flexors through a longer range against gravity."
+    },
+    "instructions": {
+      "de": [
+        "Lege dich mit dem Kopf am oberen Ende auf die Negativbank und greife die Fußpolster oder den Bankrahmen hinter dem Kopf.",
+        "Strecke die Beine, schließe sie und spanne den Bauch an.",
+        "Hebe die Beine an, bis sie senkrecht über der Hüfte stehen, und rolle das Becken am Ende leicht von der Bank; atme dabei aus.",
+        "Halte oben kurz.",
+        "Senke die Beine langsam ab, bis sie in Verlängerung der Bank schweben, und atme ein.",
+        "Lass die Beine nicht fallen und halte den unteren Rücken auf der Bank; beuge bei Bedarf die Knie."
+      ],
+      "en": [
+        "Lie on the decline bench with your head at the high end and grab the foot pads or the bench frame behind your head.",
+        "Straighten your legs, keep them together and brace your abs.",
+        "Raise your legs until they are vertical over your hips and curl your pelvis slightly off the bench at the end; breathe out.",
+        "Pause briefly at the top.",
+        "Lower your legs slowly until they hover in line with the bench, breathing in.",
+        "Do not let your legs drop and keep your lower back on the bench; bend your knees if needed."
+      ]
+    },
+    "primaryMuscles": [
+      "ABS",
+      "HIP_FLEXORS"
+    ],
+    "secondaryMuscles": [],
+    "category": "ISOLATION",
+    "equipment": "BODYWEIGHT",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        1889
+      ],
+      "freeExerciseDb": [
+        "Decline_Reverse_Crunch"
+      ]
+    }
+  },
+  {
+    "key": "toes-to-bar",
+    "name": {
+      "de": "Toes to Bar",
+      "en": "Toes to bar"
+    },
+    "searchTerms": {
+      "de": [
+        "T2B",
+        "TTB",
+        "Toes-to-Bar"
+      ],
+      "en": [
+        "T2B",
+        "TTB",
+        "Toes-to-bar"
+      ]
+    },
+    "summary": {
+      "de": "Fortgeschrittene Hangübung, bei der die Füße die Stange berühren, für geraden Bauchmuskel, Hüftbeuger und Latissimus.",
+      "en": "Advanced hanging exercise in which your feet touch the bar, for the rectus abdominis, hip flexors and lats."
+    },
+    "instructions": {
+      "de": [
+        "Hänge dich mit schulterbreitem Griff an die Klimmzugstange und aktiviere die Schultern, indem du sie leicht nach unten ziehst.",
+        "Spanne den Bauch an und halte die Beine gestreckt und geschlossen.",
+        "Drücke die Stange leicht nach unten, rolle das Becken ein und führe die Füße bis an die Stange; atme dabei aus.",
+        "Berühre die Stange kurz mit den Fußspitzen zwischen den Händen.",
+        "Senke die Beine kontrolliert ab, bis du wieder ruhig hängst, und atme ein.",
+        "Baue die Übung über Beinheben im Hang auf und nutze nur so viel Schwung, wie du sicher abfangen kannst."
+      ],
+      "en": [
+        "Hang from the pull-up bar with a shoulder-width grip and engage your shoulders by pulling them slightly down.",
+        "Brace your abs and keep your legs straight and together.",
+        "Press down on the bar slightly, curl your pelvis and bring your feet up to the bar while breathing out.",
+        "Touch the bar briefly with your toes between your hands.",
+        "Lower your legs under control until you hang still again, breathing in.",
+        "Build up to it with hanging leg raises and only use as much swing as you can safely control."
+      ]
+    },
+    "primaryMuscles": [
+      "ABS",
+      "HIP_FLEXORS"
+    ],
+    "secondaryMuscles": [
+      "LATS",
+      "FOREARMS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "BODYWEIGHT",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        1529
+      ],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "plank",
+    "name": {
+      "de": "Unterarmstütz (Plank)",
+      "en": "Plank"
+    },
+    "searchTerms": {
+      "de": [
+        "Planke",
+        "Forearm Plank",
+        "Front Plank",
+        "Planking"
+      ],
+      "en": [
+        "Forearm plank",
+        "Front plank",
+        "Elbow plank",
+        "Planking"
+      ]
+    },
+    "summary": {
+      "de": "Halteübung im Unterarmstütz, die gerade und seitliche Bauchmuskulatur für die Rumpfstabilität trainiert.",
+      "en": "Isometric hold on your forearms that trains the rectus abdominis and obliques for core stability."
+    },
+    "instructions": {
+      "de": [
+        "Stütze dich auf die Unterarme, die Ellbogen liegen direkt unter den Schultern, und stelle die Füße hüftbreit auf die Zehenspitzen.",
+        "Hebe den Körper an, sodass Kopf, Schultern, Hüfte und Fersen eine gerade Linie bilden.",
+        "Spanne Bauch und Gesäß fest an und kippe das Becken leicht nach hinten, sodass kein Hohlkreuz entsteht.",
+        "Halte die Position 20 bis 60 Sekunden, je nach Trainingsstand.",
+        "Atme während des Haltens ruhig und gleichmäßig weiter, ohne die Spannung zu verlieren.",
+        "Lass die Hüfte weder durchhängen noch nach oben wandern; beende den Satz, sobald die Linie nicht mehr hält."
+      ],
+      "en": [
+        "Rest on your forearms with your elbows directly under your shoulders and set your feet hip-width apart on your toes.",
+        "Lift your body so head, shoulders, hips and heels form a straight line.",
+        "Squeeze your abs and glutes hard and tilt your pelvis slightly back so your lower back does not arch.",
+        "Hold the position for 20 to 60 seconds, depending on your level.",
+        "Keep breathing calmly and evenly during the hold without losing tension.",
+        "Do not let your hips sag or rise; end the set as soon as you can no longer hold the line."
+      ]
+    },
+    "primaryMuscles": [
+      "ABS"
+    ],
+    "secondaryMuscles": [
+      "OBLIQUES",
+      "FRONT_DELTS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "BODYWEIGHT",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        1307,
+        458
+      ],
+      "freeExerciseDb": [
+        "Plank"
+      ]
+    }
+  },
+  {
+    "key": "high-plank",
+    "name": {
+      "de": "Hoher Stütz (High Plank)",
+      "en": "High plank"
+    },
+    "searchTerms": {
+      "de": [
+        "Hohe Planke",
+        "Straight Arm Plank",
+        "Liegestütz-Halten"
+      ],
+      "en": [
+        "Straight-arm plank",
+        "Push-up plank",
+        "Push-up hold"
+      ]
+    },
+    "summary": {
+      "de": "Haltende Stützübung auf gestreckten Armen, die den Bauch und zusätzlich Schultern und Trizeps fordert.",
+      "en": "Isometric hold on straight arms that works the abs and additionally the shoulders and triceps."
+    },
+    "instructions": {
+      "de": [
+        "Gehe in die Liegestützposition: Hände direkt unter den Schultern, Arme gestreckt, Füße hüftbreit auf den Zehenspitzen.",
+        "Drücke den Boden aktiv weg, sodass die Schulterblätter nicht zusammenfallen.",
+        "Spanne Bauch und Gesäß an, bis Kopf, Schultern, Hüfte und Fersen eine gerade Linie bilden.",
+        "Halte die Position 20 bis 60 Sekunden.",
+        "Atme ruhig weiter und halte die Spannung über die ganze Zeit.",
+        "Überstrecke die Ellbogen nicht und lass weder die Hüfte durchhängen noch den Kopf nach unten fallen."
+      ],
+      "en": [
+        "Get into the push-up position: hands directly under your shoulders, arms straight, feet hip-width apart on your toes.",
+        "Actively push the floor away so your shoulder blades do not collapse together.",
+        "Squeeze your abs and glutes until head, shoulders, hips and heels form a straight line.",
+        "Hold the position for 20 to 60 seconds.",
+        "Keep breathing calmly and hold the tension the whole time.",
+        "Do not lock out your elbows hard and do not let your hips sag or your head drop."
+      ]
+    },
+    "primaryMuscles": [
+      "ABS"
+    ],
+    "secondaryMuscles": [
+      "OBLIQUES",
+      "FRONT_DELTS",
+      "TRICEPS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "BODYWEIGHT",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        1001
+      ],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "side-plank",
+    "name": {
+      "de": "Seitstütz",
+      "en": "Side plank"
+    },
+    "searchTerms": {
+      "de": [
+        "Side Plank",
+        "Seitlicher Unterarmstütz",
+        "Seitplanke",
+        "Seitenplanke"
+      ],
+      "en": [
+        "Side bridge",
+        "Lateral plank"
+      ]
+    },
+    "summary": {
+      "de": "Haltende Übung in Seitlage auf dem Unterarm, die vor allem den seitlichen Bauchmuskel und die seitliche Rumpfstabilität trainiert.",
+      "en": "Isometric hold on one forearm lying on your side that mainly trains the obliques and lateral core stability."
+    },
+    "instructions": {
+      "de": [
+        "Lege dich auf die Seite, stütze dich auf den Unterarm, den Ellbogen direkt unter der Schulter, und lege die Füße übereinander.",
+        "Hebe die Hüfte an, bis Kopf, Hüfte und Füße eine gerade Linie bilden.",
+        "Spanne Bauch und Gesäß an und schiebe die Hüfte leicht nach vorn, damit sie nicht nach hinten ausweicht.",
+        "Halte die Position 20 bis 45 Sekunden und wechsle dann die Seite.",
+        "Atme ruhig und gleichmäßig weiter.",
+        "Lass die Hüfte nicht absinken; zum Erleichtern stellst du das untere Knie gebeugt ab."
+      ],
+      "en": [
+        "Lie on your side, prop yourself up on your forearm with the elbow directly under your shoulder and stack your feet.",
+        "Lift your hips until head, hips and feet form a straight line.",
+        "Squeeze your abs and glutes and push your hips slightly forward so they do not drift back.",
+        "Hold the position for 20 to 45 seconds, then switch sides.",
+        "Keep breathing calmly and evenly.",
+        "Do not let your hips sink; to make it easier, rest your bottom knee bent on the floor."
+      ]
+    },
+    "primaryMuscles": [
+      "OBLIQUES"
+    ],
+    "secondaryMuscles": [
+      "ABS",
+      "SIDE_DELTS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "BODYWEIGHT",
+    "laterality": "UNILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        580,
+        1019,
+        2754,
+        1288
+      ],
+      "freeExerciseDb": [
+        "Side_Bridge"
+      ]
+    }
+  },
+  {
+    "key": "ab-wheel-rollout",
+    "name": {
+      "de": "Bauchroller (Ab Wheel)",
+      "en": "Ab wheel rollout"
+    },
+    "searchTerms": {
+      "de": [
+        "Ab Wheel Rollout",
+        "Ab Roller",
+        "Ab Rollout",
+        "Bauchrad"
+      ],
+      "en": [
+        "Ab roller",
+        "Ab rollout",
+        "Ab wheel",
+        "Wheel rollout"
+      ]
+    },
+    "summary": {
+      "de": "Ausrollen mit dem Bauchroller, das den geraden Bauchmuskel stark gegen das Durchhängen des Rumpfes fordert.",
+      "en": "Rolling out with an ab wheel that strongly challenges the rectus abdominis to keep the torso from sagging."
+    },
+    "instructions": {
+      "de": [
+        "Knie dich auf eine Matte, greife den Bauchroller mit beiden Händen und setze ihn unter den Schultern auf.",
+        "Spanne Bauch und Gesäß an und runde den oberen Rücken leicht, sodass das Becken nach hinten gekippt ist.",
+        "Atme ein und rolle langsam nach vorn, bis der Körper so gestreckt ist, wie du es ohne Hohlkreuz halten kannst.",
+        "Halte am vordersten Punkt kurz die Spannung.",
+        "Ziehe den Roller mit dem Bauch zurück unter die Schultern und atme dabei aus.",
+        "Rolle nur so weit, wie der untere Rücken neutral bleibt; Fortgeschrittene starten aus dem Stand statt vom Knie."
+      ],
+      "en": [
+        "Kneel on a mat, grip the ab wheel with both hands and place it on the floor under your shoulders.",
+        "Brace your abs and glutes and round your upper back slightly so your pelvis is tilted back.",
+        "Breathe in and roll forward slowly until your body is as extended as you can hold without arching your lower back.",
+        "Hold the tension briefly at the furthest point.",
+        "Pull the wheel back under your shoulders with your abs, breathing out.",
+        "Only roll as far as your lower back stays neutral; advanced lifters start from standing instead of their knees."
+      ]
+    },
+    "primaryMuscles": [
+      "ABS"
+    ],
+    "secondaryMuscles": [
+      "OBLIQUES",
+      "LATS",
+      "FRONT_DELTS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "OTHER",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        1573
+      ],
+      "freeExerciseDb": [
+        "Ab_Roller"
+      ]
+    }
+  },
+  {
+    "key": "barbell-rollout",
+    "name": {
+      "de": "Rollout (Langhantel)",
+      "en": "Barbell rollout"
+    },
+    "searchTerms": {
+      "de": [
+        "Barbell Rollout",
+        "Barbell Ab Rollout",
+        "Langhantel-Rollout"
+      ],
+      "en": [
+        "Barbell ab rollout"
+      ]
+    },
+    "summary": {
+      "de": "Ausrollen mit einer Langhantel mit runden Scheiben, das den geraden Bauchmuskel ähnlich stark wie der Bauchroller fordert.",
+      "en": "Rolling out with a barbell on round plates that challenges the rectus abdominis much like the ab wheel."
+    },
+    "instructions": {
+      "de": [
+        "Lade eine Langhantel mit runden Scheiben gleicher Größe, knie dich dahinter und greife die Stange schulterbreit.",
+        "Bring die Schultern über die Stange, spanne Bauch und Gesäß an und kippe das Becken leicht nach hinten.",
+        "Atme ein und rolle die Stange langsam nach vorn, bis der Körper fast gestreckt ist und der Rücken noch neutral bleibt.",
+        "Halte am vordersten Punkt kurz die Spannung.",
+        "Ziehe die Stange mit dem Bauch zurück unter die Schultern und atme dabei aus.",
+        "Vermeide ein Hohlkreuz und ziehe nicht nur mit den Armen; verkürze lieber den Weg."
+      ],
+      "en": [
+        "Load a barbell with round plates of equal size, kneel behind it and grip the bar shoulder-width.",
+        "Bring your shoulders over the bar, brace your abs and glutes and tilt your pelvis slightly back.",
+        "Breathe in and roll the bar forward slowly until your body is almost extended and your back is still neutral.",
+        "Hold the tension briefly at the furthest point.",
+        "Pull the bar back under your shoulders with your abs, breathing out.",
+        "Avoid arching your lower back and do not pull only with your arms; shorten the range instead."
+      ]
+    },
+    "primaryMuscles": [
+      "ABS"
+    ],
+    "secondaryMuscles": [
+      "OBLIQUES",
+      "LATS",
+      "FRONT_DELTS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "BARBELL",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        41
+      ],
+      "freeExerciseDb": [
+        "Barbell_Ab_Rollout",
+        "Barbell_Ab_Rollout_-_On_Knees"
+      ]
+    }
+  },
+  {
+    "key": "suspension-fallout",
+    "name": {
+      "de": "Fallout",
+      "en": "Suspension fallout"
+    },
+    "searchTerms": {
+      "de": [
+        "TRX Fallout",
+        "TRX Rollout",
+        "Suspension Fallout"
+      ],
+      "en": [
+        "TRX fallout",
+        "TRX rollout",
+        "Suspended fallout"
+      ]
+    },
+    "summary": {
+      "de": "Ausrollen im Stand am Schlingentrainer, bei dem du über den Körperwinkel steuerst, wie stark der gerade Bauchmuskel arbeiten muss.",
+      "en": "Standing rollout on a suspension trainer where your body angle controls how hard the rectus abdominis has to work."
+    },
+    "instructions": {
+      "de": [
+        "Stelle die Schlingen auf etwa Hüfthöhe ein, greife die Griffe mit gestreckten Armen und lehne dich mit dem Körper in einer Linie leicht nach vorn.",
+        "Spanne Bauch und Gesäß an und kippe das Becken leicht nach hinten.",
+        "Atme ein und führe die gestreckten Arme langsam nach vorn über den Kopf, während der Körper nach vorn kippt.",
+        "Halte am tiefsten Punkt kurz, solange der Rücken neutral bleibt.",
+        "Ziehe die Arme mit dem Bauch zurück nach unten vor die Hüfte und atme dabei aus.",
+        "Je weiter deine Füße hinter dem Aufhängepunkt stehen, desto schwerer wird es; lass die Hüfte nicht durchhängen."
+      ],
+      "en": [
+        "Set the straps to about hip height, hold the handles with straight arms and lean slightly forward with your body in one line.",
+        "Brace your abs and glutes and tilt your pelvis slightly back.",
+        "Breathe in and move your straight arms slowly forward overhead as your body tips forward.",
+        "Pause briefly at the lowest point while your back stays neutral.",
+        "Pull your arms back down in front of your hips using your abs, breathing out.",
+        "The further your feet are behind the anchor point, the harder it gets; do not let your hips sag."
+      ]
+    },
+    "primaryMuscles": [
+      "ABS"
+    ],
+    "secondaryMuscles": [
+      "OBLIQUES",
+      "LATS",
+      "FRONT_DELTS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "SUSPENSION",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        1246
+      ],
+      "freeExerciseDb": [
+        "Suspended_Fallout"
+      ]
+    }
+  },
+  {
+    "key": "stability-ball-knee-tuck",
+    "name": {
+      "de": "Knie-Anziehen (Gymnastikball)",
+      "en": "Stability ball knee tuck"
+    },
+    "searchTerms": {
+      "de": [
+        "Stability Ball Knee Tuck",
+        "Swiss Ball Knee Tuck",
+        "Knie-Anziehen auf dem Pezziball"
+      ],
+      "en": [
+        "Swiss ball knee tuck",
+        "Exercise ball pull-in",
+        "Stability ball jackknife"
+      ]
+    },
+    "summary": {
+      "de": "Knie-Anziehen im Liegestütz mit den Schienbeinen auf dem Gymnastikball für geraden Bauchmuskel und Hüftbeuger.",
+      "en": "Knee tuck in a push-up position with your shins on a stability ball for the rectus abdominis and hip flexors."
+    },
+    "instructions": {
+      "de": [
+        "Gehe in den Liegestütz und lege die Schienbeine auf den Gymnastikball; die Hände stehen direkt unter den Schultern.",
+        "Spanne Bauch und Gesäß an, bis der Körper eine gerade Linie bildet.",
+        "Ziehe die Knie Richtung Brust, sodass der Ball unter dir nach vorn rollt, und atme dabei aus.",
+        "Halte kurz, wenn die Knie unter der Hüfte sind und das Becken leicht eingerollt ist.",
+        "Strecke die Beine kontrolliert zurück in die Ausgangsposition und atme ein.",
+        "Halte die Schultern über den Händen und lass die Hüfte beim Strecken nicht durchhängen."
+      ],
+      "en": [
+        "Get into a push-up position with your shins on the stability ball and your hands directly under your shoulders.",
+        "Brace your abs and glutes until your body forms a straight line.",
+        "Pull your knees towards your chest so the ball rolls forward under you, breathing out.",
+        "Pause briefly when your knees are under your hips and your pelvis is slightly curled.",
+        "Extend your legs under control back to the start and breathe in.",
+        "Keep your shoulders over your hands and do not let your hips sag as you extend."
+      ]
+    },
+    "primaryMuscles": [
+      "ABS",
+      "HIP_FLEXORS"
+    ],
+    "secondaryMuscles": [
+      "FRONT_DELTS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "STABILITY_BALL",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [],
+      "freeExerciseDb": [
+        "Exercise_Ball_Pull-In"
+      ]
+    }
+  },
+  {
+    "key": "russian-twist",
+    "name": {
+      "de": "Russian Twist",
+      "en": "Russian twist"
+    },
+    "searchTerms": {
+      "de": [
+        "Russian Twists",
+        "Russische Drehung"
+      ],
+      "en": [
+        "Russian twists"
+      ]
+    },
+    "summary": {
+      "de": "Rumpfdrehung im Sitzen mit angehobenem Oberkörper, die vor allem den seitlichen Bauchmuskel trainiert.",
+      "en": "Seated torso rotation with your upper body leaned back that mainly trains the obliques."
+    },
+    "instructions": {
+      "de": [
+        "Setze dich auf den Boden, beuge die Knie, lehne den Oberkörper mit geradem Rücken etwa 45 Grad nach hinten und halte die Hände oder ein Gewicht vor der Brust.",
+        "Spanne den Bauch an; Fortgeschrittene heben die Füße vom Boden ab.",
+        "Drehe den Oberkörper zu einer Seite, bis die Hände neben der Hüfte sind, und atme dabei aus.",
+        "Halte die Drehung kurz.",
+        "Drehe kontrolliert über die Mitte zur anderen Seite und atme in der Mitte ein.",
+        "Drehe aus dem Rumpf und nicht nur mit den Armen und halte den Rücken gerade statt rund."
+      ],
+      "en": [
+        "Sit on the floor, bend your knees, lean back about 45 degrees with a straight back and hold your hands or a weight in front of your chest.",
+        "Brace your abs; advanced lifters lift their feet off the floor.",
+        "Rotate your torso to one side until your hands are next to your hip, breathing out.",
+        "Hold the twist briefly.",
+        "Rotate under control through the middle to the other side, breathing in as you pass the centre.",
+        "Rotate from your torso, not just your arms, and keep your back straight rather than rounded."
+      ]
+    },
+    "primaryMuscles": [
+      "OBLIQUES"
+    ],
+    "secondaryMuscles": [
+      "ABS",
+      "HIP_FLEXORS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "BODYWEIGHT",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        1193,
+        1089
+      ],
+      "freeExerciseDb": [
+        "Russian_Twist",
+        "Plate_Twist"
+      ]
+    }
+  },
+  {
+    "key": "cable-woodchopper",
+    "name": {
+      "de": "Holzhacker",
+      "en": "Cable woodchopper"
+    },
+    "searchTerms": {
+      "de": [
+        "Woodchopper",
+        "Wood Chop",
+        "Cable Woodchopper",
+        "Cable Wood Chop",
+        "Holzhacken am Kabelzug"
+      ],
+      "en": [
+        "Woodchopper",
+        "Wood chop",
+        "Cable wood chop",
+        "Cable chop"
+      ]
+    },
+    "summary": {
+      "de": "Diagonale Rumpfdrehung am Kabelzug von oben nach unten, die den seitlichen Bauchmuskel kraftvoll trainiert.",
+      "en": "Diagonal torso rotation on the cable from high to low that trains the obliques powerfully."
+    },
+    "instructions": {
+      "de": [
+        "Stelle den Kabelzug auf die oberste Position, stelle dich seitlich davor und greife den Griff mit beiden Händen über der Schulter, die näher am Turm ist.",
+        "Stelle die Füße etwas breiter als schulterbreit, beuge die Knie leicht und strecke die Arme.",
+        "Ziehe den Griff diagonal vor dem Körper nach unten zur gegenüberliegenden Hüfte, indem du den Rumpf drehst, und atme dabei aus.",
+        "Halte unten kurz, die Arme bleiben fast gestreckt.",
+        "Führe den Griff kontrolliert auf derselben Bahn zurück und atme ein.",
+        "Erzeuge die Drehung aus dem Rumpf, nicht aus den Armen, und mache alle Wiederholungen einer Seite, bevor du wechselst; von unten nach oben trainierst du die Gegenrichtung."
+      ],
+      "en": [
+        "Set the pulley to the highest position, stand side-on to the tower and grab the handle with both hands above the shoulder closest to it.",
+        "Set your feet a little wider than shoulder width, bend your knees slightly and straighten your arms.",
+        "Pull the handle diagonally across your body down to the opposite hip by rotating your torso, breathing out.",
+        "Pause briefly at the bottom with your arms almost straight.",
+        "Return the handle under control along the same path, breathing in.",
+        "Drive the rotation from your torso, not your arms, and finish all reps on one side before switching; low to high trains the opposite direction."
+      ]
+    },
+    "primaryMuscles": [
+      "OBLIQUES"
+    ],
+    "secondaryMuscles": [
+      "ABS",
+      "FRONT_DELTS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "CABLE",
+    "laterality": "UNILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        145
+      ],
+      "freeExerciseDb": [
+        "Standing_Cable_Wood_Chop",
+        "Standing_Cable_Lift"
+      ]
+    }
+  },
+  {
+    "key": "cable-pallof-press",
+    "name": {
+      "de": "Pallof Press (Kabelzug)",
+      "en": "Cable Pallof press"
+    },
+    "searchTerms": {
+      "de": [
+        "Pallof Press",
+        "Paloff Press",
+        "Cable Pallof Press"
+      ],
+      "en": [
+        "Pallof press",
+        "Paloff press",
+        "Anti-rotation press"
+      ]
+    },
+    "summary": {
+      "de": "Anti-Rotationsübung am Kabelzug, bei der du den Rumpf gegen seitlichen Zug stabil hältst, für seitlichen und geraden Bauchmuskel.",
+      "en": "Anti-rotation exercise on the cable in which you keep your torso stable against a sideways pull, for the obliques and rectus abdominis."
+    },
+    "instructions": {
+      "de": [
+        "Stelle den Kabelzug auf Brusthöhe, stelle dich seitlich davor und halte den Griff mit beiden Händen vor der Brust.",
+        "Gehe einen Schritt vom Turm weg, bis Spannung auf dem Kabel ist, stelle die Füße schulterbreit und spanne Bauch und Gesäß an.",
+        "Drücke den Griff gerade nach vorn, bis die Arme gestreckt sind, und atme dabei aus.",
+        "Halte die gestreckten Arme zwei bis drei Sekunden, ohne dass sich der Rumpf zum Turm dreht.",
+        "Führe den Griff kontrolliert zurück zur Brust und atme ein.",
+        "Die Hüfte und die Schultern zeigen die ganze Zeit nach vorn; mache alle Wiederholungen einer Seite, bevor du wechselst."
+      ],
+      "en": [
+        "Set the pulley to chest height, stand side-on to the tower and hold the handle with both hands at your chest.",
+        "Step away from the tower until the cable is under tension, set your feet shoulder-width and brace your abs and glutes.",
+        "Press the handle straight out in front of your chest until your arms are straight, breathing out.",
+        "Hold your arms extended for two to three seconds without letting your torso rotate towards the tower.",
+        "Bring the handle back to your chest under control and breathe in.",
+        "Hips and shoulders face forward the whole time; finish all reps on one side before switching."
+      ]
+    },
+    "primaryMuscles": [
+      "OBLIQUES",
+      "ABS"
+    ],
+    "secondaryMuscles": [
+      "FRONT_DELTS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "CABLE",
+    "laterality": "UNILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        1194
+      ],
+      "freeExerciseDb": [
+        "Pallof_Press",
+        "Pallof_Press_With_Rotation"
+      ]
+    }
+  },
+  {
+    "key": "band-pallof-press",
+    "name": {
+      "de": "Pallof Press (Band)",
+      "en": "Band Pallof press"
+    },
+    "searchTerms": {
+      "de": [
+        "Band Pallof Press",
+        "Pallof Press mit Widerstandsband"
+      ],
+      "en": [
+        "Banded Pallof press",
+        "Resistance band Pallof press"
+      ]
+    },
+    "summary": {
+      "de": "Anti-Rotationsübung mit Widerstandsband, die seitlichen und geraden Bauchmuskel ohne Kabelzug trainiert.",
+      "en": "Anti-rotation exercise with a resistance band that trains the obliques and rectus abdominis without a cable machine."
+    },
+    "instructions": {
+      "de": [
+        "Befestige das Band auf Brusthöhe an einem stabilen Punkt, stelle dich seitlich dazu und halte das Bandende mit beiden Händen vor der Brust.",
+        "Gehe seitlich weg, bis das Band gespannt ist, stelle die Füße schulterbreit und spanne Bauch und Gesäß an.",
+        "Drücke die Hände gerade nach vorn, bis die Arme gestreckt sind, und atme dabei aus.",
+        "Halte die gestreckten Arme zwei bis drei Sekunden, ohne dem Zug des Bandes nachzugeben.",
+        "Führe die Hände kontrolliert zurück zur Brust und atme ein.",
+        "Steuere den Widerstand über den Abstand zum Befestigungspunkt und mache alle Wiederholungen einer Seite, bevor du wechselst."
+      ],
+      "en": [
+        "Anchor the band at chest height to a sturdy point, stand side-on to it and hold the band end with both hands at your chest.",
+        "Step sideways until the band is taut, set your feet shoulder-width and brace your abs and glutes.",
+        "Press your hands straight out in front of your chest until your arms are straight, breathing out.",
+        "Hold your arms extended for two to three seconds without giving in to the band's pull.",
+        "Bring your hands back to your chest under control and breathe in.",
+        "Adjust the resistance by your distance from the anchor and finish all reps on one side before switching."
+      ]
+    },
+    "primaryMuscles": [
+      "OBLIQUES",
+      "ABS"
+    ],
+    "secondaryMuscles": [
+      "FRONT_DELTS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "BAND",
+    "laterality": "UNILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "dead-bug",
+    "name": {
+      "de": "Dead Bug",
+      "en": "Dead bug"
+    },
+    "searchTerms": {
+      "de": [
+        "Deadbug",
+        "Dead Bugs",
+        "Toter Käfer"
+      ],
+      "en": [
+        "Deadbug",
+        "Dead bugs"
+      ]
+    },
+    "summary": {
+      "de": "Kontrollierte Bodenübung in Rückenlage mit gegengleichem Strecken von Arm und Bein, die den tiefen und geraden Bauchmuskel für die Rumpfstabilität trainiert.",
+      "en": "Controlled floor exercise on your back with opposite arm and leg extensions that trains the deep core and rectus abdominis for stability."
+    },
+    "instructions": {
+      "de": [
+        "Lege dich auf den Rücken, strecke die Arme senkrecht zur Decke und hebe die Beine an, sodass Hüfte und Knie 90 Grad gebeugt sind.",
+        "Drücke den unteren Rücken aktiv in den Boden und spanne den Bauch an.",
+        "Strecke langsam den rechten Arm nach hinten und das linke Bein nach vorn, bis beide knapp über dem Boden schweben, und atme dabei aus.",
+        "Halte die gestreckte Position kurz, ohne dass der untere Rücken abhebt.",
+        "Führe Arm und Bein zurück in die Ausgangsposition, atme ein und wechsle zur anderen Seite.",
+        "Bewege dich langsam; sobald der Rücken ins Hohlkreuz geht, strecke Arm und Bein weniger weit."
+      ],
+      "en": [
+        "Lie on your back, reach your arms straight up to the ceiling and lift your legs so hips and knees are bent 90 degrees.",
+        "Actively press your lower back into the floor and brace your abs.",
+        "Slowly extend your right arm overhead and your left leg forward until both hover just above the floor, breathing out.",
+        "Hold the extended position briefly without your lower back lifting.",
+        "Return arm and leg to the start, breathe in and switch to the other side.",
+        "Move slowly; as soon as your back arches, extend your arm and leg less far."
+      ]
+    },
+    "primaryMuscles": [
+      "ABS"
+    ],
+    "secondaryMuscles": [
+      "OBLIQUES",
+      "HIP_FLEXORS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "BODYWEIGHT",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        178,
+        2752
+      ],
+      "freeExerciseDb": [
+        "Dead_Bug"
+      ]
+    }
+  },
+  {
+    "key": "hollow-hold",
+    "name": {
+      "de": "Hollow Hold",
+      "en": "Hollow hold"
+    },
+    "searchTerms": {
+      "de": [
+        "Hollow Body Hold",
+        "Hollow Body",
+        "Schiffchen"
+      ],
+      "en": [
+        "Hollow body hold",
+        "Hollow body"
+      ]
+    },
+    "summary": {
+      "de": "Haltende Übung in Rückenlage mit angehobenen Armen und Beinen, die den geraden Bauchmuskel und die Körperspannung trainiert.",
+      "en": "Isometric hold on your back with arms and legs lifted that trains the rectus abdominis and full-body tension."
+    },
+    "instructions": {
+      "de": [
+        "Lege dich auf den Rücken, strecke die Arme über den Kopf und die Beine nach vorn.",
+        "Drücke den unteren Rücken fest in den Boden und spanne den Bauch an.",
+        "Hebe Schultern, Arme und gestreckte Beine gleichzeitig wenige Zentimeter vom Boden ab, sodass der Körper eine flache Schale bildet.",
+        "Halte die Position 20 bis 45 Sekunden.",
+        "Atme flach und gleichmäßig weiter, ohne die Spannung im Bauch zu lösen.",
+        "Hebt sich der untere Rücken, beuge die Knie oder nimm die Arme neben den Körper; steigere erst, wenn die Position sauber hält."
+      ],
+      "en": [
+        "Lie on your back with your arms extended overhead and your legs straight.",
+        "Press your lower back firmly into the floor and brace your abs.",
+        "Lift your shoulders, arms and straight legs a few centimetres off the floor at the same time so your body forms a shallow dish.",
+        "Hold the position for 20 to 45 seconds.",
+        "Keep breathing shallowly and evenly without releasing the tension in your abs.",
+        "If your lower back lifts, bend your knees or bring your arms to your sides; only progress once the position holds cleanly."
+      ]
+    },
+    "primaryMuscles": [
+      "ABS"
+    ],
+    "secondaryMuscles": [
+      "HIP_FLEXORS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "BODYWEIGHT",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        297
+      ],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "landmine-rotation",
+    "name": {
+      "de": "Landmine Rotation",
+      "en": "Landmine rotation"
+    },
+    "searchTerms": {
+      "de": [
+        "Landmine Twist",
+        "Landmine 180",
+        "Landmine-Rotation"
+      ],
+      "en": [
+        "Landmine twist",
+        "Landmine 180",
+        "Landmine 180s"
+      ]
+    },
+    "summary": {
+      "de": "Stehende Rumpfdrehung mit der Langhantel in der Landmine, die den seitlichen Bauchmuskel kraftvoll unter Last trainiert.",
+      "en": "Standing torso rotation with a barbell in a landmine that trains the obliques powerfully under load."
+    },
+    "instructions": {
+      "de": [
+        "Stecke eine Langhantel in die Landmine, stelle dich schulterbreit davor und greife das Stangenende mit beiden Händen auf Brusthöhe mit gestreckten Armen.",
+        "Spanne Bauch und Gesäß an und beuge die Knie leicht.",
+        "Führe die Stange in einem Bogen zu einer Hüfte, indem du Rumpf und Hüfte drehst, und atme dabei aus; der hintere Fuß darf sich mitdrehen.",
+        "Bremse die Stange neben der Hüfte kontrolliert ab.",
+        "Führe die Stange mit dem Rumpf zurück über die Mitte zur anderen Seite und atme in der Mitte ein.",
+        "Halte die Arme fast gestreckt und den Rücken gerade; beginne mit leichtem Gewicht, die Bremsphase ist die anspruchsvollste."
+      ],
+      "en": [
+        "Place a barbell in the landmine, stand shoulder-width in front of it and hold the bar end with both hands at chest height, arms straight.",
+        "Brace your abs and glutes and bend your knees slightly.",
+        "Arc the bar down to one hip by rotating your torso and hips, breathing out; your back foot may pivot.",
+        "Decelerate the bar under control next to your hip.",
+        "Drive the bar back through the middle to the other side with your torso, breathing in at the centre.",
+        "Keep your arms almost straight and your back neutral; start light, because slowing the bar down is the hardest part."
+      ]
+    },
+    "primaryMuscles": [
+      "OBLIQUES"
+    ],
+    "secondaryMuscles": [
+      "ABS",
+      "FRONT_DELTS",
+      "GLUTES"
+    ],
+    "category": "ISOLATION",
+    "equipment": "LANDMINE",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        1779
+      ],
+      "freeExerciseDb": [
+        "Landmine_180s"
+      ]
+    }
+  },
+  {
+    "key": "dumbbell-side-bend",
+    "name": {
+      "de": "Seitneigen (Kurzhantel)",
+      "en": "Dumbbell side bend"
+    },
+    "searchTerms": {
+      "de": [
+        "Side Bend",
+        "Dumbbell Side Bend",
+        "Seitbeugen",
+        "Seitbeugen mit Kurzhantel",
+        "Seitneigung mit Kurzhantel"
+      ],
+      "en": [
+        "Side bend"
+      ]
+    },
+    "summary": {
+      "de": "Seitliches Neigen des Oberkörpers mit einer Kurzhantel, das den seitlichen Bauchmuskel der Gegenseite trainiert.",
+      "en": "Bending the torso to the side with a dumbbell, which trains the obliques on the opposite side."
+    },
+    "instructions": {
+      "de": [
+        "Stelle dich hüftbreit hin, halte eine Kurzhantel mit gestrecktem Arm seitlich neben dem Oberschenkel und lege die freie Hand an die Hüfte.",
+        "Spanne Bauch und Gesäß an und richte dich aufrecht auf.",
+        "Neige den Oberkörper zur Seite der Hantel, bis du eine Dehnung in der Gegenseite spürst, und atme dabei ein.",
+        "Halte kurz am tiefsten Punkt, ohne dich nach vorn oder hinten zu drehen.",
+        "Ziehe dich mit der Gegenseite zurück in den aufrechten Stand und leicht darüber hinaus, während du ausatmest.",
+        "Bewege dich nur seitlich und halte nicht in jeder Hand eine Hantel, sonst heben sich die Gewichte gegenseitig auf; mache alle Wiederholungen einer Seite, bevor du wechselst."
+      ],
+      "en": [
+        "Stand hip-width apart, hold a dumbbell with a straight arm at the side of your thigh and place your free hand on your hip.",
+        "Brace your abs and glutes and stand tall.",
+        "Bend your torso towards the dumbbell side until you feel a stretch on the opposite side, breathing in.",
+        "Pause briefly at the lowest point without twisting forward or back.",
+        "Pull yourself back up to standing and slightly beyond using the opposite side, breathing out.",
+        "Move only sideways and do not hold a dumbbell in each hand, as the weights cancel each other out; finish all reps on one side before switching."
+      ]
+    },
+    "primaryMuscles": [
+      "OBLIQUES"
+    ],
+    "secondaryMuscles": [
+      "LOWER_BACK"
+    ],
+    "category": "ISOLATION",
+    "equipment": "DUMBBELL",
+    "laterality": "UNILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        1650,
+        1188,
+        577
+      ],
+      "freeExerciseDb": [
+        "Dumbbell_Side_Bend"
+      ]
+    }
+  },
+  {
+    "key": "cable-side-bend",
+    "name": {
+      "de": "Seitneigen (Kabelzug)",
+      "en": "Cable side bend"
+    },
+    "searchTerms": {
+      "de": [
+        "Cable Side Bend",
+        "Seitbeugen am Kabelzug",
+        "Seitneigung am Kabelzug"
+      ],
+      "en": []
+    },
+    "summary": {
+      "de": "Seitliches Neigen am unteren Kabelzug, das den seitlichen Bauchmuskel mit gleichmäßiger Spannung über den ganzen Weg trainiert.",
+      "en": "Side bend on the low cable that trains the obliques with constant tension through the whole range."
+    },
+    "instructions": {
+      "de": [
+        "Stelle den Kabelzug auf die unterste Position, stelle dich seitlich davor und greife den Griff mit der Hand, die näher am Turm ist.",
+        "Gehe einen kleinen Schritt weg, bis das Gewicht abhebt, und richte dich aufrecht auf; die freie Hand liegt an der Hüfte.",
+        "Lass dich vom Kabel zur Seite des Turms neigen, bis du eine Dehnung in der Gegenseite spürst, und atme ein.",
+        "Halte kurz am tiefsten Punkt.",
+        "Ziehe dich mit der Gegenseite zurück in den aufrechten Stand und leicht darüber hinaus, während du ausatmest.",
+        "Der Arm bleibt gestreckt und zieht nicht mit; mache alle Wiederholungen einer Seite, bevor du wechselst."
+      ],
+      "en": [
+        "Set the pulley to the lowest position, stand side-on to the tower and grab the handle with the hand closest to it.",
+        "Step slightly away until the weight lifts and stand tall; your free hand rests on your hip.",
+        "Let the cable bend you towards the tower until you feel a stretch on the opposite side, breathing in.",
+        "Pause briefly at the lowest point.",
+        "Pull yourself back up to standing and slightly beyond using the opposite side, breathing out.",
+        "Your arm stays straight and does not pull; finish all reps on one side before switching."
+      ]
+    },
+    "primaryMuscles": [
+      "OBLIQUES"
+    ],
+    "secondaryMuscles": [
+      "LOWER_BACK"
+    ],
+    "category": "ISOLATION",
+    "equipment": "CABLE",
+    "laterality": "UNILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "dragon-flag",
+    "name": {
+      "de": "Dragon Flag",
+      "en": "Dragon flag"
+    },
+    "searchTerms": {
+      "de": [
+        "Dragonflag",
+        "Dragon Flags",
+        "Drachenflagge"
+      ],
+      "en": [
+        "Dragonflag",
+        "Dragon flags"
+      ]
+    },
+    "summary": {
+      "de": "Sehr anspruchsvolle Übung auf der Bank, bei der du den gestreckten Körper nur auf den Schultern abgestützt absenkst, für den gesamten Bauch.",
+      "en": "Very demanding bench exercise in which you lower your straight body supported only on your shoulders, for the whole abdominal wall."
+    },
+    "instructions": {
+      "de": [
+        "Lege dich auf eine Flachbank und greife hinter dem Kopf fest die Bank oder einen stabilen Pfosten.",
+        "Hebe Hüfte und Beine an, bis der Körper fast senkrecht auf den oberen Schultern steht, und spanne Bauch und Gesäß fest an.",
+        "Senke den gestreckten Körper langsam ab, sodass Schultern, Hüfte und Füße eine Linie bilden, und atme dabei gleichmäßig ein.",
+        "Stoppe knapp über der Bank, ohne in der Hüfte einzuknicken.",
+        "Ziehe den Körper als Einheit zurück nach oben oder beuge zum Hochkommen die Knie und atme dabei aus.",
+        "Baue die Übung über reine Absenkphasen oder mit gebeugten Knien auf; sobald die Hüfte einknickt, beende den Satz."
+      ],
+      "en": [
+        "Lie on a flat bench and grip the bench or a sturdy post firmly behind your head.",
+        "Lift your hips and legs until your body is almost vertical on your upper shoulders and squeeze your abs and glutes hard.",
+        "Lower your straight body slowly so shoulders, hips and feet form one line, breathing in steadily.",
+        "Stop just above the bench without bending at the hips.",
+        "Pull your body back up as one unit, or bend your knees to come back up, breathing out.",
+        "Build up with lowering-only reps or bent knees; end the set as soon as your hips bend."
+      ]
+    },
+    "primaryMuscles": [
+      "ABS"
+    ],
+    "secondaryMuscles": [
+      "OBLIQUES",
+      "HIP_FLEXORS",
+      "LATS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "BODYWEIGHT",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        1409
+      ],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "machine-torso-rotation",
+    "name": {
+      "de": "Rumpfrotation (Maschine)",
+      "en": "Machine torso rotation"
+    },
+    "searchTerms": {
+      "de": [
+        "Rotary Torso",
+        "Torso Rotation",
+        "Rumpfdrehmaschine",
+        "Rumpfrotationsmaschine"
+      ],
+      "en": [
+        "Rotary torso",
+        "Rotary torso machine",
+        "Torso twist machine"
+      ]
+    },
+    "summary": {
+      "de": "Geführte Rumpfdrehung an der Rotationsmaschine, die den seitlichen Bauchmuskel mit einstellbarem Gewicht trainiert.",
+      "en": "Guided torso rotation on the rotary machine that trains the obliques with adjustable weight."
+    },
+    "instructions": {
+      "de": [
+        "Stelle die Startposition auf eine Seite ein, setze oder knie dich in die Maschine und fixiere Beine oder Hüfte unter den Polstern.",
+        "Lege die Arme an die Polster oder greife die Griffe und richte dich aufrecht auf.",
+        "Drehe den Oberkörper gegen den Widerstand zur Gegenseite und atme dabei aus.",
+        "Halte die Endposition kurz.",
+        "Drehe kontrolliert zurück in die Startposition und atme ein.",
+        "Die Bewegung kommt aus dem Rumpf, nicht aus Schwung oder den Armen; mache alle Wiederholungen einer Seite, bevor du die Maschine umstellst."
+      ],
+      "en": [
+        "Set the start position to one side, sit or kneel in the machine and lock your legs or hips under the pads.",
+        "Place your arms against the pads or grab the handles and sit tall.",
+        "Rotate your torso against the resistance to the opposite side, breathing out.",
+        "Hold the end position briefly.",
+        "Rotate back to the start under control and breathe in.",
+        "The movement comes from your torso, not momentum or your arms; finish all reps on one side before resetting the machine."
+      ]
+    },
+    "primaryMuscles": [
+      "OBLIQUES"
+    ],
+    "secondaryMuscles": [
+      "ABS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "MACHINE",
+    "laterality": "UNILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        1374
+      ],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "l-sit",
+    "name": {
+      "de": "L-Sitz",
+      "en": "L-sit"
+    },
+    "searchTerms": {
+      "de": [
+        "L-Sit",
+        "L Sit",
+        "L-Hold",
+        "Winkelstütz"
+      ],
+      "en": [
+        "L sit",
+        "L-hold"
+      ]
+    },
+    "summary": {
+      "de": "Haltende Stützübung mit waagerecht gestreckten Beinen, die geraden Bauchmuskel, Hüftbeuger und Trizeps fordert.",
+      "en": "Isometric support hold with legs straight out horizontally that works the rectus abdominis, hip flexors and triceps."
+    },
+    "instructions": {
+      "de": [
+        "Stütze dich auf Parallettes, einen Dipbarren oder zwei Bänke, die Arme sind gestreckt und die Schultern nach unten gedrückt.",
+        "Spanne den Bauch an und hebe den Körper aus den Schultern an.",
+        "Hebe die gestreckten Beine nach vorn, bis sie waagerecht sind und mit dem Oberkörper ein L bilden.",
+        "Halte die Position 10 bis 30 Sekunden.",
+        "Atme flach und gleichmäßig weiter und senke die Beine am Ende kontrolliert ab.",
+        "Lass die Schultern nicht zu den Ohren sinken; als Einstieg hältst du die Knie angezogen (Tuck L-Sitz)."
+      ],
+      "en": [
+        "Support yourself on parallettes, dip bars or two benches with straight arms and your shoulders pushed down.",
+        "Brace your abs and lift your body up from your shoulders.",
+        "Raise your straight legs forward until they are horizontal and form an L with your torso.",
+        "Hold the position for 10 to 30 seconds.",
+        "Keep breathing shallowly and evenly and lower your legs under control at the end.",
+        "Do not let your shoulders sink towards your ears; as a starting point, hold your knees tucked (tuck L-sit)."
+      ]
+    },
+    "primaryMuscles": [
+      "ABS",
+      "HIP_FLEXORS"
+    ],
+    "secondaryMuscles": [
+      "TRICEPS",
+      "QUADS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "BODYWEIGHT",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        382,
+        1852,
+        1853,
+        1704
+      ],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "heel-touches",
+    "name": {
+      "de": "Heel Touches",
+      "en": "Heel touches"
+    },
+    "searchTerms": {
+      "de": [
+        "Heel Touch",
+        "Heel Taps",
+        "Fersenberührungen",
+        "Fersentippen"
+      ],
+      "en": [
+        "Heel taps",
+        "Alternating heel touches"
+      ]
+    },
+    "summary": {
+      "de": "Seitliches Greifen zu den Fersen in Rückenlage, das den seitlichen Bauchmuskel mit kleiner Bewegung trainiert.",
+      "en": "Reaching sideways to your heels while lying on your back, which trains the obliques with a small movement."
+    },
+    "instructions": {
+      "de": [
+        "Lege dich auf den Rücken, stelle die Füße etwas weiter als hüftbreit auf und strecke die Arme neben dem Körper.",
+        "Hebe die Schultern leicht vom Boden ab und spanne den Bauch an.",
+        "Neige den Oberkörper seitlich und greife mit der rechten Hand zur rechten Ferse, während du ausatmest.",
+        "Halte kurz, wenn du die Ferse berührst.",
+        "Gehe über die Mitte zur anderen Seite und greife zur linken Ferse; atme in der Mitte ein.",
+        "Die Schultern bleiben während des ganzen Satzes über dem Boden; bewege dich seitlich, nicht nach oben."
+      ],
+      "en": [
+        "Lie on your back, set your feet a little wider than hip-width and extend your arms by your sides.",
+        "Lift your shoulders slightly off the floor and brace your abs.",
+        "Bend your torso sideways and reach your right hand to your right heel while breathing out.",
+        "Pause briefly as you touch your heel.",
+        "Move through the middle to the other side and reach for your left heel, breathing in at the centre.",
+        "Your shoulders stay off the floor for the whole set; move sideways, not upwards."
+      ]
+    },
+    "primaryMuscles": [
+      "OBLIQUES"
+    ],
+    "secondaryMuscles": [
+      "ABS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "BODYWEIGHT",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        1411
+      ],
+      "freeExerciseDb": [
+        "Alternate_Heel_Touchers"
+      ]
+    }
+  },
+  {
+    "key": "suitcase-carry",
+    "name": {
+      "de": "Suitcase Carry",
+      "en": "Suitcase carry"
+    },
+    "searchTerms": {
+      "de": [
+        "Koffertragen",
+        "Einarmiger Farmer's Walk",
+        "One Arm Farmer's Walk"
+      ],
+      "en": [
+        "Single-arm farmer's walk",
+        "One-arm farmer's carry",
+        "Suitcase walk"
+      ]
+    },
+    "summary": {
+      "de": "Gehen mit einem schweren Gewicht in einer Hand, bei dem der seitliche Bauchmuskel den Rumpf gegen das Seitwärtskippen stabilisiert.",
+      "en": "Walking with a heavy weight in one hand, where the obliques keep your torso from tipping sideways."
+    },
+    "instructions": {
+      "de": [
+        "Stelle eine schwere Kurzhantel oder Kettlebell neben deinen Fuß, beuge die Knie mit geradem Rücken und nimm sie mit einer Hand auf.",
+        "Richte dich auf, ziehe die Schultern nach hinten unten und halte die freie Hand locker oder seitlich ausgestreckt.",
+        "Gehe mit ruhigen, normalen Schritten 20 bis 40 Meter oder 30 bis 45 Sekunden, ohne dich zur Gewichtsseite zu neigen.",
+        "Halte am Ende kurz an und stelle das Gewicht mit geradem Rücken kontrolliert ab.",
+        "Atme beim Gehen flach und gleichmäßig und halte die Spannung im Rumpf.",
+        "Wechsle die Hand und gehe dieselbe Strecke zurück; Schultern und Hüfte bleiben die ganze Zeit waagerecht."
+      ],
+      "en": [
+        "Place a heavy dumbbell or kettlebell next to your foot, bend your knees with a straight back and pick it up with one hand.",
+        "Stand tall, pull your shoulders back and down and keep your free hand relaxed or held out to the side.",
+        "Walk with calm, normal steps for 20 to 40 metres or 30 to 45 seconds without leaning towards the weight.",
+        "Stop at the end and set the weight down under control with a straight back.",
+        "Breathe shallowly and evenly while walking and keep your core braced.",
+        "Switch hands and walk the same distance back; shoulders and hips stay level the whole time."
+      ]
+    },
+    "primaryMuscles": [
+      "OBLIQUES"
+    ],
+    "secondaryMuscles": [
+      "ABS",
+      "TRAPS",
+      "FOREARMS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "DUMBBELL",
+    "laterality": "UNILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        1776
+      ],
+      "freeExerciseDb": []
+    }
+  }
+]

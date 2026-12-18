@@ -1,0 +1,2794 @@
+[
+  {
+    "key": "barbell-overhead-press",
+    "name": {
+      "de": "Schulterdrücken stehend (Langhantel)",
+      "en": "Barbell overhead press"
+    },
+    "searchTerms": {
+      "de": [
+        "Overhead Press",
+        "OHP",
+        "Military Press",
+        "Überkopfdrücken",
+        "Frontdrücken"
+      ],
+      "en": [
+        "Overhead press",
+        "OHP",
+        "Military press",
+        "Strict press",
+        "Standing barbell press"
+      ]
+    },
+    "summary": {
+      "de": "Grundübung im Stehen für Kraft und Masse der Schultern, vor allem der vorderen Schulter, unterstützt von seitlicher Schulter, Trizeps und Rumpf.",
+      "en": "Standing foundational lift for shoulder strength and size, mainly the front delts, assisted by the side delts, triceps and core."
+    },
+    "instructions": {
+      "de": [
+        "Stelle die Ablage auf Höhe der oberen Brust ein, greife die Stange etwas breiter als schulterbreit und tritt mit der Stange auf der vorderen Schulter einen Schritt zurück; die Füße stehen hüftbreit.",
+        "Atme tief ein, spanne Bauch und Gesäß fest an und halte die Unterarme senkrecht unter der Stange.",
+        "Drücke die Stange senkrecht nach oben und ziehe den Kopf kurz zurück, damit sie am Gesicht vorbeikommt.",
+        "Strecke die Arme oben vollständig, schiebe den Kopf leicht nach vorn unter die Stange, sodass sie über der Fußmitte steht, und atme aus.",
+        "Senke die Stange kontrolliert auf demselben Weg zurück auf die vordere Schulter und atme vor der nächsten Wiederholung neu ein.",
+        "Lehne dich nicht nach hinten ins Hohlkreuz und hole keinen Schwung aus den Beinen, sonst wird daraus ein Push Press.",
+        "Halte die Handgelenke gerade, sodass die Stange über den Unterarmen und nicht in den Fingern liegt."
+      ],
+      "en": [
+        "Set the rack at upper chest height, grip the bar just outside shoulder width and step back with the bar resting on your front delts, feet hip-width apart.",
+        "Take a deep breath, brace your abs and glutes hard and keep your forearms vertical under the bar.",
+        "Press the bar straight up and pull your head back briefly so the bar clears your face.",
+        "Lock your arms out at the top, move your head slightly forward under the bar so it sits over mid-foot, and breathe out.",
+        "Lower the bar under control along the same path back to your front delts and take a new breath before the next rep.",
+        "Do not lean back into an arched lower back and do not drive with your legs, otherwise it becomes a push press.",
+        "Keep your wrists straight so the bar sits over your forearms and not in your fingers."
+      ]
+    },
+    "primaryMuscles": [
+      "FRONT_DELTS"
+    ],
+    "secondaryMuscles": [
+      "SIDE_DELTS",
+      "TRICEPS",
+      "TRAPS",
+      "ABS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "BARBELL",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        1893,
+        687,
+        418
+      ],
+      "freeExerciseDb": [
+        "Standing_Military_Press"
+      ]
+    }
+  },
+  {
+    "key": "seated-barbell-shoulder-press",
+    "name": {
+      "de": "Schulterdrücken sitzend (Langhantel)",
+      "en": "Seated barbell shoulder press"
+    },
+    "searchTerms": {
+      "de": [
+        "Seated Barbell Shoulder Press",
+        "Seated Military Press"
+      ],
+      "en": [
+        "Seated barbell overhead press",
+        "Seated military press",
+        "Seated barbell press"
+      ]
+    },
+    "summary": {
+      "de": "Schulterdrücken mit der Langhantel auf der Bank mit Rückenlehne, das die vordere Schulter ohne Hilfe aus Beinen und Hüfte belastet.",
+      "en": "Barbell shoulder press on a bench with a back support that loads the front delts without help from the legs and hips."
+    },
+    "instructions": {
+      "de": [
+        "Stelle die Rückenlehne fast senkrecht ein, setze dich mit dem Rücken fest an das Polster und stelle die Füße breit auf den Boden.",
+        "Greife die Stange etwas breiter als schulterbreit und hebe sie aus der Ablage, bis sie auf Höhe des Kinns vor deinem Gesicht ist.",
+        "Atme aus und drücke die Stange senkrecht nach oben, bis die Arme gestreckt sind.",
+        "Halte oben kurz an, ohne die Schultern zu den Ohren zu ziehen.",
+        "Atme ein und senke die Stange kontrolliert bis knapp unter das Kinn oder auf die obere Brust.",
+        "Bleib mit Gesäß und oberem Rücken an der Lehne und drücke dich nicht ins Hohlkreuz.",
+        "Lass dir bei schweren Sätzen von einem Partner beim Ausheben und Zurücklegen helfen."
+      ],
+      "en": [
+        "Set the backrest almost upright, sit with your back firmly against the pad and plant your feet wide on the floor.",
+        "Grip the bar just outside shoulder width and unrack it until it is at chin height in front of your face.",
+        "Breathe out and press the bar straight up until your arms are straight.",
+        "Pause briefly at the top without shrugging your shoulders to your ears.",
+        "Breathe in and lower the bar under control to just below your chin or to your upper chest.",
+        "Keep your glutes and upper back on the pad and do not push into an arched lower back.",
+        "Have a spotter help you unrack and rerack the bar on heavy sets."
+      ]
+    },
+    "primaryMuscles": [
+      "FRONT_DELTS"
+    ],
+    "secondaryMuscles": [
+      "SIDE_DELTS",
+      "TRICEPS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "BARBELL",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        566
+      ],
+      "freeExerciseDb": [
+        "Seated_Barbell_Military_Press",
+        "Barbell_Shoulder_Press"
+      ]
+    }
+  },
+  {
+    "key": "behind-the-neck-press",
+    "name": {
+      "de": "Nackendrücken",
+      "en": "Behind-the-neck press"
+    },
+    "searchTerms": {
+      "de": [
+        "Behind the Neck Press",
+        "BTN Press"
+      ],
+      "en": [
+        "Behind the neck press",
+        "BTN press",
+        "Press behind the neck"
+      ]
+    },
+    "summary": {
+      "de": "Schulterdrücken, bei dem die Stange hinter dem Kopf abgesenkt wird, mit stärkerer Beteiligung der seitlichen Schulter; nur für bewegliche, gesunde Schultern geeignet.",
+      "en": "Shoulder press with the bar lowered behind the head that involves the side delts more; only suitable for mobile, healthy shoulders."
+    },
+    "instructions": {
+      "de": [
+        "Setze dich aufrecht auf eine Bank mit Rückenlehne oder in die Multipresse und greife die Stange etwas breiter als schulterbreit.",
+        "Hebe die Stange aus und halte sie mit gestreckten Armen über dem Kopf; spanne den Rumpf an.",
+        "Atme ein und senke die Stange kontrolliert hinter dem Kopf bis etwa auf Höhe der Ohren.",
+        "Drücke die Stange ohne Pause senkrecht nach oben, bis die Arme gestreckt sind, und atme dabei aus.",
+        "Schiebe den Kopf nicht nach vorn, sondern halte ihn gerade in Verlängerung der Wirbelsäule.",
+        "Wähle ein deutlich leichteres Gewicht als beim normalen Schulterdrücken und senke nur so tief, wie es ohne Schmerzen und ohne Ausweichen geht."
+      ],
+      "en": [
+        "Sit upright on a bench with a backrest or in the Smith machine and grip the bar slightly wider than shoulder width.",
+        "Unrack the bar and hold it overhead with straight arms; brace your core.",
+        "Breathe in and lower the bar under control behind your head to about ear level.",
+        "Press the bar straight up without pausing until your arms are straight, breathing out.",
+        "Do not push your head forward; keep it straight in line with your spine.",
+        "Use clearly less weight than for the regular shoulder press and only go as low as you can without pain or compensating."
+      ]
+    },
+    "primaryMuscles": [
+      "FRONT_DELTS",
+      "SIDE_DELTS"
+    ],
+    "secondaryMuscles": [
+      "TRICEPS",
+      "TRAPS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "BARBELL",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [],
+      "freeExerciseDb": [
+        "Standing_Barbell_Press_Behind_Neck"
+      ]
+    }
+  },
+  {
+    "key": "push-press",
+    "name": {
+      "de": "Push Press",
+      "en": "Push press"
+    },
+    "searchTerms": {
+      "de": [
+        "Schwungdrücken"
+      ],
+      "en": []
+    },
+    "summary": {
+      "de": "Schulterdrücken mit kurzem Schwung aus den Beinen, mit dem du schwerere Lasten über Kopf bringst und Schultern, Trizeps und Rumpf kräftigst.",
+      "en": "Overhead press with a short drive from the legs that lets you move heavier loads overhead and strengthens the shoulders, triceps and core."
+    },
+    "instructions": {
+      "de": [
+        "Nimm die Stange wie beim stehenden Schulterdrücken auf die vordere Schulter, greife etwas breiter als schulterbreit und stelle die Füße hüftbreit.",
+        "Atme tief ein, spanne den Rumpf an und beuge die Knie schnell um wenige Zentimeter, der Oberkörper bleibt dabei aufrecht.",
+        "Strecke die Beine explosiv und nutze den Schwung, um die Stange senkrecht nach oben zu drücken.",
+        "Drücke die Arme oben aktiv durch, bis die Stange über der Fußmitte steht, und atme aus.",
+        "Senke die Stange kontrolliert zurück auf die Schulter und fange das Gewicht mit leicht gebeugten Knien ab.",
+        "Beuge nur die Knie und schiebe die Hüfte nicht nach hinten, sonst kippt die Stange nach vorn.",
+        "Halte die Fersen am Boden; ein Abheben auf die Zehen kostet Stabilität."
+      ],
+      "en": [
+        "Rack the bar on your front delts as for the standing overhead press, grip just outside shoulder width and set your feet hip-width apart.",
+        "Take a deep breath, brace your core and quickly bend your knees a few centimetres while your torso stays upright.",
+        "Drive your legs straight explosively and use the momentum to press the bar straight up.",
+        "Actively lock your arms out at the top until the bar is over mid-foot, and breathe out.",
+        "Lower the bar under control back to your shoulders and absorb the weight with slightly bent knees.",
+        "Only bend your knees and do not push your hips back, otherwise the bar tips forward.",
+        "Keep your heels on the floor; rising onto your toes costs stability."
+      ]
+    },
+    "primaryMuscles": [
+      "FRONT_DELTS"
+    ],
+    "secondaryMuscles": [
+      "SIDE_DELTS",
+      "TRICEPS",
+      "QUADS",
+      "ABS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "BARBELL",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        1440,
+        478
+      ],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "z-press",
+    "name": {
+      "de": "Z-Press",
+      "en": "Z press"
+    },
+    "searchTerms": {
+      "de": [
+        "Z Press"
+      ],
+      "en": [
+        "Z-press"
+      ]
+    },
+    "summary": {
+      "de": "Schulterdrücken im Sitzen auf dem Boden ohne Lehne, das die vordere Schulter belastet und einen stabilen, aufrechten Rumpf verlangt.",
+      "en": "Shoulder press seated on the floor without a backrest that loads the front delts and demands a stable, upright core."
+    },
+    "instructions": {
+      "de": [
+        "Stelle die Ablage knapp über Schulterhöhe im Sitzen ein, setze dich mit gestreckten Beinen auf den Boden und hebe die Stange etwas breiter als schulterbreit gegriffen aus.",
+        "Richte den Oberkörper ganz auf, spanne den Bauch fest an und halte die Stange vor dem Kinn auf der vorderen Schulter.",
+        "Atme aus und drücke die Stange senkrecht nach oben, bis die Arme gestreckt sind.",
+        "Halte oben kurz an und bring den Kopf leicht unter die Stange.",
+        "Atme ein und senke die Stange kontrolliert zurück auf die vordere Schulter.",
+        "Lehne dich nicht nach hinten; wenn du nicht aufrecht sitzen kannst, spreize die Beine etwas weiter.",
+        "Wähle deutlich weniger Gewicht als im Stehen und lege die Stange am Ende des Satzes sicher in die Ablage zurück."
+      ],
+      "en": [
+        "Set the rack just above shoulder height when seated, sit on the floor with your legs straight and unrack the bar with a grip just outside shoulder width.",
+        "Sit fully upright, brace your abs hard and hold the bar in front of your chin on your front delts.",
+        "Breathe out and press the bar straight up until your arms are straight.",
+        "Pause briefly at the top and bring your head slightly under the bar.",
+        "Breathe in and lower the bar under control back to your front delts.",
+        "Do not lean back; if you cannot sit upright, spread your legs a little wider.",
+        "Use clearly less weight than standing and rerack the bar safely at the end of the set."
+      ]
+    },
+    "primaryMuscles": [
+      "FRONT_DELTS"
+    ],
+    "secondaryMuscles": [
+      "SIDE_DELTS",
+      "TRICEPS",
+      "ABS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "BARBELL",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "smith-machine-shoulder-press",
+    "name": {
+      "de": "Schulterdrücken (Multipresse)",
+      "en": "Smith machine shoulder press"
+    },
+    "searchTerms": {
+      "de": [
+        "Smith Machine Shoulder Press",
+        "Schulterdrücken Smith Machine",
+        "Frontdrücken Multipresse"
+      ],
+      "en": [
+        "Smith machine overhead press",
+        "Smith shoulder press"
+      ]
+    },
+    "summary": {
+      "de": "Geführtes Schulterdrücken im Sitzen für die vordere Schulter, bei dem du dich ganz auf das Drücken konzentrieren kannst.",
+      "en": "Guided seated shoulder press for the front delts that lets you focus fully on pressing."
+    },
+    "instructions": {
+      "de": [
+        "Stelle eine Bank mit fast senkrechter Lehne so in die Multipresse, dass die Stange vor deinem Gesicht auf Höhe des Kinns herunterkommt.",
+        "Setze dich mit dem Rücken an die Lehne, greife die Stange etwas breiter als schulterbreit und löse sie durch Drehen aus den Haken.",
+        "Atme ein und senke die Stange kontrolliert bis knapp unter das Kinn.",
+        "Drücke die Stange nach oben, bis die Arme fast gestreckt sind, und atme dabei aus.",
+        "Halte die Unterarme senkrecht unter der Stange und die Ellbogen leicht vor dem Körper.",
+        "Bleib mit dem Gesäß auf der Bank und drück dich nicht ins Hohlkreuz.",
+        "Stelle die Sicherheitsanschläge knapp unter dem tiefsten Punkt ein."
+      ],
+      "en": [
+        "Place a bench with an almost upright backrest in the Smith machine so the bar comes down in front of your face at chin height.",
+        "Sit with your back against the pad, grip the bar slightly wider than shoulder width and twist it off the hooks.",
+        "Breathe in and lower the bar under control to just below your chin.",
+        "Press the bar up until your arms are almost straight, breathing out.",
+        "Keep your forearms vertical under the bar and your elbows slightly in front of your body.",
+        "Keep your glutes on the bench and do not push into an arched lower back.",
+        "Set the safety stops just below the bottom position."
+      ]
+    },
+    "primaryMuscles": [
+      "FRONT_DELTS"
+    ],
+    "secondaryMuscles": [
+      "SIDE_DELTS",
+      "TRICEPS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "SMITH_MACHINE",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        569,
+        916
+      ],
+      "freeExerciseDb": [
+        "Smith_Machine_Overhead_Shoulder_Press"
+      ]
+    }
+  },
+  {
+    "key": "seated-dumbbell-shoulder-press",
+    "name": {
+      "de": "Schulterdrücken sitzend (Kurzhantel)",
+      "en": "Seated dumbbell shoulder press"
+    },
+    "searchTerms": {
+      "de": [
+        "Dumbbell Shoulder Press",
+        "Seated Dumbbell Press",
+        "Kurzhantel-Schulterdrücken",
+        "KH-Schulterdrücken"
+      ],
+      "en": [
+        "Dumbbell shoulder press",
+        "Seated dumbbell press",
+        "Seated dumbbell overhead press",
+        "DB shoulder press"
+      ]
+    },
+    "summary": {
+      "de": "Drückübung im Sitzen mit Kurzhanteln für die vordere Schulter mit freiem Bewegungsweg für jede Seite, unterstützt von seitlicher Schulter und Trizeps.",
+      "en": "Seated dumbbell press for the front delts with a free path for each side, assisted by the side delts and triceps."
+    },
+    "instructions": {
+      "de": [
+        "Stelle die Rückenlehne fast senkrecht ein, setze dich mit den Kurzhanteln auf den Oberschenkeln hin und bring sie mit einem Kniestoß auf Schulterhöhe.",
+        "Halte die Hanteln seitlich auf Höhe der Ohren, die Handflächen zeigen nach vorn und die Ellbogen leicht vor den Körper.",
+        "Atme aus und drücke die Hanteln in einem leichten Bogen nach oben, bis sie sich über dem Kopf fast berühren.",
+        "Halte oben kurz an, ohne die Hanteln aneinanderzuschlagen.",
+        "Atme ein und senke die Hanteln kontrolliert zurück, bis die Oberarme etwa waagrecht sind.",
+        "Bleib mit Gesäß und Rücken an der Lehne und lass die Ellbogen nicht ganz zur Seite fallen.",
+        "Einarmig hältst du dich mit der freien Hand an der Bank fest und spannst den Rumpf stärker an, damit du nicht zur Seite kippst."
+      ],
+      "en": [
+        "Set the backrest almost upright, sit down with the dumbbells on your thighs and kick them up to shoulder height with your knees.",
+        "Hold the dumbbells at the sides at ear level, palms facing forward and elbows slightly in front of your body.",
+        "Breathe out and press the dumbbells up in a slight arc until they almost touch overhead.",
+        "Pause briefly at the top without clanking the dumbbells together.",
+        "Breathe in and lower the dumbbells under control until your upper arms are about horizontal.",
+        "Keep your glutes and back against the pad and do not let your elbows flare fully out to the sides.",
+        "For one arm, hold the bench with your free hand and brace your core harder so you do not lean to the side."
+      ]
+    },
+    "primaryMuscles": [
+      "FRONT_DELTS"
+    ],
+    "secondaryMuscles": [
+      "SIDE_DELTS",
+      "TRICEPS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "DUMBBELL",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        567,
+        1968,
+        1967
+      ],
+      "freeExerciseDb": [
+        "Dumbbell_Shoulder_Press",
+        "Seated_Dumbbell_Press",
+        "Dumbbell_One-Arm_Shoulder_Press"
+      ]
+    }
+  },
+  {
+    "key": "standing-dumbbell-shoulder-press",
+    "name": {
+      "de": "Schulterdrücken stehend (Kurzhantel)",
+      "en": "Standing dumbbell shoulder press"
+    },
+    "searchTerms": {
+      "de": [
+        "Standing Dumbbell Press",
+        "Dumbbell Overhead Press",
+        "Kurzhantel-Schulterdrücken stehend"
+      ],
+      "en": [
+        "Standing dumbbell press",
+        "Dumbbell overhead press"
+      ]
+    },
+    "summary": {
+      "de": "Schulterdrücken mit Kurzhanteln im Stehen, das die vordere Schulter trainiert und den Rumpf als Stütze fordert.",
+      "en": "Standing dumbbell shoulder press that trains the front delts and makes the core work as a support."
+    },
+    "instructions": {
+      "de": [
+        "Stelle dich hüftbreit hin und halte die Kurzhanteln auf Schulterhöhe, die Handflächen zeigen nach vorn oder zueinander.",
+        "Spanne Bauch und Gesäß an und halte die Knie leicht locker, ohne in die Hocke zu gehen.",
+        "Atme aus und drücke die Hanteln senkrecht nach oben, bis die Arme gestreckt sind.",
+        "Halte oben kurz an, die Hanteln stehen über den Schultern.",
+        "Atme ein und senke die Hanteln kontrolliert zurück auf Schulterhöhe.",
+        "Lehne dich nicht nach hinten und hole keinen Schwung aus den Knien.",
+        "Einarmig hältst du nur eine Hantel; spanne die Seite ohne Gewicht fest an, damit der Oberkörper nicht zur Seite ausweicht."
+      ],
+      "en": [
+        "Stand hip-width apart and hold the dumbbells at shoulder height, palms facing forward or towards each other.",
+        "Brace your abs and glutes and keep your knees soft without dipping into a squat.",
+        "Breathe out and press the dumbbells straight up until your arms are straight.",
+        "Pause briefly at the top with the dumbbells over your shoulders.",
+        "Breathe in and lower the dumbbells under control back to shoulder height.",
+        "Do not lean back and do not drive with your knees.",
+        "For one arm, hold a single dumbbell and brace the unloaded side hard so your torso does not bend to the side."
+      ]
+    },
+    "primaryMuscles": [
+      "FRONT_DELTS"
+    ],
+    "secondaryMuscles": [
+      "SIDE_DELTS",
+      "TRICEPS",
+      "ABS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "DUMBBELL",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [],
+      "freeExerciseDb": [
+        "Standing_Dumbbell_Press",
+        "Standing_Alternating_Dumbbell_Press",
+        "Standing_Palms-In_Dumbbell_Press",
+        "Standing_Palm-In_One-Arm_Dumbbell_Press"
+      ]
+    }
+  },
+  {
+    "key": "arnold-press",
+    "name": {
+      "de": "Arnold Press",
+      "en": "Arnold press"
+    },
+    "searchTerms": {
+      "de": [
+        "Arnold-Press",
+        "Arnold Dumbbell Press",
+        "Arnold Shoulder Press",
+        "Arnold-Drücken"
+      ],
+      "en": [
+        "Arnold dumbbell press",
+        "Arnold shoulder press"
+      ]
+    },
+    "summary": {
+      "de": "Schulterdrücken mit Kurzhanteln und Drehung der Hände, das die vordere Schulter über einen langen Weg belastet und die seitliche Schulter einbezieht.",
+      "en": "Dumbbell shoulder press with a rotation of the hands that loads the front delts through a long range and brings in the side delts."
+    },
+    "instructions": {
+      "de": [
+        "Setze dich aufrecht auf eine Bank mit Rückenlehne und halte die Kurzhanteln vor den Schultern, die Handflächen zeigen zu dir wie am Ende eines Curls.",
+        "Spanne den Rumpf an und halte die Ellbogen vor dem Körper.",
+        "Atme aus, drücke die Hanteln nach oben und drehe dabei die Hände nach außen, sodass die Handflächen oben nach vorn zeigen.",
+        "Strecke die Arme über dem Kopf, ohne die Hanteln aneinanderzuschlagen.",
+        "Atme ein und senke die Hanteln kontrolliert, während du die Hände zurückdrehst, bis sie wieder vor den Schultern sind.",
+        "Führe Drehung und Drücken in einer fließenden Bewegung aus und nicht nacheinander.",
+        "Wähle leichtere Hanteln als beim normalen Schulterdrücken, weil der lange Weg mehr Kraft kostet.",
+        "Für die einarmige Ausführung drückst du nur eine Hantel und hältst den Oberkörper gerade."
+      ],
+      "en": [
+        "Sit upright on a bench with a backrest and hold the dumbbells in front of your shoulders, palms facing you as at the top of a curl.",
+        "Brace your core and keep your elbows in front of your body.",
+        "Breathe out, press the dumbbells up and rotate your hands outward so your palms face forward at the top.",
+        "Straighten your arms overhead without clanking the dumbbells together.",
+        "Breathe in and lower the dumbbells under control while rotating your hands back until they are in front of your shoulders again.",
+        "Rotate and press in one smooth movement, not one after the other.",
+        "Use lighter dumbbells than for the regular shoulder press because the long range costs more strength.",
+        "For the single-arm version, press only one dumbbell and keep your torso upright."
+      ]
+    },
+    "primaryMuscles": [
+      "FRONT_DELTS"
+    ],
+    "secondaryMuscles": [
+      "SIDE_DELTS",
+      "TRICEPS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "DUMBBELL",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        20
+      ],
+      "freeExerciseDb": [
+        "Arnold_Dumbbell_Press"
+      ]
+    }
+  },
+  {
+    "key": "kettlebell-overhead-press",
+    "name": {
+      "de": "Schulterdrücken (Kettlebell)",
+      "en": "Kettlebell overhead press"
+    },
+    "searchTerms": {
+      "de": [
+        "Kettlebell Press",
+        "Kettlebell Overhead Press",
+        "Kettlebell Military Press",
+        "KB Press",
+        "Kettlebell-Schulterdrücken"
+      ],
+      "en": [
+        "Kettlebell press",
+        "Kettlebell shoulder press",
+        "Kettlebell military press",
+        "KB press"
+      ]
+    },
+    "summary": {
+      "de": "Schulterdrücken im Stehen aus der Rack-Position, das die vordere Schulter trainiert und Rumpf und Schulterblatt stabilisieren lässt.",
+      "en": "Standing overhead press from the rack position that trains the front delts and makes the core and shoulder blade stabilise."
+    },
+    "instructions": {
+      "de": [
+        "Bring die Kettlebells in die Rack-Position: Griff auf Brusthöhe, Kugel liegt außen auf dem Unterarm, Ellbogen nah am Körper.",
+        "Stelle dich hüftbreit hin, spanne Bauch und Gesäß fest an und halte die Handgelenke gerade.",
+        "Atme aus und drücke die Kettlebells nach oben, bis die Arme gestreckt sind und der Bizeps neben dem Ohr ist.",
+        "Halte oben kurz an, die Kugeln liegen hinter den Unterarmen.",
+        "Atme ein und senke die Kettlebells kontrolliert zurück in die Rack-Position.",
+        "Lehne dich nicht nach hinten und lass die Handgelenke nicht nach hinten abknicken.",
+        "Einarmig hältst du nur eine Kettlebell und spannst die freie Seite fest an, damit du nicht zur Seite ausweichst."
+      ],
+      "en": [
+        "Bring the kettlebells into the rack position: handle at chest height, bell resting on the outside of your forearm, elbows close to your body.",
+        "Stand hip-width apart, brace your abs and glutes hard and keep your wrists straight.",
+        "Breathe out and press the kettlebells up until your arms are straight and your biceps are next to your ears.",
+        "Pause briefly at the top with the bells resting behind your forearms.",
+        "Breathe in and lower the kettlebells under control back into the rack position.",
+        "Do not lean back and do not let your wrists bend backwards.",
+        "For one arm, hold a single kettlebell and brace the free side hard so you do not lean to the side."
+      ]
+    },
+    "primaryMuscles": [
+      "FRONT_DELTS"
+    ],
+    "secondaryMuscles": [
+      "SIDE_DELTS",
+      "TRICEPS",
+      "ABS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "KETTLEBELL",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [],
+      "freeExerciseDb": [
+        "Two-Arm_Kettlebell_Military_Press",
+        "Alternating_Kettlebell_Press",
+        "Kettlebell_Seated_Press",
+        "Kettlebell_Seesaw_Press",
+        "One-Arm_Kettlebell_Military_Press_To_The_Side"
+      ]
+    }
+  },
+  {
+    "key": "machine-shoulder-press",
+    "name": {
+      "de": "Schulterpresse (Maschine)",
+      "en": "Machine shoulder press"
+    },
+    "searchTerms": {
+      "de": [
+        "Machine Shoulder Press",
+        "Schulterdrücken Maschine",
+        "Schultermaschine",
+        "Schulterdrückmaschine"
+      ],
+      "en": [
+        "Shoulder press machine",
+        "Machine overhead press"
+      ]
+    },
+    "summary": {
+      "de": "Geführte Drückübung im Sitzen für die vordere Schulter, unterstützt von seitlicher Schulter und Trizeps.",
+      "en": "Guided seated press for the front delts, assisted by the side delts and triceps."
+    },
+    "instructions": {
+      "de": [
+        "Stelle den Sitz so ein, dass die Griffe auf Schulterhöhe oder knapp darüber liegen, und setze dich mit dem Rücken fest an das Polster.",
+        "Greife die Griffe und stelle die Füße fest auf den Boden.",
+        "Drücke die Griffe nach oben, bis die Arme fast gestreckt sind, und atme dabei aus.",
+        "Führe die Griffe kontrolliert zurück, bis die Hände etwa auf Schulterhöhe sind, und atme dabei ein.",
+        "Bleib mit Rücken und Gesäß am Polster und zieh die Schultern nicht zu den Ohren.",
+        "Setze das Gewicht zwischen den Wiederholungen nicht ab.",
+        "Bei Maschinen mit getrennten Hebeln kannst du einarmig drücken; halte dann den Oberkörper gerade am Polster."
+      ],
+      "en": [
+        "Adjust the seat so the handles are at shoulder height or just above, and sit with your back firmly against the pad.",
+        "Grip the handles and plant your feet firmly on the floor.",
+        "Press the handles up until your arms are almost straight, breathing out.",
+        "Return the handles under control until your hands are about level with your shoulders, breathing in.",
+        "Keep your back and glutes against the pad and do not shrug your shoulders to your ears.",
+        "Do not rest the weight stack between reps.",
+        "On machines with independent arms you can press one side at a time; keep your torso square against the pad."
+      ]
+    },
+    "primaryMuscles": [
+      "FRONT_DELTS"
+    ],
+    "secondaryMuscles": [
+      "SIDE_DELTS",
+      "TRICEPS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "MACHINE",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        543,
+        2711
+      ],
+      "freeExerciseDb": [
+        "Leverage_Shoulder_Press",
+        "Machine_Shoulder_Military_Press"
+      ]
+    }
+  },
+  {
+    "key": "landmine-press",
+    "name": {
+      "de": "Landmine Press",
+      "en": "Landmine press"
+    },
+    "searchTerms": {
+      "de": [
+        "Landmine-Press",
+        "Landmine-Drücken",
+        "Landmine Shoulder Press"
+      ],
+      "en": [
+        "Landmine shoulder press"
+      ]
+    },
+    "summary": {
+      "de": "Schräges Drücken an der Landmine für die vordere Schulter und obere Brust, das die Schulter schont und den Rumpf mitarbeiten lässt.",
+      "en": "Angled press on the landmine for the front delts and upper chest that is easy on the shoulder and involves the core."
+    },
+    "instructions": {
+      "de": [
+        "Stecke eine Langhantel in die Landmine, stelle dich vor das freie Ende in Schrittstellung oder knie dich halb hin.",
+        "Halte das Stangenende mit beiden Händen vor der Brust, die Ellbogen zeigen schräg nach unten, und spanne den Rumpf an.",
+        "Atme aus und drücke die Stange schräg nach vorn oben, bis die Arme gestreckt sind.",
+        "Schiebe die Schulterblätter oben leicht mit nach vorn.",
+        "Atme ein und senke die Stange kontrolliert zurück vor die Brust.",
+        "Halte Hüfte und Oberkörper ruhig und lehne dich nicht nach hinten.",
+        "Einarmig hältst du das Stangenende mit einer Hand vor der Schulter derselben Seite und drückst nur mit diesem Arm; der Rumpf darf nicht mitdrehen."
+      ],
+      "en": [
+        "Put a barbell into the landmine and stand in front of the free end in a split stance or half-kneel.",
+        "Hold the end of the bar with both hands in front of your chest, elbows pointing down at an angle, and brace your core.",
+        "Breathe out and press the bar forward and up at an angle until your arms are straight.",
+        "Let your shoulder blades move slightly forward at the top.",
+        "Breathe in and lower the bar under control back to your chest.",
+        "Keep your hips and torso still and do not lean back.",
+        "For one arm, hold the end of the bar in one hand in front of the shoulder on the same side and press with that arm only; do not let your torso rotate."
+      ]
+    },
+    "primaryMuscles": [
+      "FRONT_DELTS"
+    ],
+    "secondaryMuscles": [
+      "CHEST",
+      "TRICEPS",
+      "ABS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "LANDMINE",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        346
+      ],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "band-shoulder-press",
+    "name": {
+      "de": "Schulterdrücken (Band)",
+      "en": "Band shoulder press"
+    },
+    "searchTerms": {
+      "de": [
+        "Band Shoulder Press",
+        "Schulterdrücken Widerstandsband",
+        "Schulterdrücken Theraband"
+      ],
+      "en": [
+        "Resistance band shoulder press",
+        "Banded shoulder press",
+        "Band overhead press"
+      ]
+    },
+    "summary": {
+      "de": "Schulterdrücken mit dem Widerstandsband für zuhause, bei dem die Spannung nach oben zunimmt und vordere Schulter und Trizeps fordert.",
+      "en": "Shoulder press with a resistance band for home training where the tension increases towards the top, working the front delts and triceps."
+    },
+    "instructions": {
+      "de": [
+        "Stelle dich hüftbreit mit beiden Füßen auf die Mitte des Bandes und führe die Enden seitlich nach oben auf Schulterhöhe.",
+        "Halte die Griffe mit nach vorn gerichteten Handflächen neben den Schultern und spanne den Rumpf an.",
+        "Atme aus und drücke die Griffe senkrecht nach oben, bis die Arme gestreckt sind.",
+        "Halte oben kurz gegen die höchste Bandspannung.",
+        "Atme ein und lass die Griffe kontrolliert zurück auf Schulterhöhe kommen, ohne dass das Band zurückschnellt.",
+        "Wähle ein Band, mit dem du die Arme oben noch ganz strecken kannst, und lehne dich nicht nach hinten.",
+        "Einarmig stehst du nur mit dem Fuß derselben Seite auf dem Band und drückst mit einem Arm, ohne zur Seite auszuweichen."
+      ],
+      "en": [
+        "Stand hip-width apart with both feet on the middle of the band and bring the ends up the sides to shoulder height.",
+        "Hold the handles next to your shoulders with palms facing forward and brace your core.",
+        "Breathe out and press the handles straight up until your arms are straight.",
+        "Hold briefly at the top against the highest band tension.",
+        "Breathe in and let the handles return under control to shoulder height without the band snapping back.",
+        "Choose a band that still lets you fully straighten your arms at the top and do not lean back.",
+        "For one arm, stand on the band with the foot on the same side only and press with one arm without leaning to the side."
+      ]
+    },
+    "primaryMuscles": [
+      "FRONT_DELTS"
+    ],
+    "secondaryMuscles": [
+      "SIDE_DELTS",
+      "TRICEPS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "BAND",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [],
+      "freeExerciseDb": [
+        "Shoulder_Press_-_With_Bands"
+      ]
+    }
+  },
+  {
+    "key": "pike-push-up",
+    "name": {
+      "de": "Pike Push-up",
+      "en": "Pike push-up"
+    },
+    "searchTerms": {
+      "de": [
+        "Pike Pushup",
+        "Pike-Liegestütz",
+        "Hecht-Liegestütz"
+      ],
+      "en": [
+        "Pike pushup",
+        "Pike press"
+      ]
+    },
+    "summary": {
+      "de": "Liegestütz mit hoch gestellter Hüfte, der die Schultern in einer Überkopf-Drückbewegung mit dem eigenen Körpergewicht trainiert.",
+      "en": "Push-up with the hips raised high that trains the shoulders in an overhead pressing pattern with your own bodyweight."
+    },
+    "instructions": {
+      "de": [
+        "Geh in den Liegestütz, setze die Hände schulterbreit auf und laufe mit den Füßen nach vorn, bis die Hüfte hoch steht und der Körper ein umgekehrtes V bildet.",
+        "Strecke die Beine so weit es geht und bring den Kopf zwischen die Arme.",
+        "Atme ein und beuge die Arme, bis der Kopf knapp vor den Händen den Boden fast berührt; die Ellbogen zeigen schräg nach hinten.",
+        "Drücke dich zurück nach oben, bis die Arme gestreckt sind, und atme dabei aus.",
+        "Halte die Hüfte die ganze Zeit hoch, sonst wird daraus ein normaler Liegestütz.",
+        "Zu leicht? Stelle die Füße auf eine Bank oder Box, um mehr Gewicht auf die Schultern zu bringen."
+      ],
+      "en": [
+        "Get into a push-up position with your hands shoulder-width apart and walk your feet forward until your hips are high and your body forms an upside-down V.",
+        "Straighten your legs as far as you can and bring your head between your arms.",
+        "Breathe in and bend your arms until your head almost touches the floor just in front of your hands, elbows pointing back at an angle.",
+        "Push yourself back up until your arms are straight, breathing out.",
+        "Keep your hips high the whole time, otherwise it turns into a regular push-up.",
+        "Too easy? Put your feet on a bench or box to shift more weight onto your shoulders."
+      ]
+    },
+    "primaryMuscles": [
+      "FRONT_DELTS"
+    ],
+    "secondaryMuscles": [
+      "TRICEPS",
+      "SIDE_DELTS",
+      "CHEST"
+    ],
+    "category": "COMPOUND",
+    "equipment": "BODYWEIGHT",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        454,
+        2621
+      ],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "handstand-push-up",
+    "name": {
+      "de": "Handstand-Liegestütz",
+      "en": "Handstand push-up"
+    },
+    "searchTerms": {
+      "de": [
+        "Handstand Push-up",
+        "Handstand Pushup",
+        "HSPU",
+        "Handstanddrücken"
+      ],
+      "en": [
+        "Handstand pushup",
+        "HSPU"
+      ]
+    },
+    "summary": {
+      "de": "Anspruchsvolle Körpergewichtsübung im Handstand an der Wand, die Schultern und Trizeps mit dem vollen Körpergewicht belastet.",
+      "en": "Demanding bodyweight exercise in a handstand against the wall that loads the shoulders and triceps with your full bodyweight."
+    },
+    "instructions": {
+      "de": [
+        "Setze die Hände etwas breiter als schulterbreit etwa eine Handbreit vor einer Wand auf und schwing die Beine in den Handstand, sodass die Fersen an der Wand liegen.",
+        "Spanne Bauch und Gesäß an und strecke die Arme ganz, der Blick geht zwischen die Hände.",
+        "Atme ein und beuge die Arme kontrolliert, bis der Kopf den Boden oder eine untergelegte Matte leicht berührt.",
+        "Drücke dich kraftvoll zurück nach oben, bis die Arme gestreckt sind, und atme dabei aus.",
+        "Halte die Ellbogen schräg nach vorn statt ganz zur Seite und lass das Hohlkreuz nicht zu groß werden.",
+        "Taste dich über Pike Push-ups mit erhöhten Füßen heran und lege für den Anfang ein Polster unter den Kopf."
+      ],
+      "en": [
+        "Place your hands slightly wider than shoulder width about a hand's width from a wall and kick up into a handstand with your heels against the wall.",
+        "Brace your abs and glutes and fully straighten your arms, looking between your hands.",
+        "Breathe in and bend your arms under control until your head lightly touches the floor or a mat.",
+        "Press yourself powerfully back up until your arms are straight, breathing out.",
+        "Point your elbows forward at an angle instead of straight out to the sides and do not let your back arch too much.",
+        "Build up to it with feet-elevated pike push-ups and put a cushion under your head at first."
+      ]
+    },
+    "primaryMuscles": [
+      "FRONT_DELTS"
+    ],
+    "secondaryMuscles": [
+      "TRICEPS",
+      "SIDE_DELTS",
+      "TRAPS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "BODYWEIGHT",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        282
+      ],
+      "freeExerciseDb": [
+        "Handstand_Push-Ups"
+      ]
+    }
+  },
+  {
+    "key": "dumbbell-lateral-raise",
+    "name": {
+      "de": "Seitheben (Kurzhantel)",
+      "en": "Dumbbell lateral raise"
+    },
+    "searchTerms": {
+      "de": [
+        "Lateral Raise",
+        "Lateral Raises",
+        "Dumbbell Lateral Raise",
+        "Seitheben",
+        "Side Raises"
+      ],
+      "en": [
+        "Lateral raise",
+        "Side lateral raise",
+        "Side raise",
+        "DB lateral raise"
+      ]
+    },
+    "summary": {
+      "de": "Isolationsübung mit Kurzhanteln für die seitliche Schulter und damit für breitere Schultern.",
+      "en": "Dumbbell isolation exercise for the side delts and broader-looking shoulders."
+    },
+    "instructions": {
+      "de": [
+        "Stelle dich hüftbreit hin oder setze dich auf eine Bank und halte die Kurzhanteln seitlich neben den Oberschenkeln, die Handflächen zeigen zum Körper.",
+        "Beuge die Ellbogen leicht, neige den Oberkörper minimal nach vorn und spanne den Rumpf an.",
+        "Atme aus und hebe die Hanteln seitlich in einem Bogen, bis die Arme etwa waagrecht sind; die Ellbogen führen die Bewegung.",
+        "Halte oben kurz an, ohne die Schultern zu den Ohren zu ziehen.",
+        "Atme ein und senke die Hanteln langsam bis kurz vor die Oberschenkel.",
+        "Arbeite ohne Schwung aus dem Oberkörper und wähle lieber leichtere Hanteln, als den Trapez übernehmen zu lassen.",
+        "Einarmig hältst du dich mit der freien Hand an einer Stange oder Bank fest und hebst nur eine Hantel."
+      ],
+      "en": [
+        "Stand hip-width apart or sit on a bench and hold the dumbbells at your sides next to your thighs, palms facing your body.",
+        "Bend your elbows slightly, tilt your torso forward a little and brace your core.",
+        "Breathe out and raise the dumbbells out to the sides in an arc until your arms are about horizontal, leading with your elbows.",
+        "Pause briefly at the top without shrugging your shoulders to your ears.",
+        "Breathe in and lower the dumbbells slowly until they are just short of your thighs.",
+        "Do not swing your torso and rather choose lighter dumbbells than let your traps take over.",
+        "For one arm, hold on to a post or bench with your free hand and raise a single dumbbell."
+      ]
+    },
+    "primaryMuscles": [
+      "SIDE_DELTS"
+    ],
+    "secondaryMuscles": [
+      "FRONT_DELTS",
+      "TRAPS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "DUMBBELL",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        348,
+        2724,
+        918,
+        2714,
+        1754
+      ],
+      "freeExerciseDb": [
+        "Side_Lateral_Raise",
+        "Seated_Side_Lateral_Raise",
+        "One-Arm_Side_Laterals"
+      ]
+    }
+  },
+  {
+    "key": "cable-lateral-raise",
+    "name": {
+      "de": "Seitheben (Kabelzug)",
+      "en": "Cable lateral raise"
+    },
+    "searchTerms": {
+      "de": [
+        "Cable Lateral Raise",
+        "Seitheben am Kabel",
+        "Kabel-Seitheben"
+      ],
+      "en": [
+        "Cable side raise",
+        "Cable side lateral raise"
+      ]
+    },
+    "summary": {
+      "de": "Seitheben am Kabelzug, das die seitliche Schulter auch am unteren Punkt unter Spannung hält.",
+      "en": "Lateral raise on the cable machine that keeps the side delts under tension even at the bottom."
+    },
+    "instructions": {
+      "de": [
+        "Stelle die Rolle ganz nach unten, stelle dich seitlich daneben und greife den Griff mit der Hand, die weiter von der Rolle entfernt ist, sodass das Seil vor deinem Körper verläuft.",
+        "Halte dich mit der freien Hand am Gerät fest, beuge den Ellbogen leicht und spanne den Rumpf an.",
+        "Atme aus und hebe den Arm seitlich in einem Bogen, bis er etwa waagrecht ist.",
+        "Halte oben kurz an, ohne die Schulter hochzuziehen.",
+        "Atme ein und führe den Griff langsam zurück vor den Körper, bis du eine leichte Dehnung spürst.",
+        "Bleib aufrecht und dreh den Oberkörper nicht von der Rolle weg, um Schwung zu holen.",
+        "Beidarmig stellst du dich zwischen zwei untere Rollen, greifst die Seile über Kreuz und hebst beide Arme gleichzeitig."
+      ],
+      "en": [
+        "Set the pulley at the lowest position, stand side-on next to it and take the handle in the hand farther from the pulley so the cable runs in front of your body.",
+        "Hold on to the machine with your free hand, bend your elbow slightly and brace your core.",
+        "Breathe out and raise your arm out to the side in an arc until it is about horizontal.",
+        "Pause briefly at the top without shrugging your shoulder.",
+        "Breathe in and slowly return the handle in front of your body until you feel a light stretch.",
+        "Stay upright and do not twist away from the pulley to gain momentum.",
+        "For both arms, stand between two low pulleys, cross the cables and raise both arms at the same time."
+      ]
+    },
+    "primaryMuscles": [
+      "SIDE_DELTS"
+    ],
+    "secondaryMuscles": [
+      "FRONT_DELTS",
+      "TRAPS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "CABLE",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        1378,
+        349,
+        1730,
+        1752,
+        1753,
+        1807,
+        1882,
+        2624
+      ],
+      "freeExerciseDb": [
+        "Cable_Seated_Lateral_Raise",
+        "Standing_Low-Pulley_Deltoid_Raise"
+      ]
+    }
+  },
+  {
+    "key": "machine-lateral-raise",
+    "name": {
+      "de": "Seitheben (Maschine)",
+      "en": "Machine lateral raise"
+    },
+    "searchTerms": {
+      "de": [
+        "Machine Lateral Raise",
+        "Lateral Raise Machine",
+        "Seithebemaschine",
+        "Seitheben an der Maschine"
+      ],
+      "en": [
+        "Lateral raise machine",
+        "Machine side lateral raise"
+      ]
+    },
+    "summary": {
+      "de": "Geführtes Seitheben im Sitzen, das die seitliche Schulter gezielt und ohne Ausweichbewegungen belastet.",
+      "en": "Guided seated lateral raise that loads the side delts precisely and without cheating."
+    },
+    "instructions": {
+      "de": [
+        "Stelle den Sitz so ein, dass deine Schultergelenke auf Höhe der Drehachsen der Maschine liegen, und setze dich mit der Brust oder dem Rücken an das Polster.",
+        "Lege die Arme seitlich an die Polster oder greife die Griffe und spanne den Rumpf an.",
+        "Atme aus und hebe die Arme seitlich, bis die Oberarme etwa waagrecht sind.",
+        "Halte oben kurz an, ohne die Schultern hochzuziehen.",
+        "Atme ein und senke die Arme langsam, ohne das Gewicht abzusetzen.",
+        "Drücke mit den Ellbogen gegen die Polster und nicht mit den Händen, damit die Schulter arbeitet.",
+        "Einarmig arbeitest du nur mit einer Seite und hältst dich mit der freien Hand am Gerät fest."
+      ],
+      "en": [
+        "Adjust the seat so your shoulder joints line up with the pivot points of the machine, and sit with your chest or back against the pad.",
+        "Place your arms against the side pads or grip the handles and brace your core.",
+        "Breathe out and raise your arms out to the sides until your upper arms are about horizontal.",
+        "Pause briefly at the top without shrugging your shoulders.",
+        "Breathe in and lower your arms slowly without resting the weight stack.",
+        "Push into the pads with your elbows, not your hands, so the shoulders do the work.",
+        "For one arm, work one side only and hold the machine with your free hand."
+      ]
+    },
+    "primaryMuscles": [
+      "SIDE_DELTS"
+    ],
+    "secondaryMuscles": [
+      "TRAPS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "MACHINE",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        1654,
+        1744
+      ],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "band-lateral-raise",
+    "name": {
+      "de": "Seitheben (Band)",
+      "en": "Band lateral raise"
+    },
+    "searchTerms": {
+      "de": [
+        "Band Lateral Raise",
+        "Seitheben Widerstandsband",
+        "Seitheben Theraband"
+      ],
+      "en": [
+        "Resistance band lateral raise",
+        "Banded lateral raise"
+      ]
+    },
+    "summary": {
+      "de": "Seitheben mit dem Widerstandsband für zuhause, bei dem die seitliche Schulter oben am stärksten arbeitet.",
+      "en": "Lateral raise with a resistance band for home training where the side delts work hardest at the top."
+    },
+    "instructions": {
+      "de": [
+        "Stelle dich mit beiden Füßen auf die Mitte des Bandes und halte die Enden seitlich neben den Oberschenkeln.",
+        "Beuge die Ellbogen leicht und spanne den Rumpf an.",
+        "Atme aus und hebe die Arme seitlich, bis sie etwa waagrecht sind.",
+        "Halte oben kurz gegen die höchste Spannung, ohne die Schultern hochzuziehen.",
+        "Atme ein und senke die Arme langsam, ohne dass das Band zurückschnellt.",
+        "Ist das Band oben zu stark, stelle die Füße enger oder greife das Band weiter außen.",
+        "Einarmig stehst du mit dem Fuß derselben Seite auf dem Band und hebst nur einen Arm."
+      ],
+      "en": [
+        "Stand with both feet on the middle of the band and hold the ends at your sides next to your thighs.",
+        "Bend your elbows slightly and brace your core.",
+        "Breathe out and raise your arms out to the sides until they are about horizontal.",
+        "Hold briefly against the highest tension without shrugging your shoulders.",
+        "Breathe in and lower your arms slowly without the band snapping back.",
+        "If the band is too strong at the top, stand with your feet closer together or grip the band further out.",
+        "For one arm, stand on the band with the foot on the same side and raise one arm only."
+      ]
+    },
+    "primaryMuscles": [
+      "SIDE_DELTS"
+    ],
+    "secondaryMuscles": [
+      "TRAPS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "BAND",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [],
+      "freeExerciseDb": [
+        "Lateral_Raise_-_With_Bands"
+      ]
+    }
+  },
+  {
+    "key": "side-lying-lateral-raise",
+    "name": {
+      "de": "Seitheben in Seitlage (Kurzhantel)",
+      "en": "Side-lying lateral raise"
+    },
+    "searchTerms": {
+      "de": [
+        "Side-Lying Lateral Raise",
+        "Seitheben liegend",
+        "Liegendes Seitheben"
+      ],
+      "en": [
+        "Lying lateral raise",
+        "Lying one-arm lateral raise",
+        "Side-lying dumbbell lateral raise"
+      ]
+    },
+    "summary": {
+      "de": "Einarmiges Seitheben seitlich liegend auf der Schrägbank, das die seitliche Schulter vor allem im unteren Bereich der Bewegung belastet.",
+      "en": "One-arm lateral raise lying on your side on an incline bench that loads the side delts mainly in the lower part of the movement."
+    },
+    "instructions": {
+      "de": [
+        "Stelle die Bank auf etwa 30 bis 45 Grad ein und lege dich seitlich darauf, sodass die untere Schulter an der Lehne anliegt.",
+        "Halte die Kurzhantel mit dem oberen Arm vor dem Körper, der Ellbogen ist leicht gebeugt.",
+        "Atme aus und hebe die Hantel in einem Bogen seitlich nach oben, bis der Arm etwa senkrecht zum Boden steht.",
+        "Halte kurz an, ohne den Arm weiter nach hinten zu führen.",
+        "Atme ein und senke die Hantel langsam zurück vor den Körper.",
+        "Wähle eine leichte Hantel, denn die Belastung ist schon am Anfang der Bewegung hoch.",
+        "Bleib stabil auf der Seite liegen und kippe nicht mit dem Oberkörper nach hinten.",
+        "Mache alle Wiederholungen mit einem Arm und wechsle dann die Seite."
+      ],
+      "en": [
+        "Set the bench to about 30 to 45 degrees and lie on it on your side so your lower shoulder rests against the backrest.",
+        "Hold the dumbbell in your top arm in front of your body with your elbow slightly bent.",
+        "Breathe out and raise the dumbbell in an arc out and up until your arm is about perpendicular to the floor.",
+        "Pause briefly without taking your arm further back.",
+        "Breathe in and lower the dumbbell slowly back in front of your body.",
+        "Choose a light dumbbell because the load is already high at the start of the movement.",
+        "Stay stable on your side and do not roll your torso backwards.",
+        "Do all reps with one arm, then switch sides."
+      ]
+    },
+    "primaryMuscles": [
+      "SIDE_DELTS"
+    ],
+    "secondaryMuscles": [
+      "REAR_DELTS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "DUMBBELL",
+    "laterality": "UNILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [],
+      "freeExerciseDb": [
+        "Lying_One-Arm_Lateral_Raise",
+        "One-Arm_Incline_Lateral_Raise"
+      ]
+    }
+  },
+  {
+    "key": "incline-dumbbell-y-raise",
+    "name": {
+      "de": "Y-Raise auf der Schrägbank (Kurzhantel)",
+      "en": "Incline dumbbell Y raise"
+    },
+    "searchTerms": {
+      "de": [
+        "Incline Y Raise",
+        "Prone Y Raise",
+        "Y-Heben auf der Schrägbank"
+      ],
+      "en": [
+        "Incline Y-raise",
+        "Prone Y raise",
+        "Chest-supported Y raise"
+      ]
+    },
+    "summary": {
+      "de": "Armheben in Y-Form bäuchlings auf der Schrägbank, das seitliche Schulter und unteren Trapez kräftigt und die Schulterblattkontrolle verbessert.",
+      "en": "Y-shaped arm raise lying face down on an incline bench that strengthens the side delts and lower traps and improves shoulder blade control."
+    },
+    "instructions": {
+      "de": [
+        "Stelle die Bank auf etwa 30 bis 45 Grad ein und lege dich bäuchlings darauf, die Brust liegt am Polster und die Füße stehen auf dem Boden.",
+        "Lass die Arme mit leichten Kurzhanteln senkrecht nach unten hängen, die Daumen zeigen nach oben.",
+        "Atme aus und hebe die Arme schräg nach vorn oben in eine Y-Form, bis sie in Verlängerung des Oberkörpers sind.",
+        "Halte oben kurz an und ziehe die Schulterblätter dabei leicht nach hinten unten.",
+        "Atme ein und senke die Arme langsam zurück.",
+        "Zieh die Schultern nicht zu den Ohren und überstrecke den Nacken nicht; der Blick bleibt zum Boden gerichtet.",
+        "Nimm sehr leichte Hanteln, oft reichen ein bis drei Kilogramm."
+      ],
+      "en": [
+        "Set the bench to about 30 to 45 degrees and lie on it face down with your chest on the pad and your feet on the floor.",
+        "Let your arms hang straight down holding light dumbbells, thumbs pointing up.",
+        "Breathe out and raise your arms forward and up at an angle into a Y shape until they are in line with your torso.",
+        "Pause briefly at the top while pulling your shoulder blades slightly back and down.",
+        "Breathe in and lower your arms slowly.",
+        "Do not shrug your shoulders to your ears and do not overextend your neck; keep looking at the floor.",
+        "Use very light dumbbells; one to three kilograms is often enough."
+      ]
+    },
+    "primaryMuscles": [
+      "SIDE_DELTS"
+    ],
+    "secondaryMuscles": [
+      "UPPER_BACK",
+      "TRAPS",
+      "REAR_DELTS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "DUMBBELL",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        1879,
+        2721
+      ],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "cable-y-raise",
+    "name": {
+      "de": "Y-Raise (Kabelzug)",
+      "en": "Cable Y raise"
+    },
+    "searchTerms": {
+      "de": [
+        "Cable Y Raise",
+        "Y-Raise am Kabel",
+        "Y-Heben am Kabelzug"
+      ],
+      "en": [
+        "Cable Y-raise"
+      ]
+    },
+    "summary": {
+      "de": "Armheben in Y-Form an zwei unteren Kabelrollen über Kreuz, das die seitliche Schulter über den ganzen Weg unter Spannung hält.",
+      "en": "Y-shaped arm raise with two low cable pulleys crossed over that keeps the side delts under tension through the whole range."
+    },
+    "instructions": {
+      "de": [
+        "Stelle zwei Rollen ganz nach unten, greife die Kabel über Kreuz ohne Griffe oder mit Griffen und stelle dich mittig zwischen die Rollen.",
+        "Beuge die Ellbogen leicht, die Hände sind vor den Hüften gekreuzt, und spanne den Rumpf an.",
+        "Atme aus und ziehe die Arme schräg nach oben außen in eine Y-Form, bis die Hände etwas über Kopfhöhe sind.",
+        "Halte oben kurz an, ohne die Schultern hochzuziehen.",
+        "Atme ein und führe die Arme langsam zurück, bis sie sich vor der Hüfte kreuzen.",
+        "Lehne dich nicht nach hinten und arbeite ohne Schwung.",
+        "Einarmig stellst du dich seitlich zu einer Rolle und ziehst den Griff mit dem gegenüberliegenden Arm schräg nach oben."
+      ],
+      "en": [
+        "Set two pulleys at the lowest position, take the cables crossed over with or without handles and stand centred between the pulleys.",
+        "Bend your elbows slightly with your hands crossed in front of your hips and brace your core.",
+        "Breathe out and pull your arms up and out at an angle into a Y shape until your hands are slightly above head height.",
+        "Pause briefly at the top without shrugging your shoulders.",
+        "Breathe in and slowly return your arms until they cross in front of your hips.",
+        "Do not lean back and do not use momentum.",
+        "For one arm, stand side-on to one pulley and pull the handle up at an angle with the opposite arm."
+      ]
+    },
+    "primaryMuscles": [
+      "SIDE_DELTS"
+    ],
+    "secondaryMuscles": [
+      "FRONT_DELTS",
+      "TRAPS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "CABLE",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        1458,
+        1755
+      ],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "dumbbell-front-raise",
+    "name": {
+      "de": "Frontheben (Kurzhantel)",
+      "en": "Dumbbell front raise"
+    },
+    "searchTerms": {
+      "de": [
+        "Front Raise",
+        "Front Raises",
+        "Dumbbell Front Raise",
+        "Frontheben"
+      ],
+      "en": [
+        "Front raise",
+        "Front dumbbell raise",
+        "DB front raise"
+      ]
+    },
+    "summary": {
+      "de": "Isolationsübung mit Kurzhanteln für die vordere Schulter, bei der die Arme vor dem Körper angehoben werden.",
+      "en": "Dumbbell isolation exercise for the front delts where the arms are raised in front of the body."
+    },
+    "instructions": {
+      "de": [
+        "Stelle dich hüftbreit hin und halte die Kurzhanteln vor den Oberschenkeln, die Handflächen zeigen zum Körper oder zueinander.",
+        "Beuge die Ellbogen leicht und spanne Bauch und Gesäß an.",
+        "Atme aus und hebe die Hanteln vor dem Körper nach oben, bis die Arme etwa waagrecht auf Schulterhöhe sind.",
+        "Halte oben kurz an, ohne die Schultern hochzuziehen.",
+        "Atme ein und senke die Hanteln langsam zurück vor die Oberschenkel.",
+        "Lehne dich nicht nach hinten und hole keinen Schwung aus der Hüfte.",
+        "Einarmig hebst du nur eine Hantel und hältst die freie Hand an der Hüfte."
+      ],
+      "en": [
+        "Stand hip-width apart and hold the dumbbells in front of your thighs, palms facing your body or each other.",
+        "Bend your elbows slightly and brace your abs and glutes.",
+        "Breathe out and raise the dumbbells in front of you until your arms are about horizontal at shoulder height.",
+        "Pause briefly at the top without shrugging your shoulders.",
+        "Breathe in and slowly lower the dumbbells back in front of your thighs.",
+        "Do not lean back and do not swing from your hips.",
+        "For one arm, raise a single dumbbell and keep your free hand on your hip."
+      ]
+    },
+    "primaryMuscles": [
+      "FRONT_DELTS"
+    ],
+    "secondaryMuscles": [
+      "SIDE_DELTS",
+      "CHEST"
+    ],
+    "category": "ISOLATION",
+    "equipment": "DUMBBELL",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        256
+      ],
+      "freeExerciseDb": [
+        "Front_Dumbbell_Raise",
+        "Front_Two-Dumbbell_Raise",
+        "Alternating_Deltoid_Raise",
+        "Single_Dumbbell_Raise"
+      ]
+    }
+  },
+  {
+    "key": "barbell-front-raise",
+    "name": {
+      "de": "Frontheben (Langhantel)",
+      "en": "Barbell front raise"
+    },
+    "searchTerms": {
+      "de": [
+        "Barbell Front Raise",
+        "Langhantel-Frontheben",
+        "Frontheben SZ-Stange"
+      ],
+      "en": [
+        "Front barbell raise"
+      ]
+    },
+    "summary": {
+      "de": "Frontheben mit der Lang- oder SZ-Stange, das die vordere Schulter mit beiden Armen gleichzeitig belastet.",
+      "en": "Front raise with a straight or EZ bar that loads the front delts with both arms at the same time."
+    },
+    "instructions": {
+      "de": [
+        "Stelle dich hüftbreit hin und halte die Stange im Obergriff etwa schulterbreit vor den Oberschenkeln.",
+        "Beuge die Ellbogen leicht, spanne Bauch und Gesäß an und halte den Oberkörper aufrecht.",
+        "Atme aus und hebe die Stange vor dem Körper, bis die Arme etwa auf Schulterhöhe sind.",
+        "Halte oben kurz an, ohne die Schultern hochzuziehen.",
+        "Atme ein und senke die Stange langsam zurück vor die Oberschenkel.",
+        "Lehne dich nicht nach hinten und schwinge die Stange nicht mit der Hüfte nach oben."
+      ],
+      "en": [
+        "Stand hip-width apart and hold the bar with an overhand grip about shoulder width in front of your thighs.",
+        "Bend your elbows slightly, brace your abs and glutes and keep your torso upright.",
+        "Breathe out and raise the bar in front of you until your arms are about at shoulder height.",
+        "Pause briefly at the top without shrugging your shoulders.",
+        "Breathe in and slowly lower the bar back in front of your thighs.",
+        "Do not lean back and do not swing the bar up with your hips."
+      ]
+    },
+    "primaryMuscles": [
+      "FRONT_DELTS"
+    ],
+    "secondaryMuscles": [
+      "SIDE_DELTS",
+      "CHEST"
+    ],
+    "category": "ISOLATION",
+    "equipment": "BARBELL",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [],
+      "freeExerciseDb": [
+        "Standing_Front_Barbell_Raise_Over_Head"
+      ]
+    }
+  },
+  {
+    "key": "cable-front-raise",
+    "name": {
+      "de": "Frontheben (Kabelzug)",
+      "en": "Cable front raise"
+    },
+    "searchTerms": {
+      "de": [
+        "Cable Front Raise",
+        "Frontheben am Kabel",
+        "Kabel-Frontheben"
+      ],
+      "en": [
+        "Front cable raise"
+      ]
+    },
+    "summary": {
+      "de": "Frontheben am unteren Kabelzug, das die vordere Schulter über den ganzen Bewegungsweg gleichmäßig belastet.",
+      "en": "Front raise on the low cable pulley that loads the front delts evenly through the whole range of motion."
+    },
+    "instructions": {
+      "de": [
+        "Stelle die Rolle ganz nach unten, befestige eine kurze Stange oder ein Seil und stelle dich mit dem Rücken zur Rolle, das Kabel läuft zwischen den Beinen hindurch.",
+        "Halte den Griff mit fast gestreckten Armen vor den Oberschenkeln und spanne den Rumpf an.",
+        "Atme aus und hebe den Griff vor dem Körper, bis die Arme etwa auf Schulterhöhe sind.",
+        "Halte oben kurz an, ohne die Schultern hochzuziehen.",
+        "Atme ein und senke den Griff langsam zurück, ohne das Gewicht abzusetzen.",
+        "Bleib aufrecht stehen und lehne dich nicht nach hinten.",
+        "Einarmig greifst du einen Einzelgriff, stellst dich mit dem Rücken zur Rolle und hebst nur einen Arm."
+      ],
+      "en": [
+        "Set the pulley at the lowest position, attach a short bar or rope and stand with your back to the pulley so the cable runs between your legs.",
+        "Hold the attachment in front of your thighs with almost straight arms and brace your core.",
+        "Breathe out and raise the attachment in front of you until your arms are about at shoulder height.",
+        "Pause briefly at the top without shrugging your shoulders.",
+        "Breathe in and slowly lower the attachment without resting the weight stack.",
+        "Stand upright and do not lean back.",
+        "For one arm, take a single handle, stand with your back to the pulley and raise one arm only."
+      ]
+    },
+    "primaryMuscles": [
+      "FRONT_DELTS"
+    ],
+    "secondaryMuscles": [
+      "SIDE_DELTS",
+      "CHEST"
+    ],
+    "category": "ISOLATION",
+    "equipment": "CABLE",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        1731,
+        1745,
+        917
+      ],
+      "freeExerciseDb": [
+        "Front_Cable_Raise"
+      ]
+    }
+  },
+  {
+    "key": "plate-front-raise",
+    "name": {
+      "de": "Frontheben (Hantelscheibe)",
+      "en": "Plate front raise"
+    },
+    "searchTerms": {
+      "de": [
+        "Plate Front Raise",
+        "Plate Raise",
+        "Frontheben mit Scheibe"
+      ],
+      "en": [
+        "Front plate raise",
+        "Plate raise"
+      ]
+    },
+    "summary": {
+      "de": "Frontheben mit einer Hantelscheibe in beiden Händen, das die vordere Schulter trainiert und einfach ohne weiteres Gerät geht.",
+      "en": "Front raise with a weight plate held in both hands that trains the front delts and needs no other equipment."
+    },
+    "instructions": {
+      "de": [
+        "Stelle dich hüftbreit hin und halte eine Hantelscheibe seitlich an den Rändern, etwa bei drei und neun Uhr, vor den Oberschenkeln.",
+        "Beuge die Ellbogen leicht und spanne Bauch und Gesäß an.",
+        "Atme aus und hebe die Scheibe vor dem Körper, bis sie etwa auf Augenhöhe ist.",
+        "Halte oben kurz an, ohne die Schultern hochzuziehen.",
+        "Atme ein und senke die Scheibe langsam zurück vor die Oberschenkel.",
+        "Lehne dich nicht nach hinten und schwinge die Scheibe nicht mit der Hüfte hoch."
+      ],
+      "en": [
+        "Stand hip-width apart and hold a weight plate by its edges at about three and nine o'clock in front of your thighs.",
+        "Bend your elbows slightly and brace your abs and glutes.",
+        "Breathe out and raise the plate in front of you until it is about at eye level.",
+        "Pause briefly at the top without shrugging your shoulders.",
+        "Breathe in and slowly lower the plate back in front of your thighs.",
+        "Do not lean back and do not swing the plate up with your hips."
+      ]
+    },
+    "primaryMuscles": [
+      "FRONT_DELTS"
+    ],
+    "secondaryMuscles": [
+      "SIDE_DELTS",
+      "CHEST"
+    ],
+    "category": "ISOLATION",
+    "equipment": "PLATE",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        254
+      ],
+      "freeExerciseDb": [
+        "Front_Plate_Raise"
+      ]
+    }
+  },
+  {
+    "key": "band-front-raise",
+    "name": {
+      "de": "Frontheben (Band)",
+      "en": "Band front raise"
+    },
+    "searchTerms": {
+      "de": [
+        "Band Front Raise",
+        "Frontheben Widerstandsband",
+        "Frontheben Theraband"
+      ],
+      "en": [
+        "Resistance band front raise",
+        "Banded front raise"
+      ]
+    },
+    "summary": {
+      "de": "Frontheben mit dem Widerstandsband für zuhause, bei dem die vordere Schulter oben am stärksten arbeitet.",
+      "en": "Front raise with a resistance band for home training where the front delts work hardest at the top."
+    },
+    "instructions": {
+      "de": [
+        "Stelle dich mit beiden Füßen auf die Mitte des Bandes und halte die Enden vor den Oberschenkeln, die Handflächen zeigen zum Körper.",
+        "Beuge die Ellbogen leicht und spanne den Rumpf an.",
+        "Atme aus und hebe die Arme vor dem Körper, bis sie etwa auf Schulterhöhe sind.",
+        "Halte oben kurz gegen die höchste Spannung, ohne die Schultern hochzuziehen.",
+        "Atme ein und senke die Arme langsam, ohne dass das Band zurückschnellt.",
+        "Lehne dich nicht nach hinten, um das Band leichter hochzubekommen.",
+        "Einarmig stehst du mit dem Fuß derselben Seite auf dem Band und hebst nur einen Arm."
+      ],
+      "en": [
+        "Stand with both feet on the middle of the band and hold the ends in front of your thighs, palms facing your body.",
+        "Bend your elbows slightly and brace your core.",
+        "Breathe out and raise your arms in front of you until they are about at shoulder height.",
+        "Hold briefly against the highest tension without shrugging your shoulders.",
+        "Breathe in and lower your arms slowly without the band snapping back.",
+        "Do not lean back to make the band easier to lift.",
+        "For one arm, stand on the band with the foot on the same side and raise one arm only."
+      ]
+    },
+    "primaryMuscles": [
+      "FRONT_DELTS"
+    ],
+    "secondaryMuscles": [
+      "SIDE_DELTS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "BAND",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        2622
+      ],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "bent-over-dumbbell-reverse-fly",
+    "name": {
+      "de": "Reverse Flys vorgebeugt (Kurzhantel)",
+      "en": "Bent-over dumbbell reverse fly"
+    },
+    "searchTerms": {
+      "de": [
+        "Reverse Fly",
+        "Reverse Flys",
+        "Bent-Over Reverse Fly",
+        "Rear Delt Fly",
+        "Rear Delt Raise",
+        "Vorgebeugtes Seitheben"
+      ],
+      "en": [
+        "Reverse fly",
+        "Rear delt fly",
+        "Rear delt raise",
+        "Bent-over lateral raise",
+        "Reverse flye"
+      ]
+    },
+    "summary": {
+      "de": "Isolationsübung im vorgebeugten Stand oder Sitz für die hintere Schulter, unterstützt vom oberen Rücken.",
+      "en": "Isolation exercise in a bent-over stance or seated position for the rear delts, assisted by the upper back."
+    },
+    "instructions": {
+      "de": [
+        "Stelle dich hüftbreit hin, beuge die Knie leicht und neige den Oberkörper mit geradem Rücken fast waagrecht nach vorn; alternativ setzt du dich auf die Bankkante und legst die Brust auf die Oberschenkel.",
+        "Lass die Kurzhanteln unter der Brust hängen, die Handflächen zeigen zueinander und die Ellbogen sind leicht gebeugt.",
+        "Atme aus und hebe die Hanteln seitlich in einem Bogen, bis die Arme etwa auf Höhe des Oberkörpers sind.",
+        "Halte oben kurz an und spüre die Spannung in der hinteren Schulter.",
+        "Atme ein und senke die Hanteln langsam zurück unter die Brust.",
+        "Richte den Oberkörper beim Heben nicht auf und ziehe die Schulterblätter nicht ganz zusammen, sonst übernimmt der obere Rücken.",
+        "Einarmig stützt du dich mit der freien Hand auf einer Bank oder dem Oberschenkel ab und hebst nur eine Hantel."
+      ],
+      "en": [
+        "Stand hip-width apart, bend your knees slightly and hinge your torso forward with a straight back until it is almost horizontal; alternatively sit on the end of a bench with your chest on your thighs.",
+        "Let the dumbbells hang under your chest, palms facing each other and elbows slightly bent.",
+        "Breathe out and raise the dumbbells out to the sides in an arc until your arms are about level with your torso.",
+        "Pause briefly at the top and feel the tension in your rear delts.",
+        "Breathe in and slowly lower the dumbbells back under your chest.",
+        "Do not straighten up as you lift and do not fully squeeze your shoulder blades together, otherwise the upper back takes over.",
+        "For one arm, support yourself with your free hand on a bench or your thigh and raise a single dumbbell."
+      ]
+    },
+    "primaryMuscles": [
+      "REAR_DELTS"
+    ],
+    "secondaryMuscles": [
+      "UPPER_BACK",
+      "TRAPS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "DUMBBELL",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        487,
+        82,
+        1098
+      ],
+      "freeExerciseDb": [
+        "Reverse_Flyes",
+        "Seated_Bent-Over_Rear_Delt_Raise",
+        "Bent_Over_Dumbbell_Rear_Delt_Raise_With_Head_On_Bench"
+      ]
+    }
+  },
+  {
+    "key": "chest-supported-dumbbell-reverse-fly",
+    "name": {
+      "de": "Reverse Flys auf der Schrägbank (Kurzhantel)",
+      "en": "Chest-supported dumbbell reverse fly"
+    },
+    "searchTerms": {
+      "de": [
+        "Chest-Supported Reverse Fly",
+        "Incline Reverse Fly",
+        "Reverse Flys mit Brustauflage"
+      ],
+      "en": [
+        "Incline reverse fly",
+        "Chest-supported rear delt raise",
+        "Incline rear delt fly",
+        "Prone reverse fly"
+      ]
+    },
+    "summary": {
+      "de": "Reverse Flys bäuchlings auf der Schrägbank, bei denen die Brustauflage Schwung verhindert und die hintere Schulter gezielt arbeitet.",
+      "en": "Reverse flyes lying face down on an incline bench where the chest support prevents momentum and the rear delts work in isolation."
+    },
+    "instructions": {
+      "de": [
+        "Stelle die Bank auf etwa 30 Grad ein und lege dich bäuchlings darauf, sodass die Brust am oberen Ende des Polsters liegt.",
+        "Lass die Kurzhanteln senkrecht nach unten hängen, die Handflächen zeigen zueinander und die Ellbogen sind leicht gebeugt.",
+        "Atme aus und hebe die Hanteln seitlich in einem Bogen, bis die Arme etwa waagrecht sind.",
+        "Halte oben kurz an, ohne die Brust vom Polster zu heben.",
+        "Atme ein und senke die Hanteln langsam zurück nach unten.",
+        "Halte den Nacken lang und den Blick nach unten gerichtet, und zieh die Schultern nicht zu den Ohren.",
+        "Einarmig hältst du dich mit der freien Hand an der Bank fest und hebst nur eine Hantel."
+      ],
+      "en": [
+        "Set the bench to about 30 degrees and lie on it face down with your chest at the top end of the pad.",
+        "Let the dumbbells hang straight down, palms facing each other and elbows slightly bent.",
+        "Breathe out and raise the dumbbells out to the sides in an arc until your arms are about horizontal.",
+        "Pause briefly at the top without lifting your chest off the pad.",
+        "Breathe in and slowly lower the dumbbells back down.",
+        "Keep your neck long and your eyes on the floor, and do not shrug your shoulders to your ears.",
+        "For one arm, hold the bench with your free hand and raise a single dumbbell."
+      ]
+    },
+    "primaryMuscles": [
+      "REAR_DELTS"
+    ],
+    "secondaryMuscles": [
+      "UPPER_BACK",
+      "TRAPS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "DUMBBELL",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        828,
+        1825
+      ],
+      "freeExerciseDb": [
+        "Dumbbell_Lying_Rear_Lateral_Raise",
+        "Lying_Rear_Delt_Raise",
+        "Dumbbell_Lying_One-Arm_Rear_Lateral_Raise"
+      ]
+    }
+  },
+  {
+    "key": "reverse-pec-deck",
+    "name": {
+      "de": "Reverse Butterfly",
+      "en": "Reverse pec deck"
+    },
+    "searchTerms": {
+      "de": [
+        "Reverse Pec Deck",
+        "Butterfly Reverse",
+        "Reverse Flys an der Maschine",
+        "Rear Delt Machine"
+      ],
+      "en": [
+        "Reverse machine fly",
+        "Machine reverse fly",
+        "Rear delt machine",
+        "Pec deck rear delt fly",
+        "Reverse butterfly"
+      ]
+    },
+    "summary": {
+      "de": "Geführte Isolationsübung an der Butterfly-Maschine mit Blick zum Polster für die hintere Schulter und den oberen Rücken.",
+      "en": "Guided isolation exercise on the pec deck facing the pad for the rear delts and upper back."
+    },
+    "instructions": {
+      "de": [
+        "Setze dich mit der Brust zum Polster, stelle die Hebel so ein, dass die Griffe direkt vor dir sind, und den Sitz so, dass sie auf Schulterhöhe liegen.",
+        "Greife die Griffe mit fast gestreckten Armen, die Handflächen zeigen nach unten oder zueinander.",
+        "Atme aus und führe die Arme in einem weiten Bogen nach hinten, bis sie etwa auf Höhe des Oberkörpers sind.",
+        "Halte hinten kurz an, ohne die Schultern hochzuziehen.",
+        "Atme ein und führe die Griffe langsam zurück nach vorn, ohne das Gewicht abzusetzen.",
+        "Bleib mit der Brust am Polster und zieh nicht mit den Armen, der Ellbogenwinkel bleibt gleich.",
+        "Einarmig arbeitest du nur mit einem Hebel und hältst dich mit der freien Hand am Gerät fest."
+      ],
+      "en": [
+        "Sit facing the pad, set the levers so the handles are directly in front of you and adjust the seat so they are at shoulder height.",
+        "Grip the handles with almost straight arms, palms facing down or towards each other.",
+        "Breathe out and move your arms back in a wide arc until they are about level with your torso.",
+        "Pause briefly at the back without shrugging your shoulders.",
+        "Breathe in and slowly return the handles forward without resting the weight stack.",
+        "Keep your chest on the pad and do not pull with your arms; the elbow angle stays the same.",
+        "For one arm, work with a single lever and hold the machine with your free hand."
+      ]
+    },
+    "primaryMuscles": [
+      "REAR_DELTS"
+    ],
+    "secondaryMuscles": [
+      "UPPER_BACK",
+      "TRAPS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "MACHINE",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        139,
+        2703,
+        1775
+      ],
+      "freeExerciseDb": [
+        "Reverse_Machine_Flyes"
+      ]
+    }
+  },
+  {
+    "key": "cable-reverse-fly",
+    "name": {
+      "de": "Reverse Flys (Kabelzug)",
+      "en": "Cable reverse fly"
+    },
+    "searchTerms": {
+      "de": [
+        "Cable Reverse Fly",
+        "Cable Rear Delt Fly",
+        "Reverse Flys am Kabel",
+        "Reverse Butterfly am Kabel",
+        "Reverse Cable Crossover"
+      ],
+      "en": [
+        "Cable rear delt fly",
+        "Reverse cable fly",
+        "Reverse cable crossover"
+      ]
+    },
+    "summary": {
+      "de": "Reverse Flys am Kabelzug über Kreuz, die die hintere Schulter über den ganzen Bewegungsweg unter Spannung halten.",
+      "en": "Reverse flyes with crossed cables that keep the rear delts under tension through the whole range of motion."
+    },
+    "instructions": {
+      "de": [
+        "Stelle beide Rollen auf Schulterhöhe ein, greife das linke Kabel mit der rechten Hand und das rechte mit der linken und tritt einen Schritt zurück.",
+        "Halte die Arme mit leicht gebeugten Ellbogen gekreuzt vor der Brust und spanne den Rumpf an.",
+        "Atme aus und ziehe die Arme in einem weiten Bogen nach außen hinten, bis sie etwa auf Höhe des Oberkörpers sind.",
+        "Halte kurz an, ohne die Schultern hochzuziehen.",
+        "Atme ein und führe die Arme langsam zurück, bis sie sich vor der Brust kreuzen.",
+        "Zieh nicht mit dem Bizeps, der Ellbogenwinkel bleibt gleich, und lehne dich nicht nach hinten.",
+        "Einarmig stellst du dich seitlich zu einer Rolle und ziehst den Griff mit dem gegenüberliegenden Arm quer vor dem Körper nach außen."
+      ],
+      "en": [
+        "Set both pulleys to shoulder height, take the left cable in your right hand and the right cable in your left hand and step back.",
+        "Hold your arms crossed in front of your chest with slightly bent elbows and brace your core.",
+        "Breathe out and pull your arms out and back in a wide arc until they are about level with your torso.",
+        "Pause briefly without shrugging your shoulders.",
+        "Breathe in and slowly return your arms until they cross in front of your chest.",
+        "Do not pull with your biceps; keep the elbow angle the same and do not lean back.",
+        "For one arm, stand side-on to one pulley and pull the handle across your body and out with the opposite arm."
+      ]
+    },
+    "primaryMuscles": [
+      "REAR_DELTS"
+    ],
+    "secondaryMuscles": [
+      "UPPER_BACK",
+      "TRAPS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "CABLE",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        822,
+        1936,
+        1473,
+        1709
+      ],
+      "freeExerciseDb": [
+        "Cable_Rear_Delt_Fly",
+        "Bent_Over_Low-Pulley_Side_Lateral"
+      ]
+    }
+  },
+  {
+    "key": "band-pull-apart",
+    "name": {
+      "de": "Band Pull-Apart",
+      "en": "Band pull-apart"
+    },
+    "searchTerms": {
+      "de": [
+        "Band Pull-Aparts",
+        "Band Pull Apart",
+        "Pull-Aparts"
+      ],
+      "en": [
+        "Band pull apart",
+        "Pull-aparts",
+        "Banded pull-apart"
+      ]
+    },
+    "summary": {
+      "de": "Auseinanderziehen eines Widerstandsbands vor der Brust, das hintere Schulter und oberen Rücken kräftigt und sich gut zum Aufwärmen eignet.",
+      "en": "Pulling a resistance band apart in front of the chest that strengthens the rear delts and upper back and works well as a warm-up."
+    },
+    "instructions": {
+      "de": [
+        "Stelle dich hüftbreit hin und halte ein leichtes Band mit gestreckten Armen auf Schulterhöhe vor dir, die Hände etwa schulterbreit.",
+        "Spanne den Rumpf an und zieh die Schultern nach unten.",
+        "Atme aus und ziehe das Band mit fast gestreckten Armen seitlich auseinander, bis es die Brust berührt.",
+        "Halte kurz an und zieh dabei die Schulterblätter zusammen.",
+        "Atme ein und führe die Arme langsam zurück nach vorn, ohne das Band ganz zu entspannen.",
+        "Lehne dich nicht nach hinten und beuge die Ellbogen nicht, um das Band leichter zu machen.",
+        "Greifst du enger, wird es schwerer; greifst du weiter, wird es leichter."
+      ],
+      "en": [
+        "Stand hip-width apart and hold a light band in front of you at shoulder height with straight arms, hands about shoulder-width apart.",
+        "Brace your core and pull your shoulders down.",
+        "Breathe out and pull the band apart to the sides with almost straight arms until it touches your chest.",
+        "Pause briefly while squeezing your shoulder blades together.",
+        "Breathe in and slowly bring your arms back to the front without fully releasing the band.",
+        "Do not lean back and do not bend your elbows to make the band easier.",
+        "A narrower grip makes it harder; a wider grip makes it easier."
+      ]
+    },
+    "primaryMuscles": [
+      "REAR_DELTS",
+      "UPPER_BACK"
+    ],
+    "secondaryMuscles": [
+      "TRAPS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "BAND",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        1380,
+        1826
+      ],
+      "freeExerciseDb": [
+        "Band_Pull_Apart",
+        "Back_Flyes_-_With_Bands"
+      ]
+    }
+  },
+  {
+    "key": "cable-face-pull",
+    "name": {
+      "de": "Face Pull (Kabelzug)",
+      "en": "Cable face pull"
+    },
+    "searchTerms": {
+      "de": [
+        "Face Pulls",
+        "Facepull",
+        "Facepulls",
+        "Face Pull am Kabel"
+      ],
+      "en": [
+        "Face pull",
+        "Facepull",
+        "Rope face pull"
+      ]
+    },
+    "summary": {
+      "de": "Zug am Seil zum Gesicht mit Außenrotation, der hintere Schulter, oberen Rücken und Rotatorenmanschette kräftigt.",
+      "en": "Rope pull to the face with external rotation that strengthens the rear delts, upper back and rotator cuff."
+    },
+    "instructions": {
+      "de": [
+        "Stelle die Rolle auf Höhe der Stirn oder etwas darüber ein, befestige ein Seil und greife es mit beiden Händen, die Daumen zeigen zu dir.",
+        "Tritt einen Schritt zurück, bis die Arme gestreckt sind, stelle die Füße hüftbreit oder in Schrittstellung und spanne den Rumpf an.",
+        "Atme aus und ziehe das Seil zum Gesicht, die Ellbogen gehen hoch und nach außen und die Hände ziehen das Seil auseinander.",
+        "Drehe am Ende die Hände nach hinten oben, sodass sie neben den Ohren sind, und halte kurz an.",
+        "Atme ein und führe das Seil langsam zurück, bis die Arme wieder gestreckt sind.",
+        "Lehne dich nicht nach hinten und zieh die Schultern nicht zu den Ohren.",
+        "Wähle ein Gewicht, mit dem du die Endposition sauber halten kannst; schwere Face Pulls werden schnell zu Rudern."
+      ],
+      "en": [
+        "Set the pulley at forehead height or slightly above, attach a rope and grip it with both hands, thumbs pointing towards you.",
+        "Step back until your arms are straight, stand hip-width apart or in a split stance and brace your core.",
+        "Breathe out and pull the rope towards your face, elbows going up and out while your hands pull the rope apart.",
+        "At the end, rotate your hands back and up so they are next to your ears, and pause briefly.",
+        "Breathe in and slowly return the rope until your arms are straight again.",
+        "Do not lean back and do not shrug your shoulders to your ears.",
+        "Choose a weight that lets you hold the end position cleanly; heavy face pulls quickly turn into rows."
+      ]
+    },
+    "primaryMuscles": [
+      "REAR_DELTS"
+    ],
+    "secondaryMuscles": [
+      "UPPER_BACK",
+      "TRAPS",
+      "ROTATOR_CUFF"
+    ],
+    "category": "COMPOUND",
+    "equipment": "CABLE",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        222
+      ],
+      "freeExerciseDb": [
+        "Face_Pull"
+      ]
+    }
+  },
+  {
+    "key": "band-face-pull",
+    "name": {
+      "de": "Face Pull (Band)",
+      "en": "Band face pull"
+    },
+    "searchTerms": {
+      "de": [
+        "Band Face Pull",
+        "Face Pulls mit Band",
+        "Face Pull Widerstandsband",
+        "Facepull Band"
+      ],
+      "en": [
+        "Banded face pull",
+        "Resistance band face pull"
+      ]
+    },
+    "summary": {
+      "de": "Face Pull mit einem befestigten Widerstandsband für zuhause, der hintere Schulter, oberen Rücken und Rotatorenmanschette kräftigt.",
+      "en": "Face pull with an anchored resistance band for home training that strengthens the rear delts, upper back and rotator cuff."
+    },
+    "instructions": {
+      "de": [
+        "Befestige das Band auf Kopfhöhe an einem stabilen Punkt, zum Beispiel an einem Rack oder einem Türanker, und greife beide Enden mit den Daumen zu dir.",
+        "Tritt so weit zurück, dass das Band bei gestreckten Armen leicht gespannt ist, und spanne den Rumpf an.",
+        "Atme aus und ziehe die Hände zum Gesicht, die Ellbogen gehen hoch und nach außen.",
+        "Drehe am Ende die Hände nach hinten oben neben die Ohren und halte kurz an.",
+        "Atme ein und führe die Arme langsam zurück nach vorn, ohne dass das Band zurückschnellt.",
+        "Prüfe vor dem Satz, dass das Band sicher befestigt ist, und lehne dich nicht nach hinten."
+      ],
+      "en": [
+        "Anchor the band at head height to a stable point such as a rack or a door anchor and grip both ends with your thumbs towards you.",
+        "Step back until the band is lightly tensioned with straight arms, and brace your core.",
+        "Breathe out and pull your hands towards your face, elbows going up and out.",
+        "At the end, rotate your hands back and up next to your ears and pause briefly.",
+        "Breathe in and slowly bring your arms back to the front without the band snapping back.",
+        "Check that the band is securely anchored before the set and do not lean back."
+      ]
+    },
+    "primaryMuscles": [
+      "REAR_DELTS"
+    ],
+    "secondaryMuscles": [
+      "UPPER_BACK",
+      "TRAPS",
+      "ROTATOR_CUFF"
+    ],
+    "category": "COMPOUND",
+    "equipment": "BAND",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        1732
+      ],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "suspension-face-pull",
+    "name": {
+      "de": "Face Pull (Schlingentrainer)",
+      "en": "Suspension face pull"
+    },
+    "searchTerms": {
+      "de": [
+        "TRX Face Pull",
+        "Face Pull TRX",
+        "Suspension Face Pull",
+        "Face Pull an Ringen"
+      ],
+      "en": [
+        "TRX face pull",
+        "Ring face pull"
+      ]
+    },
+    "summary": {
+      "de": "Face Pull am Schlingentrainer mit dem eigenen Körpergewicht, der hintere Schulter und oberen Rücken kräftigt.",
+      "en": "Face pull on the suspension trainer with your own bodyweight that strengthens the rear delts and upper back."
+    },
+    "instructions": {
+      "de": [
+        "Stelle die Schlingen auf mittlere Länge ein, greife die Griffe mit den Handflächen nach unten und lehne dich mit gestreckten Armen zurück, die Füße stehen vor dem Ankerpunkt.",
+        "Spanne Bauch und Gesäß an, sodass dein Körper eine gerade Linie bildet.",
+        "Atme aus und ziehe dich hoch, indem du die Hände zum Gesicht führst und die Ellbogen hoch und nach außen nimmst.",
+        "Halte oben kurz an, die Hände sind neben dem Kopf und die Schulterblätter zusammengezogen.",
+        "Atme ein und lass dich langsam zurück, bis die Arme gestreckt sind.",
+        "Lass die Hüfte nicht durchhängen; je aufrechter du stehst, desto leichter wird die Übung."
+      ],
+      "en": [
+        "Set the straps to medium length, grip the handles with palms facing down and lean back with straight arms, feet in front of the anchor point.",
+        "Brace your abs and glutes so your body forms a straight line.",
+        "Breathe out and pull yourself up by bringing your hands towards your face with your elbows going up and out.",
+        "Pause briefly at the top with your hands next to your head and your shoulder blades squeezed together.",
+        "Breathe in and lower yourself slowly until your arms are straight.",
+        "Do not let your hips sag; the more upright you stand, the easier the exercise."
+      ]
+    },
+    "primaryMuscles": [
+      "REAR_DELTS"
+    ],
+    "secondaryMuscles": [
+      "UPPER_BACK",
+      "TRAPS",
+      "ABS",
+      "ROTATOR_CUFF"
+    ],
+    "category": "COMPOUND",
+    "equipment": "SUSPENSION",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        2766
+      ],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "barbell-upright-row",
+    "name": {
+      "de": "Aufrechtes Rudern (Langhantel)",
+      "en": "Barbell upright row"
+    },
+    "searchTerms": {
+      "de": [
+        "Upright Row",
+        "Barbell Upright Row",
+        "Aufrechtes Rudern",
+        "Rudern aufrecht"
+      ],
+      "en": [
+        "Upright row",
+        "Upright barbell row"
+      ]
+    },
+    "summary": {
+      "de": "Zug der Langhantel am Körper entlang nach oben für seitliche Schulter und oberen Trapez.",
+      "en": "Pulling the barbell up along the body for the side delts and upper traps."
+    },
+    "instructions": {
+      "de": [
+        "Stelle dich hüftbreit hin und halte die Langhantel im Obergriff etwas breiter als schulterbreit vor den Oberschenkeln.",
+        "Spanne den Rumpf an und halte den Oberkörper aufrecht.",
+        "Atme aus und ziehe die Stange nah am Körper nach oben, die Ellbogen führen und gehen nach außen.",
+        "Stoppe, wenn die Oberarme etwa waagrecht sind und die Stange auf Höhe der unteren Brust ist.",
+        "Atme ein und senke die Stange kontrolliert zurück vor die Oberschenkel.",
+        "Ziehe nicht höher als bis zur Brust und greife nicht zu eng, um die Schultern zu schonen.",
+        "Hole keinen Schwung aus der Hüfte und lehne dich nicht nach hinten."
+      ],
+      "en": [
+        "Stand hip-width apart and hold the barbell with an overhand grip slightly wider than shoulder width in front of your thighs.",
+        "Brace your core and keep your torso upright.",
+        "Breathe out and pull the bar up close to your body, leading with your elbows as they move out to the sides.",
+        "Stop when your upper arms are about horizontal and the bar is at lower chest height.",
+        "Breathe in and lower the bar under control back in front of your thighs.",
+        "Do not pull higher than your chest and do not grip too narrow, to protect your shoulders.",
+        "Do not swing from your hips and do not lean back."
+      ]
+    },
+    "primaryMuscles": [
+      "SIDE_DELTS",
+      "TRAPS"
+    ],
+    "secondaryMuscles": [
+      "FRONT_DELTS",
+      "BICEPS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "BARBELL",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [],
+      "freeExerciseDb": [
+        "Upright_Barbell_Row"
+      ]
+    }
+  },
+  {
+    "key": "ez-bar-upright-row",
+    "name": {
+      "de": "Aufrechtes Rudern (SZ-Stange)",
+      "en": "EZ-bar upright row"
+    },
+    "searchTerms": {
+      "de": [
+        "EZ Bar Upright Row",
+        "Aufrechtes Rudern SZ",
+        "Rudern aufrecht SZ-Stange"
+      ],
+      "en": [
+        "EZ bar upright row",
+        "Curl bar upright row"
+      ]
+    },
+    "summary": {
+      "de": "Aufrechtes Rudern mit der SZ-Stange, deren gewinkelter Griff die Handgelenke entlastet, für seitliche Schulter und oberen Trapez.",
+      "en": "Upright row with the EZ bar, whose angled grip is easier on the wrists, for the side delts and upper traps."
+    },
+    "instructions": {
+      "de": [
+        "Stelle dich hüftbreit hin und greife die SZ-Stange im Obergriff an den äußeren Knicken vor den Oberschenkeln.",
+        "Spanne den Rumpf an und halte den Oberkörper aufrecht.",
+        "Atme aus und ziehe die Stange nah am Körper nach oben, die Ellbogen führen und gehen nach außen.",
+        "Stoppe, wenn die Oberarme etwa waagrecht sind.",
+        "Atme ein und senke die Stange kontrolliert zurück vor die Oberschenkel.",
+        "Ziehe die Stange nicht bis unter das Kinn und hole keinen Schwung aus der Hüfte."
+      ],
+      "en": [
+        "Stand hip-width apart and grip the EZ bar overhand at the outer bends in front of your thighs.",
+        "Brace your core and keep your torso upright.",
+        "Breathe out and pull the bar up close to your body, leading with your elbows as they move out to the sides.",
+        "Stop when your upper arms are about horizontal.",
+        "Breathe in and lower the bar under control back in front of your thighs.",
+        "Do not pull the bar up to your chin and do not swing from your hips."
+      ]
+    },
+    "primaryMuscles": [
+      "SIDE_DELTS",
+      "TRAPS"
+    ],
+    "secondaryMuscles": [
+      "FRONT_DELTS",
+      "BICEPS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "EZ_BAR",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        693
+      ],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "dumbbell-upright-row",
+    "name": {
+      "de": "Aufrechtes Rudern (Kurzhantel)",
+      "en": "Dumbbell upright row"
+    },
+    "searchTerms": {
+      "de": [
+        "Dumbbell Upright Row",
+        "Aufrechtes Rudern mit Kurzhanteln",
+        "Rudern aufrecht Kurzhantel"
+      ],
+      "en": [
+        "Upright dumbbell row",
+        "DB upright row"
+      ]
+    },
+    "summary": {
+      "de": "Aufrechtes Rudern mit Kurzhanteln, bei dem jede Hand ihren eigenen Weg findet, für seitliche Schulter und oberen Trapez.",
+      "en": "Upright row with dumbbells where each hand finds its own path, for the side delts and upper traps."
+    },
+    "instructions": {
+      "de": [
+        "Stelle dich hüftbreit hin und halte die Kurzhanteln vor den Oberschenkeln, die Handflächen zeigen zum Körper.",
+        "Spanne den Rumpf an und halte den Oberkörper aufrecht.",
+        "Atme aus und ziehe die Hanteln nah am Körper nach oben, die Ellbogen führen und gehen nach außen.",
+        "Stoppe, wenn die Oberarme etwa waagrecht sind, und halte kurz an.",
+        "Atme ein und senke die Hanteln kontrolliert zurück vor die Oberschenkel.",
+        "Lass die Hanteln etwas weiter auseinander als bei der Stange, das schont die Schultern; hole keinen Schwung.",
+        "Einarmig hältst du nur eine Hantel und stützt die freie Hand an der Hüfte oder an einer Stange ab."
+      ],
+      "en": [
+        "Stand hip-width apart and hold the dumbbells in front of your thighs, palms facing your body.",
+        "Brace your core and keep your torso upright.",
+        "Breathe out and pull the dumbbells up close to your body, leading with your elbows as they move out to the sides.",
+        "Stop when your upper arms are about horizontal and pause briefly.",
+        "Breathe in and lower the dumbbells under control back in front of your thighs.",
+        "Keep the dumbbells a little wider apart than you would with a bar, which is easier on the shoulders; do not swing.",
+        "For one arm, hold a single dumbbell and rest your free hand on your hip or a post."
+      ]
+    },
+    "primaryMuscles": [
+      "SIDE_DELTS",
+      "TRAPS"
+    ],
+    "secondaryMuscles": [
+      "FRONT_DELTS",
+      "BICEPS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "DUMBBELL",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        694
+      ],
+      "freeExerciseDb": [
+        "Standing_Dumbbell_Upright_Row",
+        "Dumbbell_One-Arm_Upright_Row"
+      ]
+    }
+  },
+  {
+    "key": "cable-upright-row",
+    "name": {
+      "de": "Aufrechtes Rudern (Kabelzug)",
+      "en": "Cable upright row"
+    },
+    "searchTerms": {
+      "de": [
+        "Cable Upright Row",
+        "Aufrechtes Rudern am Kabel",
+        "Rudern aufrecht Kabelzug"
+      ],
+      "en": [
+        "Upright cable row"
+      ]
+    },
+    "summary": {
+      "de": "Aufrechtes Rudern am unteren Kabelzug mit gleichmäßiger Spannung für seitliche Schulter und oberen Trapez.",
+      "en": "Upright row on the low cable pulley with constant tension for the side delts and upper traps."
+    },
+    "instructions": {
+      "de": [
+        "Stelle die Rolle ganz nach unten, befestige eine gerade Stange oder ein Seil und stelle dich nah vor die Rolle.",
+        "Halte den Griff mit gestreckten Armen vor den Oberschenkeln, spanne den Rumpf an und halte den Oberkörper aufrecht.",
+        "Atme aus und ziehe den Griff nah am Körper nach oben, die Ellbogen führen und gehen nach außen.",
+        "Stoppe, wenn die Oberarme etwa waagrecht sind, und halte kurz an.",
+        "Atme ein und senke den Griff kontrolliert, ohne das Gewicht abzusetzen.",
+        "Lass dich nicht vom Kabel nach vorn ziehen und lehne dich nicht nach hinten."
+      ],
+      "en": [
+        "Set the pulley at the lowest position, attach a straight bar or rope and stand close in front of the pulley.",
+        "Hold the attachment in front of your thighs with straight arms, brace your core and keep your torso upright.",
+        "Breathe out and pull the attachment up close to your body, leading with your elbows as they move out to the sides.",
+        "Stop when your upper arms are about horizontal and pause briefly.",
+        "Breathe in and lower the attachment under control without resting the weight stack.",
+        "Do not let the cable pull you forward and do not lean back."
+      ]
+    },
+    "primaryMuscles": [
+      "SIDE_DELTS",
+      "TRAPS"
+    ],
+    "secondaryMuscles": [
+      "FRONT_DELTS",
+      "BICEPS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "CABLE",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [],
+      "freeExerciseDb": [
+        "Upright_Cable_Row"
+      ]
+    }
+  },
+  {
+    "key": "smith-machine-upright-row",
+    "name": {
+      "de": "Aufrechtes Rudern (Multipresse)",
+      "en": "Smith machine upright row"
+    },
+    "searchTerms": {
+      "de": [
+        "Smith Machine Upright Row",
+        "Aufrechtes Rudern Smith Machine",
+        "Rudern aufrecht Multipresse"
+      ],
+      "en": [
+        "Smith upright row"
+      ]
+    },
+    "summary": {
+      "de": "Geführtes aufrechtes Rudern in der Multipresse für seitliche Schulter und oberen Trapez.",
+      "en": "Guided upright row in the Smith machine for the side delts and upper traps."
+    },
+    "instructions": {
+      "de": [
+        "Stelle die Stange der Multipresse auf Höhe der Oberschenkel ein, stelle dich nah davor und greife sie im Obergriff etwas breiter als schulterbreit.",
+        "Löse die Stange durch Drehen aus den Haken, spanne den Rumpf an und halte den Oberkörper aufrecht.",
+        "Atme aus und ziehe die Stange nach oben, die Ellbogen führen und gehen nach außen.",
+        "Stoppe, wenn die Oberarme etwa waagrecht sind.",
+        "Atme ein und senke die Stange kontrolliert zurück vor die Oberschenkel.",
+        "Ziehe nicht höher als bis zur Brust und greife nicht zu eng, um die Schultern zu schonen."
+      ],
+      "en": [
+        "Set the Smith machine bar at thigh height, stand close to it and grip it overhand slightly wider than shoulder width.",
+        "Twist the bar off the hooks, brace your core and keep your torso upright.",
+        "Breathe out and pull the bar up, leading with your elbows as they move out to the sides.",
+        "Stop when your upper arms are about horizontal.",
+        "Breathe in and lower the bar under control back in front of your thighs.",
+        "Do not pull higher than your chest and do not grip too narrow, to protect your shoulders."
+      ]
+    },
+    "primaryMuscles": [
+      "SIDE_DELTS",
+      "TRAPS"
+    ],
+    "secondaryMuscles": [
+      "FRONT_DELTS",
+      "BICEPS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "SMITH_MACHINE",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        691
+      ],
+      "freeExerciseDb": [
+        "Smith_Machine_Upright_Row",
+        "Smith_Machine_One-Arm_Upright_Row"
+      ]
+    }
+  },
+  {
+    "key": "cable-external-rotation",
+    "name": {
+      "de": "Außenrotation (Kabelzug)",
+      "en": "Cable external rotation"
+    },
+    "searchTerms": {
+      "de": [
+        "Cable External Rotation",
+        "Außenrotation am Kabel",
+        "Schulter-Außenrotation am Kabelzug"
+      ],
+      "en": [
+        "External rotation with cable",
+        "Cable shoulder external rotation"
+      ]
+    },
+    "summary": {
+      "de": "Einarmige Drehung des Unterarms nach außen am Kabelzug, die die Außenrotatoren der Rotatorenmanschette und die hintere Schulter kräftigt.",
+      "en": "One-arm outward rotation of the forearm on the cable machine that strengthens the external rotators of the rotator cuff and the rear delts."
+    },
+    "instructions": {
+      "de": [
+        "Stelle die Rolle auf Höhe des Ellbogens ein, stelle dich seitlich dazu und greife den Griff mit der Hand, die weiter von der Rolle entfernt ist.",
+        "Lege den Ellbogen 90 Grad gebeugt an die Seite, gern mit einem gerollten Handtuch zwischen Ellbogen und Körper; der Unterarm liegt vor dem Bauch.",
+        "Atme aus und drehe den Unterarm nach außen, der Ellbogen bleibt am Körper wie eine Türangel.",
+        "Halte am Ende kurz an, wenn die Hand etwa nach vorn außen zeigt.",
+        "Atme ein und führe den Unterarm langsam zurück vor den Bauch.",
+        "Wähle ein leichtes Gewicht und dreh nicht mit dem Oberkörper mit.",
+        "Mache alle Wiederholungen mit einem Arm und wechsle dann die Seite."
+      ],
+      "en": [
+        "Set the pulley at elbow height, stand side-on to it and take the handle in the hand farther from the pulley.",
+        "Keep your elbow bent at 90 degrees against your side, ideally with a rolled towel between elbow and body; your forearm rests in front of your stomach.",
+        "Breathe out and rotate your forearm outward while your elbow stays at your side like a door hinge.",
+        "Pause briefly at the end when your hand points about forward and out.",
+        "Breathe in and slowly return your forearm in front of your stomach.",
+        "Use a light weight and do not rotate your torso along with it.",
+        "Do all reps with one arm, then switch sides."
+      ]
+    },
+    "primaryMuscles": [
+      "ROTATOR_CUFF"
+    ],
+    "secondaryMuscles": [
+      "REAR_DELTS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "CABLE",
+    "laterality": "UNILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        142,
+        1729
+      ],
+      "freeExerciseDb": [
+        "External_Rotation_with_Cable"
+      ]
+    }
+  },
+  {
+    "key": "side-lying-dumbbell-external-rotation",
+    "name": {
+      "de": "Außenrotation in Seitlage (Kurzhantel)",
+      "en": "Side-lying dumbbell external rotation"
+    },
+    "searchTerms": {
+      "de": [
+        "Side-Lying External Rotation",
+        "Außenrotation liegend",
+        "Außenrotation in Seitenlage"
+      ],
+      "en": [
+        "Side-lying external rotation",
+        "Lying external rotation",
+        "Dumbbell external rotation"
+      ]
+    },
+    "summary": {
+      "de": "Außenrotation mit leichter Kurzhantel in Seitlage, die die Rotatorenmanschette und die hintere Schulter kräftigt.",
+      "en": "External rotation with a light dumbbell lying on your side that strengthens the rotator cuff and the rear delts."
+    },
+    "instructions": {
+      "de": [
+        "Lege dich seitlich auf eine Bank oder Matte, stütze den Kopf mit dem unteren Arm und halte die Kurzhantel in der oberen Hand.",
+        "Lege den oberen Ellbogen 90 Grad gebeugt an die Seite, gern mit einem gerollten Handtuch darunter; der Unterarm liegt vor dem Bauch.",
+        "Atme aus und drehe den Unterarm nach oben, der Ellbogen bleibt am Körper.",
+        "Halte oben kurz an, wenn der Unterarm schräg nach oben zeigt; dreh nur so weit, wie es ohne Ausweichen geht.",
+        "Atme ein und senke die Hantel langsam zurück vor den Bauch.",
+        "Nimm eine sehr leichte Hantel und roll nicht mit dem Oberkörper nach hinten.",
+        "Mache alle Wiederholungen mit einem Arm und wechsle dann die Seite."
+      ],
+      "en": [
+        "Lie on your side on a bench or mat, support your head with your bottom arm and hold the dumbbell in your top hand.",
+        "Keep your top elbow bent at 90 degrees against your side, ideally with a rolled towel under it; your forearm rests in front of your stomach.",
+        "Breathe out and rotate your forearm upward while your elbow stays at your side.",
+        "Pause briefly at the top when your forearm points up at an angle; only rotate as far as you can without compensating.",
+        "Breathe in and slowly lower the dumbbell back in front of your stomach.",
+        "Use a very light dumbbell and do not roll your torso backwards.",
+        "Do all reps with one arm, then switch sides."
+      ]
+    },
+    "primaryMuscles": [
+      "ROTATOR_CUFF"
+    ],
+    "secondaryMuscles": [
+      "REAR_DELTS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "DUMBBELL",
+    "laterality": "UNILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        578,
+        1715,
+        406
+      ],
+      "freeExerciseDb": [
+        "External_Rotation"
+      ]
+    }
+  },
+  {
+    "key": "band-external-rotation",
+    "name": {
+      "de": "Außenrotation (Band)",
+      "en": "Band external rotation"
+    },
+    "searchTerms": {
+      "de": [
+        "Band External Rotation",
+        "Außenrotation Widerstandsband",
+        "Außenrotation Theraband"
+      ],
+      "en": [
+        "External rotation with band",
+        "Banded external rotation",
+        "Resistance band external rotation"
+      ]
+    },
+    "summary": {
+      "de": "Außenrotation mit dem Widerstandsband für zuhause oder zum Aufwärmen, die die Rotatorenmanschette und die hintere Schulter kräftigt.",
+      "en": "External rotation with a resistance band for home training or warm-ups that strengthens the rotator cuff and the rear delts."
+    },
+    "instructions": {
+      "de": [
+        "Befestige das Band auf Höhe des Ellbogens, stelle dich seitlich dazu und greife das Ende mit der Hand, die weiter vom Ankerpunkt entfernt ist.",
+        "Lege den Ellbogen 90 Grad gebeugt an die Seite; der Unterarm liegt vor dem Bauch und das Band ist leicht gespannt.",
+        "Atme aus und drehe den Unterarm nach außen, der Ellbogen bleibt am Körper.",
+        "Halte am Ende kurz gegen die höchste Spannung an.",
+        "Atme ein und führe den Unterarm langsam zurück, ohne dass das Band zurückschnellt.",
+        "Dreh nicht mit dem Oberkörper mit und lass den Ellbogen nicht vom Körper wegwandern.",
+        "Mache alle Wiederholungen mit einem Arm und wechsle dann die Seite."
+      ],
+      "en": [
+        "Anchor the band at elbow height, stand side-on to it and take the end in the hand farther from the anchor.",
+        "Keep your elbow bent at 90 degrees against your side; your forearm rests in front of your stomach and the band is lightly tensioned.",
+        "Breathe out and rotate your forearm outward while your elbow stays at your side.",
+        "Pause briefly at the end against the highest tension.",
+        "Breathe in and slowly return your forearm without the band snapping back.",
+        "Do not rotate your torso along with it and do not let your elbow drift away from your body.",
+        "Do all reps with one arm, then switch sides."
+      ]
+    },
+    "primaryMuscles": [
+      "ROTATOR_CUFF"
+    ],
+    "secondaryMuscles": [
+      "REAR_DELTS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "BAND",
+    "laterality": "UNILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [],
+      "freeExerciseDb": [
+        "External_Rotation_with_Band"
+      ]
+    }
+  },
+  {
+    "key": "cable-internal-rotation",
+    "name": {
+      "de": "Innenrotation (Kabelzug)",
+      "en": "Cable internal rotation"
+    },
+    "searchTerms": {
+      "de": [
+        "Cable Internal Rotation",
+        "Innenrotation am Kabel",
+        "Schulter-Innenrotation am Kabelzug"
+      ],
+      "en": [
+        "Internal rotation with cable",
+        "Cable shoulder internal rotation"
+      ]
+    },
+    "summary": {
+      "de": "Einarmige Drehung des Unterarms nach innen am Kabelzug, die die Innenrotatoren der Rotatorenmanschette kräftigt.",
+      "en": "One-arm inward rotation of the forearm on the cable machine that strengthens the internal rotators of the rotator cuff."
+    },
+    "instructions": {
+      "de": [
+        "Stelle die Rolle auf Höhe des Ellbogens ein, stelle dich seitlich dazu und greife den Griff mit der Hand, die näher an der Rolle ist.",
+        "Lege den Ellbogen 90 Grad gebeugt an die Seite; der Unterarm zeigt zur Rolle nach außen.",
+        "Atme aus und drehe den Unterarm nach innen vor den Bauch, der Ellbogen bleibt am Körper.",
+        "Halte kurz an, wenn die Hand vor dem Bauch ist.",
+        "Atme ein und führe den Unterarm langsam zurück nach außen.",
+        "Wähle ein leichtes Gewicht und dreh nicht mit dem Oberkörper mit.",
+        "Mache alle Wiederholungen mit einem Arm und wechsle dann die Seite."
+      ],
+      "en": [
+        "Set the pulley at elbow height, stand side-on to it and take the handle in the hand nearer the pulley.",
+        "Keep your elbow bent at 90 degrees against your side with your forearm pointing out towards the pulley.",
+        "Breathe out and rotate your forearm inward in front of your stomach while your elbow stays at your side.",
+        "Pause briefly when your hand is in front of your stomach.",
+        "Breathe in and slowly return your forearm outward.",
+        "Use a light weight and do not rotate your torso along with it.",
+        "Do all reps with one arm, then switch sides."
+      ]
+    },
+    "primaryMuscles": [
+      "ROTATOR_CUFF"
+    ],
+    "secondaryMuscles": [
+      "CHEST"
+    ],
+    "category": "ISOLATION",
+    "equipment": "CABLE",
+    "laterality": "UNILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        1728
+      ],
+      "freeExerciseDb": [
+        "Cable_Internal_Rotation"
+      ]
+    }
+  },
+  {
+    "key": "band-internal-rotation",
+    "name": {
+      "de": "Innenrotation (Band)",
+      "en": "Band internal rotation"
+    },
+    "searchTerms": {
+      "de": [
+        "Band Internal Rotation",
+        "Innenrotation Widerstandsband",
+        "Innenrotation Theraband"
+      ],
+      "en": [
+        "Internal rotation with band",
+        "Banded internal rotation",
+        "Resistance band internal rotation"
+      ]
+    },
+    "summary": {
+      "de": "Innenrotation mit dem Widerstandsband für zuhause oder zum Aufwärmen, die die Innenrotatoren der Rotatorenmanschette kräftigt.",
+      "en": "Internal rotation with a resistance band for home training or warm-ups that strengthens the internal rotators of the rotator cuff."
+    },
+    "instructions": {
+      "de": [
+        "Befestige das Band auf Höhe des Ellbogens, stelle dich seitlich dazu und greife das Ende mit der Hand, die näher am Ankerpunkt ist.",
+        "Lege den Ellbogen 90 Grad gebeugt an die Seite; der Unterarm zeigt nach außen und das Band ist leicht gespannt.",
+        "Atme aus und drehe den Unterarm nach innen vor den Bauch, der Ellbogen bleibt am Körper.",
+        "Halte kurz an, wenn die Hand vor dem Bauch ist.",
+        "Atme ein und führe den Unterarm langsam zurück nach außen, ohne dass das Band zurückschnellt.",
+        "Dreh nicht mit dem Oberkörper mit und lass den Ellbogen nicht vom Körper wegwandern.",
+        "Mache alle Wiederholungen mit einem Arm und wechsle dann die Seite."
+      ],
+      "en": [
+        "Anchor the band at elbow height, stand side-on to it and take the end in the hand nearer the anchor.",
+        "Keep your elbow bent at 90 degrees against your side; your forearm points out and the band is lightly tensioned.",
+        "Breathe out and rotate your forearm inward in front of your stomach while your elbow stays at your side.",
+        "Pause briefly when your hand is in front of your stomach.",
+        "Breathe in and slowly return your forearm outward without the band snapping back.",
+        "Do not rotate your torso along with it and do not let your elbow drift away from your body.",
+        "Do all reps with one arm, then switch sides."
+      ]
+    },
+    "primaryMuscles": [
+      "ROTATOR_CUFF"
+    ],
+    "secondaryMuscles": [
+      "CHEST"
+    ],
+    "category": "ISOLATION",
+    "equipment": "BAND",
+    "laterality": "UNILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [],
+      "freeExerciseDb": [
+        "Internal_Rotation_with_Band"
+      ]
+    }
+  }
+]

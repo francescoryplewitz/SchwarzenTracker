@@ -1,0 +1,347 @@
+[
+  {
+    "key": "plate-neck-flexion",
+    "name": {
+      "de": "Nackenbeugen (Hantelscheibe)",
+      "en": "Plate neck flexion"
+    },
+    "searchTerms": {
+      "de": [
+        "Neck Flexion",
+        "Neck Curl",
+        "Nackencurl",
+        "Nackenbeugen liegend"
+      ],
+      "en": [
+        "Neck flexion",
+        "Neck curl",
+        "Weighted neck flexion",
+        "Lying neck flexion"
+      ]
+    },
+    "summary": {
+      "de": "Isolationsübung in Rückenlage für die vordere Halsmuskulatur, die den Nacken stabiler und belastbarer macht.",
+      "en": "Isolation exercise lying on your back for the front neck muscles that makes the neck more stable and resilient."
+    },
+    "instructions": {
+      "de": [
+        "Lege dich auf den Rücken auf eine Flachbank, sodass Kopf und Hals über das Ende hinausragen, und stelle die Füße fest auf den Boden.",
+        "Lege ein gefaltetes Handtuch auf die Stirn, setze eine leichte Hantelscheibe darauf und halte sie mit beiden Händen seitlich fest.",
+        "Atme ein und lass den Kopf langsam nach hinten unten sinken, bis du eine leichte Dehnung an der Halsvorderseite spürst.",
+        "Ziehe das Kinn Richtung Brust, bis der Kopf leicht über der Waagerechten ist, und atme dabei aus.",
+        "Halte oben kurz an und senke den Kopf dann wieder langsam ab.",
+        "Bewege dich langsam und ohne Ruck; die Hände halten nur die Scheibe fest und ziehen nicht mit.",
+        "Beginne mit sehr wenig Gewicht und höheren Wiederholungen, denn die Halsmuskulatur reagiert empfindlich auf zu viel Last."
+      ],
+      "en": [
+        "Lie on your back on a flat bench with your head and neck past the end and your feet planted on the floor.",
+        "Place a folded towel on your forehead, set a light weight plate on it and hold it in place with both hands at the sides.",
+        "Breathe in and slowly let your head drop back and down until you feel a light stretch at the front of your neck.",
+        "Bring your chin towards your chest until your head is slightly above horizontal and breathe out.",
+        "Pause briefly at the top, then lower your head slowly again.",
+        "Move slowly and without jerking; your hands only hold the plate and do not pull.",
+        "Start with very little weight and higher reps, because the neck muscles react sensitively to too much load."
+      ]
+    },
+    "primaryMuscles": [
+      "NECK"
+    ],
+    "secondaryMuscles": [],
+    "category": "ISOLATION",
+    "equipment": "PLATE",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        2676
+      ],
+      "freeExerciseDb": [
+        "Lying_Face_Up_Plate_Neck_Resistance"
+      ]
+    }
+  },
+  {
+    "key": "plate-neck-extension",
+    "name": {
+      "de": "Nackenstrecken (Hantelscheibe)",
+      "en": "Plate neck extension"
+    },
+    "searchTerms": {
+      "de": [
+        "Neck Extension",
+        "Lying Neck Extension",
+        "Nackenstrecken liegend"
+      ],
+      "en": [
+        "Neck extension",
+        "Weighted neck extension",
+        "Lying neck extension",
+        "Prone neck extension"
+      ]
+    },
+    "summary": {
+      "de": "Isolationsübung in Bauchlage für die hintere Halsmuskulatur, unterstützt vom oberen Trapez.",
+      "en": "Isolation exercise lying face down for the back neck muscles, assisted by the upper traps."
+    },
+    "instructions": {
+      "de": [
+        "Lege dich auf den Bauch auf eine Flachbank, sodass Kopf und Hals über das Ende hinausragen.",
+        "Lege ein gefaltetes Handtuch auf den Hinterkopf, setze eine leichte Hantelscheibe darauf und halte sie mit beiden Händen seitlich fest.",
+        "Atme ein und lass den Kopf langsam nach unten sinken, bis das Kinn Richtung Brust zeigt.",
+        "Hebe den Kopf kontrolliert an, bis der Blick nach vorne geht, und atme dabei aus.",
+        "Halte oben kurz an und senke den Kopf dann wieder langsam ab.",
+        "Überstrecke den Hals oben nicht in den Nacken und arbeite ohne Schwung.",
+        "Beginne mit sehr wenig Gewicht und steigere die Last nur in kleinen Schritten."
+      ],
+      "en": [
+        "Lie face down on a flat bench with your head and neck past the end.",
+        "Place a folded towel on the back of your head, set a light weight plate on it and hold it in place with both hands at the sides.",
+        "Breathe in and slowly let your head drop until your chin points towards your chest.",
+        "Raise your head under control until you are looking forward and breathe out.",
+        "Pause briefly at the top, then lower your head slowly again.",
+        "Do not overextend your neck at the top and work without momentum.",
+        "Start with very little weight and only increase the load in small steps."
+      ]
+    },
+    "primaryMuscles": [
+      "NECK"
+    ],
+    "secondaryMuscles": [
+      "TRAPS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "PLATE",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [],
+      "freeExerciseDb": [
+        "Lying_Face_Down_Plate_Neck_Resistance"
+      ]
+    }
+  },
+  {
+    "key": "plate-lateral-neck-flexion",
+    "name": {
+      "de": "Seitliches Nackenbeugen (Hantelscheibe)",
+      "en": "Plate lateral neck flexion"
+    },
+    "searchTerms": {
+      "de": [
+        "Lateral Neck Flexion",
+        "Side Neck Raise",
+        "Nacken-Seitneigen"
+      ],
+      "en": [
+        "Lateral neck flexion",
+        "Side neck flexion",
+        "Side neck raise"
+      ]
+    },
+    "summary": {
+      "de": "Isolationsübung in Seitlage für die seitliche Halsmuskulatur, die den Kopf gegen seitliche Kräfte stabilisiert.",
+      "en": "Isolation exercise lying on your side for the side neck muscles that stabilises the head against sideways forces."
+    },
+    "instructions": {
+      "de": [
+        "Lege dich auf die Seite auf eine Flachbank, sodass Kopf und Hals über das Ende hinausragen, und stütze dich mit dem unteren Arm ab.",
+        "Lege ein gefaltetes Handtuch auf die obere Kopfseite über dem Ohr, setze eine leichte Hantelscheibe darauf und halte sie mit der oberen Hand fest.",
+        "Atme ein und lass den Kopf langsam Richtung Boden sinken, bis du eine leichte Dehnung an der oberen Halsseite spürst.",
+        "Ziehe das Ohr kontrolliert Richtung Schulter nach oben und atme dabei aus.",
+        "Halte oben kurz an und senke den Kopf dann wieder langsam ab.",
+        "Drehe den Kopf nicht ein und lass die Schultern ruhig liegen.",
+        "Trainiere beide Seiten mit gleich vielen Wiederholungen und beginne mit der schwächeren Seite."
+      ],
+      "en": [
+        "Lie on your side on a flat bench with your head and neck past the end and support yourself on your lower arm.",
+        "Place a folded towel on the upper side of your head above the ear, set a light weight plate on it and hold it with your upper hand.",
+        "Breathe in and slowly let your head drop towards the floor until you feel a light stretch on the upper side of your neck.",
+        "Raise your ear towards your shoulder under control and breathe out.",
+        "Pause briefly at the top, then lower your head slowly again.",
+        "Do not rotate your head and keep your shoulders still.",
+        "Train both sides for the same number of reps and start with the weaker side."
+      ]
+    },
+    "primaryMuscles": [
+      "NECK"
+    ],
+    "secondaryMuscles": [],
+    "category": "ISOLATION",
+    "equipment": "PLATE",
+    "laterality": "UNILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "harness-neck-extension",
+    "name": {
+      "de": "Nackenstrecken (Nackengeschirr)",
+      "en": "Neck harness extension"
+    },
+    "searchTerms": {
+      "de": [
+        "Neck Harness Extension",
+        "Head Harness Neck Extension",
+        "Nackenstrecken mit Kopfgeschirr",
+        "Nackenharness"
+      ],
+      "en": [
+        "Head harness neck extension",
+        "Harness neck extension"
+      ]
+    },
+    "summary": {
+      "de": "Nackenstrecken mit Kopfgeschirr und angehängtem Gewicht, das die hintere Halsmuskulatur und den oberen Trapez gezielt belastet.",
+      "en": "Neck extension with a head harness and hanging weight that targets the back neck muscles and upper traps."
+    },
+    "instructions": {
+      "de": [
+        "Hänge eine leichte Hantelscheibe an das Nackengeschirr, setze es auf den Kopf und ziehe die Riemen fest, sodass es nicht verrutscht.",
+        "Setze dich auf eine Bank, stütze die Hände auf die Oberschenkel und beuge den Oberkörper mit geradem Rücken leicht nach vorne, sodass die Scheibe frei zwischen den Beinen hängt.",
+        "Atme ein und lass den Kopf langsam nach unten sinken, bis das Kinn Richtung Brust zeigt.",
+        "Hebe den Kopf kontrolliert an, bis der Blick nach vorne geht, und atme dabei aus.",
+        "Halte oben kurz an und senke den Kopf dann wieder langsam ab.",
+        "Bewege nur den Kopf; Oberkörper und Schultern bleiben ruhig.",
+        "Lass die Scheibe nicht schwingen und überstrecke den Hals oben nicht in den Nacken."
+      ],
+      "en": [
+        "Hang a light weight plate from the neck harness, put it on your head and tighten the straps so it does not slip.",
+        "Sit on a bench, rest your hands on your thighs and lean forward slightly with a straight back so the plate hangs freely between your legs.",
+        "Breathe in and slowly let your head drop until your chin points towards your chest.",
+        "Raise your head under control until you are looking forward and breathe out.",
+        "Pause briefly at the top, then lower your head slowly again.",
+        "Move only your head; your torso and shoulders stay still.",
+        "Do not let the plate swing and do not overextend your neck at the top."
+      ]
+    },
+    "primaryMuscles": [
+      "NECK"
+    ],
+    "secondaryMuscles": [
+      "TRAPS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "OTHER",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [],
+      "freeExerciseDb": [
+        "Seated_Head_Harness_Neck_Resistance"
+      ]
+    }
+  },
+  {
+    "key": "machine-neck-flexion",
+    "name": {
+      "de": "Nackenbeugen (Maschine)",
+      "en": "Machine neck flexion"
+    },
+    "searchTerms": {
+      "de": [
+        "Machine Neck Flexion",
+        "4-Way Neck Flexion",
+        "Nackenbeugen an der Nackenmaschine"
+      ],
+      "en": [
+        "Neck machine flexion",
+        "4-way neck flexion"
+      ]
+    },
+    "summary": {
+      "de": "Nackenbeugen an der Nackenmaschine mit geführtem Bewegungsweg für die vordere Halsmuskulatur.",
+      "en": "Neck flexion on the neck machine with a guided path for the front neck muscles."
+    },
+    "instructions": {
+      "de": [
+        "Setze dich mit dem Gesicht zum Polster in die Nackenmaschine und stelle die Sitzhöhe so ein, dass das Polster an der Stirn anliegt.",
+        "Halte dich an den Griffen fest, sitze aufrecht und halte die Schultern unten.",
+        "Atme aus und drücke die Stirn gegen das Polster nach vorne unten, bis das Kinn Richtung Brust zeigt.",
+        "Halte die vordere Position kurz an.",
+        "Lass den Kopf langsam und kontrolliert zurück in die neutrale Position kommen und atme dabei ein.",
+        "Bewege nur den Kopf und lehne dich nicht mit dem Oberkörper in das Polster.",
+        "Wähle ein leichtes Gewicht und arbeite in ruhigem Tempo ohne Ruck."
+      ],
+      "en": [
+        "Sit in the neck machine facing the pad and adjust the seat height so the pad rests on your forehead.",
+        "Hold the handles, sit upright and keep your shoulders down.",
+        "Breathe out and press your forehead into the pad forward and down until your chin points towards your chest.",
+        "Hold the forward position briefly.",
+        "Let your head return slowly and under control to a neutral position and breathe in.",
+        "Move only your head and do not lean your torso into the pad.",
+        "Choose a light weight and work at a calm pace without jerking."
+      ]
+    },
+    "primaryMuscles": [
+      "NECK"
+    ],
+    "secondaryMuscles": [],
+    "category": "ISOLATION",
+    "equipment": "MACHINE",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "machine-neck-extension",
+    "name": {
+      "de": "Nackenstrecken (Maschine)",
+      "en": "Machine neck extension"
+    },
+    "searchTerms": {
+      "de": [
+        "Machine Neck Extension",
+        "4-Way Neck Extension",
+        "Nackenstrecken an der Nackenmaschine"
+      ],
+      "en": [
+        "Neck machine extension",
+        "4-way neck extension"
+      ]
+    },
+    "summary": {
+      "de": "Nackenstrecken an der Nackenmaschine mit geführtem Bewegungsweg für die hintere Halsmuskulatur, unterstützt vom oberen Trapez.",
+      "en": "Neck extension on the neck machine with a guided path for the back neck muscles, assisted by the upper traps."
+    },
+    "instructions": {
+      "de": [
+        "Setze dich mit dem Rücken zum Polster in die Nackenmaschine und stelle die Sitzhöhe so ein, dass das Polster am Hinterkopf anliegt.",
+        "Halte dich an den Griffen fest, sitze aufrecht und lass das Kinn leicht Richtung Brust sinken.",
+        "Atme aus und drücke den Hinterkopf gegen das Polster nach hinten, bis der Blick nach vorne oder leicht nach oben geht.",
+        "Halte die hintere Position kurz an, ohne den Hals zu überstrecken.",
+        "Lass den Kopf langsam und kontrolliert wieder nach vorne kommen und atme dabei ein.",
+        "Bewege nur den Kopf und drücke nicht mit dem Oberkörper nach hinten.",
+        "Wähle ein leichtes Gewicht und arbeite in ruhigem Tempo ohne Ruck."
+      ],
+      "en": [
+        "Sit in the neck machine with your back to the pad and adjust the seat height so the pad rests on the back of your head.",
+        "Hold the handles, sit upright and let your chin drop slightly towards your chest.",
+        "Breathe out and press the back of your head into the pad until you are looking forward or slightly up.",
+        "Hold the back position briefly without overextending your neck.",
+        "Let your head return forward slowly and under control and breathe in.",
+        "Move only your head and do not push back with your torso.",
+        "Choose a light weight and work at a calm pace without jerking."
+      ]
+    },
+    "primaryMuscles": [
+      "NECK"
+    ],
+    "secondaryMuscles": [
+      "TRAPS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "MACHINE",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [],
+      "freeExerciseDb": []
+    }
+  }
+]

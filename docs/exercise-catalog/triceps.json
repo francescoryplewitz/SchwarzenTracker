@@ -1,0 +1,1693 @@
+[
+  {
+    "key": "close-grip-barbell-bench-press",
+    "name": {
+      "de": "Enges Bankdrücken (Langhantel)",
+      "en": "Close-grip barbell bench press"
+    },
+    "searchTerms": {
+      "de": [
+        "Close Grip Bench Press",
+        "Enges Bankdrücken",
+        "Bankdrücken eng",
+        "CGBP"
+      ],
+      "en": [
+        "Close-grip bench press",
+        "Close grip bench",
+        "Narrow-grip bench press",
+        "CGBP"
+      ]
+    },
+    "summary": {
+      "de": "Schwere Drückübung auf der Flachbank mit engem Griff, die vor allem den Trizeps und daneben Brust und vordere Schulter kräftigt.",
+      "en": "Heavy flat bench press with a narrow grip that mainly strengthens the triceps, with the chest and front delts assisting."
+    },
+    "instructions": {
+      "de": [
+        "Lege dich so auf die Flachbank, dass deine Augen unter der Stange liegen, stelle die Füße fest auf den Boden und ziehe die Schulterblätter nach hinten unten.",
+        "Greife die Stange etwa schulterbreit, sodass die Daumen knapp außerhalb der glatten Mitte liegen, und hebe sie mit gestreckten Armen über die Schultern.",
+        "Atme ein, spanne den Rumpf an und senke die Stange kontrolliert zur unteren Brust; die Ellbogen bleiben dabei nah am Körper.",
+        "Berühre die Brust leicht, ohne die Stange abprallen zu lassen.",
+        "Drücke die Stange zurück über die Schultern, bis die Arme gestreckt sind, und atme gegen Ende der Bewegung aus.",
+        "Greife nicht enger als schulterbreit, sonst knicken die Handgelenke ab und die Ellbogen werden unnötig belastet.",
+        "Trainiere schwere Sätze nur mit Sicherheitsablagen oder einem Partner, der die Stange sichert."
+      ],
+      "en": [
+        "Lie on the flat bench with your eyes under the bar, plant your feet firmly and pull your shoulder blades back and down.",
+        "Grip the bar about shoulder width apart, thumbs just outside the smooth centre, and unrack it with straight arms over your shoulders.",
+        "Breathe in, brace your core and lower the bar under control to your lower chest, keeping your elbows close to your body.",
+        "Touch the chest lightly without bouncing the bar.",
+        "Press the bar back over your shoulders until your arms are straight and breathe out near the top.",
+        "Do not grip narrower than shoulder width, or your wrists bend and your elbows take unnecessary stress.",
+        "Only train heavy sets with safety arms or a spotter."
+      ]
+    },
+    "primaryMuscles": [
+      "TRICEPS"
+    ],
+    "secondaryMuscles": [
+      "CHEST",
+      "FRONT_DELTS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "BARBELL",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        76
+      ],
+      "freeExerciseDb": [
+        "Close-Grip_Barbell_Bench_Press"
+      ]
+    }
+  },
+  {
+    "key": "close-grip-smith-machine-bench-press",
+    "name": {
+      "de": "Enges Bankdrücken (Multipresse)",
+      "en": "Close-grip Smith machine bench press"
+    },
+    "searchTerms": {
+      "de": [
+        "Smith Machine Close Grip Bench Press",
+        "Enges Bankdrücken an der Multipresse"
+      ],
+      "en": [
+        "Smith close-grip bench press"
+      ]
+    },
+    "summary": {
+      "de": "Geführtes enges Bankdrücken, bei dem du dich ohne Balancearbeit auf den Trizeps konzentrieren kannst, unterstützt von Brust und vorderer Schulter.",
+      "en": "Guided close-grip bench press that lets you focus on the triceps without balancing the bar, assisted by the chest and front delts."
+    },
+    "instructions": {
+      "de": [
+        "Stelle die Flachbank so in die Multipresse, dass die Stange beim Absenken über der unteren Brust ankommt, und stelle die Sicherheitsstopper knapp über Brusthöhe ein.",
+        "Lege dich hin, stelle die Füße fest auf, greife die Stange etwa schulterbreit und löse sie durch Drehen der Handgelenke aus den Haken.",
+        "Atme ein und senke die Stange kontrolliert zur unteren Brust; die Ellbogen bleiben nah am Körper.",
+        "Berühre die Brust leicht, ohne Schwung zu holen.",
+        "Drücke die Stange nach oben, bis die Arme gestreckt sind, und atme dabei aus.",
+        "Halte die Schulterblätter während des ganzen Satzes zusammengezogen und lass die Ellbogen nicht nach außen wandern."
+      ],
+      "en": [
+        "Place the flat bench in the Smith machine so the bar lands over your lower chest and set the safety stops just above chest height.",
+        "Lie down, plant your feet, grip the bar about shoulder width apart and release it from the hooks by rotating your wrists.",
+        "Breathe in and lower the bar under control to your lower chest, keeping your elbows close to your body.",
+        "Touch the chest lightly without using momentum.",
+        "Press the bar up until your arms are straight, breathing out.",
+        "Keep your shoulder blades squeezed together throughout the set and do not let your elbows drift outward."
+      ]
+    },
+    "primaryMuscles": [
+      "TRICEPS"
+    ],
+    "secondaryMuscles": [
+      "CHEST",
+      "FRONT_DELTS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "SMITH_MACHINE",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        598
+      ],
+      "freeExerciseDb": [
+        "Smith_Machine_Close-Grip_Bench_Press"
+      ]
+    }
+  },
+  {
+    "key": "close-grip-dumbbell-bench-press",
+    "name": {
+      "de": "Enges Bankdrücken (Kurzhantel)",
+      "en": "Close-grip dumbbell bench press"
+    },
+    "searchTerms": {
+      "de": [
+        "Close Grip Dumbbell Press",
+        "Enges Kurzhanteldrücken"
+      ],
+      "en": [
+        "Close-grip dumbbell press"
+      ]
+    },
+    "summary": {
+      "de": "Kurzhanteldrücken auf der Flachbank mit neutralem Griff und eng geführten Ellbogen, das den Trizeps betont und Brust und vordere Schulter mitarbeiten lässt.",
+      "en": "Flat bench dumbbell press with a neutral grip and tucked elbows that emphasises the triceps, with the chest and front delts assisting."
+    },
+    "instructions": {
+      "de": [
+        "Setze dich mit den Kurzhanteln auf den Oberschenkeln auf die Flachbank, lege dich zurück und bringe die Hanteln mit Hilfe der Knie über die Brust.",
+        "Drehe die Handflächen zueinander und halte die Hanteln mit gestreckten Armen knapp nebeneinander über der Brust.",
+        "Atme ein und senke die Hanteln kontrolliert zur unteren Brust; die Ellbogen streifen fast am Oberkörper entlang.",
+        "Halte am tiefsten Punkt kurz an, wenn die Hanteln die Brust fast berühren.",
+        "Drücke die Hanteln gerade nach oben, bis die Arme gestreckt sind, und atme dabei aus.",
+        "Lass die Ellbogen nicht nach außen klappen, sonst übernimmt die Brust die Arbeit."
+      ],
+      "en": [
+        "Sit on the flat bench with the dumbbells on your thighs, lie back and use your knees to bring the dumbbells over your chest.",
+        "Turn your palms to face each other and hold the dumbbells close together with straight arms over your chest.",
+        "Breathe in and lower the dumbbells under control to your lower chest, elbows almost brushing your torso.",
+        "Pause briefly at the bottom when the dumbbells nearly touch your chest.",
+        "Press the dumbbells straight up until your arms are straight, breathing out.",
+        "Do not let your elbows flare out, or the chest takes over the work."
+      ]
+    },
+    "primaryMuscles": [
+      "TRICEPS"
+    ],
+    "secondaryMuscles": [
+      "CHEST",
+      "FRONT_DELTS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "DUMBBELL",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        1228,
+        1498
+      ],
+      "freeExerciseDb": [
+        "Close-Grip_Dumbbell_Press"
+      ]
+    }
+  },
+  {
+    "key": "jm-press",
+    "name": {
+      "de": "JM Press",
+      "en": "JM press"
+    },
+    "searchTerms": {
+      "de": [
+        "JM-Press"
+      ],
+      "en": []
+    },
+    "summary": {
+      "de": "Mischung aus engem Bankdrücken und Stirndrücken, die den Trizeps mit schweren Gewichten belastet, unterstützt von Brust und vorderer Schulter.",
+      "en": "Hybrid of the close-grip bench press and skull crusher that loads the triceps with heavy weights, assisted by the chest and front delts."
+    },
+    "instructions": {
+      "de": [
+        "Lege dich auf die Flachbank, greife die Langhantel etwa schulterbreit und halte sie mit gestreckten Armen über der Brust.",
+        "Atme ein und lass die Stange abwärts und leicht zum Kopf wandern, indem du die Ellbogen beugst und gleichzeitig etwas nach vorn Richtung Füße schiebst.",
+        "Senke die Stange, bis sie knapp über dem Kinn oder dem oberen Brustbein steht und die Unterarme fast an den Oberarmen anliegen.",
+        "Drücke die Stange auf demselben Weg zurück, bis die Arme über der Brust gestreckt sind, und atme dabei aus.",
+        "Halte die Ellbogen nah am Körper und nach vorn gerichtet statt nach außen.",
+        "Beginne mit leichtem Gewicht, bis du die Bahn sicher beherrschst, und sichere schwere Sätze mit Ablagen oder Partner."
+      ],
+      "en": [
+        "Lie on the flat bench, grip the barbell about shoulder width apart and hold it with straight arms over your chest.",
+        "Breathe in and let the bar travel down and slightly toward your head by bending your elbows while pushing them a little forward toward your feet.",
+        "Lower the bar until it is just above your chin or upper breastbone and your forearms nearly touch your upper arms.",
+        "Press the bar back along the same path until your arms are straight over your chest, breathing out.",
+        "Keep your elbows close to your body and pointing forward instead of out to the sides.",
+        "Start light until you control the bar path and protect heavy sets with safety arms or a spotter."
+      ]
+    },
+    "primaryMuscles": [
+      "TRICEPS"
+    ],
+    "secondaryMuscles": [
+      "CHEST",
+      "FRONT_DELTS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "BARBELL",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        1302
+      ],
+      "freeExerciseDb": [
+        "JM_Press"
+      ]
+    }
+  },
+  {
+    "key": "triceps-dip",
+    "name": {
+      "de": "Dips (Trizepsvariante)",
+      "en": "Triceps dip"
+    },
+    "searchTerms": {
+      "de": [
+        "Trizeps-Dips",
+        "Trizepsdips",
+        "Triceps Dips"
+      ],
+      "en": [
+        "Triceps dips",
+        "Tricep dips",
+        "Upright dip"
+      ]
+    },
+    "summary": {
+      "de": "Körpergewichtsübung am Barren mit aufrechtem Oberkörper, die vor allem den Trizeps kräftigt, unterstützt von Brust und vorderer Schulter.",
+      "en": "Bodyweight exercise on parallel bars with an upright torso that mainly strengthens the triceps, assisted by the chest and front delts."
+    },
+    "instructions": {
+      "de": [
+        "Stütze dich mit gestreckten Armen auf den Barren, die Schultern sind tief und vom Ohr weggezogen.",
+        "Halte den Oberkörper möglichst aufrecht und die Beine gestreckt oder leicht gebeugt unter dir.",
+        "Atme ein und senke dich kontrolliert ab, indem du die Ellbogen nach hinten beugst, bis die Oberarme etwa parallel zum Boden sind.",
+        "Drücke dich nach oben, bis die Arme ganz gestreckt sind, und atme dabei aus.",
+        "Halte die Ellbogen nah am Körper und lass die Schultern unten nicht nach vorn kippen.",
+        "Wird die Übung zu leicht, häng Gewicht an einen Dipgürtel; ist sie zu schwer, nutze die Dipmaschine mit Unterstützung oder ein Band."
+      ],
+      "en": [
+        "Support yourself on the parallel bars with straight arms, shoulders low and pulled away from your ears.",
+        "Keep your torso as upright as possible and your legs straight or slightly bent below you.",
+        "Breathe in and lower yourself under control by bending your elbows backward until your upper arms are about parallel to the floor.",
+        "Press yourself up until your arms are fully straight, breathing out.",
+        "Keep your elbows close to your body and do not let your shoulders roll forward at the bottom.",
+        "If it gets too easy, add weight with a dip belt; if it is too hard, use the assisted dip machine or a band."
+      ]
+    },
+    "primaryMuscles": [
+      "TRICEPS"
+    ],
+    "secondaryMuscles": [
+      "CHEST",
+      "FRONT_DELTS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "BODYWEIGHT",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [],
+      "freeExerciseDb": [
+        "Dips_-_Triceps_Version",
+        "Parallel_Bar_Dip"
+      ]
+    }
+  },
+  {
+    "key": "bench-dip",
+    "name": {
+      "de": "Dips (Bank)",
+      "en": "Bench dip"
+    },
+    "searchTerms": {
+      "de": [
+        "Bench Dips",
+        "Bankdips",
+        "Dips an der Bank",
+        "Stuhl-Dips",
+        "Arnold Dips"
+      ],
+      "en": [
+        "Bench dips",
+        "Chair dip",
+        "Triceps bench dip"
+      ]
+    },
+    "summary": {
+      "de": "Einfache Körpergewichtsübung mit den Händen auf einer Bank, die den Trizeps kräftigt und Brust und vordere Schulter mitarbeiten lässt.",
+      "en": "Simple bodyweight exercise with your hands on a bench that strengthens the triceps, with the chest and front delts assisting."
+    },
+    "instructions": {
+      "de": [
+        "Setze dich auf die Kante einer Bank oder eines stabilen Stuhls, stütze die Hände schulterbreit neben der Hüfte auf, die Finger zeigen nach vorn.",
+        "Schiebe das Gesäß vor die Bank und strecke die Beine nach vorn aus oder stelle die Füße mit gebeugten Knien auf.",
+        "Atme ein und senke das Gesäß kontrolliert ab, bis die Oberarme etwa parallel zum Boden sind; die Ellbogen zeigen nach hinten.",
+        "Drücke dich über die Hände nach oben, bis die Arme gestreckt sind, und atme dabei aus.",
+        "Halte den Rücken nah an der Bank und gehe nicht tiefer, wenn die Schultern vorn zu ziehen beginnen.",
+        "Mit gebeugten Knien wird es leichter; für mehr Widerstand legst du die Füße auf eine zweite Bank und eine Hantelscheibe auf die Oberschenkel."
+      ],
+      "en": [
+        "Sit on the edge of a bench or sturdy chair and place your hands shoulder width apart next to your hips, fingers pointing forward.",
+        "Move your glutes in front of the bench and extend your legs forward or plant your feet with bent knees.",
+        "Breathe in and lower your hips under control until your upper arms are about parallel to the floor, elbows pointing back.",
+        "Press yourself up through your hands until your arms are straight, breathing out.",
+        "Keep your back close to the bench and do not go deeper once the front of your shoulders starts to pull.",
+        "Bent knees make it easier; for more resistance, put your feet on a second bench and a plate on your thighs."
+      ]
+    },
+    "primaryMuscles": [
+      "TRICEPS"
+    ],
+    "secondaryMuscles": [
+      "CHEST",
+      "FRONT_DELTS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "BODYWEIGHT",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        197,
+        1774
+      ],
+      "freeExerciseDb": [
+        "Bench_Dips",
+        "Weighted_Bench_Dip"
+      ]
+    }
+  },
+  {
+    "key": "machine-assisted-dip",
+    "name": {
+      "de": "Dips mit Unterstützung (Maschine)",
+      "en": "Machine-assisted dip"
+    },
+    "searchTerms": {
+      "de": [
+        "Assisted Dips",
+        "Unterstützte Dips",
+        "Gravitron Dips"
+      ],
+      "en": [
+        "Assisted dip",
+        "Assisted dip machine",
+        "Gravitron dip"
+      ]
+    },
+    "summary": {
+      "de": "Dips mit einstellbarer Unterstützung, mit denen du die Bewegung für Trizeps, Brust und vordere Schulter lernst, bevor du dein volles Körpergewicht schaffst.",
+      "en": "Dips with adjustable assistance that let you learn the movement for the triceps, chest and front delts before you can handle your full bodyweight."
+    },
+    "instructions": {
+      "de": [
+        "Wähle das Gegengewicht: Je mehr Gewicht du steckst, desto mehr wirst du unterstützt.",
+        "Steige auf die Trittstufen, greife die Dipgriffe und knie dich oder stelle dich auf das Polster, bis du mit gestreckten Armen stützt.",
+        "Atme ein und senke dich kontrolliert ab, bis die Oberarme etwa parallel zum Boden sind; der Oberkörper bleibt möglichst aufrecht.",
+        "Drücke dich nach oben, bis die Arme gestreckt sind, und atme dabei aus.",
+        "Halte die Schultern tief und die Ellbogen nah am Körper.",
+        "Reduziere das Gegengewicht schrittweise, bis du freie Dips am Barren schaffst."
+      ],
+      "en": [
+        "Select the counterweight: the more weight you pin, the more assistance you get.",
+        "Step onto the platform, grip the dip handles and kneel or stand on the pad until you are supported with straight arms.",
+        "Breathe in and lower yourself under control until your upper arms are about parallel to the floor, keeping your torso as upright as possible.",
+        "Press yourself up until your arms are straight, breathing out.",
+        "Keep your shoulders low and your elbows close to your body.",
+        "Reduce the counterweight step by step until you can do free dips on the bars."
+      ]
+    },
+    "primaryMuscles": [
+      "TRICEPS"
+    ],
+    "secondaryMuscles": [
+      "CHEST",
+      "FRONT_DELTS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "MACHINE",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        1372
+      ],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "machine-seated-dip",
+    "name": {
+      "de": "Dips sitzend (Maschine)",
+      "en": "Machine seated dip"
+    },
+    "searchTerms": {
+      "de": [
+        "Dipmaschine",
+        "Dip-Maschine",
+        "Seated Dip Machine"
+      ],
+      "en": [
+        "Seated dip machine",
+        "Dip machine",
+        "Seated triceps dip"
+      ]
+    },
+    "summary": {
+      "de": "Geführte Dipbewegung im Sitzen, bei der du die Griffe nach unten drückst und so Trizeps, Brust und vordere Schulter belastest.",
+      "en": "Guided seated dip movement where you press the handles down to load the triceps, chest and front delts."
+    },
+    "instructions": {
+      "de": [
+        "Stelle den Sitz so ein, dass die Griffe etwa auf Höhe der unteren Brust liegen, und lege den Beckengurt oder das Oberschenkelpolster an, falls vorhanden.",
+        "Greife die Griffe, setze dich aufrecht hin und ziehe die Schultern nach unten.",
+        "Drücke die Griffe nach unten, bis die Arme gestreckt sind, und atme dabei aus.",
+        "Halte die Streckung kurz und spanne den Trizeps an.",
+        "Lass die Griffe kontrolliert nach oben, bis die Ellbogen etwa rechtwinklig gebeugt sind, und atme dabei ein.",
+        "Bleib mit dem Rücken am Polster und zieh die Schultern nicht zu den Ohren hoch."
+      ],
+      "en": [
+        "Adjust the seat so the handles are at about lower chest height and fasten the hip belt or thigh pad if there is one.",
+        "Grip the handles, sit upright and pull your shoulders down.",
+        "Press the handles down until your arms are straight, breathing out.",
+        "Hold the lockout briefly and squeeze your triceps.",
+        "Let the handles rise under control until your elbows are bent about 90 degrees, breathing in.",
+        "Stay against the back pad and do not shrug your shoulders toward your ears."
+      ]
+    },
+    "primaryMuscles": [
+      "TRICEPS"
+    ],
+    "secondaryMuscles": [
+      "CHEST",
+      "FRONT_DELTS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "MACHINE",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [],
+      "freeExerciseDb": [
+        "Dip_Machine"
+      ]
+    }
+  },
+  {
+    "key": "ring-dip",
+    "name": {
+      "de": "Dips (Ringe)",
+      "en": "Ring dip"
+    },
+    "searchTerms": {
+      "de": [
+        "Ring Dips",
+        "Ringdips",
+        "Dips an den Ringen",
+        "TRX Dips"
+      ],
+      "en": [
+        "Ring dips",
+        "Gymnastic ring dip",
+        "TRX dip"
+      ]
+    },
+    "summary": {
+      "de": "Anspruchsvolle Dips an Turnringen oder am Schlingentrainer, die Trizeps, Brust und vordere Schulter kräftigen und viel Stabilität verlangen.",
+      "en": "Demanding dips on gymnastic rings or a suspension trainer that strengthen the triceps, chest and front delts and require a lot of stability."
+    },
+    "instructions": {
+      "de": [
+        "Stelle die Ringe etwa auf Hüfthöhe ein, greife sie und drücke dich in den Stütz, bis die Arme gestreckt sind und die Ringe eng neben dem Körper stehen.",
+        "Drehe die Handflächen leicht nach vorn, spanne Bauch und Gesäß an und halte die Ringe ruhig.",
+        "Atme ein und senke dich kontrolliert ab, bis die Oberarme etwa parallel zum Boden sind; die Ringe bleiben nah am Körper.",
+        "Drücke dich nach oben, bis die Arme ganz gestreckt sind, und atme dabei aus.",
+        "Lass die Ringe nicht nach außen wandern, denn dann verlierst du die Stabilität und belastest die Schultern.",
+        "Wenn du am Barren noch keine sauberen Dips schaffst, lerne erst diese; am Anfang können die Füße auf dem Boden helfen."
+      ],
+      "en": [
+        "Set the rings at about hip height, grip them and press into a support until your arms are straight and the rings are close to your body.",
+        "Turn your palms slightly forward, brace your abs and glutes and keep the rings still.",
+        "Breathe in and lower yourself under control until your upper arms are about parallel to the floor, keeping the rings close to your body.",
+        "Press yourself up until your arms are fully straight, breathing out.",
+        "Do not let the rings drift outward, or you lose stability and strain your shoulders.",
+        "If you cannot yet do clean dips on parallel bars, learn those first; at the start, keeping your feet on the floor can help."
+      ]
+    },
+    "primaryMuscles": [
+      "TRICEPS"
+    ],
+    "secondaryMuscles": [
+      "CHEST",
+      "FRONT_DELTS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "SUSPENSION",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        501,
+        1269,
+        2767
+      ],
+      "freeExerciseDb": [
+        "Ring_Dips"
+      ]
+    }
+  },
+  {
+    "key": "diamond-push-up",
+    "name": {
+      "de": "Diamond-Liegestütz",
+      "en": "Diamond push-up"
+    },
+    "searchTerms": {
+      "de": [
+        "Diamond Push-up",
+        "Diamond Push Ups",
+        "Diamant-Liegestütz",
+        "Enge Liegestütze",
+        "Trizeps-Liegestütz"
+      ],
+      "en": [
+        "Diamond push up",
+        "Diamond pushup",
+        "Close-grip push-up",
+        "Triceps push-up",
+        "Diamond press-up"
+      ]
+    },
+    "summary": {
+      "de": "Liegestütz mit eng zusammenstehenden Händen, der vor allem den Trizeps trainiert und Brust und vordere Schulter mitarbeiten lässt.",
+      "en": "Push-up with the hands close together that mainly trains the triceps, with the chest and front delts assisting."
+    },
+    "instructions": {
+      "de": [
+        "Setze die Hände unter der Brust so auf, dass Daumen und Zeigefinger eine Raute bilden, und strecke die Beine nach hinten.",
+        "Spanne Bauch und Gesäß an, sodass Kopf, Rumpf und Beine eine gerade Linie bilden.",
+        "Atme ein und senke den Körper kontrolliert ab, bis die Brust fast die Hände berührt; die Ellbogen bleiben nah am Körper.",
+        "Drücke dich nach oben, bis die Arme gestreckt sind, und atme dabei aus.",
+        "Lass die Hüfte nicht durchhängen und die Ellbogen nicht weit nach außen gehen.",
+        "Zu schwer? Stütze die Hände auf eine Bank oder setze die Knie ab. Sind die Hände nur schulterbreit statt als Raute aufgesetzt, ist es dieselbe Übung mit etwas weniger Druck auf die Handgelenke."
+      ],
+      "en": [
+        "Place your hands under your chest so your thumbs and index fingers form a diamond and extend your legs back.",
+        "Brace your abs and glutes so head, torso and legs form a straight line.",
+        "Breathe in and lower your body under control until your chest almost touches your hands, keeping your elbows close to your body.",
+        "Press yourself up until your arms are straight, breathing out.",
+        "Do not let your hips sag or your elbows flare wide.",
+        "Too hard? Place your hands on a bench or drop to your knees. Hands shoulder width apart instead of in a diamond is the same exercise with a bit less pressure on the wrists."
+      ]
+    },
+    "primaryMuscles": [
+      "TRICEPS"
+    ],
+    "secondaryMuscles": [
+      "CHEST",
+      "FRONT_DELTS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "BODYWEIGHT",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        386,
+        2684,
+        1086
+      ],
+      "freeExerciseDb": [
+        "Push-Ups_-_Close_Triceps_Position",
+        "Close-Grip_Push-Up_off_of_a_Dumbbell",
+        "Incline_Push-Up_Close-Grip"
+      ]
+    }
+  },
+  {
+    "key": "bodyweight-triceps-extension",
+    "name": {
+      "de": "Trizepsstrecken (Körpergewicht)",
+      "en": "Bodyweight triceps extension"
+    },
+    "searchTerms": {
+      "de": [
+        "Body-Ups",
+        "Bodyweight Triceps Extension",
+        "Bodyweight Skullcrusher"
+      ],
+      "en": [
+        "Body-up",
+        "Bodyweight skull crusher",
+        "Body triceps press"
+      ]
+    },
+    "summary": {
+      "de": "Isolationsübung ohne Geräte, bei der du dich nur durch das Strecken der Ellbogen hochdrückst und so den Trizeps gezielt belastest.",
+      "en": "Equipment-free isolation exercise where you push yourself up only by straightening your elbows to target the triceps."
+    },
+    "instructions": {
+      "de": [
+        "Lege die Hände auf eine stabile Stange in Hüfthöhe, eine Bank oder eine Tischkante und stelle dich schräg in den Stütz, Körper gerade wie beim Liegestütz.",
+        "Spanne Bauch und Gesäß an und halte die Arme gestreckt, die Hände etwa schulterbreit.",
+        "Atme ein und beuge nur die Ellbogen, sodass sich der Kopf unter oder hinter die Hände senkt; die Oberarme bleiben fast an Ort und Stelle.",
+        "Gehe so tief, bis die Stirn fast die Unterlage berührt.",
+        "Strecke die Ellbogen und drücke dich zurück in den Stütz, dabei atmest du aus.",
+        "Je flacher dein Körper zum Boden steht, desto schwerer wird es; lass die Hüfte nicht abknicken."
+      ],
+      "en": [
+        "Place your hands on a sturdy bar at hip height, a bench or the edge of a table and lean into a support, body straight as in a push-up.",
+        "Brace your abs and glutes and keep your arms straight, hands about shoulder width apart.",
+        "Breathe in and bend only your elbows so your head lowers below or behind your hands; your upper arms stay almost in place.",
+        "Go down until your forehead nearly touches the surface.",
+        "Straighten your elbows and push back into the support, breathing out.",
+        "The more horizontal your body, the harder it gets; do not let your hips bend."
+      ]
+    },
+    "primaryMuscles": [
+      "TRICEPS"
+    ],
+    "secondaryMuscles": [
+      "ABS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "BODYWEIGHT",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        112
+      ],
+      "freeExerciseDb": [
+        "Body_Tricep_Press",
+        "Body-Up"
+      ]
+    }
+  },
+  {
+    "key": "suspension-triceps-extension",
+    "name": {
+      "de": "Trizepsstrecken (Schlingentrainer)",
+      "en": "Suspension triceps extension"
+    },
+    "searchTerms": {
+      "de": [
+        "TRX Trizepsstrecken",
+        "Trizepsstrecken am TRX",
+        "TRX Triceps Extension"
+      ],
+      "en": [
+        "TRX triceps extension",
+        "TRX tricep extension",
+        "TRX skull crusher"
+      ]
+    },
+    "summary": {
+      "de": "Trizepsübung am Schlingentrainer, bei der du den Widerstand über deinen Körperwinkel steuerst und den Rumpf mittrainierst.",
+      "en": "Triceps exercise on a suspension trainer where you control the resistance with your body angle and also train your core."
+    },
+    "instructions": {
+      "de": [
+        "Stelle die Gurte auf mittlere Länge ein, greife die Griffe und stelle dich mit dem Rücken zum Ankerpunkt.",
+        "Lehne dich mit gestreckten Armen auf Schulterhöhe nach vorn, Körper gerade, die Handflächen zeigen nach unten.",
+        "Atme ein und beuge die Ellbogen, sodass die Hände neben die Stirn kommen und der Körper nach vorn sinkt; die Oberarme bleiben ruhig.",
+        "Halte kurz an, wenn die Hände knapp über dem Kopf sind.",
+        "Strecke die Ellbogen kräftig und drücke dich zurück in die Ausgangsposition, dabei atmest du aus.",
+        "Gehe mit den Füßen weiter zurück für mehr und weiter nach vorn für weniger Widerstand; lass die Hüfte nicht durchhängen."
+      ],
+      "en": [
+        "Set the straps to medium length, grip the handles and stand facing away from the anchor.",
+        "Lean forward with straight arms at shoulder height, body straight, palms facing down.",
+        "Breathe in and bend your elbows so your hands come beside your forehead and your body moves forward; your upper arms stay still.",
+        "Pause briefly when your hands are just above your head.",
+        "Straighten your elbows powerfully and push back to the start, breathing out.",
+        "Step your feet back for more and forward for less resistance; do not let your hips sag."
+      ]
+    },
+    "primaryMuscles": [
+      "TRICEPS"
+    ],
+    "secondaryMuscles": [
+      "ABS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "SUSPENSION",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        1266
+      ],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "cable-triceps-pushdown",
+    "name": {
+      "de": "Trizepsdrücken mit Stange (Kabelzug)",
+      "en": "Cable triceps pushdown"
+    },
+    "searchTerms": {
+      "de": [
+        "Triceps Pushdown",
+        "Trizeps Pushdown",
+        "Pushdowns",
+        "Trizepsdrücken am Kabelzug",
+        "V-Bar Pushdown"
+      ],
+      "en": [
+        "Triceps pushdown",
+        "Tricep pushdown",
+        "Straight-bar pushdown",
+        "V-bar pushdown",
+        "Triceps pressdown"
+      ]
+    },
+    "summary": {
+      "de": "Standard-Isolationsübung am oberen Kabelzug mit gerader Stange oder V-Griff, die den Trizeps gezielt trainiert.",
+      "en": "Standard isolation exercise on the high pulley with a straight bar or V-bar that targets the triceps."
+    },
+    "instructions": {
+      "de": [
+        "Befestige eine gerade Stange oder einen V-Griff am oberen Kabelzug, greife im Obergriff etwa schulterbreit und stelle dich hüftbreit vor den Zug.",
+        "Lege die Oberarme seitlich an den Körper, beuge die Ellbogen, bis die Stange etwa auf Brusthöhe ist, und neige den Oberkörper leicht nach vorn.",
+        "Drücke die Stange nach unten, bis die Arme ganz gestreckt sind, und atme dabei aus.",
+        "Halte die Streckung kurz und spanne den Trizeps an.",
+        "Lass die Stange kontrolliert zurück bis auf Brusthöhe, ohne dass die Ellbogen nach vorn wandern, und atme dabei ein.",
+        "Die Oberarme bleiben fest am Körper; wenn du dich mit dem Oberkörper über die Stange lehnst, ist das Gewicht zu schwer."
+      ],
+      "en": [
+        "Attach a straight bar or V-bar to the high pulley, grip it overhand about shoulder width apart and stand hip width in front of the cable.",
+        "Pin your upper arms to your sides, bend your elbows until the bar is at about chest height and lean your torso slightly forward.",
+        "Push the bar down until your arms are fully straight, breathing out.",
+        "Hold the lockout briefly and squeeze your triceps.",
+        "Let the bar return under control to chest height without your elbows drifting forward, breathing in.",
+        "Keep your upper arms fixed at your sides; if you have to lean over the bar, the weight is too heavy."
+      ]
+    },
+    "primaryMuscles": [
+      "TRICEPS"
+    ],
+    "secondaryMuscles": [],
+    "category": "ISOLATION",
+    "equipment": "CABLE",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        805,
+        660,
+        1185,
+        2716
+      ],
+      "freeExerciseDb": [
+        "Triceps_Pushdown",
+        "Triceps_Pushdown_-_V-Bar_Attachment"
+      ]
+    }
+  },
+  {
+    "key": "cable-rope-pushdown",
+    "name": {
+      "de": "Trizepsdrücken mit Seil (Kabelzug)",
+      "en": "Cable rope pushdown"
+    },
+    "searchTerms": {
+      "de": [
+        "Rope Pushdown",
+        "Trizepsdrücken am Seil",
+        "Seildrücken",
+        "Trizeps Seildrücken"
+      ],
+      "en": [
+        "Rope pushdown",
+        "Triceps rope pushdown",
+        "Rope triceps pushdown",
+        "Rope pressdown"
+      ]
+    },
+    "summary": {
+      "de": "Trizepsdrücken am oberen Kabelzug mit dem Seil, bei dem du die Enden unten auseinanderziehst und den Trizeps vollständig anspannst.",
+      "en": "Triceps pushdown on the high pulley with a rope, pulling the ends apart at the bottom to fully contract the triceps."
+    },
+    "instructions": {
+      "de": [
+        "Befestige das Seil am oberen Kabelzug, greife die Enden mit zueinander zeigenden Handflächen und stelle dich hüftbreit vor den Zug.",
+        "Lege die Oberarme seitlich an den Körper und beuge die Ellbogen, bis die Hände etwa auf Brusthöhe sind.",
+        "Drücke das Seil nach unten und ziehe die Enden zum Schluss leicht auseinander, bis die Arme gestreckt sind; atme dabei aus.",
+        "Halte die Streckung kurz und spanne den Trizeps an.",
+        "Lass das Seil kontrolliert zurück bis auf Brusthöhe und atme dabei ein.",
+        "Halte die Ellbogen ruhig an den Seiten und hol keinen Schwung aus dem Oberkörper.",
+        "Für die einarmige Ausführung greifst du ein Seilende oder einen Einzelgriff und drückst nur mit einem Arm, die andere Hand kann sich am Gerät abstützen."
+      ],
+      "en": [
+        "Attach the rope to the high pulley, grip the ends with palms facing each other and stand hip width in front of the cable.",
+        "Pin your upper arms to your sides and bend your elbows until your hands are at about chest height.",
+        "Push the rope down and spread the ends slightly at the end until your arms are straight, breathing out.",
+        "Hold the lockout briefly and squeeze your triceps.",
+        "Let the rope return under control to chest height, breathing in.",
+        "Keep your elbows still at your sides and do not swing with your torso.",
+        "For the single-arm version, grip one rope end or a single handle and push with one arm only; your other hand can brace on the machine."
+      ]
+    },
+    "primaryMuscles": [
+      "TRICEPS"
+    ],
+    "secondaryMuscles": [],
+    "category": "ISOLATION",
+    "equipment": "CABLE",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        1900,
+        659,
+        1969,
+        803
+      ],
+      "freeExerciseDb": [
+        "Triceps_Pushdown_-_Rope_Attachment"
+      ]
+    }
+  },
+  {
+    "key": "cable-reverse-grip-pushdown",
+    "name": {
+      "de": "Trizepsdrücken im Untergriff (Kabelzug)",
+      "en": "Cable reverse-grip pushdown"
+    },
+    "searchTerms": {
+      "de": [
+        "Reverse Grip Pushdown",
+        "Underhand Pushdown",
+        "Trizepsdrücken Untergriff"
+      ],
+      "en": [
+        "Reverse-grip triceps pushdown",
+        "Underhand pushdown",
+        "Reverse pushdown"
+      ]
+    },
+    "summary": {
+      "de": "Trizepsdrücken am oberen Kabelzug mit Untergriff, das den Trizeps aus einem anderen Winkel belastet und die Unterarme mitarbeiten lässt.",
+      "en": "Triceps pushdown on the high pulley with an underhand grip that loads the triceps from a different angle and involves the forearms."
+    },
+    "instructions": {
+      "de": [
+        "Befestige eine gerade Stange oder einen Einzelgriff am oberen Kabelzug und greife im Untergriff, die Handflächen zeigen nach oben.",
+        "Stelle dich aufrecht vor den Zug, lege die Oberarme an den Körper und beuge die Ellbogen, bis die Hände etwa auf Brusthöhe sind.",
+        "Drücke die Stange nach unten, bis die Arme gestreckt sind, und atme dabei aus.",
+        "Halte die Streckung kurz und spanne den Trizeps an.",
+        "Lass die Stange kontrolliert zurück bis auf Brusthöhe und atme dabei ein.",
+        "Halte die Handgelenke gerade und wähle weniger Gewicht als beim normalen Trizepsdrücken.",
+        "Für die einarmige Ausführung nutzt du einen Einzelgriff und arbeitest mit einem Arm."
+      ],
+      "en": [
+        "Attach a straight bar or single handle to the high pulley and grip it underhand, palms facing up.",
+        "Stand upright in front of the cable, pin your upper arms to your body and bend your elbows until your hands are at about chest height.",
+        "Push the bar down until your arms are straight, breathing out.",
+        "Hold the lockout briefly and squeeze your triceps.",
+        "Let the bar return under control to chest height, breathing in.",
+        "Keep your wrists straight and use less weight than for the regular pushdown.",
+        "For the single-arm version, use a single handle and work one arm at a time."
+      ]
+    },
+    "primaryMuscles": [
+      "TRICEPS"
+    ],
+    "secondaryMuscles": [
+      "FOREARMS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "CABLE",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [],
+      "freeExerciseDb": [
+        "Reverse_Grip_Triceps_Pushdown"
+      ]
+    }
+  },
+  {
+    "key": "band-triceps-pushdown",
+    "name": {
+      "de": "Trizepsdrücken (Band)",
+      "en": "Band triceps pushdown"
+    },
+    "searchTerms": {
+      "de": [
+        "Band Pushdown",
+        "Trizepsdrücken mit Widerstandsband",
+        "Trizepsdrücken mit Theraband"
+      ],
+      "en": [
+        "Band pushdown",
+        "Resistance band pushdown",
+        "Banded pushdown"
+      ]
+    },
+    "summary": {
+      "de": "Trizepsdrücken mit einem oben verankerten Widerstandsband, die einfache Alternative zum Kabelzug für zu Hause.",
+      "en": "Triceps pushdown with a resistance band anchored overhead, the simple home alternative to the cable machine."
+    },
+    "instructions": {
+      "de": [
+        "Befestige das Band oben an einer Tür, Stange oder einem Haken und greife beide Enden oder die Mitte des Bandes.",
+        "Stelle dich aufrecht davor, lege die Oberarme an den Körper und beuge die Ellbogen, bis die Hände etwa auf Brusthöhe sind.",
+        "Drücke das Band nach unten, bis die Arme gestreckt sind, und atme dabei aus.",
+        "Halte die Streckung kurz, denn hier ist die Spannung im Band am größten.",
+        "Lass die Hände kontrolliert zurück bis auf Brusthöhe und atme dabei ein.",
+        "Halte die Ellbogen an den Seiten und stelle dich weiter weg, wenn du mehr Widerstand brauchst.",
+        "Für die einarmige Ausführung hältst du nur ein Bandende und drückst mit einem Arm."
+      ],
+      "en": [
+        "Anchor the band high on a door, bar or hook and grip both ends or the middle of the band.",
+        "Stand upright facing it, pin your upper arms to your body and bend your elbows until your hands are at about chest height.",
+        "Push the band down until your arms are straight, breathing out.",
+        "Hold the lockout briefly, since this is where band tension is highest.",
+        "Let your hands return under control to chest height, breathing in.",
+        "Keep your elbows at your sides and step farther away when you need more resistance.",
+        "For the single-arm version, hold only one band end and push with one arm."
+      ]
+    },
+    "primaryMuscles": [
+      "TRICEPS"
+    ],
+    "secondaryMuscles": [],
+    "category": "ISOLATION",
+    "equipment": "BAND",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "cable-overhead-triceps-extension",
+    "name": {
+      "de": "Trizepsstrecken über Kopf (Kabelzug)",
+      "en": "Overhead cable triceps extension"
+    },
+    "searchTerms": {
+      "de": [
+        "Cable Overhead Triceps Extension",
+        "Überkopf-Trizepsstrecken am Kabelzug",
+        "Trizepsstrecken über Kopf am Seil"
+      ],
+      "en": [
+        "Cable overhead triceps extension",
+        "Overhead cable extension",
+        "Overhead rope extension"
+      ]
+    },
+    "summary": {
+      "de": "Trizepsübung am Kabelzug mit den Armen über dem Kopf, die den langen Trizepskopf in starker Dehnung trainiert.",
+      "en": "Cable triceps exercise with the arms overhead that trains the long head of the triceps in a deep stretch."
+    },
+    "instructions": {
+      "de": [
+        "Befestige das Seil am Kabelzug auf etwa Kopfhöhe oder ganz unten, greife die Enden und drehe dich vom Zug weg.",
+        "Mache einen Schritt nach vorn, neige den Oberkörper leicht vor und bringe die Hände mit gebeugten Ellbogen hinter den Kopf; die Oberarme zeigen nach vorn oben neben den Ohren.",
+        "Strecke die Ellbogen, bis die Arme gerade nach vorn oben zeigen, und atme dabei aus.",
+        "Halte die Streckung kurz und spanne den Trizeps an.",
+        "Lass die Hände kontrolliert zurück hinter den Kopf, bis du eine deutliche Dehnung im Trizeps spürst, und atme dabei ein.",
+        "Halte die Oberarme ruhig und eng am Kopf, und mach kein Hohlkreuz.",
+        "Für die einarmige Ausführung nutzt du einen Einzelgriff am unteren Zug und streckst einen Arm über dem Kopf, während die andere Hand den Ellbogen stabilisieren kann."
+      ],
+      "en": [
+        "Attach the rope to the cable at about head height or at the bottom, grip the ends and turn away from the machine.",
+        "Step forward, lean your torso slightly forward and bring your hands behind your head with bent elbows; your upper arms point forward and up next to your ears.",
+        "Straighten your elbows until your arms point forward and up, breathing out.",
+        "Hold the lockout briefly and squeeze your triceps.",
+        "Let your hands return under control behind your head until you feel a clear stretch in the triceps, breathing in.",
+        "Keep your upper arms still and close to your head and do not arch your lower back.",
+        "For the single-arm version, use a single handle on the low pulley and extend one arm overhead while your other hand can steady the elbow."
+      ]
+    },
+    "primaryMuscles": [
+      "TRICEPS"
+    ],
+    "secondaryMuscles": [],
+    "category": "ISOLATION",
+    "equipment": "CABLE",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        1513,
+        1668
+      ],
+      "freeExerciseDb": [
+        "Cable_Rope_Overhead_Triceps_Extension",
+        "Triceps_Overhead_Extension_with_Rope",
+        "Kneeling_Cable_Triceps_Extension",
+        "Low_Cable_Triceps_Extension",
+        "Standing_Low-Pulley_One-Arm_Triceps_Extension"
+      ]
+    }
+  },
+  {
+    "key": "dumbbell-overhead-triceps-extension",
+    "name": {
+      "de": "Trizepsstrecken über Kopf (Kurzhantel)",
+      "en": "Overhead dumbbell triceps extension"
+    },
+    "searchTerms": {
+      "de": [
+        "Dumbbell Overhead Triceps Extension",
+        "Überkopf-Trizepsstrecken mit Kurzhantel",
+        "Trizepsdrücken über Kopf mit Kurzhantel"
+      ],
+      "en": [
+        "Dumbbell overhead triceps extension",
+        "Dumbbell overhead extension",
+        "Dumbbell French press"
+      ]
+    },
+    "summary": {
+      "de": "Trizepsübung mit einer Kurzhantel über dem Kopf, im Sitzen oder Stehen, die besonders den langen Trizepskopf dehnt und kräftigt.",
+      "en": "Triceps exercise with a dumbbell overhead, seated or standing, that especially stretches and strengthens the long head of the triceps."
+    },
+    "instructions": {
+      "de": [
+        "Setze dich auf eine Bank mit Rückenlehne oder stelle dich hüftbreit hin und halte eine Kurzhantel mit beiden Händen am oberen Hantelkopf.",
+        "Drücke die Hantel über den Kopf, bis die Arme gestreckt sind; die Oberarme liegen nah neben den Ohren.",
+        "Atme ein und senke die Hantel kontrolliert hinter den Kopf, indem du nur die Ellbogen beugst, bis du eine deutliche Dehnung im Trizeps spürst.",
+        "Strecke die Ellbogen und drücke die Hantel zurück über den Kopf, dabei atmest du aus.",
+        "Lass die Ellbogen nicht weit nach außen gehen und spanne den Bauch an, damit du kein Hohlkreuz machst.",
+        "Für die einarmige Ausführung hältst du eine leichtere Hantel in einer Hand und senkst sie hinter den Kopf, die andere Hand kann den Oberarm stützen."
+      ],
+      "en": [
+        "Sit on a bench with back support or stand hip width apart and hold one dumbbell with both hands under the top plate.",
+        "Press the dumbbell overhead until your arms are straight, upper arms close to your ears.",
+        "Breathe in and lower the dumbbell under control behind your head by bending only your elbows until you feel a clear stretch in the triceps.",
+        "Straighten your elbows and press the dumbbell back overhead, breathing out.",
+        "Do not let your elbows flare wide and brace your abs so you do not arch your lower back.",
+        "For the single-arm version, hold a lighter dumbbell in one hand and lower it behind your head; your other hand can support the upper arm."
+      ]
+    },
+    "primaryMuscles": [
+      "TRICEPS"
+    ],
+    "secondaryMuscles": [],
+    "category": "ISOLATION",
+    "equipment": "DUMBBELL",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        1336,
+        211,
+        549
+      ],
+      "freeExerciseDb": [
+        "Seated_Triceps_Press",
+        "Standing_Dumbbell_Triceps_Extension",
+        "Dumbbell_One-Arm_Triceps_Extension",
+        "Standing_One-Arm_Dumbbell_Triceps_Extension"
+      ]
+    }
+  },
+  {
+    "key": "ez-bar-overhead-triceps-extension",
+    "name": {
+      "de": "Trizepsstrecken über Kopf (SZ-Stange)",
+      "en": "Overhead EZ-bar triceps extension"
+    },
+    "searchTerms": {
+      "de": [
+        "EZ Bar Overhead Triceps Extension",
+        "Überkopf-Trizepsstrecken mit SZ-Stange",
+        "Trizepsdrücken über Kopf mit SZ-Stange",
+        "French Press über Kopf"
+      ],
+      "en": [
+        "EZ-bar overhead triceps extension",
+        "EZ-bar French press",
+        "Overhead barbell triceps extension"
+      ]
+    },
+    "summary": {
+      "de": "Trizepsübung mit der SZ-Stange über dem Kopf, im Sitzen oder Stehen, mit der du den langen Trizepskopf schwer belasten kannst.",
+      "en": "Triceps exercise with the EZ bar overhead, seated or standing, that lets you load the long head of the triceps heavily."
+    },
+    "instructions": {
+      "de": [
+        "Setze dich auf eine Bank mit Rückenlehne oder stelle dich hüftbreit hin und greife die SZ-Stange an den inneren Biegungen im Obergriff.",
+        "Bringe die Stange mit gestreckten Armen über den Kopf; die Oberarme liegen nah neben den Ohren.",
+        "Atme ein und senke die Stange kontrolliert hinter den Kopf, indem du nur die Ellbogen beugst, bis die Unterarme etwa waagerecht sind.",
+        "Strecke die Ellbogen und drücke die Stange zurück über den Kopf, dabei atmest du aus.",
+        "Halte die Ellbogen nach vorn gerichtet statt nach außen und spanne den Bauch an.",
+        "Starte mit leichtem Gewicht, denn diese Position belastet die Ellbogen stark; mit einer geraden Langhantel funktioniert die Übung genauso."
+      ],
+      "en": [
+        "Sit on a bench with back support or stand hip width apart and grip the EZ bar overhand at the inner bends.",
+        "Bring the bar overhead with straight arms, upper arms close to your ears.",
+        "Breathe in and lower the bar under control behind your head by bending only your elbows until your forearms are about horizontal.",
+        "Straighten your elbows and press the bar back overhead, breathing out.",
+        "Keep your elbows pointing forward instead of out and brace your abs.",
+        "Start light, since this position puts a lot of stress on the elbows; the exercise works the same with a straight barbell."
+      ]
+    },
+    "primaryMuscles": [
+      "TRICEPS"
+    ],
+    "secondaryMuscles": [],
+    "category": "ISOLATION",
+    "equipment": "EZ_BAR",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        50,
+        1519
+      ],
+      "freeExerciseDb": [
+        "Standing_Overhead_Barbell_Triceps_Extension"
+      ]
+    }
+  },
+  {
+    "key": "band-overhead-triceps-extension",
+    "name": {
+      "de": "Trizepsstrecken über Kopf (Band)",
+      "en": "Overhead band triceps extension"
+    },
+    "searchTerms": {
+      "de": [
+        "Band Overhead Triceps Extension",
+        "Überkopf-Trizepsstrecken mit Band",
+        "Trizepsstrecken über Kopf mit Widerstandsband"
+      ],
+      "en": [
+        "Band overhead triceps extension",
+        "Resistance band overhead triceps extension"
+      ]
+    },
+    "summary": {
+      "de": "Trizepsstrecken über dem Kopf mit einem Widerstandsband, das den langen Trizepskopf ohne Hanteln trainiert.",
+      "en": "Overhead triceps extension with a resistance band that trains the long head of the triceps without weights."
+    },
+    "instructions": {
+      "de": [
+        "Stelle dich mit einem Fuß auf das Bandende oder verankere es unten hinter dir und greife das andere Ende mit beiden Händen hinter dem Kopf.",
+        "Richte dich auf, die Ellbogen zeigen nach oben und liegen nah am Kopf.",
+        "Strecke die Ellbogen, bis die Arme über dem Kopf gerade sind, und atme dabei aus.",
+        "Halte die Streckung kurz, denn hier ist die Spannung im Band am größten.",
+        "Lass die Hände kontrolliert zurück hinter den Kopf und atme dabei ein.",
+        "Halte die Oberarme ruhig und spanne den Bauch an, damit du kein Hohlkreuz machst.",
+        "Für die einarmige Ausführung hältst du das Band mit einer Hand und streckst nur einen Arm."
+      ],
+      "en": [
+        "Stand with one foot on one end of the band or anchor it low behind you and grip the other end with both hands behind your head.",
+        "Stand tall with your elbows pointing up and close to your head.",
+        "Straighten your elbows until your arms are straight overhead, breathing out.",
+        "Hold the lockout briefly, since this is where band tension is highest.",
+        "Let your hands return under control behind your head, breathing in.",
+        "Keep your upper arms still and brace your abs so you do not arch your lower back.",
+        "For the single-arm version, hold the band in one hand and extend one arm only."
+      ]
+    },
+    "primaryMuscles": [
+      "TRICEPS"
+    ],
+    "secondaryMuscles": [],
+    "category": "ISOLATION",
+    "equipment": "BAND",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [],
+      "freeExerciseDb": [
+        "Speed_Band_Overhead_Triceps"
+      ]
+    }
+  },
+  {
+    "key": "ez-bar-skull-crusher",
+    "name": {
+      "de": "Stirndrücken (SZ-Stange)",
+      "en": "EZ-bar skull crusher"
+    },
+    "searchTerms": {
+      "de": [
+        "Skullcrusher",
+        "Skull Crusher",
+        "Skullcrushers",
+        "French Press",
+        "Frenchpress",
+        "Liegendes Trizepsstrecken"
+      ],
+      "en": [
+        "Skull crusher",
+        "Skullcrusher",
+        "Skull crushers",
+        "EZ-bar skullcrusher",
+        "Lying triceps extension",
+        "Lying French press"
+      ]
+    },
+    "summary": {
+      "de": "Klassische Trizepsübung im Liegen, bei der du die SZ-Stange zur Stirn senkst und wieder streckst, auch French Press genannt.",
+      "en": "Classic lying triceps exercise where you lower the EZ bar toward your forehead and extend it again, also called French press."
+    },
+    "instructions": {
+      "de": [
+        "Lege dich mit der SZ-Stange auf die Flachbank, greife sie an den inneren Biegungen im Obergriff und halte sie mit gestreckten Armen über der Brust.",
+        "Kippe die Arme ein kleines Stück Richtung Kopf, sodass die Stange über der Stirn oder den Augen steht.",
+        "Atme ein und senke die Stange kontrolliert zur Stirn oder knapp hinter den Kopf, indem du nur die Ellbogen beugst.",
+        "Halte kurz an, wenn die Stange knapp über der Stirn ist und du die Dehnung im Trizeps spürst.",
+        "Strecke die Ellbogen und drücke die Stange zurück in die Ausgangsposition, dabei atmest du aus.",
+        "Halte die Ellbogen schulterbreit und lass sie nicht nach außen fallen.",
+        "Arbeite kontrolliert und mit moderatem Gewicht; am Boden liegend ist es dieselbe Übung mit kleinerem Bewegungsumfang."
+      ],
+      "en": [
+        "Lie on the flat bench with the EZ bar, grip it overhand at the inner bends and hold it with straight arms over your chest.",
+        "Tilt your arms slightly toward your head so the bar is over your forehead or eyes.",
+        "Breathe in and lower the bar under control to your forehead or just behind your head by bending only your elbows.",
+        "Pause briefly when the bar is just above your forehead and you feel the stretch in your triceps.",
+        "Straighten your elbows and press the bar back to the start, breathing out.",
+        "Keep your elbows shoulder width apart and do not let them flare out.",
+        "Work with control and moderate weight; lying on the floor is the same exercise with a shorter range of motion."
+      ]
+    },
+    "primaryMuscles": [
+      "TRICEPS"
+    ],
+    "secondaryMuscles": [],
+    "category": "ISOLATION",
+    "equipment": "EZ_BAR",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        246,
+        1480,
+        1468
+      ],
+      "freeExerciseDb": [
+        "EZ-Bar_Skullcrusher",
+        "Lying_Triceps_Press",
+        "Lying_Close-Grip_Barbell_Triceps_Press_To_Chin",
+        "Lying_Close-Grip_Barbell_Triceps_Extension_Behind_The_Head"
+      ]
+    }
+  },
+  {
+    "key": "dumbbell-skull-crusher",
+    "name": {
+      "de": "Stirndrücken (Kurzhantel)",
+      "en": "Dumbbell skull crusher"
+    },
+    "searchTerms": {
+      "de": [
+        "Dumbbell Skullcrusher",
+        "Dumbbell Skull Crusher",
+        "Skullcrusher mit Kurzhanteln",
+        "French Press mit Kurzhanteln",
+        "Liegendes Trizepsstrecken mit Kurzhanteln"
+      ],
+      "en": [
+        "Dumbbell skullcrusher",
+        "Lying dumbbell triceps extension",
+        "Dumbbell lying triceps extension"
+      ]
+    },
+    "summary": {
+      "de": "Trizepsstrecken im Liegen mit zwei Kurzhanteln, bei dem jeder Arm für sich arbeitet und die Handgelenke frei drehen können.",
+      "en": "Lying triceps extension with two dumbbells where each arm works on its own and the wrists can rotate freely."
+    },
+    "instructions": {
+      "de": [
+        "Lege dich mit zwei Kurzhanteln auf die Flachbank und halte sie mit gestreckten Armen über der Brust, die Handflächen zeigen zueinander.",
+        "Kippe die Arme ein kleines Stück Richtung Kopf, sodass die Hanteln über der Stirn stehen.",
+        "Atme ein und senke die Hanteln kontrolliert neben den Kopf, indem du nur die Ellbogen beugst.",
+        "Halte kurz an, wenn du eine deutliche Dehnung im Trizeps spürst.",
+        "Strecke die Ellbogen und drücke die Hanteln zurück in die Ausgangsposition, dabei atmest du aus.",
+        "Halte die Oberarme ruhig und die Ellbogen nach oben gerichtet, statt sie nach außen fallen zu lassen.",
+        "Für die einarmige Ausführung arbeitest du nur mit einer Hantel und kannst den Oberarm mit der freien Hand stützen."
+      ],
+      "en": [
+        "Lie on the flat bench with two dumbbells and hold them with straight arms over your chest, palms facing each other.",
+        "Tilt your arms slightly toward your head so the dumbbells are over your forehead.",
+        "Breathe in and lower the dumbbells under control beside your head by bending only your elbows.",
+        "Pause briefly when you feel a clear stretch in your triceps.",
+        "Straighten your elbows and press the dumbbells back to the start, breathing out.",
+        "Keep your upper arms still and your elbows pointing up instead of letting them flare out.",
+        "For the single-arm version, work with one dumbbell only and support the upper arm with your free hand."
+      ]
+    },
+    "primaryMuscles": [
+      "TRICEPS"
+    ],
+    "secondaryMuscles": [],
+    "category": "ISOLATION",
+    "equipment": "DUMBBELL",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        245
+      ],
+      "freeExerciseDb": [
+        "Lying_Dumbbell_Tricep_Extension",
+        "One_Arm_Pronated_Dumbbell_Triceps_Extension",
+        "One_Arm_Supinated_Dumbbell_Triceps_Extension",
+        "Dumbbell_Tricep_Extension_-Pronated_Grip"
+      ]
+    }
+  },
+  {
+    "key": "incline-ez-bar-skull-crusher",
+    "name": {
+      "de": "Stirndrücken auf der Schrägbank (SZ-Stange)",
+      "en": "Incline EZ-bar skull crusher"
+    },
+    "searchTerms": {
+      "de": [
+        "Incline Skullcrusher",
+        "Incline Skull Crusher",
+        "Schrägbank-Stirndrücken",
+        "Skullcrusher auf der Schrägbank"
+      ],
+      "en": [
+        "Incline skull crusher",
+        "Incline skullcrusher",
+        "Incline EZ-bar triceps extension",
+        "Incline triceps extension"
+      ]
+    },
+    "summary": {
+      "de": "Stirndrücken auf der Schrägbank, das den Trizeps durch die Armposition hinter dem Kopf stärker dehnt als auf der Flachbank.",
+      "en": "Skull crusher on an incline bench that stretches the triceps more than on a flat bench because the arms work behind the head."
+    },
+    "instructions": {
+      "de": [
+        "Stelle die Bank auf etwa 30 bis 45 Grad, lege dich mit der SZ-Stange darauf und greife sie an den inneren Biegungen im Obergriff.",
+        "Halte die Stange mit gestreckten Armen über dem Kopf, die Oberarme zeigen leicht nach hinten in Verlängerung des Oberkörpers.",
+        "Atme ein und senke die Stange kontrolliert hinter den Kopf, indem du nur die Ellbogen beugst.",
+        "Halte kurz an, wenn du eine deutliche Dehnung im Trizeps spürst.",
+        "Strecke die Ellbogen und drücke die Stange zurück in die Ausgangsposition, dabei atmest du aus.",
+        "Halte die Ellbogen schulterbreit und wähle etwas weniger Gewicht als auf der Flachbank."
+      ],
+      "en": [
+        "Set the bench to about 30 to 45 degrees, lie on it with the EZ bar and grip it overhand at the inner bends.",
+        "Hold the bar with straight arms overhead, upper arms angled slightly back in line with your torso.",
+        "Breathe in and lower the bar under control behind your head by bending only your elbows.",
+        "Pause briefly when you feel a clear stretch in your triceps.",
+        "Straighten your elbows and press the bar back to the start, breathing out.",
+        "Keep your elbows shoulder width apart and use a bit less weight than on the flat bench."
+      ]
+    },
+    "primaryMuscles": [
+      "TRICEPS"
+    ],
+    "secondaryMuscles": [],
+    "category": "ISOLATION",
+    "equipment": "EZ_BAR",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        911
+      ],
+      "freeExerciseDb": [
+        "Incline_Barbell_Triceps_Extension"
+      ]
+    }
+  },
+  {
+    "key": "cable-lying-triceps-extension",
+    "name": {
+      "de": "Trizepsstrecken liegend (Kabelzug)",
+      "en": "Lying cable triceps extension"
+    },
+    "searchTerms": {
+      "de": [
+        "Cable Skullcrusher",
+        "Skullcrusher am Kabelzug",
+        "Stirndrücken am Kabelzug",
+        "Lying Cable Triceps Extension"
+      ],
+      "en": [
+        "Cable skull crusher",
+        "Cable skullcrusher",
+        "Cable lying triceps extension"
+      ]
+    },
+    "summary": {
+      "de": "Stirndrücken am unteren Kabelzug, bei dem der Trizeps über die ganze Bewegung gleichmäßig unter Spannung bleibt.",
+      "en": "Skull crusher on the low pulley that keeps the triceps under even tension through the whole movement."
+    },
+    "instructions": {
+      "de": [
+        "Stelle eine Flachbank vor den unteren Kabelzug, befestige eine Stange oder ein Seil und lege dich mit dem Kopf zum Zug hin.",
+        "Halte den Griff mit gestreckten Armen über der Stirn, die Oberarme zeigen leicht Richtung Kopf.",
+        "Atme ein und senke den Griff kontrolliert hinter den Kopf, indem du nur die Ellbogen beugst.",
+        "Halte kurz an, wenn du eine deutliche Dehnung im Trizeps spürst.",
+        "Strecke die Ellbogen und bringe den Griff zurück über die Stirn, dabei atmest du aus.",
+        "Halte die Oberarme ruhig und lass die Ellbogen nicht nach außen fallen."
+      ],
+      "en": [
+        "Place a flat bench in front of the low pulley, attach a bar or rope and lie down with your head toward the machine.",
+        "Hold the attachment with straight arms over your forehead, upper arms angled slightly toward your head.",
+        "Breathe in and lower the attachment under control behind your head by bending only your elbows.",
+        "Pause briefly when you feel a clear stretch in your triceps.",
+        "Straighten your elbows and bring the attachment back over your forehead, breathing out.",
+        "Keep your upper arms still and do not let your elbows flare out."
+      ]
+    },
+    "primaryMuscles": [
+      "TRICEPS"
+    ],
+    "secondaryMuscles": [],
+    "category": "ISOLATION",
+    "equipment": "CABLE",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [],
+      "freeExerciseDb": [
+        "Cable_Lying_Triceps_Extension",
+        "Cable_Incline_Triceps_Extension"
+      ]
+    }
+  },
+  {
+    "key": "tate-press",
+    "name": {
+      "de": "Tate Press",
+      "en": "Tate press"
+    },
+    "searchTerms": {
+      "de": [
+        "Tate-Press",
+        "Dumbbell Tate Press"
+      ],
+      "en": [
+        "Dumbbell Tate press",
+        "Elbows-out extension"
+      ]
+    },
+    "summary": {
+      "de": "Trizepsübung im Liegen mit Kurzhanteln, bei der du die Hanteln mit nach außen zeigenden Ellbogen zur Brust senkst und den Trizeps gezielt belastest.",
+      "en": "Lying dumbbell triceps exercise where you lower the dumbbells to your chest with the elbows pointing out to target the triceps."
+    },
+    "instructions": {
+      "de": [
+        "Lege dich mit zwei Kurzhanteln auf die Flachbank und halte sie mit gestreckten Armen über der Brust, die Handflächen zeigen Richtung Füße.",
+        "Drehe die Hanteln so, dass sich die inneren Hantelköpfe fast berühren, und richte die Ellbogen zur Seite.",
+        "Atme ein und senke die Hanteln kontrolliert zur Brustmitte, indem du nur die Ellbogen beugst; die Oberarme bleiben an Ort und Stelle.",
+        "Halte kurz an, wenn die Hanteln die Brust fast berühren.",
+        "Strecke die Ellbogen und drücke die Hanteln zurück nach oben, dabei atmest du aus.",
+        "Nimm leichte Hanteln und lass die Oberarme nicht absinken, sonst wird daraus ein Bankdrücken."
+      ],
+      "en": [
+        "Lie on the flat bench with two dumbbells and hold them with straight arms over your chest, palms facing your feet.",
+        "Turn the dumbbells so the inner ends almost touch and point your elbows out to the sides.",
+        "Breathe in and lower the dumbbells under control to the middle of your chest by bending only your elbows; your upper arms stay in place.",
+        "Pause briefly when the dumbbells almost touch your chest.",
+        "Straighten your elbows and press the dumbbells back up, breathing out.",
+        "Use light dumbbells and do not let your upper arms drop, or it turns into a bench press."
+      ]
+    },
+    "primaryMuscles": [
+      "TRICEPS"
+    ],
+    "secondaryMuscles": [],
+    "category": "ISOLATION",
+    "equipment": "DUMBBELL",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        1824
+      ],
+      "freeExerciseDb": [
+        "Tate_Press"
+      ]
+    }
+  },
+  {
+    "key": "dumbbell-triceps-kickback",
+    "name": {
+      "de": "Trizeps-Kickbacks (Kurzhantel)",
+      "en": "Dumbbell triceps kickback"
+    },
+    "searchTerms": {
+      "de": [
+        "Triceps Kickback",
+        "Tricep Kickbacks",
+        "Dumbbell Kickback",
+        "Trizeps-Kickback mit Kurzhantel"
+      ],
+      "en": [
+        "Triceps kickback",
+        "Tricep kickback",
+        "Dumbbell kickback",
+        "Tricep dumbbell kickback"
+      ]
+    },
+    "summary": {
+      "de": "Isolationsübung im vorgebeugten Stand oder auf der Bank, bei der du die Kurzhantel nach hinten streckst und den Trizeps in voller Kontraktion belastest.",
+      "en": "Isolation exercise bent over or on a bench where you extend the dumbbell back to load the triceps in full contraction."
+    },
+    "instructions": {
+      "de": [
+        "Stütze dich mit einer Hand und einem Knie auf eine Flachbank oder beuge dich im Stand mit geradem Rücken nach vorn, die Kurzhantel in der freien Hand.",
+        "Ziehe den Oberarm nach hinten, bis er parallel zum Oberkörper ist, und beuge den Ellbogen etwa rechtwinklig.",
+        "Strecke den Ellbogen, bis der Arm gerade nach hinten zeigt, und atme dabei aus.",
+        "Halte die Streckung kurz und spanne den Trizeps an.",
+        "Senke die Hantel kontrolliert zurück, bis der Ellbogen wieder rechtwinklig ist, und atme dabei ein.",
+        "Der Oberarm bleibt die ganze Zeit ruhig; nimm lieber weniger Gewicht, als mit Schwung zu arbeiten.",
+        "Mit vorgebeugtem Oberkörper ohne Bank kannst du beide Arme gleichzeitig trainieren; halte dann den Rücken gerade und den Bauch fest."
+      ],
+      "en": [
+        "Support yourself with one hand and one knee on a flat bench or bend forward standing with a straight back, the dumbbell in your free hand.",
+        "Bring your upper arm back until it is parallel to your torso and bend your elbow to about 90 degrees.",
+        "Straighten your elbow until your arm points straight back, breathing out.",
+        "Hold the lockout briefly and squeeze your triceps.",
+        "Lower the dumbbell under control until your elbow is back at 90 degrees, breathing in.",
+        "Your upper arm stays still the whole time; use less weight rather than swinging.",
+        "Bent over without a bench, you can train both arms at once; keep your back straight and your abs braced."
+      ]
+    },
+    "primaryMuscles": [
+      "TRICEPS"
+    ],
+    "secondaryMuscles": [],
+    "category": "ISOLATION",
+    "equipment": "DUMBBELL",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        655,
+        1703,
+        1490
+      ],
+      "freeExerciseDb": [
+        "Tricep_Dumbbell_Kickback",
+        "Standing_Bent-Over_One-Arm_Dumbbell_Triceps_Extension",
+        "Standing_Bent-Over_Two-Arm_Dumbbell_Triceps_Extension",
+        "Seated_Bent-Over_One-Arm_Dumbbell_Triceps_Extension",
+        "Seated_Bent-Over_Two-Arm_Dumbbell_Triceps_Extension"
+      ]
+    }
+  },
+  {
+    "key": "cable-triceps-kickback",
+    "name": {
+      "de": "Trizeps-Kickbacks (Kabelzug)",
+      "en": "Cable triceps kickback"
+    },
+    "searchTerms": {
+      "de": [
+        "Cable Triceps Kickback",
+        "Cable Tricep Kickback",
+        "Trizeps-Kickback am Kabelzug"
+      ],
+      "en": [
+        "Cable tricep kickback",
+        "Triceps cable kickback"
+      ]
+    },
+    "summary": {
+      "de": "Kickbacks am unteren Kabelzug, bei denen der Trizeps auch am Anfang der Bewegung unter Spannung steht.",
+      "en": "Kickbacks on the low pulley that keep the triceps under tension even at the start of the movement."
+    },
+    "instructions": {
+      "de": [
+        "Stelle den Kabelzug ganz nach unten, nimm den Einzelgriff oder das Kabelende in eine Hand und stelle dich mit dem Gesicht zum Gerät.",
+        "Beuge dich mit geradem Rücken nach vorn, stütze die freie Hand am Gerät ab und ziehe den Oberarm nach hinten, bis er parallel zum Oberkörper ist.",
+        "Strecke den Ellbogen, bis der Arm gerade nach hinten zeigt, und atme dabei aus.",
+        "Halte die Streckung kurz und spanne den Trizeps an.",
+        "Lass den Unterarm kontrolliert zurück, bis der Ellbogen etwa rechtwinklig ist, und atme dabei ein.",
+        "Halte den Oberarm ruhig und dreh den Oberkörper nicht mit.",
+        "Mit zwei Kabeln an einem Kabelturm kannst du beide Arme gleichzeitig trainieren; dann stellst du dich zwischen die Züge und kreuzt die Kabel vor dir."
+      ],
+      "en": [
+        "Set the cable all the way down, take the single handle or the cable end in one hand and stand facing the machine.",
+        "Bend forward with a straight back, brace your free hand on the machine and bring your upper arm back until it is parallel to your torso.",
+        "Straighten your elbow until your arm points straight back, breathing out.",
+        "Hold the lockout briefly and squeeze your triceps.",
+        "Let your forearm return under control until your elbow is about 90 degrees, breathing in.",
+        "Keep your upper arm still and do not rotate your torso.",
+        "With two cables on a crossover station you can train both arms at once; stand between the pulleys and cross the cables in front of you."
+      ]
+    },
+    "primaryMuscles": [
+      "TRICEPS"
+    ],
+    "secondaryMuscles": [],
+    "category": "ISOLATION",
+    "equipment": "CABLE",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        1509
+      ],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "machine-triceps-extension",
+    "name": {
+      "de": "Trizepsstrecken (Maschine)",
+      "en": "Machine triceps extension"
+    },
+    "searchTerms": {
+      "de": [
+        "Trizepsmaschine",
+        "Trizeps-Maschine",
+        "Machine Triceps Extension"
+      ],
+      "en": [
+        "Triceps extension machine",
+        "Triceps machine",
+        "Seated triceps extension machine"
+      ]
+    },
+    "summary": {
+      "de": "Geführte Trizepsstreckung im Sitzen, bei der die Oberarme auf einem Polster liegen und der Trizeps isoliert arbeitet.",
+      "en": "Guided seated triceps extension with the upper arms resting on a pad so the triceps works in isolation."
+    },
+    "instructions": {
+      "de": [
+        "Stelle den Sitz so ein, dass die Ellbogen auf dem Polster in einer Linie mit der Drehachse der Maschine liegen.",
+        "Greife die Griffe, setze dich aufrecht hin und lege die Oberarme fest auf das Polster.",
+        "Strecke die Ellbogen, bis die Arme gerade sind, und atme dabei aus.",
+        "Halte die Streckung kurz und spanne den Trizeps an.",
+        "Lass die Griffe kontrolliert zurück, bis du eine Dehnung im Trizeps spürst, und atme dabei ein.",
+        "Heb die Oberarme nicht vom Polster und setze das Gewicht zwischen den Wiederholungen nicht ab.",
+        "Bei Maschinen mit getrennten Hebeln kannst du einarmig arbeiten; halte den Oberkörper dabei gerade."
+      ],
+      "en": [
+        "Adjust the seat so your elbows on the pad line up with the pivot point of the machine.",
+        "Grip the handles, sit upright and rest your upper arms firmly on the pad.",
+        "Straighten your elbows until your arms are straight, breathing out.",
+        "Hold the lockout briefly and squeeze your triceps.",
+        "Let the handles return under control until you feel a stretch in the triceps, breathing in.",
+        "Do not lift your upper arms off the pad and do not rest the weight stack between reps.",
+        "On machines with independent arms you can work one side at a time; keep your torso upright."
+      ]
+    },
+    "primaryMuscles": [
+      "TRICEPS"
+    ],
+    "secondaryMuscles": [],
+    "category": "ISOLATION",
+    "equipment": "MACHINE",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        661
+      ],
+      "freeExerciseDb": [
+        "Machine_Triceps_Extension"
+      ]
+    }
+  }
+]

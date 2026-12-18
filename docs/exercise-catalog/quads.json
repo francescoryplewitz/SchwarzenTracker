@@ -1,0 +1,2907 @@
+[
+  {
+    "key": "barbell-back-squat",
+    "name": {
+      "de": "Kniebeuge (Langhantel)",
+      "en": "Barbell back squat"
+    },
+    "searchTerms": {
+      "de": [
+        "Squat",
+        "Back Squat",
+        "Barbell Squat",
+        "Kniebeugen",
+        "Nackenkniebeuge",
+        "Langhantelkniebeuge"
+      ],
+      "en": [
+        "Squat",
+        "Back squat",
+        "Barbell squat",
+        "High bar squat",
+        "Low bar squat"
+      ]
+    },
+    "summary": {
+      "de": "Grundübung für Kraft und Masse der gesamten Beine mit Schwerpunkt auf Oberschenkelvorderseite und Gesäß, unterstützt von Adduktoren und Rückenstreckern.",
+      "en": "Foundational lift for strength and size of the whole lower body with a focus on the quads and glutes, assisted by the adductors and spinal erectors."
+    },
+    "instructions": {
+      "de": [
+        "Stelle die Ablage etwa auf Brusthöhe ein, tauche unter die Stange und lege sie auf den oberen Trapez, greife eng genug, dass du die Schulterblätter zusammenziehen kannst.",
+        "Hebe die Stange mit einem kurzen Schritt aus der Ablage, stelle die Füße etwa schulterbreit mit leicht nach außen gedrehten Zehen und atme tief in den Bauch ein.",
+        "Beuge Hüfte und Knie gleichzeitig und senke dich nach hinten unten ab, die Knie folgen der Richtung der Zehen, bis die Oberschenkel mindestens parallel zum Boden sind.",
+        "Halte unten die Spannung im Rumpf, ohne locker zu lassen oder am tiefsten Punkt abzufedern.",
+        "Drücke dich über den ganzen Fuß kraftvoll nach oben, Brust und Hüfte steigen im gleichen Tempo, und atme erst kurz vor dem Stand aus.",
+        "Lass die Knie nicht nach innen fallen und die Fersen nicht vom Boden abheben; der untere Rücken bleibt neutral.",
+        "Trainiere schwere Sätze im Rack mit Sicherheitsablagen auf passender Höhe."
+      ],
+      "en": [
+        "Set the hooks at about chest height, step under the bar and rest it on your upper traps, gripping narrow enough to squeeze your shoulder blades together.",
+        "Unrack the bar with a short step back, set your feet about shoulder width with toes turned slightly out and take a deep breath into your belly.",
+        "Bend your hips and knees at the same time and sit back and down, knees tracking over your toes, until your thighs are at least parallel to the floor.",
+        "Keep your core tight at the bottom without relaxing or bouncing out of the hole.",
+        "Drive up powerfully through your whole foot with chest and hips rising at the same speed, and breathe out just before you reach the top.",
+        "Do not let your knees cave in or your heels lift; keep your lower back neutral.",
+        "Train heavy sets inside a rack with the safety arms at the right height."
+      ]
+    },
+    "primaryMuscles": [
+      "QUADS",
+      "GLUTES"
+    ],
+    "secondaryMuscles": [
+      "ADDUCTORS",
+      "HAMSTRINGS",
+      "LOWER_BACK"
+    ],
+    "category": "COMPOUND",
+    "equipment": "BARBELL",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        615,
+        1801
+      ],
+      "freeExerciseDb": [
+        "Barbell_Squat",
+        "Barbell_Full_Squat",
+        "Narrow_Stance_Squats",
+        "Wide_Stance_Barbell_Squat",
+        "Squat_with_Bands",
+        "Squat_with_Chains",
+        "Speed_Squats",
+        "Reverse_Band_Power_Squat"
+      ]
+    }
+  },
+  {
+    "key": "barbell-paused-squat",
+    "name": {
+      "de": "Kniebeuge mit Pause (Langhantel)",
+      "en": "Paused barbell squat"
+    },
+    "searchTerms": {
+      "de": [
+        "Pause Squat",
+        "Paused Squat",
+        "Pausenkniebeuge"
+      ],
+      "en": [
+        "Pause squat",
+        "Paused squat"
+      ]
+    },
+    "summary": {
+      "de": "Kniebeuge mit kurzem Halt in der tiefsten Position, die Kraft und Stabilität aus dem Loch für Oberschenkelvorderseite und Gesäß aufbaut.",
+      "en": "Squat with a brief hold in the bottom position that builds strength and stability out of the hole for the quads and glutes."
+    },
+    "instructions": {
+      "de": [
+        "Richte dich wie bei der normalen Kniebeuge ein: Stange auf dem oberen Trapez, Füße etwa schulterbreit, Zehen leicht nach außen.",
+        "Atme tief ein, spanne den Rumpf an und beuge dich kontrolliert bis unter die Parallele.",
+        "Halte zwei bis drei Sekunden ruhig in der tiefsten Position, ohne in die Gelenke zu sinken oder die Spannung zu verlieren.",
+        "Drücke dich aus dem Stillstand kraftvoll über den ganzen Fuß nach oben.",
+        "Atme erst aus, wenn du wieder aufrecht stehst, und hole vor der nächsten Wiederholung neu Luft.",
+        "Wähle etwa zehn bis zwanzig Prozent weniger Gewicht als bei der normalen Kniebeuge und trainiere im Rack mit Sicherheitsablagen."
+      ],
+      "en": [
+        "Set up as for the regular squat: bar on your upper traps, feet about shoulder width, toes turned slightly out.",
+        "Take a deep breath, brace your core and squat down under control to below parallel.",
+        "Hold still in the bottom position for two to three seconds without sinking into your joints or losing tension.",
+        "Drive up powerfully from the dead stop through your whole foot.",
+        "Only breathe out once you are standing tall again, and take a fresh breath before the next rep.",
+        "Use about ten to twenty percent less weight than for the regular squat and train inside a rack with safety arms."
+      ]
+    },
+    "primaryMuscles": [
+      "QUADS",
+      "GLUTES"
+    ],
+    "secondaryMuscles": [
+      "ADDUCTORS",
+      "HAMSTRINGS",
+      "LOWER_BACK"
+    ],
+    "category": "COMPOUND",
+    "equipment": "BARBELL",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        2662
+      ],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "barbell-front-squat",
+    "name": {
+      "de": "Frontkniebeuge (Langhantel)",
+      "en": "Barbell front squat"
+    },
+    "searchTerms": {
+      "de": [
+        "Front Squat",
+        "Frontkniebeugen",
+        "Barbell Front Squat"
+      ],
+      "en": [
+        "Front squat"
+      ]
+    },
+    "summary": {
+      "de": "Kniebeuge mit der Stange vor dem Hals, die durch den aufrechten Oberkörper die Oberschenkelvorderseite besonders stark fordert und den oberen Rücken mitarbeiten lässt.",
+      "en": "Squat with the bar in front of the neck whose upright torso puts extra load on the quads and makes the upper back work hard."
+    },
+    "instructions": {
+      "de": [
+        "Lege die Stange in der Ablage auf die vorderen Schultern dicht am Hals, greife sie schulterbreit mit den Fingerspitzen und hebe die Ellbogen nach vorn an.",
+        "Hebe die Stange aus, stelle die Füße schulterbreit und atme tief in den Bauch ein.",
+        "Beuge Knie und Hüfte und senke dich mit aufrechtem Oberkörper ab, bis die Oberschenkel mindestens parallel zum Boden sind; die Knie dürfen weit nach vorn wandern.",
+        "Halte die Ellbogen auch unten hoch, damit die Stange nicht nach vorn rollt.",
+        "Drücke dich über den ganzen Fuß nach oben und atme kurz vor dem Stand aus.",
+        "Wenn deine Handgelenke nicht mitmachen, verschränke die Arme vor der Stange oder nutze Zughilfen als Schlaufen.",
+        "Fallen die Ellbogen ab, kippt der Oberkörper nach vorn; reduziere dann das Gewicht."
+      ],
+      "en": [
+        "Rest the bar in the rack on your front delts close to your neck, hold it shoulder width with your fingertips and lift your elbows forward.",
+        "Unrack the bar, set your feet shoulder width and take a deep breath into your belly.",
+        "Bend your knees and hips and lower yourself with an upright torso until your thighs are at least parallel; your knees may travel well forward.",
+        "Keep your elbows high at the bottom too so the bar does not roll forward.",
+        "Drive up through your whole foot and breathe out just before you reach the top.",
+        "If your wrists do not allow the rack position, cross your arms over the bar or use lifting straps as loops.",
+        "If your elbows drop, your torso tips forward; reduce the weight in that case."
+      ]
+    },
+    "primaryMuscles": [
+      "QUADS"
+    ],
+    "secondaryMuscles": [
+      "GLUTES",
+      "ADDUCTORS",
+      "UPPER_BACK",
+      "ABS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "BARBELL",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        257
+      ],
+      "freeExerciseDb": [
+        "Front_Barbell_Squat",
+        "Front_Squat_Clean_Grip",
+        "Front_Barbell_Squat_To_A_Bench"
+      ]
+    }
+  },
+  {
+    "key": "box-squat",
+    "name": {
+      "de": "Box Squat",
+      "en": "Box squat"
+    },
+    "searchTerms": {
+      "de": [
+        "Box-Kniebeuge",
+        "Boxkniebeuge",
+        "Barbell Box Squat"
+      ],
+      "en": []
+    },
+    "summary": {
+      "de": "Kniebeuge auf eine Box mit kurzem Sitzen, die eine konstante Tiefe sichert und Gesäß und Oberschenkelvorderseite aus dem Stillstand kräftigt.",
+      "en": "Squat down to a box with a brief sit that guarantees a consistent depth and strengthens the glutes and quads from a dead stop."
+    },
+    "instructions": {
+      "de": [
+        "Stelle eine Box so hinter dich, dass deine Oberschenkel im Sitzen etwa parallel zum Boden sind, und lege die Stange wie bei der Kniebeuge auf den oberen Trapez.",
+        "Stelle die Füße etwas breiter als schulterbreit, atme tief ein und spanne den Rumpf an.",
+        "Schiebe die Hüfte nach hinten und senke dich kontrolliert ab, bis du mit dem Gesäß auf der Box ankommst.",
+        "Sitze kurz und kontrolliert, ohne dich fallen zu lassen und ohne die Spannung im Rumpf zu lösen.",
+        "Drücke dich aus dem Sitzen kraftvoll nach oben in den Stand und atme oben aus.",
+        "Plumpse nicht auf die Box und schaukle nicht mit dem Oberkörper nach hinten, um Schwung zu holen."
+      ],
+      "en": [
+        "Place a box behind you at a height where your thighs are about parallel when seated, and rest the bar on your upper traps as for the squat.",
+        "Set your feet slightly wider than shoulder width, take a deep breath and brace your core.",
+        "Push your hips back and lower yourself under control until your glutes reach the box.",
+        "Sit briefly and under control without dropping onto it and without releasing your core tension.",
+        "Drive up powerfully from the seated position to standing and breathe out at the top.",
+        "Do not crash onto the box and do not rock your torso back to build momentum."
+      ]
+    },
+    "primaryMuscles": [
+      "QUADS",
+      "GLUTES"
+    ],
+    "secondaryMuscles": [
+      "HAMSTRINGS",
+      "ADDUCTORS",
+      "LOWER_BACK"
+    ],
+    "category": "COMPOUND",
+    "equipment": "BARBELL",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        397
+      ],
+      "freeExerciseDb": [
+        "Box_Squat",
+        "Box_Squat_with_Bands",
+        "Box_Squat_with_Chains",
+        "Speed_Box_Squat",
+        "Reverse_Band_Box_Squat",
+        "Barbell_Squat_To_A_Bench"
+      ]
+    }
+  },
+  {
+    "key": "safety-bar-squat",
+    "name": {
+      "de": "Safety-Bar-Kniebeuge",
+      "en": "Safety bar squat"
+    },
+    "searchTerms": {
+      "de": [
+        "Safety Bar Squat",
+        "SSB Squat",
+        "Safety Squat Bar",
+        "SSB-Kniebeuge"
+      ],
+      "en": [
+        "SSB squat",
+        "Safety squat bar squat",
+        "Yoke bar squat"
+      ]
+    },
+    "summary": {
+      "de": "Kniebeuge mit gepolsterter Spezialstange und Griffen vor dem Körper, die Schultern schont und Oberschenkelvorderseite, Gesäß und oberen Rücken stark fordert.",
+      "en": "Squat with a padded specialty bar and handles in front of the body that spares the shoulders and works the quads, glutes and upper back hard."
+    },
+    "instructions": {
+      "de": [
+        "Lege das Polster der Stange mittig auf den oberen Trapez und greife die beiden Griffe vor dem Körper.",
+        "Hebe die Stange aus, stelle die Füße etwa schulterbreit und atme tief in den Bauch ein.",
+        "Beuge Knie und Hüfte und senke dich mit aufrechtem Oberkörper ab, bis die Oberschenkel mindestens parallel zum Boden sind.",
+        "Halte unten Spannung und drücke den oberen Rücken aktiv gegen das Polster, damit die Stange dich nicht nach vorn zieht.",
+        "Drücke dich über den ganzen Fuß nach oben in den Stand und atme kurz vor dem Ende aus.",
+        "Halte die Griffe fest nach unten gezogen, damit die Stange ruhig auf dem Rücken liegt, und trainiere im Rack mit Sicherheitsablagen."
+      ],
+      "en": [
+        "Rest the pad of the bar centred on your upper traps and hold both handles in front of you.",
+        "Unrack the bar, set your feet about shoulder width and take a deep breath into your belly.",
+        "Bend your knees and hips and lower yourself with an upright torso until your thighs are at least parallel.",
+        "Keep tension at the bottom and actively push your upper back into the pad so the bar does not pull you forward.",
+        "Drive up through your whole foot to standing and breathe out near the top.",
+        "Keep pulling the handles down so the bar sits still on your back, and train inside a rack with safety arms."
+      ]
+    },
+    "primaryMuscles": [
+      "QUADS",
+      "GLUTES"
+    ],
+    "secondaryMuscles": [
+      "UPPER_BACK",
+      "ADDUCTORS",
+      "LOWER_BACK"
+    ],
+    "category": "COMPOUND",
+    "equipment": "BARBELL",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "zercher-squat",
+    "name": {
+      "de": "Zercher-Kniebeuge",
+      "en": "Zercher squat"
+    },
+    "searchTerms": {
+      "de": [
+        "Zercher Squat"
+      ],
+      "en": []
+    },
+    "summary": {
+      "de": "Kniebeuge mit der Stange in den Ellenbeugen, die Oberschenkelvorderseite und Gesäß trainiert und Rumpf sowie oberen Rücken stark fordert.",
+      "en": "Squat with the bar held in the crooks of the elbows that trains the quads and glutes and heavily challenges the core and upper back."
+    },
+    "instructions": {
+      "de": [
+        "Stelle die Ablage etwa auf Hüfthöhe ein, lege die Stange in die Ellenbeugen und verschränke die Hände vor der Brust; ein Polster schont die Arme.",
+        "Hebe die Stange aus, stelle die Füße etwas breiter als schulterbreit und atme tief ein.",
+        "Beuge Knie und Hüfte und senke dich mit aufrechtem Oberkörper ab, bis die Oberschenkel etwa parallel zum Boden sind.",
+        "Halte die Stange dicht am Körper und den oberen Rücken gerade, ohne nach vorn einzurunden.",
+        "Drücke dich über den ganzen Fuß in den Stand und atme oben aus.",
+        "Beginne mit leichtem Gewicht, bis sich die Arme an den Druck gewöhnt haben."
+      ],
+      "en": [
+        "Set the hooks at about hip height, place the bar in the crooks of your elbows and clasp your hands in front of your chest; a pad protects your arms.",
+        "Unrack the bar, set your feet slightly wider than shoulder width and take a deep breath.",
+        "Bend your knees and hips and lower yourself with an upright torso until your thighs are about parallel.",
+        "Keep the bar close to your body and your upper back straight without rounding forward.",
+        "Drive up through your whole foot to standing and breathe out at the top.",
+        "Start light until your arms get used to the pressure."
+      ]
+    },
+    "primaryMuscles": [
+      "QUADS",
+      "GLUTES"
+    ],
+    "secondaryMuscles": [
+      "UPPER_BACK",
+      "ABS",
+      "BICEPS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "BARBELL",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [],
+      "freeExerciseDb": [
+        "Zercher_Squats"
+      ]
+    }
+  },
+  {
+    "key": "smith-machine-squat",
+    "name": {
+      "de": "Kniebeuge (Multipresse)",
+      "en": "Smith machine squat"
+    },
+    "searchTerms": {
+      "de": [
+        "Smith Machine Squat",
+        "Smith Squat",
+        "Kniebeuge an der Multipresse",
+        "Multipresse-Kniebeuge"
+      ],
+      "en": [
+        "Smith squat"
+      ]
+    },
+    "summary": {
+      "de": "Geführte Kniebeuge in der Multipresse, die ohne Balancearbeit Oberschenkelvorderseite und Gesäß gezielt belastet.",
+      "en": "Guided squat in the Smith machine that loads the quads and glutes directly without having to balance the bar."
+    },
+    "instructions": {
+      "de": [
+        "Stelle die Stange etwa auf Schulterhöhe ein, lege sie auf den oberen Trapez und setze die Füße etwas vor die Stange, etwa schulterbreit.",
+        "Löse die Stange durch Drehen der Handgelenke aus den Haken, atme tief ein und spanne den Rumpf an.",
+        "Beuge Knie und Hüfte und senke dich kontrolliert ab, bis die Oberschenkel mindestens parallel zum Boden sind.",
+        "Halte unten kurz die Spannung, ohne abzufedern.",
+        "Drücke dich über den ganzen Fuß nach oben und atme kurz vor dem Stand aus.",
+        "Je weiter die Füße vorn stehen, desto mehr arbeitet das Gesäß; stellst du sie unter die Stange, arbeitet die Oberschenkelvorderseite mehr.",
+        "Stelle die Sicherheitsstopper knapp unter deine tiefste Position."
+      ],
+      "en": [
+        "Set the bar at about shoulder height, rest it on your upper traps and place your feet slightly in front of the bar, about shoulder width.",
+        "Release the bar from the hooks by turning your wrists, take a deep breath and brace your core.",
+        "Bend your knees and hips and lower yourself under control until your thighs are at least parallel.",
+        "Hold tension briefly at the bottom without bouncing.",
+        "Drive up through your whole foot and breathe out just before you reach the top.",
+        "The further forward your feet are, the more your glutes work; with your feet under the bar your quads work more.",
+        "Set the safety stops just below your lowest position."
+      ]
+    },
+    "primaryMuscles": [
+      "QUADS",
+      "GLUTES"
+    ],
+    "secondaryMuscles": [
+      "ADDUCTORS",
+      "HAMSTRINGS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "SMITH_MACHINE",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        341,
+        1747
+      ],
+      "freeExerciseDb": [
+        "Smith_Machine_Squat"
+      ]
+    }
+  },
+  {
+    "key": "hack-squat",
+    "name": {
+      "de": "Hackenschmidt-Kniebeuge (Maschine)",
+      "en": "Hack squat"
+    },
+    "searchTerms": {
+      "de": [
+        "Hack Squat",
+        "Hackenschmidt",
+        "Hackenschmidt-Maschine",
+        "Hack-Squat-Maschine"
+      ],
+      "en": [
+        "Machine hack squat",
+        "Hack squat machine"
+      ]
+    },
+    "summary": {
+      "de": "Geführte Kniebeuge an der schrägen Hackenschmidt-Maschine, die die Oberschenkelvorderseite bei stabilem Rücken sehr gezielt belastet.",
+      "en": "Guided squat on the angled hack squat machine that loads the quads very directly while the back stays supported."
+    },
+    "instructions": {
+      "de": [
+        "Stelle dich mit dem Rücken an das Polster, die Schulterpolster liegen auf den Schultern, und setze die Füße schulterbreit in die Mitte der Plattform.",
+        "Löse die Sicherung, strecke die Beine fast ganz und atme tief ein.",
+        "Beuge die Knie und senke dich kontrolliert ab, bis die Oberschenkel mindestens parallel zur Plattform sind; die Knie folgen der Richtung der Zehen.",
+        "Halte unten kurz die Spannung, ohne in die Endposition zu fallen oder abzufedern.",
+        "Drücke dich über den ganzen Fuß nach oben, ohne die Knie ganz durchzustrecken, und atme dabei aus.",
+        "Halte Rücken und Gesäß während des ganzen Satzes am Polster.",
+        "Stehen die Füße tiefer auf der Plattform, arbeitet die Oberschenkelvorderseite mehr; höher stehende Füße bringen mehr Gesäß ins Spiel."
+      ],
+      "en": [
+        "Stand with your back against the pad, the shoulder pads resting on your shoulders, and place your feet shoulder width in the middle of the platform.",
+        "Release the safety, extend your legs almost fully and take a deep breath.",
+        "Bend your knees and lower yourself under control until your thighs are at least parallel to the platform, knees tracking over your toes.",
+        "Hold tension briefly at the bottom without dropping into the end position or bouncing.",
+        "Drive up through your whole foot without locking your knees out, breathing out.",
+        "Keep your back and glutes against the pad for the whole set.",
+        "A lower foot position on the platform works the quads more; a higher one brings in more glutes."
+      ]
+    },
+    "primaryMuscles": [
+      "QUADS"
+    ],
+    "secondaryMuscles": [
+      "GLUTES",
+      "ADDUCTORS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "MACHINE",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        1414,
+        2717,
+        1464,
+        375
+      ],
+      "freeExerciseDb": [
+        "Hack_Squat",
+        "Narrow_Stance_Hack_Squats"
+      ]
+    }
+  },
+  {
+    "key": "barbell-hack-squat",
+    "name": {
+      "de": "Hackenschmidt-Kniebeuge (Langhantel)",
+      "en": "Barbell hack squat"
+    },
+    "searchTerms": {
+      "de": [
+        "Barbell Hack Squat",
+        "Hack Squat mit Langhantel"
+      ],
+      "en": [
+        "Hack lift"
+      ]
+    },
+    "summary": {
+      "de": "Kniebeuge mit der Langhantel hinter den Beinen, die vor allem die Oberschenkelvorderseite trainiert und Griff sowie Gesäß mitarbeiten lässt.",
+      "en": "Squat with the barbell held behind the legs that mainly trains the quads with the grip and glutes assisting."
+    },
+    "instructions": {
+      "de": [
+        "Stelle dich mit dem Rücken vor die Langhantel am Boden, die Füße schulterbreit und die Fersen dicht an der Stange.",
+        "Gehe in die Hocke, greife die Stange hinter dir schulterbreit, ziehe die Schulterblätter zusammen und atme tief ein.",
+        "Drücke dich mit aufrechtem Oberkörper nach oben, bis du gerade stehst; die Stange gleitet dabei dicht an der Rückseite der Beine entlang.",
+        "Stehe kurz aufrecht, ohne die Schultern nach vorn fallen zu lassen.",
+        "Senke die Stange kontrolliert wieder ab, bis sie den Boden fast berührt, und atme vor der nächsten Wiederholung neu ein.",
+        "Halte den Rücken gerade und die Arme gestreckt; ziehe nicht mit den Armen, sondern drücke mit den Beinen."
+      ],
+      "en": [
+        "Stand with your back to a barbell on the floor, feet shoulder width and heels close to the bar.",
+        "Squat down, grip the bar behind you at shoulder width, squeeze your shoulder blades together and take a deep breath.",
+        "Drive up with an upright torso until you stand tall; the bar slides close along the back of your legs.",
+        "Stand tall for a moment without letting your shoulders round forward.",
+        "Lower the bar under control until it almost touches the floor and take a fresh breath before the next rep.",
+        "Keep your back straight and your arms long; push with your legs instead of pulling with your arms."
+      ]
+    },
+    "primaryMuscles": [
+      "QUADS"
+    ],
+    "secondaryMuscles": [
+      "GLUTES",
+      "HAMSTRINGS",
+      "FOREARMS",
+      "TRAPS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "BARBELL",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        43
+      ],
+      "freeExerciseDb": [
+        "Barbell_Hack_Squat"
+      ]
+    }
+  },
+  {
+    "key": "pendulum-squat",
+    "name": {
+      "de": "Pendulum Squat",
+      "en": "Pendulum squat"
+    },
+    "searchTerms": {
+      "de": [
+        "Pendelkniebeuge",
+        "Pendel-Kniebeuge"
+      ],
+      "en": []
+    },
+    "summary": {
+      "de": "Geführte Kniebeuge an der Pendelmaschine, deren bogenförmige Bahn die Oberschenkelvorderseite tief und gelenkschonend belastet.",
+      "en": "Guided squat on the pendulum machine whose curved path loads the quads deeply while being easy on the joints."
+    },
+    "instructions": {
+      "de": [
+        "Stelle dich mit dem Rücken an das Polster, die Schulterpolster auf den Schultern, und setze die Füße schulterbreit auf die Plattform.",
+        "Löse die Sicherung, greife die Haltegriffe und atme tief ein.",
+        "Beuge die Knie und lass dich auf der Bogenbahn kontrolliert so tief wie möglich absinken; die Knie wandern weit nach vorn.",
+        "Halte unten kurz die Dehnung, ohne die Spannung zu verlieren.",
+        "Drücke dich über den ganzen Fuß zurück nach oben, ohne die Knie ganz durchzustrecken, und atme dabei aus.",
+        "Halte das Gesäß am Polster und hebe die Fersen nicht von der Plattform."
+      ],
+      "en": [
+        "Stand with your back against the pad, the shoulder pads on your shoulders, and place your feet shoulder width on the platform.",
+        "Release the safety, hold the handles and take a deep breath.",
+        "Bend your knees and sink as deep as you can along the curved path under control; your knees travel well forward.",
+        "Hold the stretch briefly at the bottom without losing tension.",
+        "Drive back up through your whole foot without locking your knees out, breathing out.",
+        "Keep your glutes against the pad and do not lift your heels off the platform."
+      ]
+    },
+    "primaryMuscles": [
+      "QUADS"
+    ],
+    "secondaryMuscles": [
+      "GLUTES",
+      "ADDUCTORS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "MACHINE",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        1527,
+        1521
+      ],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "belt-squat",
+    "name": {
+      "de": "Belt Squat",
+      "en": "Belt squat"
+    },
+    "searchTerms": {
+      "de": [
+        "Hüftgurt-Kniebeuge",
+        "Gürtelkniebeuge",
+        "Belt-Squat-Maschine"
+      ],
+      "en": [
+        "Hip belt squat",
+        "Belt squat machine"
+      ]
+    },
+    "summary": {
+      "de": "Kniebeuge mit dem Gewicht an einem Hüftgurt, die Oberschenkelvorderseite und Gesäß schwer belastet, ohne die Wirbelsäule zu stauchen.",
+      "en": "Squat with the load hanging from a hip belt that works the quads and glutes heavily without compressing the spine."
+    },
+    "instructions": {
+      "de": [
+        "Lege den Gurt um die Hüfte, hake ihn an der Maschine oder der Kette ein und stelle dich mit schulterbreiten Füßen auf die Plattform.",
+        "Löse die Sicherung, halte dich locker an den Griffen fest und stehe aufrecht.",
+        "Atme ein, beuge Knie und Hüfte und senke dich mit aufrechtem Oberkörper ab, bis die Oberschenkel mindestens parallel zum Boden sind.",
+        "Halte unten kurz die Spannung, ohne abzufedern.",
+        "Drücke dich über den ganzen Fuß nach oben und atme dabei aus.",
+        "Nutze die Griffe nur zur Balance und ziehe dich nicht mit den Armen hoch."
+      ],
+      "en": [
+        "Put the belt around your hips, hook it to the machine or chain and stand on the platform with your feet shoulder width.",
+        "Release the safety, hold the handles lightly and stand tall.",
+        "Breathe in, bend your knees and hips and lower yourself with an upright torso until your thighs are at least parallel.",
+        "Hold tension briefly at the bottom without bouncing.",
+        "Drive up through your whole foot, breathing out.",
+        "Use the handles for balance only and do not pull yourself up with your arms."
+      ]
+    },
+    "primaryMuscles": [
+      "QUADS",
+      "GLUTES"
+    ],
+    "secondaryMuscles": [
+      "ADDUCTORS",
+      "HAMSTRINGS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "MACHINE",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        1935
+      ],
+      "freeExerciseDb": [
+        "Weighted_Squat"
+      ]
+    }
+  },
+  {
+    "key": "dumbbell-goblet-squat",
+    "name": {
+      "de": "Goblet Squat (Kurzhantel)",
+      "en": "Dumbbell goblet squat"
+    },
+    "searchTerms": {
+      "de": [
+        "Goblet-Kniebeuge",
+        "Dumbbell Goblet Squat"
+      ],
+      "en": [
+        "Goblet squat"
+      ]
+    },
+    "summary": {
+      "de": "Kniebeuge mit einer Kurzhantel vor der Brust, die Oberschenkelvorderseite und Gesäß trainiert und eine aufrechte Haltung leicht macht.",
+      "en": "Squat with a dumbbell held in front of the chest that trains the quads and glutes and makes an upright posture easy."
+    },
+    "instructions": {
+      "de": [
+        "Halte eine Kurzhantel senkrecht an einem Ende mit beiden Händen dicht vor der Brust und stelle die Füße etwas breiter als schulterbreit.",
+        "Atme ein, spanne den Rumpf an und senke dich zwischen die Knie ab, bis die Oberschenkel mindestens parallel zum Boden sind.",
+        "Halte unten kurz an, die Ellbogen zeigen nach unten und liegen innen an den Knien.",
+        "Drücke dich über den ganzen Fuß nach oben in den Stand und atme dabei aus.",
+        "Halte die Hantel dicht am Körper und die Brust aufrecht, damit der Rücken nicht einrundet.",
+        "Lass die Knie nicht nach innen fallen und die Fersen nicht abheben."
+      ],
+      "en": [
+        "Hold a dumbbell vertically by one end with both hands close to your chest and set your feet slightly wider than shoulder width.",
+        "Breathe in, brace your core and sink down between your knees until your thighs are at least parallel.",
+        "Pause briefly at the bottom with your elbows pointing down inside your knees.",
+        "Drive up through your whole foot to standing, breathing out.",
+        "Keep the dumbbell close to your body and your chest up so your back does not round.",
+        "Do not let your knees cave in or your heels lift."
+      ]
+    },
+    "primaryMuscles": [
+      "QUADS",
+      "GLUTES"
+    ],
+    "secondaryMuscles": [
+      "ADDUCTORS",
+      "ABS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "DUMBBELL",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        203
+      ],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "kettlebell-goblet-squat",
+    "name": {
+      "de": "Goblet Squat (Kettlebell)",
+      "en": "Kettlebell goblet squat"
+    },
+    "searchTerms": {
+      "de": [
+        "Kettlebell Goblet Squat",
+        "Goblet-Kniebeuge mit Kettlebell"
+      ],
+      "en": [
+        "KB goblet squat"
+      ]
+    },
+    "summary": {
+      "de": "Kniebeuge mit einer Kettlebell vor der Brust, die Oberschenkelvorderseite und Gesäß trainiert und den Rumpf aufrecht hält.",
+      "en": "Squat with a kettlebell held in front of the chest that trains the quads and glutes and keeps the torso upright."
+    },
+    "instructions": {
+      "de": [
+        "Halte die Kettlebell an den Seiten des Griffs mit beiden Händen dicht vor der Brust und stelle die Füße etwas breiter als schulterbreit.",
+        "Atme ein, spanne den Rumpf an und senke dich zwischen die Knie ab, bis die Oberschenkel mindestens parallel zum Boden sind.",
+        "Halte unten kurz an und schiebe die Knie mit den Ellbogen leicht nach außen.",
+        "Drücke dich über den ganzen Fuß nach oben in den Stand und atme dabei aus.",
+        "Halte die Kettlebell dicht an der Brust, damit sie dich nicht nach vorn zieht.",
+        "Lass die Fersen am Boden und den Rücken neutral."
+      ],
+      "en": [
+        "Hold the kettlebell by the sides of the handle with both hands close to your chest and set your feet slightly wider than shoulder width.",
+        "Breathe in, brace your core and sink down between your knees until your thighs are at least parallel.",
+        "Pause briefly at the bottom and use your elbows to nudge your knees slightly out.",
+        "Drive up through your whole foot to standing, breathing out.",
+        "Keep the kettlebell tight to your chest so it does not pull you forward.",
+        "Keep your heels down and your back neutral."
+      ]
+    },
+    "primaryMuscles": [
+      "QUADS",
+      "GLUTES"
+    ],
+    "secondaryMuscles": [
+      "ADDUCTORS",
+      "ABS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "KETTLEBELL",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [],
+      "freeExerciseDb": [
+        "Goblet_Squat"
+      ]
+    }
+  },
+  {
+    "key": "dumbbell-squat",
+    "name": {
+      "de": "Kniebeuge (Kurzhantel)",
+      "en": "Dumbbell squat"
+    },
+    "searchTerms": {
+      "de": [
+        "Dumbbell Squat",
+        "Kurzhantelkniebeuge",
+        "Kurzhantel-Kniebeuge"
+      ],
+      "en": [
+        "DB squat"
+      ]
+    },
+    "summary": {
+      "de": "Kniebeuge mit zwei Kurzhanteln an den Seiten, die Oberschenkelvorderseite und Gesäß ohne Langhantel und Rack trainiert.",
+      "en": "Squat with two dumbbells at your sides that trains the quads and glutes without a barbell or rack."
+    },
+    "instructions": {
+      "de": [
+        "Halte in jeder Hand eine Kurzhantel seitlich neben dem Körper, die Handflächen zeigen zueinander, und stelle die Füße schulterbreit.",
+        "Atme ein, spanne den Rumpf an und beuge Knie und Hüfte, bis die Oberschenkel mindestens parallel zum Boden sind.",
+        "Halte unten kurz an; die Hanteln hängen gerade nach unten neben den Füßen.",
+        "Drücke dich über den ganzen Fuß in den Stand und atme dabei aus.",
+        "Halte die Brust aufrecht und die Schultern hinten, damit die Hanteln den Oberkörper nicht nach vorn ziehen.",
+        "Wenn dein Griff früher ermüdet als die Beine, nutze Zughilfen oder wechsle zum Goblet Squat."
+      ],
+      "en": [
+        "Hold a dumbbell in each hand at your sides with palms facing each other and set your feet shoulder width.",
+        "Breathe in, brace your core and bend your knees and hips until your thighs are at least parallel.",
+        "Pause briefly at the bottom with the dumbbells hanging straight down beside your feet.",
+        "Drive up through your whole foot to standing, breathing out.",
+        "Keep your chest up and your shoulders back so the dumbbells do not pull your torso forward.",
+        "If your grip tires before your legs, use straps or switch to the goblet squat."
+      ]
+    },
+    "primaryMuscles": [
+      "QUADS",
+      "GLUTES"
+    ],
+    "secondaryMuscles": [
+      "ADDUCTORS",
+      "HAMSTRINGS",
+      "FOREARMS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "DUMBBELL",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [],
+      "freeExerciseDb": [
+        "Dumbbell_Squat",
+        "Dumbbell_Squat_To_A_Bench"
+      ]
+    }
+  },
+  {
+    "key": "dumbbell-front-squat",
+    "name": {
+      "de": "Frontkniebeuge (Kurzhantel)",
+      "en": "Dumbbell front squat"
+    },
+    "searchTerms": {
+      "de": [
+        "Dumbbell Front Squat",
+        "Kurzhantel-Frontkniebeuge"
+      ],
+      "en": [
+        "DB front squat"
+      ]
+    },
+    "summary": {
+      "de": "Frontkniebeuge mit zwei Kurzhanteln auf den Schultern, die Oberschenkelvorderseite und Rumpf bei aufrechtem Oberkörper fordert.",
+      "en": "Front squat with two dumbbells resting on the shoulders that challenges the quads and core with an upright torso."
+    },
+    "instructions": {
+      "de": [
+        "Lege je eine Kurzhantel mit einem Ende auf die vorderen Schultern, die Ellbogen zeigen nach vorn, und stelle die Füße schulterbreit.",
+        "Atme ein, spanne den Rumpf an und senke dich mit aufrechtem Oberkörper ab, bis die Oberschenkel mindestens parallel zum Boden sind.",
+        "Halte unten kurz an und lass die Ellbogen dabei oben.",
+        "Drücke dich über den ganzen Fuß in den Stand und atme dabei aus.",
+        "Halte die Hanteln ruhig auf den Schultern, damit sie nicht nach vorn rutschen.",
+        "Lass die Knie der Richtung der Zehen folgen und die Fersen am Boden."
+      ],
+      "en": [
+        "Rest one end of a dumbbell on each front delt with your elbows pointing forward and set your feet shoulder width.",
+        "Breathe in, brace your core and lower yourself with an upright torso until your thighs are at least parallel.",
+        "Pause briefly at the bottom while keeping your elbows up.",
+        "Drive up through your whole foot to standing, breathing out.",
+        "Keep the dumbbells steady on your shoulders so they do not slide forward.",
+        "Let your knees track over your toes and keep your heels down."
+      ]
+    },
+    "primaryMuscles": [
+      "QUADS"
+    ],
+    "secondaryMuscles": [
+      "GLUTES",
+      "ADDUCTORS",
+      "ABS",
+      "UPPER_BACK"
+    ],
+    "category": "COMPOUND",
+    "equipment": "DUMBBELL",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        1640
+      ],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "double-kettlebell-front-squat",
+    "name": {
+      "de": "Frontkniebeuge (Kettlebell)",
+      "en": "Double kettlebell front squat"
+    },
+    "searchTerms": {
+      "de": [
+        "Kettlebell Front Squat",
+        "Double Kettlebell Front Squat",
+        "Kettlebell-Frontkniebeuge"
+      ],
+      "en": [
+        "Kettlebell front squat",
+        "KB front squat"
+      ]
+    },
+    "summary": {
+      "de": "Kniebeuge mit zwei Kettlebells in der Rack-Position, die Oberschenkelvorderseite, Gesäß und Rumpf trainiert.",
+      "en": "Squat with two kettlebells in the rack position that trains the quads, glutes and core."
+    },
+    "instructions": {
+      "de": [
+        "Bringe zwei Kettlebells in die Rack-Position: Griffe vor der Brust, Kugeln auf den Unterarmen, Ellbogen dicht am Körper; stelle die Füße schulterbreit.",
+        "Atme ein, spanne den Rumpf an und senke dich mit aufrechtem Oberkörper ab, bis die Oberschenkel mindestens parallel zum Boden sind.",
+        "Halte unten kurz an, ohne dass die Kettlebells vom Körper wegkippen.",
+        "Drücke dich über den ganzen Fuß in den Stand und atme dabei aus.",
+        "Halte die Handgelenke gerade und die Kettlebells eng am Körper.",
+        "Lass den Oberkörper nicht nach vorn kippen; reduziere sonst das Gewicht."
+      ],
+      "en": [
+        "Bring two kettlebells into the rack position: handles in front of your chest, bells resting on your forearms, elbows close to your body; set your feet shoulder width.",
+        "Breathe in, brace your core and lower yourself with an upright torso until your thighs are at least parallel.",
+        "Pause briefly at the bottom without letting the kettlebells drift away from your body.",
+        "Drive up through your whole foot to standing, breathing out.",
+        "Keep your wrists straight and the kettlebells tight to your body.",
+        "Do not let your torso tip forward; reduce the weight if it does."
+      ]
+    },
+    "primaryMuscles": [
+      "QUADS"
+    ],
+    "secondaryMuscles": [
+      "GLUTES",
+      "ADDUCTORS",
+      "ABS",
+      "UPPER_BACK"
+    ],
+    "category": "COMPOUND",
+    "equipment": "KETTLEBELL",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        1361
+      ],
+      "freeExerciseDb": [
+        "Front_Squats_With_Two_Kettlebells"
+      ]
+    }
+  },
+  {
+    "key": "dumbbell-sumo-squat",
+    "name": {
+      "de": "Sumo-Kniebeuge (Kurzhantel)",
+      "en": "Dumbbell sumo squat"
+    },
+    "searchTerms": {
+      "de": [
+        "Sumo Squat",
+        "Dumbbell Sumo Squat",
+        "Plié-Kniebeuge",
+        "Plie Squat"
+      ],
+      "en": [
+        "Sumo squat",
+        "Plie squat",
+        "Plié squat"
+      ]
+    },
+    "summary": {
+      "de": "Kniebeuge im breiten Stand mit einer Kurzhantel zwischen den Beinen, die Oberschenkelvorderseite, Gesäß und Adduktoren trainiert.",
+      "en": "Wide-stance squat with a dumbbell hanging between the legs that trains the quads, glutes and adductors."
+    },
+    "instructions": {
+      "de": [
+        "Stelle die Füße deutlich breiter als schulterbreit, drehe die Zehen nach außen und halte eine Kurzhantel an einem Ende mit beiden Händen zwischen den Beinen.",
+        "Atme ein, spanne den Rumpf an und senke dich mit aufrechtem Oberkörper ab, die Knie schieben in Richtung der Zehen nach außen.",
+        "Gehe so tief, bis die Oberschenkel etwa parallel zum Boden sind oder die Hantel fast den Boden berührt.",
+        "Drücke dich über die Fersen nach oben und spanne oben das Gesäß an, atme dabei aus.",
+        "Lass die Knie nicht nach innen fallen und halte den Rücken gerade.",
+        "Für mehr Bewegungsweg kannst du dich mit beiden Füßen auf zwei Steps stellen."
+      ],
+      "en": [
+        "Set your feet clearly wider than shoulder width with toes turned out and hold a dumbbell by one end with both hands between your legs.",
+        "Breathe in, brace your core and lower yourself with an upright torso, pushing your knees out in the direction of your toes.",
+        "Go down until your thighs are about parallel or the dumbbell almost touches the floor.",
+        "Drive up through your heels, squeezing your glutes at the top and breathing out.",
+        "Do not let your knees cave in and keep your back straight.",
+        "For a longer range of motion, stand with each foot on a step."
+      ]
+    },
+    "primaryMuscles": [
+      "QUADS",
+      "GLUTES"
+    ],
+    "secondaryMuscles": [
+      "ADDUCTORS",
+      "HAMSTRINGS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "DUMBBELL",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [],
+      "freeExerciseDb": [
+        "Plie_Dumbbell_Squat"
+      ]
+    }
+  },
+  {
+    "key": "landmine-squat",
+    "name": {
+      "de": "Kniebeuge (Landmine)",
+      "en": "Landmine squat"
+    },
+    "searchTerms": {
+      "de": [
+        "Landmine Squat",
+        "Landmine-Kniebeuge"
+      ],
+      "en": [
+        "Landmine goblet squat"
+      ]
+    },
+    "summary": {
+      "de": "Kniebeuge mit dem Ende einer Landmine-Stange vor der Brust, die Oberschenkelvorderseite und Gesäß auf einer leicht geführten Bahn trainiert.",
+      "en": "Squat holding the end of a landmine bar in front of the chest that trains the quads and glutes on a slightly guided path."
+    },
+    "instructions": {
+      "de": [
+        "Stelle dich vor das freie Ende der Landmine-Stange, halte es mit beiden Händen vor der Brust und stelle die Füße schulterbreit.",
+        "Lehne dich leicht in die Stange, atme ein und spanne den Rumpf an.",
+        "Beuge Knie und Hüfte und senke dich ab, bis die Oberschenkel mindestens parallel zum Boden sind.",
+        "Halte unten kurz an, ohne die Stange von der Brust zu lösen.",
+        "Drücke dich über den ganzen Fuß in den Stand und atme dabei aus.",
+        "Halte die Ellbogen unter der Stange und lass den Oberkörper aufrecht."
+      ],
+      "en": [
+        "Stand facing the free end of the landmine bar, hold it with both hands in front of your chest and set your feet shoulder width.",
+        "Lean slightly into the bar, breathe in and brace your core.",
+        "Bend your knees and hips and lower yourself until your thighs are at least parallel.",
+        "Pause briefly at the bottom without letting the bar leave your chest.",
+        "Drive up through your whole foot to standing, breathing out.",
+        "Keep your elbows under the bar and your torso upright."
+      ]
+    },
+    "primaryMuscles": [
+      "QUADS",
+      "GLUTES"
+    ],
+    "secondaryMuscles": [
+      "ADDUCTORS",
+      "ABS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "LANDMINE",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "bodyweight-squat",
+    "name": {
+      "de": "Kniebeuge (Körpergewicht)",
+      "en": "Bodyweight squat"
+    },
+    "searchTerms": {
+      "de": [
+        "Air Squat",
+        "Bodyweight Squat",
+        "Kniebeuge ohne Gewicht",
+        "Freie Kniebeuge"
+      ],
+      "en": [
+        "Air squat"
+      ]
+    },
+    "summary": {
+      "de": "Kniebeuge ohne Zusatzgewicht, die Oberschenkelvorderseite und Gesäß trainiert und das Bewegungsmuster für alle Kniebeugen festigt.",
+      "en": "Squat without added weight that trains the quads and glutes and grooves the movement pattern for all squats."
+    },
+    "instructions": {
+      "de": [
+        "Stelle die Füße schulterbreit mit leicht nach außen gedrehten Zehen und strecke die Arme nach vorn oder verschränke sie vor der Brust.",
+        "Atme ein, beuge Hüfte und Knie gleichzeitig und senke dich nach hinten unten ab, bis die Oberschenkel mindestens parallel zum Boden sind.",
+        "Halte unten kurz an, das Gewicht ist auf dem ganzen Fuß verteilt.",
+        "Drücke dich in den Stand zurück und atme dabei aus.",
+        "Lass die Knie nicht nach innen fallen und die Fersen nicht abheben.",
+        "Wird es zu leicht, verlangsame das Absenken auf drei bis vier Sekunden oder halte unten länger."
+      ],
+      "en": [
+        "Set your feet shoulder width with toes turned slightly out and reach your arms forward or cross them over your chest.",
+        "Breathe in, bend your hips and knees together and sit back and down until your thighs are at least parallel.",
+        "Pause briefly at the bottom with your weight spread over your whole foot.",
+        "Stand back up, breathing out.",
+        "Do not let your knees cave in or your heels lift.",
+        "When it gets too easy, slow the lowering phase to three to four seconds or pause longer at the bottom."
+      ]
+    },
+    "primaryMuscles": [
+      "QUADS",
+      "GLUTES"
+    ],
+    "secondaryMuscles": [
+      "ADDUCTORS",
+      "HAMSTRINGS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "BODYWEIGHT",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        1312,
+        1963,
+        1208,
+        977
+      ],
+      "freeExerciseDb": [
+        "Bodyweight_Squat"
+      ]
+    }
+  },
+  {
+    "key": "band-squat",
+    "name": {
+      "de": "Kniebeuge (Band)",
+      "en": "Band squat"
+    },
+    "searchTerms": {
+      "de": [
+        "Banded Squat",
+        "Band Squat",
+        "Kniebeuge mit Widerstandsband",
+        "Kniebeuge mit Theraband"
+      ],
+      "en": [
+        "Banded squat",
+        "Resistance band squat"
+      ]
+    },
+    "summary": {
+      "de": "Kniebeuge gegen ein Widerstandsband, die Oberschenkelvorderseite und Gesäß zu Hause trainiert und nach oben hin schwerer wird.",
+      "en": "Squat against a resistance band that trains the quads and glutes at home and gets harder towards the top."
+    },
+    "instructions": {
+      "de": [
+        "Stelle dich schulterbreit auf die Mitte eines langen Bandes und lege die Schlaufen über die Schultern oder halte sie auf Schulterhöhe.",
+        "Atme ein, spanne den Rumpf an und senke dich ab, bis die Oberschenkel mindestens parallel zum Boden sind.",
+        "Halte unten kurz an, ohne dass das Band von den Schultern rutscht.",
+        "Drücke dich gegen den Zug des Bandes in den Stand und atme dabei aus.",
+        "Lass dich beim Absenken nicht vom Band nach unten ziehen, sondern senke dich langsam ab.",
+        "Halte die Knie über den Zehen und die Brust aufrecht."
+      ],
+      "en": [
+        "Stand on the middle of a long band with your feet shoulder width and loop the ends over your shoulders or hold them at shoulder height.",
+        "Breathe in, brace your core and lower yourself until your thighs are at least parallel.",
+        "Pause briefly at the bottom without letting the band slip off your shoulders.",
+        "Drive up against the pull of the band to standing, breathing out.",
+        "Do not let the band snap you down; keep the lowering slow.",
+        "Keep your knees over your toes and your chest up."
+      ]
+    },
+    "primaryMuscles": [
+      "QUADS",
+      "GLUTES"
+    ],
+    "secondaryMuscles": [
+      "ADDUCTORS",
+      "HAMSTRINGS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "BAND",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [],
+      "freeExerciseDb": [
+        "Squats_-_With_Bands"
+      ]
+    }
+  },
+  {
+    "key": "cossack-squat",
+    "name": {
+      "de": "Kosaken-Kniebeuge",
+      "en": "Cossack squat"
+    },
+    "searchTerms": {
+      "de": [
+        "Cossack Squat",
+        "Kosakenkniebeuge"
+      ],
+      "en": []
+    },
+    "summary": {
+      "de": "Seitliche Kniebeuge auf ein Bein im sehr breiten Stand, die Oberschenkelvorderseite, Adduktoren und Gesäß kräftigt und die Beweglichkeit der Hüfte fordert.",
+      "en": "Side-to-side squat onto one leg in a very wide stance that strengthens the quads, adductors and glutes and challenges hip mobility."
+    },
+    "instructions": {
+      "de": [
+        "Stelle die Füße etwa doppelt schulterbreit, die Zehen zeigen leicht nach außen, und halte die Arme vor dem Körper oder ein leichtes Gewicht vor der Brust.",
+        "Atme ein und verlagere das Gewicht auf ein Bein, beuge dieses Knie tief, während das andere Bein gestreckt bleibt und die Zehen nach oben zeigen.",
+        "Sinke so tief, wie es mit flacher Ferse am Standbein möglich ist, und halte kurz an.",
+        "Drücke dich über das gebeugte Bein zurück in die Mitte und atme dabei aus.",
+        "Wechsle die Seite mit jeder Wiederholung oder trainiere eine Seite nach der anderen.",
+        "Halte die Brust aufrecht und lass das gebeugte Knie der Richtung der Zehen folgen."
+      ],
+      "en": [
+        "Set your feet about twice shoulder width with toes turned slightly out and hold your arms in front of you or a light weight at your chest.",
+        "Breathe in and shift your weight onto one leg, bending that knee deeply while the other leg stays straight with its toes pointing up.",
+        "Sink as low as you can with the heel of the working leg flat, and pause briefly.",
+        "Push back to the middle through the bent leg, breathing out.",
+        "Switch sides every rep or finish one side before the other.",
+        "Keep your chest up and let the bent knee track over your toes."
+      ]
+    },
+    "primaryMuscles": [
+      "QUADS",
+      "ADDUCTORS"
+    ],
+    "secondaryMuscles": [
+      "GLUTES",
+      "HAMSTRINGS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "BODYWEIGHT",
+    "laterality": "UNILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        1407
+      ],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "trap-bar-deadlift",
+    "name": {
+      "de": "Kreuzheben (Trap-Bar)",
+      "en": "Trap bar deadlift"
+    },
+    "searchTerms": {
+      "de": [
+        "Trap Bar Deadlift",
+        "Hex Bar Deadlift",
+        "Kreuzheben (Hex-Bar)",
+        "Trap-Bar-Kreuzheben",
+        "Hex-Bar-Kreuzheben"
+      ],
+      "en": [
+        "Hex bar deadlift"
+      ]
+    },
+    "summary": {
+      "de": "Kreuzheben in der sechseckigen Trap-Bar, das durch den Stand in der Stange Oberschenkelvorderseite und Gesäß stark fordert und den Rücken weniger belastet als die Langhantel.",
+      "en": "Deadlift inside the hexagonal trap bar whose centred stance works the quads and glutes hard and stresses the back less than a straight bar."
+    },
+    "instructions": {
+      "de": [
+        "Stelle dich mittig in die Trap-Bar, die Füße hüftbreit, und greife die Griffe mit gestreckten Armen.",
+        "Gehe mit gestrecktem Rücken in die Ausgangsposition, die Hüfte etwas höher als die Knie, ziehe die Schultern nach hinten unten und atme tief ein.",
+        "Drücke den Boden weg und richte dich auf, bis Hüfte und Knie gestreckt sind; Brust und Hüfte steigen gleichzeitig.",
+        "Stehe oben kurz aufrecht, ohne dich nach hinten zu lehnen.",
+        "Senke die Stange kontrolliert ab, indem du Hüfte und Knie gleichzeitig beugst, und atme unten neu ein.",
+        "Halte den Rücken über den ganzen Satz neutral und reiße die Stange nicht ruckartig vom Boden.",
+        "Mit den hohen Griffen verkürzt sich der Weg; die tiefen Griffe fordern die Beine stärker."
+      ],
+      "en": [
+        "Stand in the centre of the trap bar with your feet hip width and grab the handles with straight arms.",
+        "Get into the start position with a straight back, hips slightly higher than knees, pull your shoulders back and down and take a deep breath.",
+        "Push the floor away and stand up until your hips and knees are straight, chest and hips rising together.",
+        "Stand tall at the top for a moment without leaning back.",
+        "Lower the bar under control by bending hips and knees together and take a fresh breath at the bottom.",
+        "Keep your back neutral for the whole set and do not jerk the bar off the floor.",
+        "The high handles shorten the range; the low handles work your legs harder."
+      ]
+    },
+    "primaryMuscles": [
+      "QUADS",
+      "GLUTES"
+    ],
+    "secondaryMuscles": [
+      "HAMSTRINGS",
+      "LOWER_BACK",
+      "TRAPS",
+      "FOREARMS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "TRAP_BAR",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        1803
+      ],
+      "freeExerciseDb": [
+        "Trap_Bar_Deadlift"
+      ]
+    }
+  },
+  {
+    "key": "sissy-squat",
+    "name": {
+      "de": "Sissy Squat",
+      "en": "Sissy squat"
+    },
+    "searchTerms": {
+      "de": [
+        "Sissy-Kniebeuge"
+      ],
+      "en": []
+    },
+    "summary": {
+      "de": "Kniebeuge mit nach hinten gelehntem Oberkörper und gestreckter Hüfte, die die Oberschenkelvorderseite fast isoliert in starker Dehnung trainiert.",
+      "en": "Squat with a backward-leaning torso and straight hips that trains the quads almost in isolation in a long stretch."
+    },
+    "instructions": {
+      "de": [
+        "Stelle die Füße hüftbreit, halte dich mit einer Hand an einem festen Halt fest oder klemme die Unterschenkel in ein Sissy-Squat-Gerät.",
+        "Gehe auf die Fußballen, atme ein und schiebe die Knie nach vorn, während sich der Oberkörper nach hinten neigt; Hüfte und Oberkörper bilden eine Linie.",
+        "Senke dich so weit, wie du die Spannung in der Oberschenkelvorderseite kontrollieren kannst.",
+        "Drücke die Knie zurück und richte dich auf, ohne in der Hüfte einzuknicken, und atme dabei aus.",
+        "Bewege dich langsam und steigere die Tiefe schrittweise, um die Knie an die Belastung zu gewöhnen.",
+        "Für mehr Widerstand hältst du eine Hantelscheibe vor der Brust."
+      ],
+      "en": [
+        "Stand with your feet hip width and hold a sturdy support with one hand, or lock your shins into a sissy squat bench.",
+        "Rise onto the balls of your feet, breathe in and push your knees forward while your torso leans back, keeping hips and torso in one line.",
+        "Lower yourself as far as you can control the tension in your quads.",
+        "Drive your knees back and stand up without bending at the hips, breathing out.",
+        "Move slowly and increase the depth gradually so your knees get used to the load.",
+        "For more resistance, hold a weight plate against your chest."
+      ]
+    },
+    "primaryMuscles": [
+      "QUADS"
+    ],
+    "secondaryMuscles": [
+      "ABS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "BODYWEIGHT",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [],
+      "freeExerciseDb": [
+        "Weighted_Sissy_Squat"
+      ]
+    }
+  },
+  {
+    "key": "wall-sit",
+    "name": {
+      "de": "Wandsitzen",
+      "en": "Wall sit"
+    },
+    "searchTerms": {
+      "de": [
+        "Wall Sit",
+        "Wandsitz",
+        "Wall Squat"
+      ],
+      "en": [
+        "Wall squat"
+      ]
+    },
+    "summary": {
+      "de": "Statische Halteübung mit dem Rücken an der Wand, die die Kraftausdauer der Oberschenkelvorderseite trainiert.",
+      "en": "Static hold with the back against a wall that builds strength endurance in the quads."
+    },
+    "instructions": {
+      "de": [
+        "Stelle dich mit dem Rücken an eine Wand und setze die Füße etwa einen halben Meter vor die Wand, hüftbreit.",
+        "Rutsche mit dem Rücken an der Wand nach unten, bis Knie und Hüfte etwa im rechten Winkel gebeugt sind.",
+        "Halte diese Position für die geplante Zeit, die Knie stehen über den Knöcheln.",
+        "Atme ruhig und gleichmäßig weiter, ohne die Luft anzuhalten.",
+        "Schiebe dich am Ende an der Wand wieder nach oben in den Stand.",
+        "Lege die Hände nicht auf die Oberschenkel und lass die Knie nicht nach innen fallen."
+      ],
+      "en": [
+        "Stand with your back against a wall and place your feet about half a metre in front of it, hip width apart.",
+        "Slide your back down the wall until your knees and hips are bent to about a right angle.",
+        "Hold this position for the planned time with your knees above your ankles.",
+        "Keep breathing calmly and evenly without holding your breath.",
+        "At the end, slide back up the wall to standing.",
+        "Do not rest your hands on your thighs and do not let your knees cave in."
+      ]
+    },
+    "primaryMuscles": [
+      "QUADS"
+    ],
+    "secondaryMuscles": [
+      "GLUTES"
+    ],
+    "category": "ISOLATION",
+    "equipment": "BODYWEIGHT",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        718,
+        1733
+      ],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "pistol-squat",
+    "name": {
+      "de": "Pistol Squat",
+      "en": "Pistol squat"
+    },
+    "searchTerms": {
+      "de": [
+        "Pistol",
+        "Pistols",
+        "Einbeinige Kniebeuge",
+        "Pistolenkniebeuge"
+      ],
+      "en": [
+        "Pistol",
+        "Single-leg squat",
+        "One-legged squat"
+      ]
+    },
+    "summary": {
+      "de": "Einbeinige Kniebeuge bis ganz nach unten mit nach vorn gestrecktem freiem Bein, die Kraft, Balance und Beweglichkeit von Oberschenkelvorderseite und Gesäß fordert.",
+      "en": "Full-depth single-leg squat with the free leg held straight out in front that demands strength, balance and mobility from the quads and glutes."
+    },
+    "instructions": {
+      "de": [
+        "Stelle dich auf ein Bein, strecke das andere Bein und beide Arme nach vorn.",
+        "Atme ein und senke dich langsam auf dem Standbein ab, während das freie Bein gestreckt vor dir in der Luft bleibt.",
+        "Gehe so tief, bis das Gesäß fast die Ferse berührt, die Ferse des Standbeins bleibt am Boden.",
+        "Drücke dich über den ganzen Fuß wieder in den Stand und atme dabei aus.",
+        "Lass das Knie des Standbeins nicht nach innen fallen und halte den Oberkörper ruhig.",
+        "Als Vorstufe hältst du dich an einem Band oder Türrahmen fest oder senkst dich nur bis auf eine Box ab."
+      ],
+      "en": [
+        "Stand on one leg and reach the other leg and both arms forward.",
+        "Breathe in and slowly lower yourself on the standing leg while the free leg stays straight in the air in front of you.",
+        "Go down until your glutes almost touch your heel, keeping the heel of the standing leg on the floor.",
+        "Drive back up through your whole foot to standing, breathing out.",
+        "Do not let the knee of the standing leg cave in and keep your torso steady.",
+        "As an easier variation, hold onto a band or door frame or squat down to a box."
+      ]
+    },
+    "primaryMuscles": [
+      "QUADS",
+      "GLUTES"
+    ],
+    "secondaryMuscles": [
+      "HAMSTRINGS",
+      "ADDUCTORS",
+      "HIP_FLEXORS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "BODYWEIGHT",
+    "laterality": "UNILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        456,
+        1020
+      ],
+      "freeExerciseDb": [
+        "Kettlebell_Pistol_Squat"
+      ]
+    }
+  },
+  {
+    "key": "single-leg-box-squat",
+    "name": {
+      "de": "Einbeinige Box-Kniebeuge",
+      "en": "Single-leg box squat"
+    },
+    "searchTerms": {
+      "de": [
+        "Single Leg Box Squat",
+        "Box Pistol Squat"
+      ],
+      "en": [
+        "Box pistol squat",
+        "Single-leg squat to box",
+        "Single-leg squat to bench"
+      ]
+    },
+    "summary": {
+      "de": "Einbeinige Kniebeuge auf eine Box oder Bank, die Oberschenkelvorderseite und Gesäß mit kontrollierter Tiefe einseitig kräftigt.",
+      "en": "Single-leg squat down to a box or bench that strengthens the quads and glutes one side at a time with a controlled depth."
+    },
+    "instructions": {
+      "de": [
+        "Stelle dich mit dem Rücken vor eine Box oder Bank, verlagere das Gewicht auf ein Bein und hebe das andere Bein leicht nach vorn an.",
+        "Strecke die Arme nach vorn, atme ein und senke dich auf dem Standbein langsam ab, bis das Gesäß die Box berührt.",
+        "Tippe die Box nur kurz an, ohne dich hinzusetzen oder auszuruhen.",
+        "Drücke dich über den ganzen Fuß wieder in den Stand und atme dabei aus.",
+        "Halte das Knie des Standbeins über den Zehen und den Oberkörper ruhig.",
+        "Mit einer niedrigeren Box steigerst du die Schwierigkeit in Richtung Pistol Squat."
+      ],
+      "en": [
+        "Stand with your back to a box or bench, shift your weight onto one leg and lift the other leg slightly forward.",
+        "Reach your arms forward, breathe in and slowly lower yourself on the standing leg until your glutes touch the box.",
+        "Only tap the box briefly without sitting down or resting.",
+        "Drive back up through your whole foot to standing, breathing out.",
+        "Keep the knee of the standing leg over your toes and your torso steady.",
+        "Use a lower box to progress towards the pistol squat."
+      ]
+    },
+    "primaryMuscles": [
+      "QUADS",
+      "GLUTES"
+    ],
+    "secondaryMuscles": [
+      "HAMSTRINGS",
+      "ADDUCTORS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "BODYWEIGHT",
+    "laterality": "UNILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        1948
+      ],
+      "freeExerciseDb": [
+        "Single-Leg_High_Box_Squat"
+      ]
+    }
+  },
+  {
+    "key": "45-degree-leg-press",
+    "name": {
+      "de": "Beinpresse (45 Grad)",
+      "en": "45-degree leg press"
+    },
+    "searchTerms": {
+      "de": [
+        "Leg Press",
+        "Beinpresse",
+        "Schräge Beinpresse",
+        "45°-Beinpresse",
+        "Beinpresse 45°"
+      ],
+      "en": [
+        "Leg press",
+        "Incline leg press",
+        "Angled leg press",
+        "45° leg press",
+        "Sled leg press"
+      ]
+    },
+    "summary": {
+      "de": "Geführte Drückübung an der schrägen Beinpresse, die Oberschenkelvorderseite und Gesäß mit hohen Gewichten bei gestütztem Rücken belastet.",
+      "en": "Guided press on the angled leg press that loads the quads and glutes with heavy weights while the back stays supported."
+    },
+    "instructions": {
+      "de": [
+        "Setze dich mit Rücken und Gesäß fest in den Sitz und stelle die Füße schulterbreit in die Mitte der Plattform.",
+        "Drücke die Plattform aus der Sicherung, löse die Sperrhebel und atme ein.",
+        "Beuge die Knie kontrolliert, bis die Oberschenkel nah an der Brust sind, ohne dass sich das Gesäß vom Sitz hebt.",
+        "Halte unten kurz die Spannung, ohne die Plattform abprallen zu lassen.",
+        "Drücke die Plattform über den ganzen Fuß zurück nach oben, ohne die Knie ganz durchzustrecken, und atme dabei aus.",
+        "Tiefer stehende Füße betonen die Oberschenkelvorderseite, höher stehende Füße das Gesäß.",
+        "Einbeinig stellst du einen Fuß mittig auf die Plattform und stellst den anderen auf dem Boden ab."
+      ],
+      "en": [
+        "Sit with your back and glutes firmly in the seat and place your feet shoulder width in the middle of the platform.",
+        "Push the platform off the stops, release the safety handles and breathe in.",
+        "Bend your knees under control until your thighs come close to your chest without your glutes lifting off the seat.",
+        "Hold tension briefly at the bottom without bouncing the platform.",
+        "Press the platform back up through your whole foot without locking your knees out, breathing out.",
+        "A lower foot position emphasises the quads, a higher one the glutes.",
+        "For one leg, place one foot in the middle of the platform and rest the other on the floor."
+      ]
+    },
+    "primaryMuscles": [
+      "QUADS",
+      "GLUTES"
+    ],
+    "secondaryMuscles": [
+      "ADDUCTORS",
+      "HAMSTRINGS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "MACHINE",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        371,
+        2749,
+        373,
+        374,
+        2677
+      ],
+      "freeExerciseDb": [
+        "Leg_Press",
+        "Narrow_Stance_Leg_Press"
+      ]
+    }
+  },
+  {
+    "key": "seated-leg-press",
+    "name": {
+      "de": "Beinpresse (sitzend)",
+      "en": "Seated leg press"
+    },
+    "searchTerms": {
+      "de": [
+        "Seated Leg Press",
+        "Horizontale Beinpresse",
+        "Beinpresse horizontal"
+      ],
+      "en": [
+        "Horizontal leg press"
+      ]
+    },
+    "summary": {
+      "de": "Geführte Drückübung an der horizontalen Beinpresse mit Steckgewicht, die Oberschenkelvorderseite und Gesäß einfach und sicher trainiert.",
+      "en": "Guided press on the horizontal selectorised leg press that trains the quads and glutes in a simple and safe way."
+    },
+    "instructions": {
+      "de": [
+        "Stelle die Rückenlehne so ein, dass deine Knie in der Ausgangsposition etwa im rechten Winkel gebeugt sind, und setze die Füße schulterbreit auf die Fußplatte.",
+        "Greife die Haltegriffe, drücke den Rücken an die Lehne und atme ein.",
+        "Drücke die Fußplatte bzw. den Sitz weg, bis die Beine fast gestreckt sind, und atme dabei aus.",
+        "Strecke die Knie nicht ganz durch, sondern halte die Spannung in der Endposition.",
+        "Lass das Gewicht kontrolliert zurück, bis die Knie wieder gebeugt sind, ohne den Gewichtsblock aufzusetzen.",
+        "Halte das Gesäß im Sitz und lass die Knie nicht nach innen fallen.",
+        "Einbeinig drückst du mit einem Fuß mittig auf der Platte und stellst den anderen Fuß ab."
+      ],
+      "en": [
+        "Adjust the backrest so your knees are bent to about a right angle at the start and place your feet shoulder width on the footplate.",
+        "Hold the handles, press your back into the backrest and breathe in.",
+        "Push the footplate or seat away until your legs are almost straight, breathing out.",
+        "Do not lock your knees but keep tension in the end position.",
+        "Let the weight return under control until your knees are bent again, without resting the weight stack.",
+        "Keep your glutes in the seat and do not let your knees cave in.",
+        "For one leg, press with one foot centred on the plate and rest the other foot."
+      ]
+    },
+    "primaryMuscles": [
+      "QUADS",
+      "GLUTES"
+    ],
+    "secondaryMuscles": [
+      "ADDUCTORS",
+      "HAMSTRINGS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "MACHINE",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "leg-extension",
+    "name": {
+      "de": "Beinstrecker",
+      "en": "Leg extension"
+    },
+    "searchTerms": {
+      "de": [
+        "Leg Extension",
+        "Leg Extensions",
+        "Beinstrecken",
+        "Beinstreckmaschine"
+      ],
+      "en": [
+        "Leg extensions",
+        "Knee extension",
+        "Quad extension",
+        "Leg extension machine"
+      ]
+    },
+    "summary": {
+      "de": "Isolationsübung an der Maschine, die die Oberschenkelvorderseite über das Strecken des Knies gezielt trainiert.",
+      "en": "Machine isolation exercise that trains the quads directly by straightening the knee."
+    },
+    "instructions": {
+      "de": [
+        "Stelle die Rückenlehne so ein, dass deine Kniegelenke auf Höhe der Drehachse liegen, und das Fußpolster so, dass es vorn knapp über den Knöcheln aufliegt.",
+        "Setze dich fest hinein, greife die Haltegriffe und halte das Gesäß im Sitz.",
+        "Strecke die Beine kontrolliert, bis die Knie gestreckt sind, und atme dabei aus.",
+        "Spanne die Oberschenkelvorderseite in der Endposition kurz an.",
+        "Senke das Gewicht langsam ab, bis die Knie wieder etwa im rechten Winkel gebeugt sind, und atme dabei ein.",
+        "Reiße das Gewicht nicht mit Schwung hoch und hebe das Gesäß nicht vom Sitz.",
+        "Einbeinig arbeitest du mit einem Bein und lässt das andere locker hängen."
+      ],
+      "en": [
+        "Adjust the backrest so your knee joints line up with the pivot point and the ankle pad sits just above your ankles.",
+        "Sit firmly in the seat, hold the handles and keep your glutes down.",
+        "Straighten your legs under control until your knees are extended, breathing out.",
+        "Squeeze your quads briefly in the end position.",
+        "Lower the weight slowly until your knees are bent to about a right angle again, breathing in.",
+        "Do not swing the weight up and do not lift your glutes off the seat.",
+        "For one leg, work with one leg and let the other hang relaxed."
+      ]
+    },
+    "primaryMuscles": [
+      "QUADS"
+    ],
+    "secondaryMuscles": [],
+    "category": "ISOLATION",
+    "equipment": "MACHINE",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        369,
+        2709,
+        2535,
+        71
+      ],
+      "freeExerciseDb": [
+        "Leg_Extensions",
+        "Single-Leg_Leg_Extension"
+      ]
+    }
+  },
+  {
+    "key": "reverse-nordic-curl",
+    "name": {
+      "de": "Reverse Nordic Curl",
+      "en": "Reverse Nordic curl"
+    },
+    "searchTerms": {
+      "de": [
+        "Reverse Nordic",
+        "Reverse Nordics"
+      ],
+      "en": [
+        "Reverse Nordic",
+        "Reverse Nordics",
+        "Natural leg extension"
+      ]
+    },
+    "summary": {
+      "de": "Kniende Übung, bei der du dich mit geradem Körper nach hinten lehnst, um die Oberschenkelvorderseite in langer Dehnung zu kräftigen.",
+      "en": "Kneeling exercise where you lean back with a straight body to strengthen the quads in a long stretch."
+    },
+    "instructions": {
+      "de": [
+        "Knie dich hüftbreit auf eine weiche Unterlage, die Fußrücken liegen auf dem Boden, und richte den Oberkörper auf, sodass Knie, Hüfte und Schultern eine Linie bilden.",
+        "Atme ein, spanne Gesäß und Bauch an und lehne dich langsam mit geradem Körper nach hinten.",
+        "Gehe so weit zurück, wie du die Spannung kontrollieren kannst, ohne in der Hüfte einzuknicken.",
+        "Ziehe dich mit der Oberschenkelvorderseite zurück in die aufrechte Position und atme dabei aus.",
+        "Halte die Hüfte gestreckt; wenn du dich in der Hüfte beugst, verliert die Übung ihre Wirkung.",
+        "Steigere den Bewegungsweg langsam, um die Knie an die Belastung zu gewöhnen."
+      ],
+      "en": [
+        "Kneel hip width on a soft mat with the tops of your feet on the floor and straighten your torso so knees, hips and shoulders form one line.",
+        "Breathe in, squeeze your glutes and abs and slowly lean back with a straight body.",
+        "Go back as far as you can control the tension without bending at the hips.",
+        "Pull yourself back to upright with your quads, breathing out.",
+        "Keep your hips extended; bending at the hips takes the load off the quads.",
+        "Increase the range gradually so your knees get used to the load."
+      ]
+    },
+    "primaryMuscles": [
+      "QUADS"
+    ],
+    "secondaryMuscles": [
+      "ABS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "BODYWEIGHT",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        909
+      ],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "bodyweight-lunge",
+    "name": {
+      "de": "Ausfallschritt (Körpergewicht)",
+      "en": "Bodyweight lunge"
+    },
+    "searchTerms": {
+      "de": [
+        "Lunge",
+        "Lunges",
+        "Ausfallschritte",
+        "Bodyweight Lunge",
+        "Forward Lunge"
+      ],
+      "en": [
+        "Lunge",
+        "Lunges",
+        "Forward lunge"
+      ]
+    },
+    "summary": {
+      "de": "Ausfallschritt nach vorn ohne Zusatzgewicht, der Oberschenkelvorderseite und Gesäß einseitig trainiert und die Balance schult.",
+      "en": "Forward lunge without added weight that trains the quads and glutes one side at a time and improves balance."
+    },
+    "instructions": {
+      "de": [
+        "Stelle dich aufrecht hin, die Füße hüftbreit, und stemme die Hände in die Hüfte.",
+        "Mache einen großen Schritt nach vorn und atme dabei ein.",
+        "Senke dich gerade nach unten ab, bis das hintere Knie knapp über dem Boden ist und das vordere Knie etwa im rechten Winkel gebeugt ist.",
+        "Drücke dich über die Ferse des vorderen Fußes kraftvoll zurück in den Stand und atme dabei aus.",
+        "Wechsle das Bein mit jeder Wiederholung oder trainiere erst eine Seite komplett.",
+        "Halte den Oberkörper aufrecht und lass das vordere Knie nicht nach innen fallen."
+      ],
+      "en": [
+        "Stand tall with your feet hip width and your hands on your hips.",
+        "Take a big step forward, breathing in.",
+        "Lower yourself straight down until your back knee is just above the floor and your front knee is bent to about a right angle.",
+        "Push back powerfully through the heel of your front foot to standing, breathing out.",
+        "Switch legs every rep or finish one side before the other.",
+        "Keep your torso upright and do not let your front knee cave in."
+      ]
+    },
+    "primaryMuscles": [
+      "QUADS",
+      "GLUTES"
+    ],
+    "secondaryMuscles": [
+      "HAMSTRINGS",
+      "ADDUCTORS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "BODYWEIGHT",
+    "laterality": "UNILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        1324,
+        984,
+        1907
+      ],
+      "freeExerciseDb": [
+        "Bodyweight_Walking_Lunge"
+      ]
+    }
+  },
+  {
+    "key": "dumbbell-lunge",
+    "name": {
+      "de": "Ausfallschritt (Kurzhantel)",
+      "en": "Dumbbell lunge"
+    },
+    "searchTerms": {
+      "de": [
+        "Dumbbell Lunge",
+        "Dumbbell Lunges",
+        "Ausfallschritte mit Kurzhanteln",
+        "Kurzhantel-Ausfallschritt"
+      ],
+      "en": [
+        "Dumbbell lunges",
+        "DB lunge",
+        "Dumbbell forward lunge"
+      ]
+    },
+    "summary": {
+      "de": "Ausfallschritt nach vorn mit zwei Kurzhanteln, der Oberschenkelvorderseite und Gesäß einseitig kräftigt.",
+      "en": "Forward lunge with two dumbbells that strengthens the quads and glutes one side at a time."
+    },
+    "instructions": {
+      "de": [
+        "Halte in jeder Hand eine Kurzhantel seitlich neben dem Körper und stelle die Füße hüftbreit.",
+        "Mache einen großen Schritt nach vorn und atme dabei ein.",
+        "Senke dich gerade nach unten ab, bis das hintere Knie knapp über dem Boden ist und das vordere Knie etwa im rechten Winkel steht.",
+        "Drücke dich über die Ferse des vorderen Fußes zurück in den Stand und atme dabei aus.",
+        "Wechsle das Bein mit jeder Wiederholung oder trainiere erst eine Seite komplett.",
+        "Halte die Schultern hinten und den Oberkörper aufrecht; das vordere Knie folgt der Richtung der Zehen."
+      ],
+      "en": [
+        "Hold a dumbbell in each hand at your sides and set your feet hip width.",
+        "Take a big step forward, breathing in.",
+        "Lower yourself straight down until your back knee is just above the floor and your front knee is at about a right angle.",
+        "Push back through the heel of your front foot to standing, breathing out.",
+        "Switch legs every rep or finish one side before the other.",
+        "Keep your shoulders back and your torso upright; your front knee tracks over your toes."
+      ]
+    },
+    "primaryMuscles": [
+      "QUADS",
+      "GLUTES"
+    ],
+    "secondaryMuscles": [
+      "HAMSTRINGS",
+      "ADDUCTORS",
+      "FOREARMS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "DUMBBELL",
+    "laterality": "UNILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        205
+      ],
+      "freeExerciseDb": [
+        "Dumbbell_Lunges"
+      ]
+    }
+  },
+  {
+    "key": "barbell-lunge",
+    "name": {
+      "de": "Ausfallschritt (Langhantel)",
+      "en": "Barbell lunge"
+    },
+    "searchTerms": {
+      "de": [
+        "Barbell Lunge",
+        "Barbell Lunges",
+        "Ausfallschritte mit Langhantel",
+        "Langhantel-Ausfallschritt"
+      ],
+      "en": [
+        "Barbell lunges",
+        "Barbell forward lunge"
+      ]
+    },
+    "summary": {
+      "de": "Ausfallschritt nach vorn mit der Langhantel auf dem Rücken, der schwere Lasten für Oberschenkelvorderseite und Gesäß erlaubt.",
+      "en": "Forward lunge with the barbell on your back that allows heavy loads for the quads and glutes."
+    },
+    "instructions": {
+      "de": [
+        "Lege die Stange im Rack wie bei der Kniebeuge auf den oberen Trapez, hebe sie aus und stelle die Füße hüftbreit.",
+        "Atme ein, spanne den Rumpf an und mache einen großen Schritt nach vorn.",
+        "Senke dich gerade nach unten ab, bis das hintere Knie knapp über dem Boden ist.",
+        "Drücke dich über die Ferse des vorderen Fußes kraftvoll zurück in den Stand und atme dabei aus.",
+        "Wechsle das Bein mit jeder Wiederholung oder trainiere erst eine Seite komplett.",
+        "Halte die Füße beim Schritt auf zwei Spuren, nicht auf einer Linie, damit du stabil bleibst."
+      ],
+      "en": [
+        "Rest the bar on your upper traps in the rack as for the squat, unrack it and set your feet hip width.",
+        "Breathe in, brace your core and take a big step forward.",
+        "Lower yourself straight down until your back knee is just above the floor.",
+        "Push back powerfully through the heel of your front foot to standing, breathing out.",
+        "Switch legs every rep or finish one side before the other.",
+        "Keep your feet on two tracks rather than one line when you step so you stay stable."
+      ]
+    },
+    "primaryMuscles": [
+      "QUADS",
+      "GLUTES"
+    ],
+    "secondaryMuscles": [
+      "HAMSTRINGS",
+      "ADDUCTORS",
+      "LOWER_BACK"
+    ],
+    "category": "COMPOUND",
+    "equipment": "BARBELL",
+    "laterality": "UNILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        46
+      ],
+      "freeExerciseDb": [
+        "Barbell_Lunge"
+      ]
+    }
+  },
+  {
+    "key": "dumbbell-walking-lunge",
+    "name": {
+      "de": "Ausfallschritte im Gehen (Kurzhantel)",
+      "en": "Dumbbell walking lunge"
+    },
+    "searchTerms": {
+      "de": [
+        "Walking Lunge",
+        "Walking Lunges",
+        "Dumbbell Walking Lunges",
+        "Gehende Ausfallschritte"
+      ],
+      "en": [
+        "Walking lunge",
+        "Walking lunges",
+        "DB walking lunge"
+      ]
+    },
+    "summary": {
+      "de": "Fortlaufende Ausfallschritte nach vorn mit Kurzhanteln, die Oberschenkelvorderseite und Gesäß trainieren und Balance sowie Ausdauer fordern.",
+      "en": "Continuous forward lunges with dumbbells that train the quads and glutes and challenge balance and endurance."
+    },
+    "instructions": {
+      "de": [
+        "Halte in jeder Hand eine Kurzhantel seitlich neben dem Körper und stelle dich an den Anfang einer freien Strecke.",
+        "Mache einen großen Schritt nach vorn und senke dich ab, bis das hintere Knie knapp über dem Boden ist; atme dabei ein.",
+        "Halte unten kurz die Spannung, der Oberkörper bleibt aufrecht.",
+        "Drücke dich über das vordere Bein nach oben und ziehe das hintere Bein direkt in den nächsten Schritt nach vorn; atme dabei aus.",
+        "Gehe so Schritt für Schritt weiter, bis du die geplante Anzahl je Bein erreicht hast.",
+        "Mache gleichmäßig lange Schritte und lass das vordere Knie nicht nach innen fallen."
+      ],
+      "en": [
+        "Hold a dumbbell in each hand at your sides and stand at the start of a clear path.",
+        "Take a big step forward and lower yourself until your back knee is just above the floor, breathing in.",
+        "Hold tension briefly at the bottom with your torso upright.",
+        "Drive up through your front leg and bring your back leg straight through into the next step, breathing out.",
+        "Keep stepping forward this way until you have done the planned reps per leg.",
+        "Take steps of equal length and do not let your front knee cave in."
+      ]
+    },
+    "primaryMuscles": [
+      "QUADS",
+      "GLUTES"
+    ],
+    "secondaryMuscles": [
+      "HAMSTRINGS",
+      "ADDUCTORS",
+      "FOREARMS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "DUMBBELL",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        206
+      ],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "barbell-walking-lunge",
+    "name": {
+      "de": "Ausfallschritte im Gehen (Langhantel)",
+      "en": "Barbell walking lunge"
+    },
+    "searchTerms": {
+      "de": [
+        "Barbell Walking Lunge",
+        "Barbell Walking Lunges",
+        "Gehende Ausfallschritte mit Langhantel"
+      ],
+      "en": [
+        "Barbell walking lunges"
+      ]
+    },
+    "summary": {
+      "de": "Fortlaufende Ausfallschritte mit der Langhantel auf dem Rücken, die Oberschenkelvorderseite und Gesäß schwer belasten und viel Rumpfstabilität verlangen.",
+      "en": "Continuous lunges with the barbell on your back that load the quads and glutes heavily and demand a lot of core stability."
+    },
+    "instructions": {
+      "de": [
+        "Lege die Stange im Rack auf den oberen Trapez, hebe sie aus und stelle dich an den Anfang einer freien Strecke.",
+        "Atme ein, spanne den Rumpf an und mache einen großen Schritt nach vorn und senke dich ab, bis das hintere Knie knapp über dem Boden ist.",
+        "Halte unten kurz die Spannung, ohne den Oberkörper nach vorn zu kippen.",
+        "Drücke dich über das vordere Bein nach oben, ziehe das hintere Bein in den nächsten Schritt und atme dabei aus.",
+        "Gehe so Schritt für Schritt weiter, bis du die geplante Anzahl je Bein erreicht hast.",
+        "Wähle eine Strecke ohne Hindernisse und halte die Stange fest auf dem Rücken, damit sie nicht schaukelt."
+      ],
+      "en": [
+        "Rest the bar on your upper traps in the rack, unrack it and stand at the start of a clear path.",
+        "Breathe in, brace your core and take a big step forward and lower yourself until your back knee is just above the floor.",
+        "Hold tension briefly at the bottom without tipping your torso forward.",
+        "Drive up through your front leg, bring your back leg into the next step and breathe out.",
+        "Keep stepping forward this way until you have done the planned reps per leg.",
+        "Choose a path without obstacles and hold the bar firmly on your back so it does not sway."
+      ]
+    },
+    "primaryMuscles": [
+      "QUADS",
+      "GLUTES"
+    ],
+    "secondaryMuscles": [
+      "HAMSTRINGS",
+      "ADDUCTORS",
+      "LOWER_BACK"
+    ],
+    "category": "COMPOUND",
+    "equipment": "BARBELL",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        802
+      ],
+      "freeExerciseDb": [
+        "Barbell_Walking_Lunge"
+      ]
+    }
+  },
+  {
+    "key": "bodyweight-reverse-lunge",
+    "name": {
+      "de": "Ausfallschritt rückwärts (Körpergewicht)",
+      "en": "Bodyweight reverse lunge"
+    },
+    "searchTerms": {
+      "de": [
+        "Reverse Lunge",
+        "Reverse Lunges",
+        "Ausfallschritt nach hinten",
+        "Rückwärtiger Ausfallschritt",
+        "Rückwärts-Ausfallschritt"
+      ],
+      "en": [
+        "Reverse lunge",
+        "Backward lunge",
+        "Rear lunge"
+      ]
+    },
+    "summary": {
+      "de": "Ausfallschritt nach hinten ohne Zusatzgewicht, der Oberschenkelvorderseite und Gesäß einseitig und knieschonend trainiert.",
+      "en": "Backward lunge without added weight that trains the quads and glutes one side at a time and is easy on the knees."
+    },
+    "instructions": {
+      "de": [
+        "Stelle dich aufrecht hin, die Füße hüftbreit, und stemme die Hände in die Hüfte.",
+        "Mache einen großen Schritt nach hinten und atme dabei ein.",
+        "Senke dich ab, bis das hintere Knie knapp über dem Boden ist und das vordere Knie etwa im rechten Winkel steht.",
+        "Drücke dich über die Ferse des vorderen Fußes nach oben und ziehe das hintere Bein zurück in den Stand; atme dabei aus.",
+        "Wechsle das Bein mit jeder Wiederholung oder trainiere erst eine Seite komplett.",
+        "Das Gewicht bleibt auf dem vorderen Bein; stoße dich nicht mit dem hinteren Fuß ab."
+      ],
+      "en": [
+        "Stand tall with your feet hip width and your hands on your hips.",
+        "Take a big step backward, breathing in.",
+        "Lower yourself until your back knee is just above the floor and your front knee is at about a right angle.",
+        "Drive up through the heel of your front foot and bring your back leg forward to standing, breathing out.",
+        "Switch legs every rep or finish one side before the other.",
+        "Keep your weight on the front leg; do not push off with your back foot."
+      ]
+    },
+    "primaryMuscles": [
+      "QUADS",
+      "GLUTES"
+    ],
+    "secondaryMuscles": [
+      "HAMSTRINGS",
+      "ADDUCTORS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "BODYWEIGHT",
+    "laterality": "UNILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        999,
+        1102
+      ],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "dumbbell-reverse-lunge",
+    "name": {
+      "de": "Ausfallschritt rückwärts (Kurzhantel)",
+      "en": "Dumbbell reverse lunge"
+    },
+    "searchTerms": {
+      "de": [
+        "Dumbbell Reverse Lunge",
+        "Reverse Lunges mit Kurzhanteln",
+        "Kurzhantel-Ausfallschritt rückwärts"
+      ],
+      "en": [
+        "DB reverse lunge",
+        "Dumbbell rear lunge",
+        "Dumbbell backward lunge"
+      ]
+    },
+    "summary": {
+      "de": "Ausfallschritt nach hinten mit zwei Kurzhanteln, der Oberschenkelvorderseite und Gesäß einseitig kräftigt und die Knie weniger belastet als der Schritt nach vorn.",
+      "en": "Backward lunge with two dumbbells that strengthens the quads and glutes one side at a time and stresses the knees less than a forward lunge."
+    },
+    "instructions": {
+      "de": [
+        "Halte in jeder Hand eine Kurzhantel seitlich neben dem Körper und stelle die Füße hüftbreit.",
+        "Mache einen großen Schritt nach hinten und atme dabei ein.",
+        "Senke dich ab, bis das hintere Knie knapp über dem Boden ist und das vordere Knie etwa im rechten Winkel steht.",
+        "Drücke dich über die Ferse des vorderen Fußes nach oben und ziehe das hintere Bein zurück in den Stand; atme dabei aus.",
+        "Wechsle das Bein mit jeder Wiederholung oder trainiere erst eine Seite komplett.",
+        "Halte den Oberkörper aufrecht; ein leichtes Vorneigen verlagert mehr Arbeit ins Gesäß."
+      ],
+      "en": [
+        "Hold a dumbbell in each hand at your sides and set your feet hip width.",
+        "Take a big step backward, breathing in.",
+        "Lower yourself until your back knee is just above the floor and your front knee is at about a right angle.",
+        "Drive up through the heel of your front foot and bring your back leg forward to standing, breathing out.",
+        "Switch legs every rep or finish one side before the other.",
+        "Keep your torso upright; a slight forward lean shifts more work to the glutes."
+      ]
+    },
+    "primaryMuscles": [
+      "QUADS",
+      "GLUTES"
+    ],
+    "secondaryMuscles": [
+      "HAMSTRINGS",
+      "ADDUCTORS",
+      "FOREARMS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "DUMBBELL",
+    "laterality": "UNILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        1651
+      ],
+      "freeExerciseDb": [
+        "Dumbbell_Rear_Lunge"
+      ]
+    }
+  },
+  {
+    "key": "barbell-reverse-lunge",
+    "name": {
+      "de": "Ausfallschritt rückwärts (Langhantel)",
+      "en": "Barbell reverse lunge"
+    },
+    "searchTerms": {
+      "de": [
+        "Barbell Reverse Lunge",
+        "Reverse Lunges mit Langhantel",
+        "Langhantel-Ausfallschritt rückwärts"
+      ],
+      "en": [
+        "Barbell rear lunge",
+        "Barbell backward lunge"
+      ]
+    },
+    "summary": {
+      "de": "Ausfallschritt nach hinten mit der Langhantel auf dem Rücken, der Oberschenkelvorderseite und Gesäß schwer und stabil belastet.",
+      "en": "Backward lunge with the barbell on your back that loads the quads and glutes heavily in a stable way."
+    },
+    "instructions": {
+      "de": [
+        "Lege die Stange im Rack auf den oberen Trapez, hebe sie aus und stelle die Füße hüftbreit.",
+        "Atme ein, spanne den Rumpf an und mache einen großen Schritt nach hinten.",
+        "Senke dich ab, bis das hintere Knie knapp über dem Boden ist.",
+        "Drücke dich über die Ferse des vorderen Fußes nach oben und ziehe das hintere Bein zurück in den Stand; atme dabei aus.",
+        "Wechsle das Bein mit jeder Wiederholung oder trainiere erst eine Seite komplett.",
+        "Für mehr Bewegungsweg stellst du den vorderen Fuß auf eine niedrige Erhöhung."
+      ],
+      "en": [
+        "Rest the bar on your upper traps in the rack, unrack it and set your feet hip width.",
+        "Breathe in, brace your core and take a big step backward.",
+        "Lower yourself until your back knee is just above the floor.",
+        "Drive up through the heel of your front foot and bring your back leg forward to standing, breathing out.",
+        "Switch legs every rep or finish one side before the other.",
+        "For a longer range of motion, stand with your front foot on a low platform."
+      ]
+    },
+    "primaryMuscles": [
+      "QUADS",
+      "GLUTES"
+    ],
+    "secondaryMuscles": [
+      "HAMSTRINGS",
+      "ADDUCTORS",
+      "LOWER_BACK"
+    ],
+    "category": "COMPOUND",
+    "equipment": "BARBELL",
+    "laterality": "UNILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        1830
+      ],
+      "freeExerciseDb": [
+        "Elevated_Back_Lunge"
+      ]
+    }
+  },
+  {
+    "key": "dumbbell-lateral-lunge",
+    "name": {
+      "de": "Seitlicher Ausfallschritt (Kurzhantel)",
+      "en": "Dumbbell lateral lunge"
+    },
+    "searchTerms": {
+      "de": [
+        "Lateral Lunge",
+        "Side Lunge",
+        "Seitliche Ausfallschritte",
+        "Ausfallschritt zur Seite",
+        "Seitliche Kniebeuge"
+      ],
+      "en": [
+        "Lateral lunge",
+        "Side lunge",
+        "Dumbbell side lunge"
+      ]
+    },
+    "summary": {
+      "de": "Ausfallschritt zur Seite mit einer Kurzhantel vor der Brust, der Oberschenkelvorderseite, Adduktoren und Gesäß in der seitlichen Ebene trainiert.",
+      "en": "Sideways lunge with a dumbbell held at the chest that trains the quads, adductors and glutes in the lateral plane."
+    },
+    "instructions": {
+      "de": [
+        "Halte eine Kurzhantel senkrecht mit beiden Händen vor der Brust und stelle die Füße hüftbreit.",
+        "Mache einen großen Schritt zur Seite und atme dabei ein.",
+        "Beuge das Knie des Schrittbeins und schiebe die Hüfte nach hinten, während das andere Bein gestreckt bleibt; beide Füße zeigen nach vorn.",
+        "Drücke dich über das gebeugte Bein kraftvoll zurück in die Ausgangsposition und atme dabei aus.",
+        "Wechsle die Seite mit jeder Wiederholung oder trainiere erst eine Seite komplett.",
+        "Halte die Ferse des gebeugten Beins am Boden und den Rücken gerade."
+      ],
+      "en": [
+        "Hold a dumbbell vertically with both hands in front of your chest and set your feet hip width.",
+        "Take a big step out to the side, breathing in.",
+        "Bend the knee of the stepping leg and push your hips back while the other leg stays straight, both feet pointing forward.",
+        "Push back powerfully through the bent leg to the start position, breathing out.",
+        "Switch sides every rep or finish one side before the other.",
+        "Keep the heel of the bent leg on the floor and your back straight."
+      ]
+    },
+    "primaryMuscles": [
+      "QUADS",
+      "ADDUCTORS"
+    ],
+    "secondaryMuscles": [
+      "GLUTES",
+      "HAMSTRINGS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "DUMBBELL",
+    "laterality": "UNILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        1653,
+        1604
+      ],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "bodyweight-split-squat",
+    "name": {
+      "de": "Split Squat (Körpergewicht)",
+      "en": "Bodyweight split squat"
+    },
+    "searchTerms": {
+      "de": [
+        "Split-Kniebeuge",
+        "Statischer Ausfallschritt",
+        "Split Squats"
+      ],
+      "en": [
+        "Split squat",
+        "Static lunge",
+        "Stationary lunge"
+      ]
+    },
+    "summary": {
+      "de": "Kniebeuge in fester Schrittstellung ohne Zusatzgewicht, die Oberschenkelvorderseite und Gesäß einseitig trainiert.",
+      "en": "Squat in a fixed split stance without added weight that trains the quads and glutes one side at a time."
+    },
+    "instructions": {
+      "de": [
+        "Stelle dich in eine weite Schrittstellung, die Füße hüftbreit auf zwei Spuren, die hintere Ferse ist angehoben.",
+        "Atme ein und senke dich gerade nach unten ab, bis das hintere Knie knapp über dem Boden ist.",
+        "Halte unten kurz an; das vordere Knie steht etwa über dem Fußgelenk.",
+        "Drücke dich über den vorderen Fuß wieder nach oben, ohne die Füße zu bewegen, und atme dabei aus.",
+        "Mache alle Wiederholungen auf einer Seite und wechsle dann das Bein.",
+        "Halte den Oberkörper aufrecht; zur Unterstützung kannst du dich leicht an einer Wand oder Stange festhalten."
+      ],
+      "en": [
+        "Take a long split stance with your feet hip width on two tracks and your back heel raised.",
+        "Breathe in and lower yourself straight down until your back knee is just above the floor.",
+        "Pause briefly at the bottom with your front knee roughly over your ankle.",
+        "Push back up through your front foot without moving your feet, breathing out.",
+        "Do all reps on one side, then switch legs.",
+        "Keep your torso upright; for support, hold lightly onto a wall or pole."
+      ]
+    },
+    "primaryMuscles": [
+      "QUADS",
+      "GLUTES"
+    ],
+    "secondaryMuscles": [
+      "HAMSTRINGS",
+      "ADDUCTORS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "BODYWEIGHT",
+    "laterality": "UNILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        991,
+        992,
+        2557
+      ],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "dumbbell-split-squat",
+    "name": {
+      "de": "Split Squat (Kurzhantel)",
+      "en": "Dumbbell split squat"
+    },
+    "searchTerms": {
+      "de": [
+        "Dumbbell Split Squat",
+        "Split-Kniebeuge mit Kurzhanteln"
+      ],
+      "en": [
+        "DB split squat",
+        "Dumbbell static lunge"
+      ]
+    },
+    "summary": {
+      "de": "Kniebeuge in fester Schrittstellung mit zwei Kurzhanteln, die Oberschenkelvorderseite und Gesäß einseitig kräftigt.",
+      "en": "Squat in a fixed split stance with two dumbbells that strengthens the quads and glutes one side at a time."
+    },
+    "instructions": {
+      "de": [
+        "Halte in jeder Hand eine Kurzhantel seitlich neben dem Körper und stelle dich in eine weite Schrittstellung, die hintere Ferse angehoben.",
+        "Atme ein und senke dich gerade nach unten ab, bis das hintere Knie knapp über dem Boden ist.",
+        "Halte unten kurz die Spannung, das Gewicht liegt vor allem auf dem vorderen Bein.",
+        "Drücke dich über den vorderen Fuß wieder nach oben, ohne die Füße zu bewegen, und atme dabei aus.",
+        "Mache alle Wiederholungen auf einer Seite und wechsle dann das Bein.",
+        "Stelle die Füße auf zwei Spuren, nicht auf eine Linie, und lass das vordere Knie nicht nach innen fallen."
+      ],
+      "en": [
+        "Hold a dumbbell in each hand at your sides and take a long split stance with your back heel raised.",
+        "Breathe in and lower yourself straight down until your back knee is just above the floor.",
+        "Hold tension briefly at the bottom with most of your weight on the front leg.",
+        "Push back up through your front foot without moving your feet, breathing out.",
+        "Do all reps on one side, then switch legs.",
+        "Place your feet on two tracks rather than one line and do not let your front knee cave in."
+      ]
+    },
+    "primaryMuscles": [
+      "QUADS",
+      "GLUTES"
+    ],
+    "secondaryMuscles": [
+      "HAMSTRINGS",
+      "ADDUCTORS",
+      "FOREARMS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "DUMBBELL",
+    "laterality": "UNILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        1366
+      ],
+      "freeExerciseDb": [
+        "Split_Squat_with_Dumbbells"
+      ]
+    }
+  },
+  {
+    "key": "smith-machine-split-squat",
+    "name": {
+      "de": "Split Squat (Multipresse)",
+      "en": "Smith machine split squat"
+    },
+    "searchTerms": {
+      "de": [
+        "Smith Machine Split Squat",
+        "Smith Split Squat",
+        "Split Squat an der Multipresse"
+      ],
+      "en": [
+        "Smith split squat"
+      ]
+    },
+    "summary": {
+      "de": "Geführte Kniebeuge in Schrittstellung an der Multipresse, die Oberschenkelvorderseite und Gesäß einseitig mit wenig Balancearbeit belastet.",
+      "en": "Guided split-stance squat in the Smith machine that loads the quads and glutes one side at a time with little balance demand."
+    },
+    "instructions": {
+      "de": [
+        "Stelle die Stange etwa auf Schulterhöhe ein, lege sie auf den oberen Trapez und stelle dich in eine weite Schrittstellung, der vordere Fuß leicht vor der Stange.",
+        "Löse die Stange aus den Haken, atme ein und spanne den Rumpf an.",
+        "Senke dich gerade nach unten ab, bis das hintere Knie knapp über dem Boden ist.",
+        "Drücke dich über den vorderen Fuß wieder nach oben und atme dabei aus.",
+        "Mache alle Wiederholungen auf einer Seite und wechsle dann das Bein.",
+        "Stelle die Sicherheitsstopper knapp unter deine tiefste Position und halte den Oberkörper aufrecht."
+      ],
+      "en": [
+        "Set the bar at about shoulder height, rest it on your upper traps and take a long split stance with your front foot slightly ahead of the bar.",
+        "Release the bar from the hooks, breathe in and brace your core.",
+        "Lower yourself straight down until your back knee is just above the floor.",
+        "Push back up through your front foot, breathing out.",
+        "Do all reps on one side, then switch legs.",
+        "Set the safety stops just below your lowest position and keep your torso upright."
+      ]
+    },
+    "primaryMuscles": [
+      "QUADS",
+      "GLUTES"
+    ],
+    "secondaryMuscles": [
+      "HAMSTRINGS",
+      "ADDUCTORS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "SMITH_MACHINE",
+    "laterality": "UNILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        1593
+      ],
+      "freeExerciseDb": [
+        "Smith_Single-Leg_Split_Squat"
+      ]
+    }
+  },
+  {
+    "key": "bodyweight-bulgarian-split-squat",
+    "name": {
+      "de": "Bulgarian Split Squat (Körpergewicht)",
+      "en": "Bodyweight Bulgarian split squat"
+    },
+    "searchTerms": {
+      "de": [
+        "Bodyweight Bulgarian Split Squat",
+        "Bulgarische Kniebeuge ohne Gewicht"
+      ],
+      "en": [
+        "Bodyweight rear-foot-elevated split squat"
+      ]
+    },
+    "summary": {
+      "de": "Einbeinige Kniebeuge mit dem hinteren Fuß auf einer Bank, die Oberschenkelvorderseite und Gesäß ohne Zusatzgewicht intensiv trainiert.",
+      "en": "Single-leg squat with the back foot on a bench that trains the quads and glutes intensely without added weight."
+    },
+    "instructions": {
+      "de": [
+        "Stelle dich mit dem Rücken etwa einen großen Schritt vor eine Bank und lege den Fußrücken des hinteren Beins auf die Bank.",
+        "Atme ein und senke dich gerade nach unten ab, bis der vordere Oberschenkel etwa parallel zum Boden ist.",
+        "Halte unten kurz an, das hintere Knie zeigt Richtung Boden.",
+        "Drücke dich über den ganzen vorderen Fuß wieder nach oben und atme dabei aus.",
+        "Mache alle Wiederholungen auf einer Seite und wechsle dann das Bein.",
+        "Steht der vordere Fuß weiter weg, arbeitet das Gesäß mehr; näher an der Bank arbeitet die Oberschenkelvorderseite mehr."
+      ],
+      "en": [
+        "Stand about one big step in front of a bench with your back to it and rest the top of your back foot on the bench.",
+        "Breathe in and lower yourself straight down until your front thigh is about parallel.",
+        "Pause briefly at the bottom with your back knee pointing towards the floor.",
+        "Push back up through your whole front foot, breathing out.",
+        "Do all reps on one side, then switch legs.",
+        "With the front foot further out the glutes work more; closer to the bench the quads work more."
+      ]
+    },
+    "primaryMuscles": [
+      "QUADS",
+      "GLUTES"
+    ],
+    "secondaryMuscles": [
+      "HAMSTRINGS",
+      "ADDUCTORS",
+      "HIP_FLEXORS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "BODYWEIGHT",
+    "laterality": "UNILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        988,
+        989
+      ],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "dumbbell-bulgarian-split-squat",
+    "name": {
+      "de": "Bulgarian Split Squat (Kurzhantel)",
+      "en": "Dumbbell Bulgarian split squat"
+    },
+    "searchTerms": {
+      "de": [
+        "Bulgarische Kniebeuge",
+        "Bulgarian Squat",
+        "Bulgarians",
+        "BSS",
+        "RFESS",
+        "Dumbbell Bulgarian Split Squat"
+      ],
+      "en": [
+        "Bulgarian split squat",
+        "Bulgarians",
+        "BSS",
+        "RFESS",
+        "Rear-foot-elevated split squat",
+        "DB Bulgarian split squat"
+      ]
+    },
+    "summary": {
+      "de": "Einbeinige Kniebeuge mit dem hinteren Fuß auf einer Bank und Kurzhanteln in den Händen, die Oberschenkelvorderseite und Gesäß sehr effektiv kräftigt.",
+      "en": "Single-leg squat with the back foot on a bench and dumbbells in your hands that strengthens the quads and glutes very effectively."
+    },
+    "instructions": {
+      "de": [
+        "Halte in jeder Hand eine Kurzhantel, stelle dich etwa einen großen Schritt vor eine Bank und lege den Fußrücken des hinteren Beins darauf.",
+        "Atme ein, spanne den Rumpf an und senke dich gerade nach unten ab, bis der vordere Oberschenkel etwa parallel zum Boden ist.",
+        "Halte unten kurz die Spannung, ohne dich auf das hintere Bein zu stützen.",
+        "Drücke dich über den ganzen vorderen Fuß wieder nach oben und atme dabei aus.",
+        "Mache alle Wiederholungen auf einer Seite und wechsle dann das Bein.",
+        "Lass das vordere Knie nicht nach innen fallen und die vordere Ferse nicht abheben."
+      ],
+      "en": [
+        "Hold a dumbbell in each hand, stand about one big step in front of a bench and rest the top of your back foot on it.",
+        "Breathe in, brace your core and lower yourself straight down until your front thigh is about parallel.",
+        "Hold tension briefly at the bottom without leaning on your back leg.",
+        "Push back up through your whole front foot, breathing out.",
+        "Do all reps on one side, then switch legs.",
+        "Do not let your front knee cave in or your front heel lift."
+      ]
+    },
+    "primaryMuscles": [
+      "QUADS",
+      "GLUTES"
+    ],
+    "secondaryMuscles": [
+      "HAMSTRINGS",
+      "ADDUCTORS",
+      "FOREARMS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "DUMBBELL",
+    "laterality": "UNILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        1706,
+        2750
+      ],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "barbell-bulgarian-split-squat",
+    "name": {
+      "de": "Bulgarian Split Squat (Langhantel)",
+      "en": "Barbell Bulgarian split squat"
+    },
+    "searchTerms": {
+      "de": [
+        "Barbell Bulgarian Split Squat",
+        "Bulgarische Kniebeuge mit Langhantel"
+      ],
+      "en": [
+        "Barbell rear-foot-elevated split squat"
+      ]
+    },
+    "summary": {
+      "de": "Einbeinige Kniebeuge mit dem hinteren Fuß auf einer Bank und der Langhantel auf dem Rücken, die hohe Lasten für Oberschenkelvorderseite und Gesäß erlaubt.",
+      "en": "Single-leg squat with the back foot on a bench and the barbell on your back that allows heavy loads for the quads and glutes."
+    },
+    "instructions": {
+      "de": [
+        "Lege die Stange im Rack auf den oberen Trapez, hebe sie aus und stelle dich etwa einen großen Schritt vor eine Bank; lege den Fußrücken des hinteren Beins darauf.",
+        "Atme ein, spanne den Rumpf an und senke dich gerade nach unten ab, bis der vordere Oberschenkel etwa parallel zum Boden ist.",
+        "Halte unten kurz die Spannung, ohne mit der Stange zu schwanken.",
+        "Drücke dich über den ganzen vorderen Fuß wieder nach oben und atme dabei aus.",
+        "Mache alle Wiederholungen auf einer Seite und wechsle dann das Bein.",
+        "Beginne mit leichtem Gewicht, bis die Balance sicher sitzt, und stelle die Bank nah ans Rack."
+      ],
+      "en": [
+        "Rest the bar on your upper traps in the rack, unrack it and stand about one big step in front of a bench; rest the top of your back foot on it.",
+        "Breathe in, brace your core and lower yourself straight down until your front thigh is about parallel.",
+        "Hold tension briefly at the bottom without letting the bar sway.",
+        "Push back up through your whole front foot, breathing out.",
+        "Do all reps on one side, then switch legs.",
+        "Start light until your balance is solid and place the bench close to the rack."
+      ]
+    },
+    "primaryMuscles": [
+      "QUADS",
+      "GLUTES"
+    ],
+    "secondaryMuscles": [
+      "HAMSTRINGS",
+      "ADDUCTORS",
+      "LOWER_BACK"
+    ],
+    "category": "COMPOUND",
+    "equipment": "BARBELL",
+    "laterality": "UNILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [],
+      "freeExerciseDb": [
+        "One_Leg_Barbell_Squat"
+      ]
+    }
+  },
+  {
+    "key": "bodyweight-step-up",
+    "name": {
+      "de": "Step-up (Körpergewicht)",
+      "en": "Bodyweight step-up"
+    },
+    "searchTerms": {
+      "de": [
+        "Step-ups",
+        "Step Up",
+        "Box Step-up",
+        "Aufsteiger"
+      ],
+      "en": [
+        "Step-up",
+        "Step up",
+        "Box step-up",
+        "Bench step-up"
+      ]
+    },
+    "summary": {
+      "de": "Aufsteigen auf eine Box oder Bank ohne Zusatzgewicht, das Oberschenkelvorderseite und Gesäß einseitig trainiert.",
+      "en": "Stepping up onto a box or bench without added weight that trains the quads and glutes one side at a time."
+    },
+    "instructions": {
+      "de": [
+        "Stelle dich vor eine stabile Box oder Bank, deren Höhe dein Knie etwa im rechten Winkel beugt, und setze einen Fuß vollständig darauf.",
+        "Verlagere das Gewicht auf das obere Bein, atme aus und drücke dich über die Ferse nach oben, bis du gerade auf der Box stehst.",
+        "Stehe oben kurz stabil, das hintere Bein kannst du neben das obere stellen oder in der Luft halten.",
+        "Senke dich langsam mit dem oberen Bein kontrolliert wieder ab, bis der hintere Fuß den Boden berührt, und atme dabei ein.",
+        "Mache alle Wiederholungen auf einer Seite und wechsle dann das Bein.",
+        "Stoße dich nicht mit dem unteren Fuß ab; die Arbeit macht das Bein auf der Box."
+      ],
+      "en": [
+        "Stand in front of a sturdy box or bench whose height bends your knee to about a right angle and place one foot fully on it.",
+        "Shift your weight onto the top leg, breathe out and drive up through your heel until you stand tall on the box.",
+        "Stand stable at the top for a moment; you can place your trailing foot beside the top one or keep it in the air.",
+        "Lower yourself slowly with control on the top leg until your trailing foot touches the floor, breathing in.",
+        "Do all reps on one side, then switch legs.",
+        "Do not push off with the bottom foot; the leg on the box does the work."
+      ]
+    },
+    "primaryMuscles": [
+      "QUADS",
+      "GLUTES"
+    ],
+    "secondaryMuscles": [
+      "HAMSTRINGS",
+      "ADDUCTORS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "BODYWEIGHT",
+    "laterality": "UNILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        981
+      ],
+      "freeExerciseDb": [
+        "Step-up_with_Knee_Raise"
+      ]
+    }
+  },
+  {
+    "key": "dumbbell-step-up",
+    "name": {
+      "de": "Step-up (Kurzhantel)",
+      "en": "Dumbbell step-up"
+    },
+    "searchTerms": {
+      "de": [
+        "Dumbbell Step-up",
+        "Step-ups mit Kurzhanteln"
+      ],
+      "en": [
+        "DB step-up",
+        "Dumbbell step up",
+        "Dumbbell box step-up"
+      ]
+    },
+    "summary": {
+      "de": "Aufsteigen auf eine Box oder Bank mit zwei Kurzhanteln, das Oberschenkelvorderseite und Gesäß einseitig kräftigt.",
+      "en": "Stepping up onto a box or bench with two dumbbells that strengthens the quads and glutes one side at a time."
+    },
+    "instructions": {
+      "de": [
+        "Halte in jeder Hand eine Kurzhantel seitlich neben dem Körper und setze einen Fuß vollständig auf eine stabile Box oder Bank.",
+        "Verlagere das Gewicht auf das obere Bein, atme aus und drücke dich über die Ferse nach oben, bis du gerade auf der Box stehst.",
+        "Stehe oben kurz stabil, ohne den Oberkörper nach vorn zu werfen.",
+        "Senke dich langsam mit dem oberen Bein wieder ab, bis der hintere Fuß den Boden berührt, und atme dabei ein.",
+        "Mache alle Wiederholungen auf einer Seite und wechsle dann das Bein.",
+        "Stoße dich nicht mit dem unteren Fuß ab und lass das obere Knie nicht nach innen fallen."
+      ],
+      "en": [
+        "Hold a dumbbell in each hand at your sides and place one foot fully on a sturdy box or bench.",
+        "Shift your weight onto the top leg, breathe out and drive up through your heel until you stand tall on the box.",
+        "Stand stable at the top for a moment without throwing your torso forward.",
+        "Lower yourself slowly on the top leg until your trailing foot touches the floor, breathing in.",
+        "Do all reps on one side, then switch legs.",
+        "Do not push off with the bottom foot and do not let the top knee cave in."
+      ]
+    },
+    "primaryMuscles": [
+      "QUADS",
+      "GLUTES"
+    ],
+    "secondaryMuscles": [
+      "HAMSTRINGS",
+      "ADDUCTORS",
+      "FOREARMS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "DUMBBELL",
+    "laterality": "UNILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        722
+      ],
+      "freeExerciseDb": [
+        "Dumbbell_Step_Ups"
+      ]
+    }
+  },
+  {
+    "key": "barbell-step-up",
+    "name": {
+      "de": "Step-up (Langhantel)",
+      "en": "Barbell step-up"
+    },
+    "searchTerms": {
+      "de": [
+        "Barbell Step-up",
+        "Step-ups mit Langhantel"
+      ],
+      "en": [
+        "Barbell step up",
+        "Barbell box step-up"
+      ]
+    },
+    "summary": {
+      "de": "Aufsteigen auf eine Box mit der Langhantel auf dem Rücken, das Oberschenkelvorderseite und Gesäß einseitig schwer belastet.",
+      "en": "Stepping up onto a box with the barbell on your back that loads the quads and glutes heavily one side at a time."
+    },
+    "instructions": {
+      "de": [
+        "Lege die Stange im Rack auf den oberen Trapez, hebe sie aus und stelle dich vor eine stabile, nicht zu hohe Box.",
+        "Setze einen Fuß vollständig auf die Box, atme aus und drücke dich über die Ferse nach oben, bis du gerade auf der Box stehst.",
+        "Stehe oben kurz stabil und halte die Stange ruhig.",
+        "Senke dich langsam mit dem oberen Bein wieder ab, bis der hintere Fuß den Boden berührt, und atme dabei ein.",
+        "Mache alle Wiederholungen auf einer Seite und wechsle dann das Bein.",
+        "Wähle eine niedrigere Box als bei Kurzhanteln und beginne leicht, da die Balance mit der Stange schwieriger ist."
+      ],
+      "en": [
+        "Rest the bar on your upper traps in the rack, unrack it and stand in front of a sturdy box that is not too high.",
+        "Place one foot fully on the box, breathe out and drive up through your heel until you stand tall on the box.",
+        "Stand stable at the top for a moment and keep the bar steady.",
+        "Lower yourself slowly on the top leg until your trailing foot touches the floor, breathing in.",
+        "Do all reps on one side, then switch legs.",
+        "Use a lower box than with dumbbells and start light, since balancing the bar is harder."
+      ]
+    },
+    "primaryMuscles": [
+      "QUADS",
+      "GLUTES"
+    ],
+    "secondaryMuscles": [
+      "HAMSTRINGS",
+      "ADDUCTORS",
+      "LOWER_BACK"
+    ],
+    "category": "COMPOUND",
+    "equipment": "BARBELL",
+    "laterality": "UNILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [],
+      "freeExerciseDb": [
+        "Barbell_Step_Ups"
+      ]
+    }
+  }
+]

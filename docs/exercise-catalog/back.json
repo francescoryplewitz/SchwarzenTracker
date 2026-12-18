@@ -1,0 +1,3394 @@
+[
+  {
+    "key": "pull-up",
+    "name": {
+      "de": "Klimmzug",
+      "en": "Pull-up"
+    },
+    "searchTerms": {
+      "de": [
+        "Klimmzüge",
+        "Pull-up",
+        "Pullup",
+        "Pull Up",
+        "Klimmzug im Obergriff"
+      ],
+      "en": [
+        "Pullup",
+        "Pull up",
+        "Pull-ups",
+        "Overhand pull-up"
+      ]
+    },
+    "summary": {
+      "de": "Grundübung mit dem eigenen Körpergewicht für einen breiten Latissimus, unterstützt von oberem Rücken, Bizeps und Unterarmen.",
+      "en": "Bodyweight staple for a wide back that targets the lats, assisted by the upper back, biceps and forearms."
+    },
+    "instructions": {
+      "de": [
+        "Greife die Stange im Obergriff etwas breiter als schulterbreit und hänge dich mit gestreckten Armen daran; die Beine sind gestreckt oder an den Knöcheln gekreuzt.",
+        "Spanne Rumpf und Gesäß an und ziehe die Schulterblätter zuerst nach unten, bevor die Arme beugen.",
+        "Ziehe dich hoch, indem du die Ellbogen Richtung Hüfte führst, bis dein Kinn über der Stange ist, und atme dabei aus.",
+        "Halte oben kurz an und führe die Brust zur Stange, ohne den Kopf nach vorn zu strecken.",
+        "Senke dich kontrolliert ab, bis die Arme wieder ganz gestreckt sind, und atme dabei ein.",
+        "Vermeide Schwung aus Beinen oder Hüfte; wenn du keine sauberen Wiederholungen schaffst, nutze ein Band oder die Klimmzugmaschine.",
+        "Für mehr Widerstand hängst du Gewicht an einen Dip-Gürtel oder klemmst eine Kurzhantel zwischen die Füße."
+      ],
+      "en": [
+        "Grip the bar overhand slightly wider than shoulder width and hang with straight arms; keep your legs straight or crossed at the ankles.",
+        "Brace your core and glutes and pull your shoulder blades down before your arms start to bend.",
+        "Pull yourself up by driving your elbows toward your hips until your chin clears the bar, breathing out.",
+        "Pause briefly at the top and bring your chest toward the bar without craning your head forward.",
+        "Lower yourself under control until your arms are fully straight again, breathing in.",
+        "Avoid swinging from the legs or hips; if you cannot do clean reps yet, use a band or the assisted pull-up machine.",
+        "For more resistance hang weight from a dip belt or hold a dumbbell between your feet."
+      ]
+    },
+    "primaryMuscles": [
+      "LATS"
+    ],
+    "secondaryMuscles": [
+      "UPPER_BACK",
+      "BICEPS",
+      "FOREARMS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "BODYWEIGHT",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        475,
+        2715,
+        1695
+      ],
+      "freeExerciseDb": [
+        "Pullups",
+        "Weighted_Pull_Ups"
+      ]
+    }
+  },
+  {
+    "key": "chin-up",
+    "name": {
+      "de": "Klimmzug im Untergriff",
+      "en": "Chin-up"
+    },
+    "searchTerms": {
+      "de": [
+        "Chin-up",
+        "Chinup",
+        "Chin Up",
+        "Chin-ups",
+        "Klimmzug Untergriff",
+        "Untergriff-Klimmzug"
+      ],
+      "en": [
+        "Chinup",
+        "Chin up",
+        "Chin-ups",
+        "Underhand pull-up",
+        "Reverse-grip pull-up",
+        "Supinated pull-up"
+      ]
+    },
+    "summary": {
+      "de": "Klimmzugvariante im schulterbreiten Untergriff, die den Latissimus trainiert und den Bizeps stärker einbindet.",
+      "en": "Underhand, shoulder-width pull-up that trains the lats and brings the biceps in more strongly."
+    },
+    "instructions": {
+      "de": [
+        "Greife die Stange schulterbreit im Untergriff, sodass die Handflächen zu dir zeigen, und hänge dich mit gestreckten Armen daran.",
+        "Spanne den Rumpf an und ziehe die Schultern weg von den Ohren nach unten.",
+        "Ziehe dich hoch, bis das Kinn über der Stange ist, und halte die Ellbogen dabei nah vor dem Körper; atme dabei aus.",
+        "Halte oben kurz an und spanne Rücken und Bizeps bewusst an.",
+        "Senke dich langsam ab, bis die Arme gestreckt sind, und atme dabei ein.",
+        "Lass die Ellbogen unten nicht ruckartig durchfallen und verzichte auf Schwung aus den Beinen."
+      ],
+      "en": [
+        "Grip the bar underhand at shoulder width so your palms face you and hang with straight arms.",
+        "Brace your core and pull your shoulders down away from your ears.",
+        "Pull yourself up until your chin is over the bar, keeping your elbows close in front of your body, and breathe out.",
+        "Pause briefly at the top and actively squeeze your back and biceps.",
+        "Lower yourself slowly until your arms are straight, breathing in.",
+        "Do not let your elbows snap straight at the bottom and do not use leg swing."
+      ]
+    },
+    "primaryMuscles": [
+      "LATS"
+    ],
+    "secondaryMuscles": [
+      "BICEPS",
+      "UPPER_BACK",
+      "FOREARMS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "BODYWEIGHT",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        152,
+        1292
+      ],
+      "freeExerciseDb": [
+        "Chin-Up"
+      ]
+    }
+  },
+  {
+    "key": "neutral-grip-pull-up",
+    "name": {
+      "de": "Klimmzug mit neutralem Griff",
+      "en": "Neutral-grip pull-up"
+    },
+    "searchTerms": {
+      "de": [
+        "Neutral Grip Pull-up",
+        "Klimmzug im Neutralgriff",
+        "Klimmzug im Hammergriff",
+        "Klimmzug im Parallelgriff"
+      ],
+      "en": [
+        "Hammer-grip pull-up",
+        "Parallel-grip pull-up",
+        "Neutral grip pullup"
+      ]
+    },
+    "summary": {
+      "de": "Klimmzug an parallelen Griffen, der den Latissimus kräftigt und Schultern und Handgelenke schont.",
+      "en": "Pull-up on parallel handles that strengthens the lats while being easy on the shoulders and wrists."
+    },
+    "instructions": {
+      "de": [
+        "Greife die parallelen Griffe so, dass die Handflächen zueinander zeigen, und hänge dich mit gestreckten Armen daran.",
+        "Spanne den Rumpf an und ziehe die Schulterblätter nach unten.",
+        "Ziehe dich hoch, bis das Kinn über den Griffen ist, und führe die Ellbogen dabei nah am Körper nach unten; atme dabei aus.",
+        "Halte oben kurz an, ohne mit dem Kopf über die Griffe zu nicken.",
+        "Senke dich kontrolliert in den gestreckten Hang ab und atme dabei ein.",
+        "Bleib ruhig im Hang, ohne zu schaukeln, und nutze den vollen Bewegungsweg statt halber Wiederholungen."
+      ],
+      "en": [
+        "Grip the parallel handles with your palms facing each other and hang with straight arms.",
+        "Brace your core and pull your shoulder blades down.",
+        "Pull yourself up until your chin clears the handles, driving your elbows down close to your body, and breathe out.",
+        "Pause briefly at the top without nodding your head over the handles.",
+        "Lower yourself under control into a straight-arm hang, breathing in.",
+        "Stay still in the hang without swinging and use the full range of motion instead of half reps."
+      ]
+    },
+    "primaryMuscles": [
+      "LATS"
+    ],
+    "secondaryMuscles": [
+      "BICEPS",
+      "UPPER_BACK",
+      "FOREARMS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "BODYWEIGHT",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        1696,
+        1738
+      ],
+      "freeExerciseDb": [
+        "V-Bar_Pullup"
+      ]
+    }
+  },
+  {
+    "key": "archer-pull-up",
+    "name": {
+      "de": "Archer-Klimmzug",
+      "en": "Archer pull-up"
+    },
+    "searchTerms": {
+      "de": [
+        "Archer Pull-up",
+        "Archer Pullup",
+        "Typewriter-Klimmzug",
+        "Typewriter Pull-up"
+      ],
+      "en": [
+        "Archer pullup",
+        "Typewriter pull-up",
+        "Side-to-side pull-up"
+      ]
+    },
+    "summary": {
+      "de": "Fortgeschrittener Klimmzug, bei dem ein Arm die Hauptarbeit leistet, als Vorstufe zum einarmigen Klimmzug für Latissimus und Bizeps.",
+      "en": "Advanced pull-up in which one arm does most of the work, a step toward the one-arm pull-up for the lats and biceps."
+    },
+    "instructions": {
+      "de": [
+        "Greife die Stange im Obergriff deutlich breiter als schulterbreit und hänge dich mit gestreckten Armen daran.",
+        "Spanne Rumpf und Gesäß an und ziehe die Schulterblätter nach unten.",
+        "Ziehe dich zu einer Hand hin hoch, während der andere Arm gestreckt bleibt und nur stützt; atme dabei aus.",
+        "Bring das Kinn über die Hand der Zugseite und halte kurz an.",
+        "Senke dich kontrolliert in die Mitte ab und atme dabei ein; wechsle dann die Seite oder beende zuerst alle Wiederholungen einer Seite.",
+        "Lass den Stützarm nicht beugen und drehe den Oberkörper nicht ein, sonst verliert die Übung ihren Effekt."
+      ],
+      "en": [
+        "Grip the bar overhand much wider than shoulder width and hang with straight arms.",
+        "Brace your core and glutes and pull your shoulder blades down.",
+        "Pull yourself toward one hand while the other arm stays straight and only assists, breathing out.",
+        "Bring your chin over the hand of the pulling side and pause briefly.",
+        "Lower yourself under control back to the centre, breathing in; then switch sides or finish all reps on one side first.",
+        "Do not bend the assisting arm or twist your torso, otherwise the exercise loses its effect."
+      ]
+    },
+    "primaryMuscles": [
+      "LATS"
+    ],
+    "secondaryMuscles": [
+      "BICEPS",
+      "UPPER_BACK",
+      "FOREARMS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "BODYWEIGHT",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        1545,
+        1607
+      ],
+      "freeExerciseDb": [
+        "Side_To_Side_Chins"
+      ]
+    }
+  },
+  {
+    "key": "machine-assisted-pull-up",
+    "name": {
+      "de": "Klimmzug mit Unterstützung (Maschine)",
+      "en": "Machine-assisted pull-up"
+    },
+    "searchTerms": {
+      "de": [
+        "Assisted Pull-up",
+        "Klimmzugmaschine",
+        "Klimmzug an der Maschine",
+        "Unterstützter Klimmzug",
+        "Gravitron"
+      ],
+      "en": [
+        "Assisted pull-up",
+        "Assisted pull-up machine",
+        "Assisted chin-up",
+        "Gravitron"
+      ]
+    },
+    "summary": {
+      "de": "Klimmzug an der Maschine mit Gegengewicht, der den Latissimus trainiert und den Weg zum freien Klimmzug ebnet.",
+      "en": "Pull-up on a counterweight machine that trains the lats and builds toward the unassisted pull-up."
+    },
+    "instructions": {
+      "de": [
+        "Wähle das Gegengewicht: je mehr Gewicht du einstellst, desto leichter wird die Übung. Knie dich auf das Polster oder stelle dich auf die Trittplatte.",
+        "Greife die Griffe schulterbreit oder breiter und lass dich in den gestreckten Hang absinken; ziehe die Schulterblätter nach unten.",
+        "Ziehe dich hoch, bis das Kinn über den Griffen ist, und führe die Ellbogen Richtung Hüfte; atme dabei aus.",
+        "Halte oben kurz an und spanne den Rücken an.",
+        "Senke dich kontrolliert ab, bis die Arme gestreckt sind, und atme dabei ein.",
+        "Verringere das Gegengewicht schrittweise und achte darauf, dass das Polster dich nicht nach oben katapultiert."
+      ],
+      "en": [
+        "Select the counterweight: the more weight you set, the easier the exercise. Kneel on the pad or stand on the platform.",
+        "Grip the handles shoulder-width or wider, sink into a straight-arm hang and pull your shoulder blades down.",
+        "Pull yourself up until your chin is over the handles, driving your elbows toward your hips, and breathe out.",
+        "Pause briefly at the top and squeeze your back.",
+        "Lower yourself under control until your arms are straight, breathing in.",
+        "Reduce the counterweight step by step and do not let the pad launch you upward."
+      ]
+    },
+    "primaryMuscles": [
+      "LATS"
+    ],
+    "secondaryMuscles": [
+      "BICEPS",
+      "UPPER_BACK"
+    ],
+    "category": "COMPOUND",
+    "equipment": "MACHINE",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        477,
+        1737
+      ],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "band-assisted-pull-up",
+    "name": {
+      "de": "Klimmzug mit Unterstützung (Band)",
+      "en": "Band-assisted pull-up"
+    },
+    "searchTerms": {
+      "de": [
+        "Klimmzug mit Band",
+        "Band-Klimmzug",
+        "Banded Pull-up",
+        "Klimmzug mit Gummiband",
+        "Band Assisted Pull-up"
+      ],
+      "en": [
+        "Banded pull-up",
+        "Resistance band pull-up",
+        "Band pull-up"
+      ]
+    },
+    "summary": {
+      "de": "Klimmzug mit Unterstützung durch ein Widerstandsband, der den Latissimus trainiert und zum freien Klimmzug hinführt.",
+      "en": "Pull-up assisted by a resistance band that trains the lats and leads toward the unassisted pull-up."
+    },
+    "instructions": {
+      "de": [
+        "Schlinge ein Widerstandsband um die Stange und stelle einen Fuß oder ein Knie in die Schlaufe.",
+        "Greife die Stange im Obergriff etwas breiter als schulterbreit, hänge dich mit gestreckten Armen daran und ziehe die Schultern nach unten.",
+        "Ziehe dich hoch, bis das Kinn über der Stange ist, und atme dabei aus.",
+        "Halte oben kurz an, ohne dich vom Band hochschleudern zu lassen.",
+        "Senke dich langsam in den gestreckten Hang ab und atme dabei ein.",
+        "Wechsle mit der Zeit auf ein dünneres Band und halte den Körper gerade, damit du nicht nach vorn pendelst."
+      ],
+      "en": [
+        "Loop a resistance band around the bar and place one foot or knee in the loop.",
+        "Grip the bar overhand slightly wider than shoulder width, hang with straight arms and pull your shoulders down.",
+        "Pull yourself up until your chin is over the bar, breathing out.",
+        "Pause briefly at the top without letting the band fling you upward.",
+        "Lower yourself slowly into a straight-arm hang, breathing in.",
+        "Move to a thinner band over time and keep your body straight so you do not swing forward."
+      ]
+    },
+    "primaryMuscles": [
+      "LATS"
+    ],
+    "secondaryMuscles": [
+      "BICEPS",
+      "UPPER_BACK"
+    ],
+    "category": "COMPOUND",
+    "equipment": "BAND",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        1929
+      ],
+      "freeExerciseDb": [
+        "Band_Assisted_Pull-Up"
+      ]
+    }
+  },
+  {
+    "key": "scapular-pull-up",
+    "name": {
+      "de": "Schulterblatt-Klimmzug",
+      "en": "Scapular pull-up"
+    },
+    "searchTerms": {
+      "de": [
+        "Scapular Pull-up",
+        "Scap Pull-up",
+        "Scapula Pull-up",
+        "Scapula Pulls",
+        "Skapula-Klimmzug"
+      ],
+      "en": [
+        "Scap pull-up",
+        "Scapula pull-up",
+        "Scapula pulls",
+        "Scapular pulls",
+        "Scap pulls"
+      ]
+    },
+    "summary": {
+      "de": "Kurze Zugbewegung nur aus den Schulterblättern, die Latissimus und unteren Trapez kräftigt und den Klimmzug vorbereitet.",
+      "en": "Short pulling movement from the shoulder blades only that strengthens the lats and lower traps and prepares you for pull-ups."
+    },
+    "instructions": {
+      "de": [
+        "Hänge dich im Obergriff schulterbreit mit gestreckten Armen an die Stange und lass die Schultern locker nach oben zu den Ohren steigen.",
+        "Spanne den Rumpf an, damit der Körper nicht schwingt.",
+        "Ziehe die Schulterblätter nach unten und leicht zusammen, sodass sich der Körper ein paar Zentimeter hebt, ohne die Ellbogen zu beugen; atme dabei aus.",
+        "Halte die oberste Position ein bis zwei Sekunden.",
+        "Lass die Schultern kontrolliert wieder nach oben gleiten und atme dabei ein.",
+        "Die Arme bleiben während der ganzen Bewegung gestreckt; sobald du die Ellbogen beugst, wird daraus ein halber Klimmzug."
+      ],
+      "en": [
+        "Hang from the bar with an overhand, shoulder-width grip and straight arms and let your shoulders rise loosely toward your ears.",
+        "Brace your core so your body does not swing.",
+        "Pull your shoulder blades down and slightly together so your body rises a few centimetres without bending your elbows, breathing out.",
+        "Hold the top position for one to two seconds.",
+        "Let your shoulders glide back up under control, breathing in.",
+        "Keep your arms straight throughout; as soon as your elbows bend it turns into a half pull-up."
+      ]
+    },
+    "primaryMuscles": [
+      "LATS"
+    ],
+    "secondaryMuscles": [
+      "UPPER_BACK",
+      "FOREARMS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "BODYWEIGHT",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        1435
+      ],
+      "freeExerciseDb": [
+        "Scapular_Pull-Up"
+      ]
+    }
+  },
+  {
+    "key": "muscle-up",
+    "name": {
+      "de": "Muscle-up",
+      "en": "Muscle-up"
+    },
+    "searchTerms": {
+      "de": [
+        "Muscle Up",
+        "Muscleup",
+        "Bar Muscle-up",
+        "Zugstemme"
+      ],
+      "en": [
+        "Muscle up",
+        "Muscleup",
+        "Bar muscle-up"
+      ]
+    },
+    "summary": {
+      "de": "Anspruchsvolle Kombination aus explosivem Klimmzug und Dip an der Stange für Latissimus, Brust und Trizeps.",
+      "en": "Demanding combination of an explosive pull-up and a dip on a bar for the lats, chest and triceps."
+    },
+    "instructions": {
+      "de": [
+        "Greife die Stange im Obergriff etwa schulterbreit, mit dem Daumen über der Stange, und hänge dich mit gestreckten Armen und angespanntem Rumpf daran.",
+        "Ziehe dich explosiv hoch und führe die Stange dabei Richtung Bauch statt Richtung Kinn; atme vor dem Zug ein.",
+        "Lehne dich am höchsten Punkt nach vorn über die Stange und drehe die Handgelenke schnell nach oben, sodass du in den Stütz über der Stange kommst.",
+        "Drücke dich aus der tiefen Stützposition nach oben, bis die Arme gestreckt sind, und atme dabei aus.",
+        "Senke dich kontrolliert über die Dipposition zurück in den Hang ab.",
+        "Lerne die Übung erst, wenn du etwa zehn saubere Klimmzüge und Dips schaffst, und vermeide Schwung aus der Hüfte (Kipping), bis die Technik sitzt."
+      ],
+      "en": [
+        "Grip the bar overhand about shoulder-width with your thumbs over the bar and hang with straight arms and a braced core.",
+        "Pull yourself up explosively, bringing the bar toward your stomach rather than your chin; breathe in before the pull.",
+        "At the highest point lean forward over the bar and quickly rotate your wrists over the bar so you move into a support above the bar.",
+        "Press up out of the deep support until your arms are straight, breathing out.",
+        "Lower yourself under control through the dip position back into the hang.",
+        "Learn the exercise only once you can do about ten clean pull-ups and dips, and avoid hip swing (kipping) until the technique is solid."
+      ]
+    },
+    "primaryMuscles": [
+      "LATS",
+      "TRICEPS"
+    ],
+    "secondaryMuscles": [
+      "CHEST",
+      "BICEPS",
+      "UPPER_BACK",
+      "FRONT_DELTS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "BODYWEIGHT",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        423
+      ],
+      "freeExerciseDb": [
+        "Muscle_Up"
+      ]
+    }
+  },
+  {
+    "key": "inverted-row",
+    "name": {
+      "de": "Umgekehrtes Rudern",
+      "en": "Inverted row"
+    },
+    "searchTerms": {
+      "de": [
+        "Inverted Row",
+        "Australian Pull-up",
+        "Body Row",
+        "Bodyweight Row",
+        "Australische Klimmzüge",
+        "Rudern mit Körpergewicht"
+      ],
+      "en": [
+        "Australian pull-up",
+        "Body row",
+        "Bodyweight row",
+        "Horizontal pull-up",
+        "Supine row"
+      ]
+    },
+    "summary": {
+      "de": "Ruderübung mit dem eigenen Körpergewicht unter einer Stange, die oberen Rücken und Latissimus kräftigt.",
+      "en": "Bodyweight row under a bar that strengthens the upper back and lats."
+    },
+    "instructions": {
+      "de": [
+        "Stelle eine Stange in der Multipresse oder im Rack etwa auf Hüfthöhe ein, lege dich darunter und greife sie im Obergriff etwas breiter als schulterbreit.",
+        "Strecke die Beine, setze die Fersen auf und spanne Rumpf und Gesäß an, sodass dein Körper von Kopf bis Fuß eine Linie bildet.",
+        "Ziehe die Brust zur Stange, indem du die Schulterblätter zusammenführst und die Ellbogen nach hinten ziehst; atme dabei aus.",
+        "Halte kurz an, wenn die Brust die Stange fast berührt.",
+        "Senke dich kontrolliert ab, bis die Arme gestreckt sind, und atme dabei ein.",
+        "Lass die Hüfte nicht durchhängen; einfacher wird es mit gebeugten Knien oder einer höheren Stange, schwerer mit erhöhten Füßen."
+      ],
+      "en": [
+        "Set a bar in a Smith machine or rack at about hip height, lie underneath and grip it overhand slightly wider than shoulder width.",
+        "Straighten your legs, rest on your heels and brace your core and glutes so your body forms a straight line from head to feet.",
+        "Pull your chest to the bar by squeezing your shoulder blades together and driving your elbows back, breathing out.",
+        "Pause briefly when your chest almost touches the bar.",
+        "Lower yourself under control until your arms are straight, breathing in.",
+        "Do not let your hips sag; bend your knees or raise the bar to make it easier, elevate your feet to make it harder."
+      ]
+    },
+    "primaryMuscles": [
+      "UPPER_BACK",
+      "LATS"
+    ],
+    "secondaryMuscles": [
+      "REAR_DELTS",
+      "BICEPS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "BODYWEIGHT",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        1198,
+        1219
+      ],
+      "freeExerciseDb": [
+        "Inverted_Row",
+        "Bodyweight_Mid_Row"
+      ]
+    }
+  },
+  {
+    "key": "suspension-row",
+    "name": {
+      "de": "Rudern (Schlingentrainer)",
+      "en": "Suspension row"
+    },
+    "searchTerms": {
+      "de": [
+        "TRX-Rudern",
+        "TRX Row",
+        "Ring-Rudern",
+        "Rudern an Ringen",
+        "Suspension Row",
+        "Schlingentrainer-Rudern"
+      ],
+      "en": [
+        "TRX row",
+        "Ring row",
+        "Suspended row",
+        "Suspension trainer row"
+      ]
+    },
+    "summary": {
+      "de": "Ruderübung am Schlingentrainer oder an Ringen, deren Schwierigkeit du über die Körperneigung steuerst, für oberen Rücken und Latissimus.",
+      "en": "Row on a suspension trainer or rings whose difficulty you control with your body angle, for the upper back and lats."
+    },
+    "instructions": {
+      "de": [
+        "Greife beide Griffe, lehne dich mit gestreckten Armen nach hinten und gehe mit den Füßen so weit vor, bis du die gewünschte Neigung hast.",
+        "Spanne Rumpf und Gesäß an, sodass der Körper eine gerade Linie bildet, und drehe die Handflächen zueinander.",
+        "Ziehe dich zu den Griffen hoch, indem du die Ellbogen eng am Körper nach hinten führst und die Schulterblätter zusammenziehst; atme dabei aus.",
+        "Halte kurz an, wenn die Griffe neben der Brust sind.",
+        "Lass dich kontrolliert zurück, bis die Arme gestreckt sind, und atme dabei ein.",
+        "Halte die Hüfte gestreckt und lass die Schultern nicht nach vorn ziehen.",
+        "Für die einarmige Variante führe beide Schlaufen zu einem Griff zusammen, greife mit einer Hand und verhindere, dass sich der Oberkörper aufdreht."
+      ],
+      "en": [
+        "Hold both handles, lean back with straight arms and walk your feet forward until you reach the angle you want.",
+        "Brace your core and glutes so your body forms a straight line, and turn your palms to face each other.",
+        "Pull yourself up to the handles by driving your elbows back close to your body and squeezing your shoulder blades, breathing out.",
+        "Pause briefly when the handles are beside your chest.",
+        "Lower yourself under control until your arms are straight, breathing in.",
+        "Keep your hips extended and do not let your shoulders get pulled forward.",
+        "For the one-arm version combine both straps into one handle, hold it with one hand and stop your torso from rotating open."
+      ]
+    },
+    "primaryMuscles": [
+      "UPPER_BACK",
+      "LATS"
+    ],
+    "secondaryMuscles": [
+      "REAR_DELTS",
+      "BICEPS",
+      "ABS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "SUSPENSION",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        674,
+        959,
+        2678
+      ],
+      "freeExerciseDb": [
+        "Suspended_Row",
+        "Inverted_Row_with_Straps"
+      ]
+    }
+  },
+  {
+    "key": "wide-grip-lat-pulldown",
+    "name": {
+      "de": "Latziehen breit (Kabelzug)",
+      "en": "Wide-grip lat pulldown"
+    },
+    "searchTerms": {
+      "de": [
+        "Latzug",
+        "Latziehen",
+        "Lat Pulldown",
+        "Lat Pull Down",
+        "Latzug breit",
+        "Latziehen zur Brust"
+      ],
+      "en": [
+        "Lat pulldown",
+        "Lat pull-down",
+        "Pulldown",
+        "Wide-grip pulldown",
+        "Cable lat pulldown"
+      ]
+    },
+    "summary": {
+      "de": "Zugübung am Kabelturm mit breiter Stange, die den Latissimus in die Breite trainiert, unterstützt von oberem Rücken und Bizeps.",
+      "en": "Cable pulldown with a wide bar that builds lat width, assisted by the upper back and biceps."
+    },
+    "instructions": {
+      "de": [
+        "Stelle das Kniepolster so ein, dass deine Oberschenkel fest darunter sitzen, und greife die lange Stange im Obergriff deutlich breiter als schulterbreit.",
+        "Setze dich mit gestreckten Armen hin, lehne den Oberkörper leicht nach hinten und ziehe die Schulterblätter nach unten.",
+        "Ziehe die Stange zur oberen Brust, indem du die Ellbogen nach unten und hinten führst; atme dabei aus.",
+        "Halte kurz an, wenn die Stange knapp über der Brust ist, und drücke die Brust leicht heraus.",
+        "Führe die Stange kontrolliert nach oben, bis die Arme gestreckt sind und du eine Dehnung im Latissimus spürst; atme dabei ein.",
+        "Ziehe nicht mit Schwung aus dem Oberkörper und nie hinter den Nacken; die Schultern bleiben unten, weg von den Ohren."
+      ],
+      "en": [
+        "Adjust the knee pad so your thighs are locked under it and grip the long bar overhand well wider than shoulder width.",
+        "Sit down with straight arms, lean your torso back slightly and pull your shoulder blades down.",
+        "Pull the bar to your upper chest by driving your elbows down and back, breathing out.",
+        "Pause briefly with the bar just above your chest and lift your chest slightly.",
+        "Return the bar under control until your arms are straight and you feel a stretch in your lats, breathing in.",
+        "Do not use momentum from your torso and never pull behind your neck; keep your shoulders down away from your ears."
+      ]
+    },
+    "primaryMuscles": [
+      "LATS"
+    ],
+    "secondaryMuscles": [
+      "UPPER_BACK",
+      "BICEPS",
+      "REAR_DELTS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "CABLE",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        355,
+        354,
+        723,
+        2713,
+        1702,
+        258
+      ],
+      "freeExerciseDb": [
+        "Wide-Grip_Lat_Pulldown",
+        "Full_Range-Of-Motion_Lat_Pulldown"
+      ]
+    }
+  },
+  {
+    "key": "close-grip-lat-pulldown",
+    "name": {
+      "de": "Latziehen eng (Kabelzug)",
+      "en": "Close-grip lat pulldown"
+    },
+    "searchTerms": {
+      "de": [
+        "Latzug eng",
+        "Close Grip Lat Pulldown",
+        "Latziehen mit V-Griff",
+        "V-Bar Pulldown",
+        "Latziehen mit neutralem Griff"
+      ],
+      "en": [
+        "V-bar pulldown",
+        "Neutral-grip lat pulldown",
+        "Close-grip pulldown",
+        "V-grip lat pulldown"
+      ]
+    },
+    "summary": {
+      "de": "Latziehen mit engem, neutralem Griff, das den Latissimus über einen langen Bewegungsweg trainiert, unterstützt von Bizeps und oberem Rücken.",
+      "en": "Lat pulldown with a close neutral grip that trains the lats through a long range of motion, assisted by the biceps and upper back."
+    },
+    "instructions": {
+      "de": [
+        "Hänge den engen V-Griff ein, klemme die Oberschenkel unter das Kniepolster und greife den Griff mit zueinander zeigenden Handflächen.",
+        "Sitze aufrecht mit leicht zurückgelehntem Oberkörper und ziehe die Schultern nach unten.",
+        "Ziehe den Griff zur unteren Brust und führe die Ellbogen dabei eng am Körper nach unten; atme dabei aus.",
+        "Halte kurz an, wenn der Griff die Brust fast berührt, und spanne den Latissimus an.",
+        "Lass den Griff kontrolliert nach oben, bis die Arme gestreckt sind und die Schulterblätter mitgehen; atme dabei ein.",
+        "Lehne dich beim Ziehen nicht weit zurück, sonst wird daraus Rudern, und ziehe nicht ruckartig aus den Armen."
+      ],
+      "en": [
+        "Attach the close V-handle, lock your thighs under the knee pad and hold the handle with your palms facing each other.",
+        "Sit upright with your torso leaning back slightly and pull your shoulders down.",
+        "Pull the handle to your lower chest, driving your elbows down close to your body, and breathe out.",
+        "Pause briefly when the handle almost touches your chest and squeeze your lats.",
+        "Let the handle rise under control until your arms are straight and your shoulder blades follow, breathing in.",
+        "Do not lean far back while pulling, otherwise it becomes a row, and do not yank with your arms."
+      ]
+    },
+    "primaryMuscles": [
+      "LATS"
+    ],
+    "secondaryMuscles": [
+      "BICEPS",
+      "UPPER_BACK"
+    ],
+    "category": "COMPOUND",
+    "equipment": "CABLE",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        158,
+        695,
+        1510,
+        1136,
+        259
+      ],
+      "freeExerciseDb": [
+        "Close-Grip_Front_Lat_Pulldown",
+        "V-Bar_Pulldown"
+      ]
+    }
+  },
+  {
+    "key": "underhand-lat-pulldown",
+    "name": {
+      "de": "Latziehen im Untergriff (Kabelzug)",
+      "en": "Underhand lat pulldown"
+    },
+    "searchTerms": {
+      "de": [
+        "Latzug im Untergriff",
+        "Latziehen Untergriff",
+        "Reverse Grip Lat Pulldown",
+        "Underhand Lat Pulldown"
+      ],
+      "en": [
+        "Reverse-grip lat pulldown",
+        "Supinated lat pulldown",
+        "Underhand pulldown"
+      ]
+    },
+    "summary": {
+      "de": "Latziehen mit schulterbreitem Untergriff, das den Latissimus trainiert und den Bizeps stärker mitarbeiten lässt.",
+      "en": "Lat pulldown with a shoulder-width underhand grip that trains the lats and works the biceps harder."
+    },
+    "instructions": {
+      "de": [
+        "Klemme die Oberschenkel unter das Kniepolster und greife die Stange schulterbreit im Untergriff, die Handflächen zeigen zu dir.",
+        "Setze dich mit gestreckten Armen hin, lehne dich leicht zurück und ziehe die Schulterblätter nach unten.",
+        "Ziehe die Stange zur oberen Brust und führe die Ellbogen dabei nah am Körper nach unten; atme dabei aus.",
+        "Halte kurz an und spanne Latissimus und Bizeps an.",
+        "Führe die Stange kontrolliert nach oben, bis die Arme gestreckt sind, und atme dabei ein.",
+        "Halte die Handgelenke gerade und lass die Ellbogen nicht nach außen wandern."
+      ],
+      "en": [
+        "Lock your thighs under the knee pad and grip the bar underhand at shoulder width with your palms facing you.",
+        "Sit down with straight arms, lean back slightly and pull your shoulder blades down.",
+        "Pull the bar to your upper chest, driving your elbows down close to your body, and breathe out.",
+        "Pause briefly and squeeze your lats and biceps.",
+        "Return the bar under control until your arms are straight, breathing in.",
+        "Keep your wrists straight and do not let your elbows drift outward."
+      ]
+    },
+    "primaryMuscles": [
+      "LATS"
+    ],
+    "secondaryMuscles": [
+      "BICEPS",
+      "UPPER_BACK"
+    ],
+    "category": "COMPOUND",
+    "equipment": "CABLE",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        684,
+        1127,
+        1125,
+        1280
+      ],
+      "freeExerciseDb": [
+        "Underhand_Cable_Pulldowns"
+      ]
+    }
+  },
+  {
+    "key": "single-arm-cable-lat-pulldown",
+    "name": {
+      "de": "Einarmiges Latziehen (Kabelzug)",
+      "en": "Single-arm cable lat pulldown"
+    },
+    "searchTerms": {
+      "de": [
+        "Einarmiger Latzug",
+        "Latzug einarmig",
+        "Latziehen einarmig",
+        "Single Arm Lat Pulldown",
+        "One Arm Lat Pulldown"
+      ],
+      "en": [
+        "Single-arm lat pulldown",
+        "One-arm lat pulldown",
+        "Unilateral lat pulldown",
+        "Single-arm pulldown"
+      ]
+    },
+    "summary": {
+      "de": "Einarmiges Latziehen am Kabelzug, das jeden Latissimus einzeln über einen großen Bewegungsweg trainiert und Seitenunterschiede ausgleicht.",
+      "en": "One-arm cable pulldown that trains each lat on its own through a large range of motion and evens out side-to-side differences."
+    },
+    "instructions": {
+      "de": [
+        "Hänge einen Einhandgriff am oberen Kabel ein und knie oder setze dich so davor, dass das Kabel leicht schräg von oben über deinem Arbeitsarm verläuft.",
+        "Greife den Griff mit gestrecktem Arm, lass die Schulter nach oben dehnen und spanne den Rumpf an.",
+        "Ziehe den Ellbogen nach unten an die Seite deines Körpers, bis die Hand neben der Schulter ist; atme dabei aus.",
+        "Halte kurz an und spanne den Latissimus bewusst an.",
+        "Lass den Griff kontrolliert nach oben, bis der Arm gestreckt ist und du die Dehnung an der Seite spürst; atme dabei ein.",
+        "Drehe den Oberkörper nicht mit, um mehr Weg zu machen; die Bewegung kommt aus Schulterblatt und Ellbogen.",
+        "Trainiere erst alle Wiederholungen mit einem Arm und wechsle dann die Seite."
+      ],
+      "en": [
+        "Attach a single handle to the high cable and kneel or sit in front of it so the cable runs slightly diagonally from above your working arm.",
+        "Take the handle with a straight arm, let your shoulder stretch upward and brace your core.",
+        "Pull your elbow down to the side of your body until your hand is beside your shoulder, breathing out.",
+        "Pause briefly and actively squeeze your lat.",
+        "Let the handle rise under control until your arm is straight and you feel the stretch along your side, breathing in.",
+        "Do not rotate your torso to gain range; the movement comes from your shoulder blade and elbow.",
+        "Finish all reps with one arm first, then switch sides."
+      ]
+    },
+    "primaryMuscles": [
+      "LATS"
+    ],
+    "secondaryMuscles": [
+      "BICEPS",
+      "UPPER_BACK"
+    ],
+    "category": "COMPOUND",
+    "equipment": "CABLE",
+    "laterality": "UNILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        1972,
+        2722,
+        1470,
+        1659,
+        1795
+      ],
+      "freeExerciseDb": [
+        "One_Arm_Lat_Pulldown"
+      ]
+    }
+  },
+  {
+    "key": "machine-lat-pulldown",
+    "name": {
+      "de": "Latziehen (Maschine)",
+      "en": "Machine lat pulldown"
+    },
+    "searchTerms": {
+      "de": [
+        "Latzug an der Maschine",
+        "Latzug Maschine",
+        "Machine Lat Pulldown",
+        "Plate Loaded Lat Pulldown"
+      ],
+      "en": [
+        "Lat pulldown machine",
+        "Plate-loaded lat pulldown",
+        "Lever lat pulldown",
+        "Iso-lateral lat pulldown"
+      ]
+    },
+    "summary": {
+      "de": "Geführtes Latziehen an der Hebelmaschine mit festem Bewegungsweg für den Latissimus, unterstützt von oberem Rücken und Bizeps.",
+      "en": "Guided pulldown on a lever machine with a fixed path for the lats, assisted by the upper back and biceps."
+    },
+    "instructions": {
+      "de": [
+        "Stelle Sitz und Kniepolster so ein, dass du die Griffe mit gestreckten Armen gerade noch erreichst und die Oberschenkel fest fixiert sind.",
+        "Greife die Griffe, setze dich aufrecht hin und ziehe die Schulterblätter nach unten.",
+        "Ziehe die Griffe nach unten, bis die Hände etwa auf Höhe der Schultern sind, und führe die Ellbogen zur Hüfte; atme dabei aus.",
+        "Halte unten kurz an und spanne den Rücken an.",
+        "Lass die Griffe kontrolliert nach oben, bis die Arme gestreckt sind, und atme dabei ein.",
+        "Lass das Gewicht zwischen den Wiederholungen nicht aufsetzen und ziehe nicht mit Schwung aus dem Oberkörper.",
+        "Bei Maschinen mit getrennten Hebeln kannst du einarmig ziehen; halte den anderen Griff dann ruhig oben oder lege die Hand ab."
+      ],
+      "en": [
+        "Adjust the seat and knee pad so you can just reach the handles with straight arms and your thighs are locked in.",
+        "Take the handles, sit upright and pull your shoulder blades down.",
+        "Pull the handles down until your hands are about level with your shoulders, driving your elbows toward your hips, and breathe out.",
+        "Pause briefly at the bottom and squeeze your back.",
+        "Let the handles rise under control until your arms are straight, breathing in.",
+        "Do not let the weight rest between reps and do not use momentum from your torso.",
+        "On machines with independent arms you can pull one side at a time; keep the other handle still at the top or rest your hand."
+      ]
+    },
+    "primaryMuscles": [
+      "LATS"
+    ],
+    "secondaryMuscles": [
+      "UPPER_BACK",
+      "BICEPS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "MACHINE",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        2623
+      ],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "band-lat-pulldown",
+    "name": {
+      "de": "Latziehen (Band)",
+      "en": "Band lat pulldown"
+    },
+    "searchTerms": {
+      "de": [
+        "Latzug mit Band",
+        "Latziehen mit Widerstandsband",
+        "Band Lat Pulldown",
+        "Banded Lat Pulldown"
+      ],
+      "en": [
+        "Banded lat pulldown",
+        "Resistance band lat pulldown",
+        "Band pulldown"
+      ]
+    },
+    "summary": {
+      "de": "Latziehen mit einem oben befestigten Widerstandsband für das Training zu Hause, das Latissimus und oberen Rücken kräftigt.",
+      "en": "Pulldown with a resistance band anchored overhead for training at home that strengthens the lats and upper back."
+    },
+    "instructions": {
+      "de": [
+        "Befestige das Band hoch an einer Tür, Stange oder einem Rack, knie dich davor und greife beide Enden mit gestreckten Armen über dem Kopf.",
+        "Rücke so weit zurück, dass das Band schon oben leicht gespannt ist, richte den Oberkörper auf und ziehe die Schultern nach unten.",
+        "Ziehe die Hände zur oberen Brust und führe die Ellbogen nach unten an den Körper; atme dabei aus.",
+        "Halte kurz an und drücke die Schulterblätter nach unten zusammen.",
+        "Lass die Arme kontrolliert gegen den Zug des Bandes nach oben, bis sie gestreckt sind, und atme dabei ein.",
+        "Lass das Band nicht zurückschnappen und prüfe vor jedem Satz, ob die Befestigung sicher hält.",
+        "Einarmig greifst du ein Ende mit einer Hand und ziehst den Ellbogen seitlich an den Körper, ohne den Oberkörper mitzudrehen."
+      ],
+      "en": [
+        "Anchor the band high on a door, bar or rack, kneel in front of it and hold both ends overhead with straight arms.",
+        "Move back until the band is already slightly taut at the top, keep your torso upright and pull your shoulders down.",
+        "Pull your hands to your upper chest, driving your elbows down to your body, and breathe out.",
+        "Pause briefly and squeeze your shoulder blades down and together.",
+        "Let your arms rise under control against the pull of the band until they are straight, breathing in.",
+        "Do not let the band snap back and check that the anchor is secure before every set.",
+        "For the one-arm version hold one end in one hand and pull your elbow down to your side without rotating your torso."
+      ]
+    },
+    "primaryMuscles": [
+      "LATS"
+    ],
+    "secondaryMuscles": [
+      "UPPER_BACK",
+      "BICEPS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "BAND",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "cable-straight-arm-pulldown",
+    "name": {
+      "de": "Überzüge mit gestreckten Armen (Kabelzug)",
+      "en": "Cable straight-arm pulldown"
+    },
+    "searchTerms": {
+      "de": [
+        "Straight Arm Pulldown",
+        "Kabelüberzüge",
+        "Überzüge am Kabelzug",
+        "Lat Pushdown",
+        "Latdrücken",
+        "Cable Pullover"
+      ],
+      "en": [
+        "Straight-arm pulldown",
+        "Stiff-arm pulldown",
+        "Lat pushdown",
+        "Straight-arm pushdown",
+        "Cable pullover"
+      ]
+    },
+    "summary": {
+      "de": "Isolationsübung am Kabelzug, bei der die Arme gestreckt bleiben, damit der Latissimus ohne Bizeps arbeitet.",
+      "en": "Cable isolation exercise with straight arms so the lats work without help from the biceps."
+    },
+    "instructions": {
+      "de": [
+        "Hänge eine gerade Stange oder ein Seil am oberen Kabel ein, greife sie schulterbreit und tritt einen Schritt zurück.",
+        "Beuge dich mit leicht gebeugten Knien und geradem Rücken etwas nach vorn, die Arme sind fast gestreckt vor dir auf Kopfhöhe.",
+        "Ziehe die Stange in einem Bogen mit gestreckten Armen nach unten bis zu den Oberschenkeln; atme dabei aus.",
+        "Halte unten kurz an und spanne den Latissimus an, ohne die Schultern nach vorn rollen zu lassen.",
+        "Führe die Stange im gleichen Bogen kontrolliert zurück nach oben, bis du eine Dehnung im Latissimus spürst; atme dabei ein.",
+        "Beuge die Ellbogen nicht stärker, sonst drückst du mit dem Trizeps, und bewege den Oberkörper nicht mit.",
+        "Einarmig nimmst du einen Einhandgriff und ziehst ihn neben dem Körper nach unten zur Hüfte."
+      ],
+      "en": [
+        "Attach a straight bar or rope to the high cable, grip it shoulder-width and take a step back.",
+        "Hinge forward slightly with soft knees and a flat back, arms almost straight in front of you at head height.",
+        "Pull the bar down in an arc with straight arms to your thighs, breathing out.",
+        "Pause briefly at the bottom and squeeze your lats without letting your shoulders roll forward.",
+        "Return the bar under control along the same arc until you feel a stretch in your lats, breathing in.",
+        "Do not bend your elbows further, otherwise you push with your triceps, and keep your torso still.",
+        "For the one-arm version use a single handle and pull it down beside your body to your hip."
+      ]
+    },
+    "primaryMuscles": [
+      "LATS"
+    ],
+    "secondaryMuscles": [
+      "TRICEPS",
+      "REAR_DELTS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "CABLE",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        628,
+        2712,
+        629,
+        1726,
+        1727,
+        1137
+      ],
+      "freeExerciseDb": [
+        "Straight-Arm_Pulldown",
+        "Rope_Straight-Arm_Pulldown"
+      ]
+    }
+  },
+  {
+    "key": "machine-pullover",
+    "name": {
+      "de": "Pullover (Maschine)",
+      "en": "Machine pullover"
+    },
+    "searchTerms": {
+      "de": [
+        "Pullover-Maschine",
+        "Machine Pullover",
+        "Überzüge an der Maschine",
+        "Nautilus Pullover"
+      ],
+      "en": [
+        "Pullover machine",
+        "Lat pullover machine",
+        "Nautilus pullover"
+      ]
+    },
+    "summary": {
+      "de": "Geführte Überzugbewegung an der Pullover-Maschine, die den Latissimus isoliert über einen großen Bewegungsweg trainiert.",
+      "en": "Guided pullover on the pullover machine that isolates the lats through a large range of motion."
+    },
+    "instructions": {
+      "de": [
+        "Stelle den Sitz so ein, dass deine Schultergelenke auf Höhe der Drehachse liegen, und schnalle dich an, falls ein Gurt vorhanden ist.",
+        "Lege die Ellbogen oder Unterarme an die Polster und lass die Arme hinter dem Kopf nach oben in die Dehnung gehen.",
+        "Drücke die Polster mit den Ellbogen in einem Bogen nach vorn und unten bis vor den Bauch; atme dabei aus.",
+        "Halte unten kurz an und spanne den Latissimus fest an.",
+        "Lass die Polster kontrolliert zurück nach oben, bis du eine deutliche Dehnung spürst, und atme dabei ein.",
+        "Ziehe nicht mit den Händen, sondern führe die Bewegung über die Ellbogen, und vermeide ein Hohlkreuz in der Dehnung."
+      ],
+      "en": [
+        "Adjust the seat so your shoulder joints line up with the pivot point and fasten the belt if there is one.",
+        "Place your elbows or forearms against the pads and let your arms rise behind your head into the stretch.",
+        "Drive the pads forward and down in an arc with your elbows until they are in front of your stomach, breathing out.",
+        "Pause briefly at the bottom and squeeze your lats hard.",
+        "Let the pads return upward under control until you feel a clear stretch, breathing in.",
+        "Do not pull with your hands; lead the movement with your elbows and avoid arching your lower back in the stretch."
+      ]
+    },
+    "primaryMuscles": [
+      "LATS"
+    ],
+    "secondaryMuscles": [
+      "CHEST",
+      "TRICEPS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "MACHINE",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        1384
+      ],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "barbell-bent-over-row",
+    "name": {
+      "de": "Rudern vorgebeugt (Langhantel)",
+      "en": "Barbell bent-over row"
+    },
+    "searchTerms": {
+      "de": [
+        "Langhantelrudern",
+        "Barbell Row",
+        "Bent Over Row",
+        "Vorgebeugtes Rudern",
+        "LH-Rudern",
+        "Rudern mit Langhantel"
+      ],
+      "en": [
+        "Barbell row",
+        "Bent-over row",
+        "Bent-over barbell row",
+        "BB row",
+        "Overhand barbell row"
+      ]
+    },
+    "summary": {
+      "de": "Schwere Grundübung im vorgebeugten Stand für einen dicken oberen Rücken und Latissimus, unterstützt von hinterer Schulter, Bizeps und Rückenstrecker.",
+      "en": "Heavy bent-over compound lift for a thick upper back and lats, assisted by the rear delts, biceps and spinal erectors."
+    },
+    "instructions": {
+      "de": [
+        "Stelle dich hüftbreit hin, greife die Langhantel im Obergriff etwas breiter als schulterbreit und hebe sie mit geradem Rücken vom Boden oder aus dem Rack.",
+        "Beuge die Knie leicht und schiebe die Hüfte nach hinten, bis der Oberkörper etwa 30 bis 45 Grad über der Waagerechten steht; die Stange hängt unter den Schultern.",
+        "Spanne den Rumpf an und ziehe die Stange zum unteren Brustbein oder Bauchnabel, indem du die Ellbogen nach hinten führst; atme dabei aus.",
+        "Halte kurz an, wenn die Stange den Körper berührt, und drücke die Schulterblätter zusammen.",
+        "Senke die Stange kontrolliert, bis die Arme gestreckt sind, und atme dabei ein.",
+        "Halte den Rücken während des ganzen Satzes neutral und richte den Oberkörper beim Ziehen nicht auf; wenn du Schwung brauchst, ist das Gewicht zu schwer."
+      ],
+      "en": [
+        "Stand hip-width apart, grip the barbell overhand slightly wider than shoulder width and lift it with a flat back from the floor or the rack.",
+        "Bend your knees slightly and push your hips back until your torso is about 30 to 45 degrees above horizontal; the bar hangs below your shoulders.",
+        "Brace your core and pull the bar to your lower sternum or belly button by driving your elbows back, breathing out.",
+        "Pause briefly when the bar touches your body and squeeze your shoulder blades together.",
+        "Lower the bar under control until your arms are straight, breathing in.",
+        "Keep your back neutral for the whole set and do not stand up as you pull; if you need momentum the weight is too heavy."
+      ]
+    },
+    "primaryMuscles": [
+      "UPPER_BACK",
+      "LATS"
+    ],
+    "secondaryMuscles": [
+      "REAR_DELTS",
+      "BICEPS",
+      "LOWER_BACK"
+    ],
+    "category": "COMPOUND",
+    "equipment": "BARBELL",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        83,
+        1698,
+        508
+      ],
+      "freeExerciseDb": [
+        "Bent_Over_Barbell_Row"
+      ]
+    }
+  },
+  {
+    "key": "barbell-underhand-row",
+    "name": {
+      "de": "Rudern vorgebeugt im Untergriff (Langhantel)",
+      "en": "Barbell underhand row"
+    },
+    "searchTerms": {
+      "de": [
+        "Langhantelrudern im Untergriff",
+        "Rudern im Untergriff",
+        "Yates Row",
+        "Yates-Rudern",
+        "Reverse Grip Row",
+        "Underhand Barbell Row"
+      ],
+      "en": [
+        "Yates row",
+        "Reverse-grip barbell row",
+        "Reverse-grip bent-over row",
+        "Supinated barbell row",
+        "Underhand bent-over row"
+      ]
+    },
+    "summary": {
+      "de": "Langhantelrudern im Untergriff mit aufrechterem Oberkörper, das den Latissimus betont und den Bizeps stärker einbindet.",
+      "en": "Underhand barbell row with a more upright torso that emphasises the lats and brings in the biceps more."
+    },
+    "instructions": {
+      "de": [
+        "Greife die Langhantel schulterbreit im Untergriff, die Handflächen zeigen nach vorn, und stelle dich hüftbreit hin.",
+        "Beuge die Knie leicht und lehne den Oberkörper mit geradem Rücken etwa 45 Grad nach vorn.",
+        "Spanne den Rumpf an und ziehe die Stange zum Bauchnabel, wobei die Ellbogen eng am Körper nach hinten gehen; atme dabei aus.",
+        "Halte kurz an und spanne Latissimus und oberen Rücken an.",
+        "Senke die Stange kontrolliert, bis die Arme gestreckt sind, und atme dabei ein.",
+        "Ziehe nicht mit den Unterarmen allein und halte die Handgelenke gerade, um den Bizeps-Ansatz zu schonen."
+      ],
+      "en": [
+        "Grip the barbell underhand at shoulder width with your palms facing forward and stand hip-width apart.",
+        "Bend your knees slightly and lean your torso forward about 45 degrees with a flat back.",
+        "Brace your core and pull the bar to your belly button with your elbows travelling back close to your body, breathing out.",
+        "Pause briefly and squeeze your lats and upper back.",
+        "Lower the bar under control until your arms are straight, breathing in.",
+        "Do not pull with your forearms alone and keep your wrists straight to protect the biceps tendon."
+      ]
+    },
+    "primaryMuscles": [
+      "LATS",
+      "UPPER_BACK"
+    ],
+    "secondaryMuscles": [
+      "BICEPS",
+      "REAR_DELTS",
+      "LOWER_BACK"
+    ],
+    "category": "COMPOUND",
+    "equipment": "BARBELL",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        84,
+        1699,
+        2719
+      ],
+      "freeExerciseDb": [
+        "Reverse_Grip_Bent-Over_Rows"
+      ]
+    }
+  },
+  {
+    "key": "pendlay-row",
+    "name": {
+      "de": "Pendlay-Rudern",
+      "en": "Pendlay row"
+    },
+    "searchTerms": {
+      "de": [
+        "Pendlay Row",
+        "Pendlay Rows",
+        "Dead Stop Row"
+      ],
+      "en": [
+        "Pendlay rows",
+        "Barbell Pendlay row",
+        "Dead-stop row",
+        "Dead-stop barbell row"
+      ]
+    },
+    "summary": {
+      "de": "Explosives Langhantelrudern mit waagerechtem Oberkörper, bei dem die Stange jede Wiederholung am Boden startet, für Kraft im oberen Rücken und Latissimus.",
+      "en": "Explosive barbell row with a horizontal torso where every rep starts from the floor, for upper back and lat strength."
+    },
+    "instructions": {
+      "de": [
+        "Stelle dich mit dem Mittelfuß unter die Stange, beuge dich mit geradem Rücken vor, bis der Oberkörper fast waagerecht ist, und greife etwas breiter als schulterbreit.",
+        "Atme ein, spanne Rumpf und Rücken an und lass die Arme gestreckt nach unten hängen.",
+        "Ziehe die Stange explosiv vom Boden zum unteren Brustbein, ohne den Oberkörper anzuheben.",
+        "Berühre den Körper kurz mit der Stange und drücke die Schulterblätter zusammen.",
+        "Setze die Stange kontrolliert wieder auf dem Boden ab, atme aus und baue vor der nächsten Wiederholung die Spannung neu auf.",
+        "Bleib in der waagerechten Position; wenn der Oberkörper bei jedem Zug hochschnellt, ist das Gewicht zu schwer."
+      ],
+      "en": [
+        "Stand with your midfoot under the bar, hinge forward with a flat back until your torso is almost horizontal and grip slightly wider than shoulder width.",
+        "Breathe in, brace your core and back and let your arms hang straight down.",
+        "Pull the bar explosively from the floor to your lower sternum without lifting your torso.",
+        "Touch your body briefly with the bar and squeeze your shoulder blades together.",
+        "Lower the bar under control back to the floor, breathe out and rebuild tension before the next rep.",
+        "Stay in the horizontal position; if your torso jerks up on every pull the weight is too heavy."
+      ]
+    },
+    "primaryMuscles": [
+      "UPPER_BACK",
+      "LATS"
+    ],
+    "secondaryMuscles": [
+      "REAR_DELTS",
+      "BICEPS",
+      "LOWER_BACK"
+    ],
+    "category": "COMPOUND",
+    "equipment": "BARBELL",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        448
+      ],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "seal-row",
+    "name": {
+      "de": "Seal Row",
+      "en": "Seal row"
+    },
+    "searchTerms": {
+      "de": [
+        "Seal Rows",
+        "Barbell Seal Row",
+        "Bankziehen",
+        "Rudern liegend auf der Bank",
+        "Langhantelrudern liegend"
+      ],
+      "en": [
+        "Bench pull",
+        "Prone barbell row",
+        "Lying barbell row"
+      ]
+    },
+    "summary": {
+      "de": "Rudern in Bauchlage auf einer hohen Bank, das oberen Rücken und Latissimus ohne Belastung für den unteren Rücken trainiert.",
+      "en": "Row lying face down on a high bench that trains the upper back and lats without loading the lower back."
+    },
+    "instructions": {
+      "de": [
+        "Lege dich bäuchlings auf eine hohe Flachbank oder eine auf Klötze gestellte Bank, sodass die Arme senkrecht nach unten hängen und die Stange gerade nicht den Boden berührt.",
+        "Greife die Langhantel im Obergriff etwas breiter als schulterbreit und lass die Schultern in die Dehnung sinken.",
+        "Ziehe die Stange zur Unterseite der Bank, indem du die Ellbogen nach hinten und oben führst; atme dabei aus.",
+        "Halte kurz an, wenn die Stange die Bank berührt, und drücke die Schulterblätter zusammen.",
+        "Senke die Stange kontrolliert, bis die Arme gestreckt sind, und atme dabei ein.",
+        "Lass Brust und Hüfte auf der Bank und hebe nicht den Kopf oder das Kinn an, um mehr Weg zu machen."
+      ],
+      "en": [
+        "Lie face down on a high flat bench or a bench set on blocks so your arms hang straight down and the bar just clears the floor.",
+        "Grip the barbell overhand slightly wider than shoulder width and let your shoulders sink into the stretch.",
+        "Pull the bar to the underside of the bench by driving your elbows back and up, breathing out.",
+        "Pause briefly when the bar touches the bench and squeeze your shoulder blades together.",
+        "Lower the bar under control until your arms are straight, breathing in.",
+        "Keep your chest and hips on the bench and do not lift your head or chin to gain range."
+      ]
+    },
+    "primaryMuscles": [
+      "UPPER_BACK",
+      "LATS"
+    ],
+    "secondaryMuscles": [
+      "REAR_DELTS",
+      "BICEPS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "BARBELL",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        510
+      ],
+      "freeExerciseDb": [
+        "Straight_Bar_Bench_Mid_Rows",
+        "Lying_Cambered_Barbell_Row"
+      ]
+    }
+  },
+  {
+    "key": "dumbbell-bent-over-row",
+    "name": {
+      "de": "Rudern vorgebeugt (Kurzhantel)",
+      "en": "Dumbbell bent-over row"
+    },
+    "searchTerms": {
+      "de": [
+        "Kurzhantelrudern vorgebeugt",
+        "Beidarmiges Kurzhantelrudern",
+        "Bent Over Dumbbell Row",
+        "Dumbbell Bent Over Row",
+        "KH-Rudern vorgebeugt"
+      ],
+      "en": [
+        "Bent-over dumbbell row",
+        "Two-arm dumbbell row",
+        "Double dumbbell row"
+      ]
+    },
+    "summary": {
+      "de": "Rudern mit zwei Kurzhanteln im vorgebeugten Stand, das oberen Rücken und Latissimus mit freiem Bewegungsweg für jeden Arm trainiert.",
+      "en": "Bent-over row with two dumbbells that trains the upper back and lats with a free path for each arm."
+    },
+    "instructions": {
+      "de": [
+        "Nimm in jede Hand eine Kurzhantel, stelle dich hüftbreit hin und beuge dich mit leicht gebeugten Knien und geradem Rücken vor, bis der Oberkörper etwa 45 Grad steht.",
+        "Lass die Hanteln mit gestreckten Armen unter den Schultern hängen, die Handflächen zeigen zueinander oder nach hinten.",
+        "Spanne den Rumpf an und ziehe beide Hanteln neben den Körper zur Hüfte, indem du die Ellbogen nach hinten führst; atme dabei aus.",
+        "Halte kurz an und drücke die Schulterblätter zusammen.",
+        "Senke die Hanteln kontrolliert, bis die Arme gestreckt sind, und atme dabei ein.",
+        "Halte den Rücken neutral und den Oberkörper ruhig; wenn er beim Ziehen hochkommt, nimm leichtere Hanteln."
+      ],
+      "en": [
+        "Hold a dumbbell in each hand, stand hip-width apart and hinge forward with soft knees and a flat back until your torso is at about 45 degrees.",
+        "Let the dumbbells hang below your shoulders with straight arms, palms facing each other or facing back.",
+        "Brace your core and pull both dumbbells beside your body toward your hips by driving your elbows back, breathing out.",
+        "Pause briefly and squeeze your shoulder blades together.",
+        "Lower the dumbbells under control until your arms are straight, breathing in.",
+        "Keep your back neutral and your torso still; if it rises as you pull, use lighter dumbbells."
+      ]
+    },
+    "primaryMuscles": [
+      "UPPER_BACK",
+      "LATS"
+    ],
+    "secondaryMuscles": [
+      "REAR_DELTS",
+      "BICEPS",
+      "LOWER_BACK"
+    ],
+    "category": "COMPOUND",
+    "equipment": "DUMBBELL",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        2669,
+        2762
+      ],
+      "freeExerciseDb": [
+        "Bent_Over_Two-Dumbbell_Row",
+        "Bent_Over_Two-Dumbbell_Row_With_Palms_In"
+      ]
+    }
+  },
+  {
+    "key": "one-arm-dumbbell-row",
+    "name": {
+      "de": "Einarmiges Rudern (Kurzhantel)",
+      "en": "One-arm dumbbell row"
+    },
+    "searchTerms": {
+      "de": [
+        "Kurzhantelrudern",
+        "Einarmiges Kurzhantelrudern",
+        "Dumbbell Row",
+        "One Arm Dumbbell Row",
+        "Single Arm Dumbbell Row",
+        "KH-Rudern einarmig"
+      ],
+      "en": [
+        "Dumbbell row",
+        "Single-arm dumbbell row",
+        "One-arm row",
+        "DB row",
+        "Kroc row"
+      ]
+    },
+    "summary": {
+      "de": "Einarmiges Rudern mit Abstützung auf der Bank, das den Latissimus schwer und mit großem Bewegungsweg trainiert, unterstützt von oberem Rücken und Bizeps.",
+      "en": "One-arm row braced on a bench that trains the lats heavily through a large range of motion, assisted by the upper back and biceps."
+    },
+    "instructions": {
+      "de": [
+        "Stütze dich mit einer Hand und dem gleichen Knie auf eine Flachbank oder stelle beide Füße auf den Boden und stütze nur die Hand ab; der Rücken ist gerade und fast waagerecht.",
+        "Greife die Kurzhantel mit der freien Hand und lass sie mit gestrecktem Arm unter der Schulter hängen.",
+        "Ziehe die Hantel zur Hüfte, indem du den Ellbogen nah am Körper nach hinten und oben führst; atme dabei aus.",
+        "Halte kurz an, wenn der Ellbogen hinter dem Oberkörper ist, und spanne den Latissimus an.",
+        "Senke die Hantel kontrolliert, bis der Arm gestreckt ist und die Schulter leicht nach unten in die Dehnung geht; atme dabei ein.",
+        "Drehe den Oberkörper beim Ziehen nicht auf und reiße die Hantel nicht mit Schwung hoch.",
+        "Trainiere erst alle Wiederholungen mit einem Arm und wechsle dann die Seite."
+      ],
+      "en": [
+        "Brace one hand and the same knee on a flat bench, or keep both feet on the floor and support only your hand; your back is flat and almost horizontal.",
+        "Take the dumbbell in your free hand and let it hang below your shoulder with a straight arm.",
+        "Pull the dumbbell toward your hip by driving your elbow back and up close to your body, breathing out.",
+        "Pause briefly when your elbow is behind your torso and squeeze your lat.",
+        "Lower the dumbbell under control until your arm is straight and your shoulder drops slightly into the stretch, breathing in.",
+        "Do not rotate your torso open as you pull and do not yank the dumbbell up with momentum.",
+        "Finish all reps with one arm first, then switch sides."
+      ]
+    },
+    "primaryMuscles": [
+      "LATS",
+      "UPPER_BACK"
+    ],
+    "secondaryMuscles": [
+      "REAR_DELTS",
+      "BICEPS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "DUMBBELL",
+    "laterality": "UNILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        81,
+        1701,
+        1471
+      ],
+      "freeExerciseDb": [
+        "One-Arm_Dumbbell_Row"
+      ]
+    }
+  },
+  {
+    "key": "dumbbell-chest-supported-row",
+    "name": {
+      "de": "Rudern auf der Schrägbank (Kurzhantel)",
+      "en": "Dumbbell chest-supported row"
+    },
+    "searchTerms": {
+      "de": [
+        "Chest Supported Dumbbell Row",
+        "Incline Dumbbell Row",
+        "Schrägbankrudern",
+        "Kurzhantelrudern auf der Schrägbank",
+        "Kurzhantelrudern mit Brustauflage"
+      ],
+      "en": [
+        "Chest-supported dumbbell row",
+        "Incline dumbbell row",
+        "Incline bench dumbbell row",
+        "Prone incline dumbbell row"
+      ]
+    },
+    "summary": {
+      "de": "Rudern in Bauchlage auf der Schrägbank, das oberen Rücken und Latissimus ohne Schwung und ohne Belastung für den unteren Rücken trainiert.",
+      "en": "Row lying face down on an incline bench that trains the upper back and lats without momentum or lower-back loading."
+    },
+    "instructions": {
+      "de": [
+        "Stelle die Bank auf 30 bis 45 Grad, lege dich bäuchlings darauf, sodass die Brust oben am Polster liegt, und stelle die Füße fest auf.",
+        "Lass die Kurzhanteln mit gestreckten Armen senkrecht unter den Schultern hängen.",
+        "Ziehe die Hanteln nach oben neben den Körper, indem du die Ellbogen nach hinten führst und die Schulterblätter zusammenziehst; atme dabei aus.",
+        "Halte kurz an und spanne den oberen Rücken an.",
+        "Senke die Hanteln kontrolliert, bis die Arme gestreckt sind, und atme dabei ein.",
+        "Lass die Brust auf dem Polster und hebe den Kopf nicht an; mit weit abgespreizten Ellbogen trifft die Übung mehr den oberen Rücken, mit engen Ellbogen mehr den Latissimus.",
+        "Einarmig stützt du dich mit der freien Hand an der Bank ab und hältst die Schultern dabei parallel zum Boden."
+      ],
+      "en": [
+        "Set the bench to 30 to 45 degrees, lie face down with your chest at the top of the pad and plant your feet.",
+        "Let the dumbbells hang straight down below your shoulders with straight arms.",
+        "Pull the dumbbells up beside your body by driving your elbows back and squeezing your shoulder blades, breathing out.",
+        "Pause briefly and squeeze your upper back.",
+        "Lower the dumbbells under control until your arms are straight, breathing in.",
+        "Keep your chest on the pad and do not lift your head; flared elbows hit the upper back more, tucked elbows the lats.",
+        "For the one-arm version hold the bench with your free hand and keep your shoulders parallel to the floor."
+      ]
+    },
+    "primaryMuscles": [
+      "UPPER_BACK",
+      "LATS"
+    ],
+    "secondaryMuscles": [
+      "REAR_DELTS",
+      "BICEPS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "DUMBBELL",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        310,
+        1283,
+        1303
+      ],
+      "freeExerciseDb": [
+        "Dumbbell_Incline_Row"
+      ]
+    }
+  },
+  {
+    "key": "kettlebell-row",
+    "name": {
+      "de": "Rudern (Kettlebell)",
+      "en": "Kettlebell row"
+    },
+    "searchTerms": {
+      "de": [
+        "Kettlebell-Rudern",
+        "Kettlebell Row",
+        "KB Row",
+        "Rudern mit Kettlebell",
+        "Kettlebell Bent Over Row"
+      ],
+      "en": [
+        "KB row",
+        "Bent-over kettlebell row",
+        "Kettlebell bent-over row",
+        "One-arm kettlebell row"
+      ]
+    },
+    "summary": {
+      "de": "Vorgebeugtes Rudern mit Kettlebells, das oberen Rücken und Latissimus kräftigt und sich gut für das Training zu Hause eignet.",
+      "en": "Bent-over row with kettlebells that strengthens the upper back and lats and suits training at home."
+    },
+    "instructions": {
+      "de": [
+        "Stelle zwei Kettlebells zwischen deine Füße, beuge dich mit leicht gebeugten Knien und geradem Rücken vor und greife die Griffe mit zueinander zeigenden Handflächen.",
+        "Hebe die Kettlebells etwas vom Boden ab, sodass sie mit gestreckten Armen unter den Schultern hängen, und spanne den Rumpf an.",
+        "Ziehe die Kettlebells zur Hüfte, indem du die Ellbogen eng am Körper nach hinten führst; atme dabei aus.",
+        "Halte kurz an und drücke die Schulterblätter zusammen.",
+        "Senke die Kettlebells kontrolliert, bis die Arme gestreckt sind, und atme dabei ein.",
+        "Halte den Rücken gerade und den Nacken in Verlängerung der Wirbelsäule.",
+        "Einarmig stützt du die freie Hand auf eine Bank oder dein Knie, machst einen kleinen Ausfallschritt und lässt den Oberkörper nicht aufdrehen."
+      ],
+      "en": [
+        "Place two kettlebells between your feet, hinge forward with soft knees and a flat back and grip the handles with your palms facing each other.",
+        "Lift the kettlebells slightly off the floor so they hang below your shoulders with straight arms, and brace your core.",
+        "Pull the kettlebells toward your hips by driving your elbows back close to your body, breathing out.",
+        "Pause briefly and squeeze your shoulder blades together.",
+        "Lower the kettlebells under control until your arms are straight, breathing in.",
+        "Keep your back flat and your neck in line with your spine.",
+        "For the one-arm version rest your free hand on a bench or your knee, take a short staggered stance and do not let your torso rotate open."
+      ]
+    },
+    "primaryMuscles": [
+      "UPPER_BACK",
+      "LATS"
+    ],
+    "secondaryMuscles": [
+      "REAR_DELTS",
+      "BICEPS",
+      "LOWER_BACK"
+    ],
+    "category": "COMPOUND",
+    "equipment": "KETTLEBELL",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [],
+      "freeExerciseDb": [
+        "Two-Arm_Kettlebell_Row",
+        "One-Arm_Kettlebell_Row",
+        "Alternating_Kettlebell_Row"
+      ]
+    }
+  },
+  {
+    "key": "renegade-row",
+    "name": {
+      "de": "Renegade Row",
+      "en": "Renegade row"
+    },
+    "searchTerms": {
+      "de": [
+        "Renegade Rows",
+        "Renegade-Rudern",
+        "Liegestütz-Rudern",
+        "Plank Row"
+      ],
+      "en": [
+        "Renegade rows",
+        "Plank row"
+      ]
+    },
+    "summary": {
+      "de": "Abwechselndes Rudern aus dem Liegestütz auf Kurzhanteln, das Latissimus und oberen Rücken trainiert und den Rumpf stark gegen Rotation fordert.",
+      "en": "Alternating row from a push-up position on dumbbells that trains the lats and upper back and challenges the core to resist rotation."
+    },
+    "instructions": {
+      "de": [
+        "Gehe mit beiden Händen auf zwei Kurzhanteln in den hohen Liegestütz, die Hände unter den Schultern und die Füße etwas breiter als hüftbreit.",
+        "Spanne Rumpf und Gesäß an, sodass der Körper eine gerade Linie bildet.",
+        "Ziehe eine Hantel zur Hüfte, während du dich mit der anderen Hand stabil abstützt; atme dabei aus.",
+        "Halte kurz an, ohne dass die Hüfte zur Seite kippt oder sich aufdreht.",
+        "Setze die Hantel kontrolliert ab, atme ein und wechsle die Seite.",
+        "Je breiter die Füße stehen, desto stabiler bist du; verwende Hanteln mit flachen Seiten, damit sie nicht wegrollen."
+      ],
+      "en": [
+        "Get into a high plank with each hand on a dumbbell, hands under your shoulders and feet slightly wider than hip width.",
+        "Brace your core and glutes so your body forms a straight line.",
+        "Pull one dumbbell toward your hip while the other hand supports you firmly, breathing out.",
+        "Pause briefly without letting your hips tip or rotate to the side.",
+        "Set the dumbbell down under control, breathe in and switch sides.",
+        "The wider your feet, the more stable you are; use dumbbells with flat sides so they do not roll."
+      ]
+    },
+    "primaryMuscles": [
+      "LATS",
+      "UPPER_BACK"
+    ],
+    "secondaryMuscles": [
+      "ABS",
+      "OBLIQUES",
+      "BICEPS",
+      "TRICEPS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "DUMBBELL",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        490,
+        1022
+      ],
+      "freeExerciseDb": [
+        "Alternating_Renegade_Row"
+      ]
+    }
+  },
+  {
+    "key": "landmine-t-bar-row",
+    "name": {
+      "de": "T-Bar-Rudern (Landmine)",
+      "en": "Landmine T-bar row"
+    },
+    "searchTerms": {
+      "de": [
+        "T-Bar Row",
+        "T-Bar-Rudern",
+        "T-Bar Rudern",
+        "T-Hantel-Rudern",
+        "Landmine Row",
+        "Landmine-Rudern"
+      ],
+      "en": [
+        "T-bar row",
+        "T bar row",
+        "Landmine row",
+        "Corner barbell row",
+        "Long bar row"
+      ]
+    },
+    "summary": {
+      "de": "Schweres Rudern an einer einseitig fixierten Langhantel mit V-Griff, das oberen Rücken und Latissimus aufbaut.",
+      "en": "Heavy row on a barbell fixed at one end with a V-handle that builds the upper back and lats."
+    },
+    "instructions": {
+      "de": [
+        "Fixiere ein Ende der Langhantel in einer Landmine oder einer Ecke, belade das freie Ende und stelle dich breitbeinig darüber.",
+        "Hake einen V-Griff unter der Stange ein, beuge dich mit leicht gebeugten Knien und geradem Rücken vor, bis der Oberkörper etwa 45 Grad steht, und hebe die Stange an.",
+        "Spanne den Rumpf an und ziehe die Scheiben zur Brust, indem du die Ellbogen nah am Körper nach hinten führst; atme dabei aus.",
+        "Halte kurz an und drücke die Schulterblätter zusammen.",
+        "Senke die Stange kontrolliert, bis die Arme gestreckt sind, und atme dabei ein.",
+        "Verwende kleine Scheiben für mehr Bewegungsweg und richte den Oberkörper beim Ziehen nicht auf."
+      ],
+      "en": [
+        "Fix one end of the barbell in a landmine or a corner, load the free end and straddle the bar.",
+        "Hook a V-handle under the bar, hinge forward with soft knees and a flat back until your torso is at about 45 degrees and lift the bar.",
+        "Brace your core and pull the plates toward your chest by driving your elbows back close to your body, breathing out.",
+        "Pause briefly and squeeze your shoulder blades together.",
+        "Lower the bar under control until your arms are straight, breathing in.",
+        "Use small plates for more range of motion and do not stand up as you pull."
+      ]
+    },
+    "primaryMuscles": [
+      "UPPER_BACK",
+      "LATS"
+    ],
+    "secondaryMuscles": [
+      "REAR_DELTS",
+      "BICEPS",
+      "LOWER_BACK"
+    ],
+    "category": "COMPOUND",
+    "equipment": "LANDMINE",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        513,
+        919
+      ],
+      "freeExerciseDb": [
+        "Bent_Over_Two-Arm_Long_Bar_Row",
+        "T-Bar_Row_with_Handle"
+      ]
+    }
+  },
+  {
+    "key": "meadows-row",
+    "name": {
+      "de": "Meadows Row",
+      "en": "Meadows row"
+    },
+    "searchTerms": {
+      "de": [
+        "Meadows Rows",
+        "Meadows-Rudern",
+        "Einarmiges Landmine-Rudern",
+        "Single Arm Landmine Row"
+      ],
+      "en": [
+        "Meadows rows",
+        "One-arm landmine row",
+        "Single-arm landmine row"
+      ]
+    },
+    "summary": {
+      "de": "Einarmiges Rudern an der Landmine im versetzten Stand, das den Latissimus mit großem Bewegungsweg trainiert.",
+      "en": "One-arm landmine row in a staggered stance that trains the lats through a large range of motion."
+    },
+    "instructions": {
+      "de": [
+        "Fixiere ein Ende der Langhantel in einer Landmine, belade das freie Ende und stelle dich seitlich neben das Stangenende.",
+        "Mache einen Schritt nach hinten mit dem Bein der Zugseite, beuge dich mit geradem Rücken vor und stütze den freien Unterarm auf dem vorderen Oberschenkel ab.",
+        "Greife das dicke Stangenende im Obergriff und ziehe es zur Hüfte, indem du den Ellbogen nach hinten und oben führst; atme dabei aus.",
+        "Halte kurz an und spanne den Latissimus an.",
+        "Senke die Stange kontrolliert, bis der Arm gestreckt ist und die Schulter in die Dehnung geht; atme dabei ein.",
+        "Drehe den Oberkörper nicht auf und lass die Hüfte ruhig; trainiere erst alle Wiederholungen einer Seite und wechsle dann."
+      ],
+      "en": [
+        "Fix one end of the barbell in a landmine, load the free end and stand side-on next to the end of the bar.",
+        "Step back with the leg on your pulling side, hinge forward with a flat back and rest your free forearm on your front thigh.",
+        "Grip the thick end of the bar overhand and pull it toward your hip by driving your elbow back and up, breathing out.",
+        "Pause briefly and squeeze your lat.",
+        "Lower the bar under control until your arm is straight and your shoulder moves into the stretch, breathing in.",
+        "Do not rotate your torso open and keep your hips still; finish all reps on one side first, then switch."
+      ]
+    },
+    "primaryMuscles": [
+      "LATS",
+      "UPPER_BACK"
+    ],
+    "secondaryMuscles": [
+      "REAR_DELTS",
+      "BICEPS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "LANDMINE",
+    "laterality": "UNILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        1304,
+        1580
+      ],
+      "freeExerciseDb": [
+        "One-Arm_Long_Bar_Row",
+        "Bent_Over_One-Arm_Long_Bar_Row"
+      ]
+    }
+  },
+  {
+    "key": "smith-machine-bent-over-row",
+    "name": {
+      "de": "Rudern vorgebeugt (Multipresse)",
+      "en": "Smith machine bent-over row"
+    },
+    "searchTerms": {
+      "de": [
+        "Rudern an der Multipresse",
+        "Multipressen-Rudern",
+        "Smith Machine Row",
+        "Smith Machine Bent Over Row"
+      ],
+      "en": [
+        "Smith machine row",
+        "Smith row",
+        "Smith bent-over row"
+      ]
+    },
+    "summary": {
+      "de": "Vorgebeugtes Rudern an der Multipresse mit geführter Stange für oberen Rücken und Latissimus.",
+      "en": "Bent-over row in the Smith machine with a guided bar for the upper back and lats."
+    },
+    "instructions": {
+      "de": [
+        "Stelle die Stange der Multipresse etwa auf Kniehöhe ein, stelle dich hüftbreit davor und greife sie im Obergriff etwas breiter als schulterbreit.",
+        "Löse die Stange aus den Haken, beuge die Knie leicht und lehne dich mit geradem Rücken vor, bis der Oberkörper etwa 45 Grad steht.",
+        "Spanne den Rumpf an und ziehe die Stange zum Bauchnabel, indem du die Ellbogen nach hinten führst; atme dabei aus.",
+        "Halte kurz an und drücke die Schulterblätter zusammen.",
+        "Senke die Stange kontrolliert, bis die Arme gestreckt sind, und atme dabei ein.",
+        "Stelle die Sicherheitsanschläge knapp unter den tiefsten Punkt und halte den Oberkörperwinkel während des Satzes konstant."
+      ],
+      "en": [
+        "Set the Smith machine bar at about knee height, stand hip-width apart in front of it and grip it overhand slightly wider than shoulder width.",
+        "Unhook the bar, bend your knees slightly and lean forward with a flat back until your torso is at about 45 degrees.",
+        "Brace your core and pull the bar to your belly button by driving your elbows back, breathing out.",
+        "Pause briefly and squeeze your shoulder blades together.",
+        "Lower the bar under control until your arms are straight, breathing in.",
+        "Set the safety stops just below the lowest point and keep your torso angle constant throughout the set."
+      ]
+    },
+    "primaryMuscles": [
+      "UPPER_BACK",
+      "LATS"
+    ],
+    "secondaryMuscles": [
+      "REAR_DELTS",
+      "BICEPS",
+      "LOWER_BACK"
+    ],
+    "category": "COMPOUND",
+    "equipment": "SMITH_MACHINE",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [],
+      "freeExerciseDb": [
+        "Smith_Machine_Bent_Over_Row"
+      ]
+    }
+  },
+  {
+    "key": "seated-cable-row",
+    "name": {
+      "de": "Rudern sitzend (Kabelzug)",
+      "en": "Seated cable row"
+    },
+    "searchTerms": {
+      "de": [
+        "Kabelrudern",
+        "Rudern am Kabelzug",
+        "Sitzendes Rudern",
+        "Ruderzug",
+        "Seated Cable Row",
+        "Cable Row"
+      ],
+      "en": [
+        "Cable row",
+        "Seated row",
+        "Low row",
+        "Low cable row",
+        "Seated low row",
+        "Long pulley row"
+      ]
+    },
+    "summary": {
+      "de": "Rudern im Sitzen am unteren Kabelzug mit konstanter Spannung für Latissimus und oberen Rücken, unterstützt von Bizeps und hinterer Schulter.",
+      "en": "Seated row on the low cable with constant tension for the lats and upper back, assisted by the biceps and rear delts."
+    },
+    "instructions": {
+      "de": [
+        "Hänge einen engen V-Griff ein, setze dich auf die Bank, stelle die Füße auf die Plattform und beuge die Knie leicht.",
+        "Greife den Griff, setze dich mit geradem Rücken aufrecht hin und lass die Arme gestreckt nach vorn ziehen.",
+        "Ziehe den Griff zum Bauch, indem du die Ellbogen nah am Körper nach hinten führst und die Schulterblätter zusammenziehst; atme dabei aus.",
+        "Halte kurz an und richte die Brust leicht auf, ohne dich nach hinten zu lehnen.",
+        "Lass den Griff kontrolliert nach vorn, bis die Arme gestreckt sind und die Schulterblätter auseinandergehen; atme dabei ein.",
+        "Schaukle nicht mit dem Oberkörper vor und zurück; die Bewegung kommt aus Armen und Schulterblättern, nicht aus dem unteren Rücken.",
+        "Einarmig nimmst du einen Einhandgriff, stützt die freie Hand auf dem Oberschenkel ab und lässt die Schultern parallel."
+      ],
+      "en": [
+        "Attach a close V-handle, sit on the bench, place your feet on the platform and bend your knees slightly.",
+        "Take the handle, sit up tall with a flat back and let your arms be drawn forward straight.",
+        "Pull the handle to your stomach by driving your elbows back close to your body and squeezing your shoulder blades, breathing out.",
+        "Pause briefly and lift your chest slightly without leaning back.",
+        "Let the handle travel forward under control until your arms are straight and your shoulder blades spread, breathing in.",
+        "Do not rock your torso back and forth; the movement comes from your arms and shoulder blades, not your lower back.",
+        "For the one-arm version use a single handle, rest your free hand on your thigh and keep your shoulders square."
+      ]
+    },
+    "primaryMuscles": [
+      "LATS",
+      "UPPER_BACK"
+    ],
+    "secondaryMuscles": [
+      "BICEPS",
+      "REAR_DELTS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "CABLE",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        1117,
+        1928,
+        394,
+        395,
+        512,
+        1621,
+        1637
+      ],
+      "freeExerciseDb": [
+        "Seated_Cable_Rows",
+        "Seated_One-arm_Cable_Pulley_Rows"
+      ]
+    }
+  },
+  {
+    "key": "cable-high-row",
+    "name": {
+      "de": "Hohes Rudern (Kabelzug)",
+      "en": "Cable high row"
+    },
+    "searchTerms": {
+      "de": [
+        "Hohes Kabelrudern",
+        "Rudern am oberen Kabelzug",
+        "Cable High Row",
+        "High Cable Row"
+      ],
+      "en": [
+        "High cable row",
+        "High-pulley row",
+        "Kneeling high pulley row",
+        "High-to-low cable row"
+      ]
+    },
+    "summary": {
+      "de": "Rudern am oberen Kabelzug schräg nach unten, das oberen Rücken und Latissimus trainiert und zwischen Latziehen und Rudern liegt.",
+      "en": "Row from the high cable on a downward angle that trains the upper back and lats and sits between a pulldown and a row."
+    },
+    "instructions": {
+      "de": [
+        "Hänge zwei Einhandgriffe oder ein Seil am oberen Kabel ein und knie oder setze dich so davor, dass das Kabel schräg von oben auf dich zuläuft.",
+        "Greife die Griffe mit gestreckten Armen, richte den Oberkörper auf und spanne den Rumpf an.",
+        "Ziehe die Griffe zur oberen Brust, indem du die Ellbogen nach hinten und unten führst und die Schulterblätter zusammenziehst; atme dabei aus.",
+        "Halte kurz an, wenn die Hände neben der Brust sind.",
+        "Lass die Griffe kontrolliert zurück, bis die Arme gestreckt sind, und atme dabei ein.",
+        "Lehne dich nicht nach hinten, um das Gewicht zu bewegen, und halte die Schultern unten.",
+        "Einarmig ziehst du nur einen Griff und lässt den Oberkörper nicht zur Zugseite aufdrehen."
+      ],
+      "en": [
+        "Attach two single handles or a rope to the high cable and kneel or sit in front of it so the cable runs toward you from above at an angle.",
+        "Take the handles with straight arms, sit tall and brace your core.",
+        "Pull the handles to your upper chest by driving your elbows back and down and squeezing your shoulder blades, breathing out.",
+        "Pause briefly when your hands are beside your chest.",
+        "Let the handles return under control until your arms are straight, breathing in.",
+        "Do not lean back to move the weight and keep your shoulders down.",
+        "For the one-arm version pull a single handle and do not let your torso rotate toward the pulling side."
+      ]
+    },
+    "primaryMuscles": [
+      "UPPER_BACK",
+      "LATS"
+    ],
+    "secondaryMuscles": [
+      "REAR_DELTS",
+      "BICEPS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "CABLE",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        1492,
+        1486
+      ],
+      "freeExerciseDb": [
+        "Kneeling_High_Pulley_Row",
+        "Kneeling_Single-Arm_High_Pulley_Row",
+        "Elevated_Cable_Rows"
+      ]
+    }
+  },
+  {
+    "key": "machine-seated-row",
+    "name": {
+      "de": "Rudern (Maschine)",
+      "en": "Machine seated row"
+    },
+    "searchTerms": {
+      "de": [
+        "Rudermaschine",
+        "Rudern an der Maschine",
+        "Sitzendes Rudern an der Maschine",
+        "Machine Row",
+        "Seated Row Machine"
+      ],
+      "en": [
+        "Machine row",
+        "Seated row machine",
+        "Seated machine row",
+        "Lever seated row",
+        "Chest-supported machine row",
+        "Iso-lateral row"
+      ]
+    },
+    "summary": {
+      "de": "Geführtes Rudern im Sitzen mit Brustpolster, das oberen Rücken und Latissimus ohne Belastung für den unteren Rücken trainiert.",
+      "en": "Guided seated row with a chest pad that trains the upper back and lats without loading the lower back."
+    },
+    "instructions": {
+      "de": [
+        "Stelle Sitz und Brustpolster so ein, dass die Griffe auf Brusthöhe liegen und du sie mit gestreckten Armen gerade noch erreichst.",
+        "Lehne die Brust an das Polster, greife die Griffe und stelle die Füße fest auf.",
+        "Ziehe die Griffe zum Körper, indem du die Ellbogen nach hinten führst und die Schulterblätter zusammenziehst; atme dabei aus.",
+        "Halte kurz an und spanne den oberen Rücken an.",
+        "Lass die Griffe kontrolliert nach vorn, bis die Arme gestreckt sind und die Schulterblätter auseinandergehen; atme dabei ein.",
+        "Lass die Brust am Polster und hebe die Schultern nicht zu den Ohren; mit neutralem Griff und engen Ellbogen arbeitet mehr der Latissimus, mit Obergriff und weiten Ellbogen mehr der obere Rücken.",
+        "Bei Maschinen mit getrennten Hebeln kannst du einarmig rudern; halte den Oberkörper dann gerade am Polster."
+      ],
+      "en": [
+        "Adjust the seat and chest pad so the handles are at chest height and you can just reach them with straight arms.",
+        "Rest your chest against the pad, take the handles and plant your feet.",
+        "Pull the handles toward you by driving your elbows back and squeezing your shoulder blades together, breathing out.",
+        "Pause briefly and squeeze your upper back.",
+        "Let the handles travel forward under control until your arms are straight and your shoulder blades spread, breathing in.",
+        "Keep your chest on the pad and do not shrug toward your ears; a neutral grip with tucked elbows works the lats more, an overhand grip with flared elbows the upper back.",
+        "On machines with independent arms you can row one side at a time; keep your torso square against the pad."
+      ]
+    },
+    "primaryMuscles": [
+      "UPPER_BACK",
+      "LATS"
+    ],
+    "secondaryMuscles": [
+      "REAR_DELTS",
+      "BICEPS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "MACHINE",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        1725,
+        2720,
+        1119,
+        1120,
+        380
+      ],
+      "freeExerciseDb": [
+        "Leverage_Iso_Row"
+      ]
+    }
+  },
+  {
+    "key": "machine-high-row",
+    "name": {
+      "de": "Hohes Rudern (Maschine)",
+      "en": "Machine high row"
+    },
+    "searchTerms": {
+      "de": [
+        "Hohes Rudern an der Maschine",
+        "Machine High Row",
+        "High Row Maschine",
+        "Hammer Strength High Row",
+        "Iso-Lateral High Row"
+      ],
+      "en": [
+        "High row machine",
+        "Lever high row",
+        "Iso-lateral high row",
+        "Hammer Strength high row",
+        "Plate-loaded high row"
+      ]
+    },
+    "summary": {
+      "de": "Geführtes Rudern an der Hebelmaschine schräg von oben nach unten für Latissimus und oberen Rücken.",
+      "en": "Guided lever machine row pulling from high to low for the lats and upper back."
+    },
+    "instructions": {
+      "de": [
+        "Stelle den Sitz so ein, dass du die Griffe mit gestreckten Armen schräg über dir erreichst, und klemme die Oberschenkel unter das Polster.",
+        "Greife die Griffe, setze dich aufrecht hin und ziehe die Schultern nach unten.",
+        "Ziehe die Griffe schräg nach unten und hinten zur Brust, bis die Ellbogen hinter dem Körper sind; atme dabei aus.",
+        "Halte kurz an und drücke die Schulterblätter zusammen.",
+        "Lass die Griffe kontrolliert zurück, bis die Arme gestreckt sind, und atme dabei ein.",
+        "Lehne dich nicht nach hinten und lass das Gewicht zwischen den Wiederholungen nicht aufsetzen.",
+        "Die Hebel arbeiten meist getrennt, sodass du auch einarmig ziehen kannst; halte den Oberkörper dabei gerade."
+      ],
+      "en": [
+        "Adjust the seat so you reach the handles above you at an angle with straight arms, and lock your thighs under the pad.",
+        "Take the handles, sit upright and pull your shoulders down.",
+        "Pull the handles down and back toward your chest until your elbows are behind your body, breathing out.",
+        "Pause briefly and squeeze your shoulder blades together.",
+        "Let the handles return under control until your arms are straight, breathing in.",
+        "Do not lean back and do not let the weight rest between reps.",
+        "The arms usually move independently so you can also pull one side at a time; keep your torso square."
+      ]
+    },
+    "primaryMuscles": [
+      "LATS",
+      "UPPER_BACK"
+    ],
+    "secondaryMuscles": [
+      "REAR_DELTS",
+      "BICEPS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "MACHINE",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [],
+      "freeExerciseDb": [
+        "Leverage_High_Row"
+      ]
+    }
+  },
+  {
+    "key": "machine-chest-supported-t-bar-row",
+    "name": {
+      "de": "T-Bar-Rudern mit Brustauflage (Maschine)",
+      "en": "Machine chest-supported T-bar row"
+    },
+    "searchTerms": {
+      "de": [
+        "T-Bar-Rudern an der Maschine",
+        "T-Bar-Maschine",
+        "T-Bar-Rudern liegend",
+        "Chest Supported T-Bar Row",
+        "Lying T-Bar Row",
+        "T-Bar Row Machine"
+      ],
+      "en": [
+        "Chest-supported T-bar row",
+        "Machine T-bar row",
+        "Lying T-bar row",
+        "Prone T-bar row"
+      ]
+    },
+    "summary": {
+      "de": "T-Bar-Rudern an der Maschine mit Brustauflage, das schwere Lasten für oberen Rücken und Latissimus ohne Belastung für den unteren Rücken erlaubt.",
+      "en": "T-bar row on a chest-supported machine that allows heavy loads for the upper back and lats without loading the lower back."
+    },
+    "instructions": {
+      "de": [
+        "Stelle dich auf die Trittplatte, lege die Brust auf das schräge Polster und greife die Griffe, je nach Ziel breit im Obergriff oder eng neutral.",
+        "Hebe den Hebel aus der Ablage, sodass die Arme gestreckt nach unten hängen, und spanne den Rumpf an.",
+        "Ziehe den Hebel zur Brust, indem du die Ellbogen nach hinten führst und die Schulterblätter zusammenziehst; atme dabei aus.",
+        "Halte kurz an und spanne den Rücken an.",
+        "Senke den Hebel kontrolliert, bis die Arme gestreckt sind, und atme dabei ein.",
+        "Lass die Brust am Polster und drücke nicht mit Knien oder Hüfte nach, um das Gewicht hochzubekommen."
+      ],
+      "en": [
+        "Stand on the foot platform, rest your chest on the angled pad and take the handles, wide and overhand or close and neutral depending on your goal.",
+        "Lift the lever off its rest so your arms hang straight down, and brace your core.",
+        "Pull the lever toward your chest by driving your elbows back and squeezing your shoulder blades, breathing out.",
+        "Pause briefly and squeeze your back.",
+        "Lower the lever under control until your arms are straight, breathing in.",
+        "Keep your chest on the pad and do not push with your knees or hips to get the weight up."
+      ]
+    },
+    "primaryMuscles": [
+      "UPPER_BACK",
+      "LATS"
+    ],
+    "secondaryMuscles": [
+      "REAR_DELTS",
+      "BICEPS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "MACHINE",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [],
+      "freeExerciseDb": [
+        "Lying_T-Bar_Row"
+      ]
+    }
+  },
+  {
+    "key": "band-seated-row",
+    "name": {
+      "de": "Rudern (Band)",
+      "en": "Band seated row"
+    },
+    "searchTerms": {
+      "de": [
+        "Rudern mit Band",
+        "Rudern mit Widerstandsband",
+        "Sitzendes Rudern mit Band",
+        "Theraband-Rudern",
+        "Band Row",
+        "Banded Row"
+      ],
+      "en": [
+        "Band row",
+        "Banded row",
+        "Resistance band row",
+        "Seated band row",
+        "Banded seated row"
+      ]
+    },
+    "summary": {
+      "de": "Rudern im Sitzen mit einem Widerstandsband für das Training zu Hause, das oberen Rücken und Latissimus kräftigt.",
+      "en": "Seated row with a resistance band for training at home that strengthens the upper back and lats."
+    },
+    "instructions": {
+      "de": [
+        "Setze dich mit gestreckten Beinen auf den Boden, lege das Band um die Fußsohlen oder befestige es vor dir auf Fußhöhe und greife beide Enden.",
+        "Richte den Oberkörper auf, halte den Rücken gerade und strecke die Arme nach vorn, sodass das Band leicht gespannt ist.",
+        "Ziehe die Hände zum Bauch, indem du die Ellbogen eng am Körper nach hinten führst und die Schulterblätter zusammenziehst; atme dabei aus.",
+        "Halte kurz an und spanne den oberen Rücken an.",
+        "Lass die Arme kontrolliert gegen den Zug des Bandes nach vorn, bis sie gestreckt sind; atme dabei ein.",
+        "Lehne dich nicht nach hinten und runde den Rücken nicht; für mehr Widerstand greife das Band kürzer.",
+        "Einarmig hältst du nur ein Ende und lässt die Schultern dabei gerade nach vorn zeigen."
+      ],
+      "en": [
+        "Sit on the floor with your legs straight, loop the band around the soles of your feet or anchor it in front of you at foot height and hold both ends.",
+        "Sit tall with a flat back and reach your arms forward so the band is slightly taut.",
+        "Pull your hands to your stomach by driving your elbows back close to your body and squeezing your shoulder blades, breathing out.",
+        "Pause briefly and squeeze your upper back.",
+        "Let your arms move forward under control against the pull of the band until they are straight, breathing in.",
+        "Do not lean back or round your back; hold the band shorter for more resistance.",
+        "For the one-arm version hold only one end and keep your shoulders facing straight forward."
+      ]
+    },
+    "primaryMuscles": [
+      "UPPER_BACK",
+      "LATS"
+    ],
+    "secondaryMuscles": [
+      "BICEPS",
+      "REAR_DELTS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "BAND",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        2635
+      ],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "barbell-shrug",
+    "name": {
+      "de": "Shrugs (Langhantel)",
+      "en": "Barbell shrug"
+    },
+    "searchTerms": {
+      "de": [
+        "Shrugs",
+        "Schulterheben",
+        "Schulterzucken",
+        "Langhantel-Shrugs",
+        "Barbell Shrug",
+        "Barbell Shrugs"
+      ],
+      "en": [
+        "Shrug",
+        "Shrugs",
+        "Barbell shrugs",
+        "Shoulder shrug",
+        "BB shrug"
+      ]
+    },
+    "summary": {
+      "de": "Isolationsübung mit der Langhantel, die den oberen Trapez durch Hochziehen der Schultern kräftigt.",
+      "en": "Barbell isolation exercise that strengthens the upper traps by lifting the shoulders."
+    },
+    "instructions": {
+      "de": [
+        "Stelle dich hüftbreit hin und greife die Langhantel im Obergriff etwa schulterbreit, am besten aus einem Rack auf Oberschenkelhöhe.",
+        "Halte die Stange mit gestreckten Armen vor den Oberschenkeln, stehe aufrecht und spanne den Rumpf an.",
+        "Ziehe die Schultern so weit wie möglich gerade nach oben Richtung Ohren, ohne die Ellbogen zu beugen; atme dabei aus.",
+        "Halte oben ein bis zwei Sekunden und spanne den Trapez fest an.",
+        "Senke die Schultern kontrolliert, bis du eine Dehnung im Nacken spürst, und atme dabei ein.",
+        "Kreise nicht mit den Schultern, sondern bewege sie gerade nach oben und unten, und halte den Kopf neutral, ohne das Kinn vorzuschieben.",
+        "Bei schweren Gewichten helfen Zughilfen, damit der Griff nicht vor dem Trapez ermüdet."
+      ],
+      "en": [
+        "Stand hip-width apart and grip the barbell overhand about shoulder-width, ideally from a rack set at thigh height.",
+        "Hold the bar in front of your thighs with straight arms, stand tall and brace your core.",
+        "Lift your shoulders straight up toward your ears as far as possible without bending your elbows, breathing out.",
+        "Hold the top for one to two seconds and squeeze your traps hard.",
+        "Lower your shoulders under control until you feel a stretch in your neck, breathing in.",
+        "Do not roll your shoulders in circles; move straight up and down and keep your head neutral without jutting your chin.",
+        "With heavy weights use lifting straps so your grip does not fail before your traps."
+      ]
+    },
+    "primaryMuscles": [
+      "TRAPS"
+    ],
+    "secondaryMuscles": [
+      "FOREARMS",
+      "UPPER_BACK"
+    ],
+    "category": "ISOLATION",
+    "equipment": "BARBELL",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        571,
+        1925
+      ],
+      "freeExerciseDb": [
+        "Barbell_Shrug",
+        "Barbell_Shrug_Behind_The_Back"
+      ]
+    }
+  },
+  {
+    "key": "dumbbell-shrug",
+    "name": {
+      "de": "Shrugs (Kurzhantel)",
+      "en": "Dumbbell shrug"
+    },
+    "searchTerms": {
+      "de": [
+        "Kurzhantel-Shrugs",
+        "KH-Shrugs",
+        "Schulterheben mit Kurzhanteln",
+        "Dumbbell Shrug",
+        "Dumbbell Shrugs"
+      ],
+      "en": [
+        "Dumbbell shrugs",
+        "DB shrug",
+        "Dumbbell shoulder shrug"
+      ]
+    },
+    "summary": {
+      "de": "Schulterheben mit Kurzhanteln seitlich am Körper, das den oberen Trapez mit freiem Bewegungsweg trainiert.",
+      "en": "Shoulder shrug with dumbbells at your sides that trains the upper traps with a free range of motion."
+    },
+    "instructions": {
+      "de": [
+        "Nimm in jede Hand eine Kurzhantel, stelle dich hüftbreit hin und lass die Hanteln mit gestreckten Armen seitlich am Körper hängen; die Handflächen zeigen zueinander.",
+        "Stehe aufrecht, spanne den Rumpf an und blicke geradeaus.",
+        "Ziehe die Schultern gerade nach oben Richtung Ohren, ohne die Arme zu beugen; atme dabei aus.",
+        "Halte oben ein bis zwei Sekunden.",
+        "Senke die Schultern kontrolliert ganz ab und atme dabei ein.",
+        "Kreise nicht mit den Schultern, sondern bewege sie gerade nach oben und unten, und halte den Kopf neutral, ohne das Kinn vorzuschieben.",
+        "Einarmig hältst du nur eine Hantel und bleibst aufrecht, ohne dich zur Gegenseite zu neigen."
+      ],
+      "en": [
+        "Hold a dumbbell in each hand, stand hip-width apart and let the dumbbells hang at your sides with straight arms, palms facing each other.",
+        "Stand tall, brace your core and look straight ahead.",
+        "Lift your shoulders straight up toward your ears without bending your arms, breathing out.",
+        "Hold the top for one to two seconds.",
+        "Lower your shoulders all the way under control, breathing in.",
+        "Do not roll your shoulders in circles; move straight up and down and keep your head neutral without jutting your chin.",
+        "For the one-arm version hold a single dumbbell and stay upright without leaning to the other side."
+      ]
+    },
+    "primaryMuscles": [
+      "TRAPS"
+    ],
+    "secondaryMuscles": [
+      "FOREARMS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "DUMBBELL",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        572,
+        570
+      ],
+      "freeExerciseDb": [
+        "Dumbbell_Shrug"
+      ]
+    }
+  },
+  {
+    "key": "smith-machine-shrug",
+    "name": {
+      "de": "Shrugs (Multipresse)",
+      "en": "Smith machine shrug"
+    },
+    "searchTerms": {
+      "de": [
+        "Shrugs an der Multipresse",
+        "Multipressen-Shrugs",
+        "Schulterheben an der Multipresse",
+        "Smith Machine Shrug",
+        "Smith Machine Shrugs"
+      ],
+      "en": [
+        "Smith machine shrugs",
+        "Smith shrug"
+      ]
+    },
+    "summary": {
+      "de": "Schulterheben an der Multipresse mit geführter Stange, das schwere Lasten für den oberen Trapez sicher erlaubt.",
+      "en": "Shoulder shrug in the Smith machine with a guided bar that allows heavy loads for the upper traps safely."
+    },
+    "instructions": {
+      "de": [
+        "Stelle die Stange der Multipresse etwa auf Oberschenkelhöhe ein und greife sie im Obergriff schulterbreit, vor oder hinter dem Körper.",
+        "Löse die Stange aus den Haken, stehe aufrecht mit gestreckten Armen und spanne den Rumpf an.",
+        "Ziehe die Schultern gerade nach oben Richtung Ohren; atme dabei aus.",
+        "Halte oben ein bis zwei Sekunden.",
+        "Senke die Schultern kontrolliert ab und atme dabei ein.",
+        "Kreise nicht mit den Schultern, sondern bewege sie gerade nach oben und unten, und halte den Kopf neutral, ohne das Kinn vorzuschieben."
+      ],
+      "en": [
+        "Set the Smith machine bar at about thigh height and grip it overhand at shoulder width, in front of or behind your body.",
+        "Unhook the bar, stand tall with straight arms and brace your core.",
+        "Lift your shoulders straight up toward your ears, breathing out.",
+        "Hold the top for one to two seconds.",
+        "Lower your shoulders under control, breathing in.",
+        "Do not roll your shoulders in circles; move straight up and down and keep your head neutral without jutting your chin."
+      ]
+    },
+    "primaryMuscles": [
+      "TRAPS"
+    ],
+    "secondaryMuscles": [
+      "FOREARMS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "SMITH_MACHINE",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        575
+      ],
+      "freeExerciseDb": [
+        "Smith_Machine_Behind_the_Back_Shrug"
+      ]
+    }
+  },
+  {
+    "key": "cable-shrug",
+    "name": {
+      "de": "Shrugs (Kabelzug)",
+      "en": "Cable shrug"
+    },
+    "searchTerms": {
+      "de": [
+        "Kabel-Shrugs",
+        "Shrugs am Kabelzug",
+        "Schulterheben am Kabelzug",
+        "Cable Shrug",
+        "Cable Shrugs"
+      ],
+      "en": [
+        "Cable shrugs",
+        "Low-cable shrug",
+        "Cable shoulder shrug"
+      ]
+    },
+    "summary": {
+      "de": "Schulterheben am unteren Kabelzug mit gleichmäßiger Spannung über den ganzen Weg für den oberen Trapez.",
+      "en": "Shoulder shrug on the low cable with even tension through the whole range for the upper traps."
+    },
+    "instructions": {
+      "de": [
+        "Hänge eine gerade Stange am unteren Kabel ein oder nimm zwei Einhandgriffe von zwei unteren Kabeln und stelle dich nah davor.",
+        "Halte die Stange oder die Griffe mit gestreckten Armen, stehe aufrecht und spanne den Rumpf an.",
+        "Ziehe die Schultern gerade nach oben Richtung Ohren; atme dabei aus.",
+        "Halte oben ein bis zwei Sekunden.",
+        "Senke die Schultern kontrolliert ab, bis du eine Dehnung spürst, und atme dabei ein.",
+        "Kreise nicht mit den Schultern, sondern bewege sie gerade nach oben und unten, und halte den Kopf neutral, ohne das Kinn vorzuschieben.",
+        "Einarmig stellst du dich seitlich zum Kabel und ziehst nur eine Schulter hoch, ohne dich zur Seite zu neigen."
+      ],
+      "en": [
+        "Attach a straight bar to the low cable or take two single handles from two low cables and stand close in front.",
+        "Hold the bar or handles with straight arms, stand tall and brace your core.",
+        "Lift your shoulders straight up toward your ears, breathing out.",
+        "Hold the top for one to two seconds.",
+        "Lower your shoulders under control until you feel a stretch, breathing in.",
+        "Do not roll your shoulders in circles; move straight up and down and keep your head neutral without jutting your chin.",
+        "For the one-arm version stand side-on to the cable and shrug one shoulder without leaning to the side."
+      ]
+    },
+    "primaryMuscles": [
+      "TRAPS"
+    ],
+    "secondaryMuscles": [
+      "FOREARMS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "CABLE",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        1472
+      ],
+      "freeExerciseDb": [
+        "Cable_Shrugs"
+      ]
+    }
+  },
+  {
+    "key": "machine-shrug",
+    "name": {
+      "de": "Shrugs (Maschine)",
+      "en": "Machine shrug"
+    },
+    "searchTerms": {
+      "de": [
+        "Shrug-Maschine",
+        "Shrugs an der Maschine",
+        "Schulterheben an der Maschine",
+        "Machine Shrug",
+        "Machine Shrugs"
+      ],
+      "en": [
+        "Machine shrugs",
+        "Shrug machine",
+        "Lever shrug",
+        "Calf-machine shrug"
+      ]
+    },
+    "summary": {
+      "de": "Schulterheben an der Shrug- oder Wadenmaschine mit Schulterpolstern oder Griffen, das den oberen Trapez schwer und ohne Griffbelastung trainiert.",
+      "en": "Shoulder shrug on a shrug or calf machine with shoulder pads or handles that trains the upper traps heavily without taxing your grip."
+    },
+    "instructions": {
+      "de": [
+        "Stelle dich in die Maschine, sodass die Schulterpolster auf deinen Schultern liegen oder die Griffe neben deinen Händen sind, und stehe aufrecht mit gestreckten Armen.",
+        "Spanne den Rumpf an und halte die Knie leicht gebeugt.",
+        "Drücke die Schultern gerade nach oben Richtung Ohren; atme dabei aus.",
+        "Halte oben ein bis zwei Sekunden.",
+        "Senke die Schultern kontrolliert ab und atme dabei ein.",
+        "Hebe das Gewicht nicht mit Beinen oder Waden an, sondern nur mit den Schultern, und halte den Kopf neutral."
+      ],
+      "en": [
+        "Step into the machine so the shoulder pads rest on your shoulders or the handles are beside your hands, and stand tall with straight arms.",
+        "Brace your core and keep your knees slightly bent.",
+        "Push your shoulders straight up toward your ears, breathing out.",
+        "Hold the top for one to two seconds.",
+        "Lower your shoulders under control, breathing in.",
+        "Do not lift the weight with your legs or calves, only with your shoulders, and keep your head neutral."
+      ]
+    },
+    "primaryMuscles": [
+      "TRAPS"
+    ],
+    "secondaryMuscles": [
+      "FOREARMS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "MACHINE",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [],
+      "freeExerciseDb": [
+        "Leverage_Shrug",
+        "Calf-Machine_Shoulder_Shrug"
+      ]
+    }
+  },
+  {
+    "key": "trap-bar-shrug",
+    "name": {
+      "de": "Shrugs (Trap-Bar)",
+      "en": "Trap bar shrug"
+    },
+    "searchTerms": {
+      "de": [
+        "Trap-Bar-Shrugs",
+        "Trap Bar Shrug",
+        "Hex-Bar-Shrugs",
+        "Hex Bar Shrug",
+        "Schulterheben mit Trap-Bar"
+      ],
+      "en": [
+        "Trap bar shrugs",
+        "Hex bar shrug",
+        "Hex bar shrugs"
+      ]
+    },
+    "summary": {
+      "de": "Schulterheben mit der Trap-Bar, deren seitliche Griffe eine natürliche Armhaltung und schwere Lasten für den oberen Trapez erlauben.",
+      "en": "Shoulder shrug with the trap bar, whose side handles allow a natural arm position and heavy loads for the upper traps."
+    },
+    "instructions": {
+      "de": [
+        "Stelle dich in die Mitte der Trap-Bar, greife die hohen Griffe und hebe die Stange mit geradem Rücken wie beim Kreuzheben an.",
+        "Stehe aufrecht mit gestreckten Armen, die Handflächen zeigen zum Körper, und spanne den Rumpf an.",
+        "Ziehe die Schultern gerade nach oben Richtung Ohren; atme dabei aus.",
+        "Halte oben ein bis zwei Sekunden.",
+        "Senke die Schultern kontrolliert ab und atme dabei ein.",
+        "Kreise nicht mit den Schultern, sondern bewege sie gerade nach oben und unten, und halte den Kopf neutral, ohne das Kinn vorzuschieben."
+      ],
+      "en": [
+        "Stand in the middle of the trap bar, grip the high handles and lift the bar with a flat back as in a deadlift.",
+        "Stand tall with straight arms, palms facing your body, and brace your core.",
+        "Lift your shoulders straight up toward your ears, breathing out.",
+        "Hold the top for one to two seconds.",
+        "Lower your shoulders under control, breathing in.",
+        "Do not roll your shoulders in circles; move straight up and down and keep your head neutral without jutting your chin."
+      ]
+    },
+    "primaryMuscles": [
+      "TRAPS"
+    ],
+    "secondaryMuscles": [
+      "FOREARMS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "TRAP_BAR",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "barbell-deadlift",
+    "name": {
+      "de": "Kreuzheben (Langhantel)",
+      "en": "Barbell deadlift"
+    },
+    "searchTerms": {
+      "de": [
+        "Kreuzheben",
+        "Deadlift",
+        "Deadlifts",
+        "Konventionelles Kreuzheben",
+        "Conventional Deadlift",
+        "Langhantel-Kreuzheben"
+      ],
+      "en": [
+        "Deadlift",
+        "Deadlifts",
+        "Conventional deadlift",
+        "DL"
+      ]
+    },
+    "summary": {
+      "de": "Schwere Grundübung, bei der die Langhantel vom Boden gehoben wird, für die gesamte hintere Kette mit Schwerpunkt auf Rückenstrecker und Gesäß.",
+      "en": "Heavy foundational lift that raises the barbell from the floor and trains the whole posterior chain with a focus on the spinal erectors and glutes."
+    },
+    "instructions": {
+      "de": [
+        "Stelle dich hüftbreit hin, sodass die Stange über der Fußmitte liegt, und greife sie knapp außerhalb der Beine im Obergriff oder Kreuzgriff.",
+        "Beuge die Knie, bis die Schienbeine die Stange berühren, bring den Rücken in eine gerade Position, die Brust hoch und die Schultern knapp vor der Stange; ziehe die Stange auf Spannung.",
+        "Atme tief ein, spanne den Rumpf fest an und drücke die Füße in den Boden, sodass die Stange nah an den Beinen nach oben gleitet.",
+        "Strecke Hüfte und Knie oben gleichzeitig vollständig, ohne dich nach hinten zu lehnen.",
+        "Senke die Stange kontrolliert, indem du zuerst die Hüfte nach hinten schiebst und dann die Knie beugst, sobald die Stange die Knie passiert hat; atme nach dem Absetzen aus.",
+        "Halte den Rücken während der ganzen Bewegung neutral; wenn er sich rundet, ist das Gewicht zu schwer.",
+        "Reiße die Stange nicht vom Boden, sondern baue erst Spannung auf; Zughilfen oder Magnesia helfen, wenn der Griff zuerst versagt."
+      ],
+      "en": [
+        "Stand hip-width apart with the bar over your midfoot and grip it just outside your legs with an overhand or mixed grip.",
+        "Bend your knees until your shins touch the bar, set your back flat, chest up and shoulders just in front of the bar, and pull the slack out of the bar.",
+        "Take a deep breath, brace your core hard and push your feet into the floor so the bar slides up close to your legs.",
+        "Fully extend your hips and knees together at the top without leaning back.",
+        "Lower the bar under control by pushing your hips back first and bending your knees once the bar has passed them; breathe out after setting it down.",
+        "Keep your back neutral throughout; if it rounds the weight is too heavy.",
+        "Do not jerk the bar off the floor but build tension first; straps or chalk help if your grip fails first."
+      ]
+    },
+    "primaryMuscles": [
+      "LOWER_BACK",
+      "GLUTES"
+    ],
+    "secondaryMuscles": [
+      "HAMSTRINGS",
+      "QUADS",
+      "TRAPS",
+      "LATS",
+      "FOREARMS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "BARBELL",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        184,
+        604
+      ],
+      "freeExerciseDb": [
+        "Barbell_Deadlift",
+        "Deadlift_with_Bands",
+        "Deadlift_with_Chains",
+        "Reverse_Band_Deadlift"
+      ]
+    }
+  },
+  {
+    "key": "deficit-deadlift",
+    "name": {
+      "de": "Defizit-Kreuzheben",
+      "en": "Deficit deadlift"
+    },
+    "searchTerms": {
+      "de": [
+        "Defizit Kreuzheben",
+        "Kreuzheben mit Defizit",
+        "Kreuzheben erhöht",
+        "Deficit Deadlift",
+        "Deficit Deadlifts"
+      ],
+      "en": [
+        "Deficit deadlifts",
+        "Elevated deadlift"
+      ]
+    },
+    "summary": {
+      "de": "Kreuzheben von einer erhöhten Plattform, das den Bewegungsweg verlängert und die Kraft vom Boden weg für Rückenstrecker, Gesäß und hintere Oberschenkelmuskulatur steigert.",
+      "en": "Deadlift from a raised platform that lengthens the range of motion and builds strength off the floor for the spinal erectors, glutes and hamstrings."
+    },
+    "instructions": {
+      "de": [
+        "Stelle dich auf eine stabile Erhöhung von etwa 3 bis 10 Zentimetern, sodass die Stange über der Fußmitte liegt.",
+        "Greife die Stange schulterbreit, beuge die Knie tiefer als beim normalen Kreuzheben und bring den Rücken in eine gerade Position.",
+        "Atme tief ein, spanne den Rumpf an und drücke dich vom Boden weg, während die Stange nah an den Schienbeinen nach oben gleitet.",
+        "Strecke Hüfte und Knie oben vollständig, ohne dich nach hinten zu lehnen.",
+        "Senke die Stange kontrolliert zurück auf den Boden und atme aus.",
+        "Verwende deutlich weniger Gewicht als beim normalen Kreuzheben und nur so viel Erhöhung, wie du mit geradem Rücken schaffst."
+      ],
+      "en": [
+        "Stand on a stable platform about 3 to 10 centimetres high with the bar over your midfoot.",
+        "Grip the bar at shoulder width, bend your knees deeper than in a regular deadlift and set your back flat.",
+        "Take a deep breath, brace your core and push away from the floor while the bar slides up close to your shins.",
+        "Fully extend your hips and knees at the top without leaning back.",
+        "Lower the bar under control back to the floor and breathe out.",
+        "Use clearly less weight than in a regular deadlift and only as much height as you can handle with a flat back."
+      ]
+    },
+    "primaryMuscles": [
+      "LOWER_BACK",
+      "GLUTES"
+    ],
+    "secondaryMuscles": [
+      "HAMSTRINGS",
+      "QUADS",
+      "TRAPS",
+      "FOREARMS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "BARBELL",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        189
+      ],
+      "freeExerciseDb": [
+        "Deficit_Deadlift"
+      ]
+    }
+  },
+  {
+    "key": "rack-pull",
+    "name": {
+      "de": "Rack Pull",
+      "en": "Rack pull"
+    },
+    "searchTerms": {
+      "de": [
+        "Rack Pulls",
+        "Rackpull",
+        "Rack Deadlift",
+        "Kreuzheben aus dem Rack",
+        "Teilkreuzheben"
+      ],
+      "en": [
+        "Rack pulls",
+        "Rack deadlift",
+        "Partial deadlift"
+      ]
+    },
+    "summary": {
+      "de": "Teilbewegung des Kreuzhebens aus erhöhter Position im Rack, die mit schweren Lasten Rückenstrecker, oberen Trapez und Griffkraft trainiert.",
+      "en": "Partial deadlift from a raised position in the rack that trains the spinal erectors, upper traps and grip with heavy loads."
+    },
+    "instructions": {
+      "de": [
+        "Lege die Stange im Rack auf die Sicherheitsablagen knapp unter oder über Kniehöhe.",
+        "Stelle dich hüftbreit davor, greife die Stange knapp außerhalb der Beine, schiebe die Hüfte nach hinten und bring den Rücken in eine gerade Position.",
+        "Atme tief ein, spanne den Rumpf an und strecke Hüfte und Knie, bis du aufrecht stehst.",
+        "Ziehe oben die Schultern nach hinten, ohne dich nach hinten zu lehnen.",
+        "Senke die Stange kontrolliert zurück auf die Ablagen und atme aus.",
+        "Lass die Stange nicht auf die Ablagen fallen und halte den Rücken auch bei schweren Gewichten neutral."
+      ],
+      "en": [
+        "Rest the bar in the rack on the safety arms just below or above knee height.",
+        "Stand hip-width apart in front of it, grip the bar just outside your legs, push your hips back and set your back flat.",
+        "Take a deep breath, brace your core and extend your hips and knees until you stand tall.",
+        "Pull your shoulders back at the top without leaning back.",
+        "Lower the bar under control back onto the safety arms and breathe out.",
+        "Do not drop the bar onto the safety arms and keep your back neutral even with heavy weights."
+      ]
+    },
+    "primaryMuscles": [
+      "LOWER_BACK",
+      "TRAPS"
+    ],
+    "secondaryMuscles": [
+      "GLUTES",
+      "HAMSTRINGS",
+      "UPPER_BACK",
+      "FOREARMS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "BARBELL",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        484
+      ],
+      "freeExerciseDb": [
+        "Rack_Pulls",
+        "Rack_Pull_with_Bands"
+      ]
+    }
+  },
+  {
+    "key": "dumbbell-deadlift",
+    "name": {
+      "de": "Kreuzheben (Kurzhantel)",
+      "en": "Dumbbell deadlift"
+    },
+    "searchTerms": {
+      "de": [
+        "Kurzhantel-Kreuzheben",
+        "Kreuzheben mit Kurzhanteln",
+        "KH-Kreuzheben",
+        "Dumbbell Deadlift",
+        "DB Deadlift"
+      ],
+      "en": [
+        "Dumbbell deadlifts",
+        "DB deadlift"
+      ]
+    },
+    "summary": {
+      "de": "Kreuzheben mit zwei Kurzhanteln neben den Beinen für Rückenstrecker, Gesäß und Beine, gut geeignet für das Training zu Hause.",
+      "en": "Deadlift with two dumbbells beside your legs for the spinal erectors, glutes and legs, well suited to training at home."
+    },
+    "instructions": {
+      "de": [
+        "Stelle dich hüftbreit hin und platziere die Kurzhanteln seitlich neben deinen Füßen.",
+        "Beuge Hüfte und Knie, greife die Hanteln mit zueinander zeigenden Handflächen und bring den Rücken in eine gerade Position, die Brust hoch.",
+        "Atme ein, spanne den Rumpf an und drücke die Füße in den Boden, bis du aufrecht stehst und die Hanteln neben den Oberschenkeln hängen.",
+        "Strecke oben Hüfte und Knie vollständig, ohne dich nach hinten zu lehnen.",
+        "Senke die Hanteln kontrolliert bis zum Boden, indem du die Hüfte nach hinten schiebst und die Knie beugst; atme dabei aus.",
+        "Halte den Rücken neutral und die Hanteln nah am Körper."
+      ],
+      "en": [
+        "Stand hip-width apart and place the dumbbells beside your feet.",
+        "Bend at your hips and knees, grip the dumbbells with your palms facing each other and set your back flat with your chest up.",
+        "Breathe in, brace your core and push your feet into the floor until you stand tall with the dumbbells hanging beside your thighs.",
+        "Fully extend your hips and knees at the top without leaning back.",
+        "Lower the dumbbells under control to the floor by pushing your hips back and bending your knees, breathing out.",
+        "Keep your back neutral and the dumbbells close to your body."
+      ]
+    },
+    "primaryMuscles": [
+      "LOWER_BACK",
+      "GLUTES"
+    ],
+    "secondaryMuscles": [
+      "HAMSTRINGS",
+      "QUADS",
+      "TRAPS",
+      "FOREARMS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "DUMBBELL",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [
+        1370
+      ],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "back-extension",
+    "name": {
+      "de": "Rückenstrecker (Körpergewicht)",
+      "en": "Back extension"
+    },
+    "searchTerms": {
+      "de": [
+        "Hyperextension",
+        "Hyperextensions",
+        "Hypers",
+        "Back Extension",
+        "Rückenstrecken",
+        "Rumpfheben"
+      ],
+      "en": [
+        "Hyperextension",
+        "Hyperextensions",
+        "Hypers",
+        "Back raise",
+        "Roman chair back extension",
+        "45-degree back extension"
+      ]
+    },
+    "summary": {
+      "de": "Rumpfheben auf der Hyperextension-Bank für die Rückenstrecker, unterstützt von Gesäß und hinterer Oberschenkelmuskulatur.",
+      "en": "Torso raise on the hyperextension bench for the spinal erectors, assisted by the glutes and hamstrings."
+    },
+    "instructions": {
+      "de": [
+        "Stelle das Polster so ein, dass deine Hüfte knapp darüber frei beweglich ist, hake die Füße unter die Fersenpolster und verschränke die Arme vor der Brust.",
+        "Strecke den Körper in eine gerade Linie von Kopf bis Fuß und spanne Rumpf und Gesäß an.",
+        "Senke den Oberkörper kontrolliert ab, bis du eine Dehnung im hinteren Oberschenkel spürst; atme dabei ein.",
+        "Halte am tiefsten Punkt kurz an, ohne locker zu lassen.",
+        "Hebe den Oberkörper wieder an, bis er mit den Beinen eine Linie bildet, und atme dabei aus.",
+        "Überstrecke oben nicht ins Hohlkreuz und schwinge nicht; für mehr Widerstand halte eine Hantelscheibe vor der Brust."
+      ],
+      "en": [
+        "Adjust the pad so your hips can move freely just above it, hook your feet under the heel pads and cross your arms over your chest.",
+        "Extend your body into a straight line from head to feet and brace your core and glutes.",
+        "Lower your torso under control until you feel a stretch in the back of your thighs, breathing in.",
+        "Pause briefly at the lowest point without relaxing.",
+        "Raise your torso again until it is in line with your legs, breathing out.",
+        "Do not hyperextend into an arched back at the top and do not swing; hold a weight plate against your chest for more resistance."
+      ]
+    },
+    "primaryMuscles": [
+      "LOWER_BACK"
+    ],
+    "secondaryMuscles": [
+      "GLUTES",
+      "HAMSTRINGS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "BODYWEIGHT",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        301,
+        1348
+      ],
+      "freeExerciseDb": [
+        "Hyperextensions_Back_Extensions"
+      ]
+    }
+  },
+  {
+    "key": "machine-back-extension",
+    "name": {
+      "de": "Rückenstrecker (Maschine)",
+      "en": "Machine back extension"
+    },
+    "searchTerms": {
+      "de": [
+        "Rückenstreckermaschine",
+        "Rückenstrecken an der Maschine",
+        "Back Extension Maschine",
+        "Machine Back Extension"
+      ],
+      "en": [
+        "Back extension machine",
+        "Seated back extension",
+        "Lower back machine"
+      ]
+    },
+    "summary": {
+      "de": "Geführte Rückenstreckung im Sitzen gegen ein Rückenpolster, die die Rückenstrecker mit einstellbarem Gewicht trainiert.",
+      "en": "Guided seated back extension against a back pad that trains the spinal erectors with adjustable weight."
+    },
+    "instructions": {
+      "de": [
+        "Stelle den Sitz so ein, dass das Rückenpolster auf Höhe der Schulterblätter liegt, und fixiere die Beine unter dem Polster oder mit dem Gurt.",
+        "Setze dich aufrecht hin, verschränke die Arme vor der Brust oder greife die Griffe und spanne den Rumpf an.",
+        "Drücke das Polster nach hinten, indem du dich aus der Hüfte nach hinten streckst, bis der Oberkörper leicht hinter der Senkrechten ist; atme dabei aus.",
+        "Halte kurz an und spanne den unteren Rücken an.",
+        "Führe den Oberkörper kontrolliert zurück nach vorn, bis das Gewicht fast aufsetzt, und atme dabei ein.",
+        "Bewege dich langsam ohne Schwung und überstrecke den Rücken am Ende der Bewegung nicht."
+      ],
+      "en": [
+        "Adjust the seat so the back pad sits at the height of your shoulder blades and secure your legs under the pad or with the belt.",
+        "Sit upright, cross your arms over your chest or hold the handles and brace your core.",
+        "Push the pad back by extending from your hips until your torso is slightly behind vertical, breathing out.",
+        "Pause briefly and squeeze your lower back.",
+        "Return your torso forward under control until the weight almost touches down, breathing in.",
+        "Move slowly without momentum and do not overextend your back at the end of the movement."
+      ]
+    },
+    "primaryMuscles": [
+      "LOWER_BACK"
+    ],
+    "secondaryMuscles": [
+      "GLUTES",
+      "HAMSTRINGS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "MACHINE",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        1143
+      ],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "stability-ball-back-extension",
+    "name": {
+      "de": "Rückenstrecker (Gymnastikball)",
+      "en": "Stability ball back extension"
+    },
+    "searchTerms": {
+      "de": [
+        "Rückenstrecken auf dem Gymnastikball",
+        "Hyperextension auf dem Gymnastikball",
+        "Pezziball-Rückenstrecker",
+        "Stability Ball Back Extension",
+        "Swiss Ball Back Extension"
+      ],
+      "en": [
+        "Swiss ball back extension",
+        "Exercise ball back extension",
+        "Stability ball hyperextension",
+        "Ball hyperextension"
+      ]
+    },
+    "summary": {
+      "de": "Rückenstreckung bäuchlings auf dem Gymnastikball für die Rückenstrecker, geeignet für das Training zu Hause.",
+      "en": "Back extension lying face down on a stability ball for the spinal erectors, suitable for training at home."
+    },
+    "instructions": {
+      "de": [
+        "Lege dich mit Bauch und Hüfte auf den Gymnastikball und stemme die Füße hüftbreit oder breiter gegen eine Wand oder fest auf den Boden.",
+        "Lege die Hände an die Schläfen oder verschränke sie vor der Brust und lass den Oberkörper über den Ball nach vorn sinken.",
+        "Hebe den Oberkörper an, bis er mit den Beinen eine gerade Linie bildet; atme dabei aus.",
+        "Halte oben kurz an und spanne Rücken und Gesäß an.",
+        "Senke den Oberkörper kontrolliert über den Ball ab und atme dabei ein.",
+        "Überstrecke nicht ins Hohlkreuz und ziehe nicht mit dem Nacken; der Blick bleibt zum Boden gerichtet."
+      ],
+      "en": [
+        "Lie with your stomach and hips on the stability ball and brace your feet hip-width or wider against a wall or firmly on the floor.",
+        "Place your hands at your temples or cross them over your chest and let your torso sink forward over the ball.",
+        "Raise your torso until it forms a straight line with your legs, breathing out.",
+        "Pause briefly at the top and squeeze your back and glutes.",
+        "Lower your torso under control over the ball, breathing in.",
+        "Do not hyperextend into an arched back and do not pull with your neck; keep your gaze toward the floor."
+      ]
+    },
+    "primaryMuscles": [
+      "LOWER_BACK"
+    ],
+    "secondaryMuscles": [
+      "GLUTES",
+      "HAMSTRINGS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "STABILITY_BALL",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [],
+      "freeExerciseDb": [
+        "Weighted_Ball_Hyperextension"
+      ]
+    }
+  },
+  {
+    "key": "superman",
+    "name": {
+      "de": "Superman",
+      "en": "Superman"
+    },
+    "searchTerms": {
+      "de": [
+        "Supermans",
+        "Superman-Übung",
+        "Rückenstrecken am Boden"
+      ],
+      "en": [
+        "Supermans",
+        "Superman raise",
+        "Prone back extension",
+        "Floor back extension"
+      ]
+    },
+    "summary": {
+      "de": "Rückenübung in Bauchlage am Boden ohne Geräte, die Rückenstrecker, Gesäß und oberen Rücken kräftigt.",
+      "en": "Equipment-free floor exercise lying face down that strengthens the spinal erectors, glutes and upper back."
+    },
+    "instructions": {
+      "de": [
+        "Lege dich bäuchlings auf eine Matte, strecke die Arme nach vorn über den Kopf und die Beine nach hinten aus.",
+        "Spanne Gesäß und Rumpf an und richte den Blick zum Boden.",
+        "Hebe Arme, Brust und Beine gleichzeitig einige Zentimeter vom Boden ab; atme dabei aus.",
+        "Halte die obere Position zwei bis drei Sekunden.",
+        "Senke Arme und Beine kontrolliert ab und atme dabei ein.",
+        "Hebe nicht durch Schwung und überstrecke den Nacken nicht; die Bewegung ist klein und kommt aus Rücken und Gesäß."
+      ],
+      "en": [
+        "Lie face down on a mat with your arms stretched forward overhead and your legs straight back.",
+        "Squeeze your glutes, brace your core and keep your gaze on the floor.",
+        "Lift your arms, chest and legs a few centimetres off the floor at the same time, breathing out.",
+        "Hold the top position for two to three seconds.",
+        "Lower your arms and legs under control, breathing in.",
+        "Do not use momentum and do not crank your neck back; the movement is small and comes from your back and glutes."
+      ]
+    },
+    "primaryMuscles": [
+      "LOWER_BACK"
+    ],
+    "secondaryMuscles": [
+      "GLUTES",
+      "UPPER_BACK"
+    ],
+    "category": "ISOLATION",
+    "equipment": "BODYWEIGHT",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        636,
+        1455
+      ],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "reverse-hyperextension",
+    "name": {
+      "de": "Reverse Hyperextension",
+      "en": "Reverse hyperextension"
+    },
+    "searchTerms": {
+      "de": [
+        "Reverse Hyper",
+        "Reverse Hypers",
+        "Reverse Hyperextensions",
+        "Umgekehrte Hyperextension",
+        "Reverse-Hyper-Maschine"
+      ],
+      "en": [
+        "Reverse hyper",
+        "Reverse hypers",
+        "Reverse hyperextensions",
+        "Reverse back extension"
+      ]
+    },
+    "summary": {
+      "de": "Beinheben in Bauchlage auf der Reverse-Hyper-Maschine oder einer hohen Bank, das unteren Rücken und Gesäß ohne Druck auf die Wirbelsäule kräftigt.",
+      "en": "Leg raise lying face down on a reverse hyper machine or high bench that strengthens the lower back and glutes without compressing the spine."
+    },
+    "instructions": {
+      "de": [
+        "Lege dich bäuchlings so auf die Maschine oder eine hohe Bank, dass die Hüfte an der Kante liegt und die Beine frei nach unten hängen; halte dich vorn an den Griffen fest.",
+        "Hake bei der Maschine die Füße in die Schlaufe des Pendels und spanne den Rumpf an.",
+        "Hebe die gestreckten Beine aus der Hüfte nach hinten oben, bis sie mit dem Oberkörper etwa eine Linie bilden; atme dabei aus.",
+        "Halte oben kurz an und spanne Gesäß und unteren Rücken fest an.",
+        "Senke die Beine kontrolliert ab und atme dabei ein; lass das Pendel nicht unkontrolliert unter die Bank schwingen.",
+        "Überstrecke oben nicht ins Hohlkreuz und arbeite ohne Schwung aus dem Oberkörper."
+      ],
+      "en": [
+        "Lie face down on the machine or a high bench with your hips at the edge and your legs hanging freely; hold on to the handles in front.",
+        "On the machine hook your feet into the strap of the pendulum and brace your core.",
+        "Raise your straight legs back and up from your hips until they are roughly in line with your torso, breathing out.",
+        "Pause briefly at the top and squeeze your glutes and lower back hard.",
+        "Lower your legs under control, breathing in; do not let the pendulum swing freely under the bench.",
+        "Do not hyperextend into an arched back at the top and do not use momentum from your torso."
+      ]
+    },
+    "primaryMuscles": [
+      "LOWER_BACK",
+      "GLUTES"
+    ],
+    "secondaryMuscles": [
+      "HAMSTRINGS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "MACHINE",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        1809
+      ],
+      "freeExerciseDb": [
+        "Reverse_Hyperextension"
+      ]
+    }
+  },
+  {
+    "key": "bird-dog",
+    "name": {
+      "de": "Bird Dog",
+      "en": "Bird dog"
+    },
+    "searchTerms": {
+      "de": [
+        "Birddog",
+        "Arm- und Beinheben im Vierfüßlerstand",
+        "Diagonales Arm- und Beinheben"
+      ],
+      "en": [
+        "Birddog",
+        "Bird dogs",
+        "Quadruped arm and leg raise"
+      ]
+    },
+    "summary": {
+      "de": "Stabilisationsübung im Vierfüßlerstand mit gegengleichem Strecken von Arm und Bein für unteren Rücken, Gesäß und Bauch.",
+      "en": "Stability exercise on all fours with opposite arm and leg extensions for the lower back, glutes and abs."
+    },
+    "instructions": {
+      "de": [
+        "Gehe in den Vierfüßlerstand: Hände unter den Schultern, Knie unter der Hüfte, der Rücken ist gerade.",
+        "Spanne den Bauch an, als würdest du einen leichten Stoß abfangen.",
+        "Strecke langsam den rechten Arm nach vorn und das linke Bein nach hinten, bis beide in Verlängerung des Rumpfes sind, und atme dabei aus.",
+        "Halte die gestreckte Position zwei bis drei Sekunden, ohne dass sich das Becken dreht.",
+        "Führe Arm und Bein zurück unter den Körper, atme ein und wechsle zur anderen Seite.",
+        "Hebe das Bein nicht höher als die Hüfte und vermeide ein Hohlkreuz; ein Glas Wasser auf dem Rücken dürfte nicht kippen."
+      ],
+      "en": [
+        "Get on all fours: hands under your shoulders, knees under your hips, back flat.",
+        "Brace your abs as if absorbing a light punch.",
+        "Slowly extend your right arm forward and your left leg back until both are in line with your torso, breathing out.",
+        "Hold the extended position for two to three seconds without your pelvis rotating.",
+        "Bring arm and leg back under your body, breathe in and switch to the other side.",
+        "Do not lift your leg higher than your hip and avoid arching your back; a glass of water on your back should not tip."
+      ]
+    },
+    "primaryMuscles": [
+      "LOWER_BACK"
+    ],
+    "secondaryMuscles": [
+      "GLUTES",
+      "ABS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "BODYWEIGHT",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        1572,
+        2753,
+        957
+      ],
+      "freeExerciseDb": []
+    }
+  }
+]

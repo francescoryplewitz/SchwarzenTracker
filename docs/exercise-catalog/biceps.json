@@ -1,0 +1,1546 @@
+[
+  {
+    "key": "barbell-curl",
+    "name": {
+      "de": "Bizepscurl (Langhantel)",
+      "en": "Barbell curl"
+    },
+    "searchTerms": {
+      "de": [
+        "Langhantelcurl",
+        "LH-Curl",
+        "Barbell Curl",
+        "Langhantel-Curl"
+      ],
+      "en": [
+        "Barbell biceps curl",
+        "Barbell bicep curl",
+        "Standing barbell curl"
+      ]
+    },
+    "summary": {
+      "de": "Klassischer Curl für den Bizeps mit der Langhantel, bei dem du beide Arme gleichzeitig mit hohem Gewicht beugst; die Unterarme helfen mit.",
+      "en": "Classic biceps staple with a barbell that lets you curl both arms together with heavy weight, with help from the forearms."
+    },
+    "instructions": {
+      "de": [
+        "Stelle dich hüftbreit hin, greife die Stange im Untergriff etwa schulterbreit und lass sie mit gestreckten Armen vor den Oberschenkeln hängen.",
+        "Spanne Rumpf und Gesäß an und lege die Ellbogen seitlich nah an den Körper.",
+        "Beuge die Arme und führe die Stange in einem Bogen nach oben, ohne dass die Ellbogen nach vorn wandern; atme dabei aus.",
+        "Halte kurz an, wenn die Stange auf Brusthöhe ist, und spanne den Bizeps fest an.",
+        "Senke die Stange langsam und kontrolliert, bis die Arme wieder fast gestreckt sind, und atme dabei ein.",
+        "Hol keinen Schwung aus dem Oberkörper und lehne dich beim Hochbringen nicht nach hinten.",
+        "Lass die Handgelenke gerade und knicke sie oben nicht nach innen ein."
+      ],
+      "en": [
+        "Stand hip-width apart, grip the bar palms up at about shoulder width and let it hang in front of your thighs with straight arms.",
+        "Brace your core and glutes and keep your elbows close to your sides.",
+        "Bend your arms and bring the bar up in an arc without letting your elbows drift forward, breathing out.",
+        "Pause briefly when the bar reaches chest height and squeeze your biceps hard.",
+        "Lower the bar slowly and under control until your arms are almost straight again, breathing in.",
+        "Do not swing your upper body or lean back to get the bar up.",
+        "Keep your wrists straight and do not curl them in at the top."
+      ]
+    },
+    "primaryMuscles": [
+      "BICEPS"
+    ],
+    "secondaryMuscles": [
+      "FOREARMS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "BARBELL",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        91
+      ],
+      "freeExerciseDb": [
+        "Barbell_Curl",
+        "Close-Grip_Standing_Barbell_Curl",
+        "Wide-Grip_Standing_Barbell_Curl"
+      ]
+    }
+  },
+  {
+    "key": "ez-bar-curl",
+    "name": {
+      "de": "Bizepscurl (SZ-Stange)",
+      "en": "EZ-bar curl"
+    },
+    "searchTerms": {
+      "de": [
+        "SZ-Curl",
+        "SZ-Stangen-Curl",
+        "EZ-Bar Curl",
+        "EZ Curl"
+      ],
+      "en": [
+        "EZ bar curl",
+        "EZ curl",
+        "EZ-bar biceps curl"
+      ]
+    },
+    "summary": {
+      "de": "Bizepscurl mit der SZ-Stange, deren gewinkelter Griff die Handgelenke schont und trotzdem schwere Lasten für Bizeps und Unterarme erlaubt.",
+      "en": "Biceps curl with the EZ bar, whose angled grip is easier on the wrists while still allowing heavy loads for the biceps and forearms."
+    },
+    "instructions": {
+      "de": [
+        "Stelle dich aufrecht hin und greife die SZ-Stange an den inneren oder äußeren Knicken im Untergriff.",
+        "Lass die Stange mit gestreckten Armen vor den Oberschenkeln hängen und lege die Ellbogen an den Körper.",
+        "Beuge die Arme und curle die Stange nach oben, während die Oberarme ruhig bleiben; atme dabei aus.",
+        "Spanne oben kurz den Bizeps an, bevor die Unterarme senkrecht stehen.",
+        "Senke die Stange langsam bis kurz vor die volle Streckung und atme dabei ein.",
+        "Halte den Oberkörper aufrecht und arbeite ohne Schwung aus Hüfte oder Rücken."
+      ],
+      "en": [
+        "Stand upright and grip the EZ bar palms up on the inner or outer bends.",
+        "Let the bar hang in front of your thighs with straight arms and keep your elbows against your body.",
+        "Bend your arms and curl the bar up while your upper arms stay still, breathing out.",
+        "Squeeze your biceps briefly at the top, before your forearms are vertical.",
+        "Lower the bar slowly until just short of full extension, breathing in.",
+        "Keep your torso upright and avoid using momentum from your hips or back."
+      ]
+    },
+    "primaryMuscles": [
+      "BICEPS"
+    ],
+    "secondaryMuscles": [
+      "FOREARMS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "EZ_BAR",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        94
+      ],
+      "freeExerciseDb": [
+        "EZ-Bar_Curl",
+        "Close-Grip_EZ_Bar_Curl"
+      ]
+    }
+  },
+  {
+    "key": "dumbbell-curl",
+    "name": {
+      "de": "Bizepscurl (Kurzhantel)",
+      "en": "Dumbbell curl"
+    },
+    "searchTerms": {
+      "de": [
+        "Kurzhantelcurl",
+        "KH-Curl",
+        "Dumbbell Curl",
+        "Bicep Curl",
+        "Alternierende Curls",
+        "Supinationscurl"
+      ],
+      "en": [
+        "Dumbbell biceps curl",
+        "Dumbbell bicep curl",
+        "Bicep curl",
+        "Biceps curl",
+        "Alternating dumbbell curl"
+      ]
+    },
+    "summary": {
+      "de": "Vielseitiger Bizepscurl mit Kurzhanteln, bei dem du die Hand während der Bewegung aufdrehst und so den Bizeps voll beanspruchst.",
+      "en": "Versatile biceps curl with dumbbells in which you turn the hand up during the movement to work the biceps fully."
+    },
+    "instructions": {
+      "de": [
+        "Stelle dich aufrecht hin oder setze dich auf eine Bank, nimm in jede Hand eine Kurzhantel und lass die Arme seitlich hängen, die Handflächen zeigen zum Körper.",
+        "Lege die Ellbogen an den Körper und spanne den Rumpf an.",
+        "Beuge die Arme und drehe dabei die Handflächen nach oben, bis die Hanteln auf Schulterhöhe sind; atme dabei aus.",
+        "Spanne den Bizeps oben kurz an und drehe den kleinen Finger leicht nach außen.",
+        "Senke die Hanteln langsam ab und drehe die Hände dabei wieder in die neutrale Position; atme ein.",
+        "Lass die Ellbogen nicht nach vorn oder hinten wandern und schwinge nicht mit dem Oberkörper.",
+        "Für die einarmige Ausführung curlst du nur mit einem Arm und hältst den Oberkörper dabei ruhig und gerade."
+      ],
+      "en": [
+        "Stand upright or sit on a bench, hold a dumbbell in each hand and let your arms hang at your sides, palms facing your body.",
+        "Keep your elbows against your body and brace your core.",
+        "Bend your arms and turn your palms up until the dumbbells reach shoulder height, breathing out.",
+        "Squeeze your biceps briefly at the top and turn your little finger slightly outward.",
+        "Lower the dumbbells slowly and turn your hands back to neutral, breathing in.",
+        "Do not let your elbows drift forward or back and do not swing your torso.",
+        "For the single-arm version, curl with one arm only and keep your torso still and upright."
+      ]
+    },
+    "primaryMuscles": [
+      "BICEPS"
+    ],
+    "secondaryMuscles": [
+      "FOREARMS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "DUMBBELL",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        92,
+        1012,
+        1192,
+        1931,
+        621,
+        2701,
+        1225,
+        1289,
+        2755
+      ],
+      "freeExerciseDb": [
+        "Dumbbell_Bicep_Curl",
+        "Dumbbell_Alternate_Bicep_Curl",
+        "Seated_Dumbbell_Curl",
+        "Standing_Inner-Biceps_Curl",
+        "Seated_Dumbbell_Inner_Biceps_Curl"
+      ]
+    }
+  },
+  {
+    "key": "dumbbell-hammer-curl",
+    "name": {
+      "de": "Hammercurl (Kurzhantel)",
+      "en": "Dumbbell hammer curl"
+    },
+    "searchTerms": {
+      "de": [
+        "Hammer Curl",
+        "Hammercurls"
+      ],
+      "en": [
+        "Hammer curl",
+        "Neutral-grip curl"
+      ]
+    },
+    "summary": {
+      "de": "Curl mit neutralem Griff, der neben dem Bizeps besonders den Brachialis und die Unterarme kräftigt.",
+      "en": "Neutral-grip curl that strengthens the brachialis and forearms in addition to the biceps."
+    },
+    "instructions": {
+      "de": [
+        "Stelle dich aufrecht hin, nimm in jede Hand eine Kurzhantel und lass die Arme seitlich hängen, die Daumen zeigen nach vorn.",
+        "Lege die Ellbogen an den Körper und spanne den Rumpf an.",
+        "Beuge die Arme, ohne die Hände zu drehen, und führe die Hanteln bis auf Schulterhöhe; atme dabei aus.",
+        "Halte oben kurz an und spanne die Oberarme an.",
+        "Senke die Hanteln langsam wieder ab, bis die Arme fast gestreckt sind, und atme dabei ein.",
+        "Halte die Handgelenke gerade und die Oberarme ruhig an der Seite.",
+        "Für die einarmige Ausführung arbeitest du mit einer Hantel und stützt die freie Hand an der Hüfte ab."
+      ],
+      "en": [
+        "Stand upright, hold a dumbbell in each hand and let your arms hang at your sides, thumbs pointing forward.",
+        "Keep your elbows against your body and brace your core.",
+        "Bend your arms without rotating your hands and bring the dumbbells up to shoulder height, breathing out.",
+        "Pause briefly at the top and squeeze your upper arms.",
+        "Lower the dumbbells slowly until your arms are almost straight, breathing in.",
+        "Keep your wrists straight and your upper arms still at your sides.",
+        "For the single-arm version, work with one dumbbell and rest your free hand on your hip."
+      ]
+    },
+    "primaryMuscles": [
+      "BICEPS"
+    ],
+    "secondaryMuscles": [
+      "FOREARMS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "DUMBBELL",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        272,
+        1567
+      ],
+      "freeExerciseDb": [
+        "Hammer_Curls",
+        "Alternate_Hammer_Curl"
+      ]
+    }
+  },
+  {
+    "key": "cross-body-hammer-curl",
+    "name": {
+      "de": "Hammercurl über den Körper",
+      "en": "Cross-body hammer curl"
+    },
+    "searchTerms": {
+      "de": [
+        "Cross Body Hammer Curl",
+        "Cross-Body Curl",
+        "Crossbody Hammercurl",
+        "Pinwheel Curl"
+      ],
+      "en": [
+        "Cross body hammer curl",
+        "Crossbody hammer curl",
+        "Cross-body curl",
+        "Pinwheel curl"
+      ]
+    },
+    "summary": {
+      "de": "Hammercurl, bei dem du die Hantel diagonal zur gegenüberliegenden Schulter führst und so Brachialis und Unterarme betonst.",
+      "en": "Hammer curl in which you bring the dumbbell diagonally towards the opposite shoulder, emphasising the brachialis and forearms."
+    },
+    "instructions": {
+      "de": [
+        "Stelle dich aufrecht hin, halte in jeder Hand eine Kurzhantel mit neutralem Griff und lass die Arme seitlich hängen.",
+        "Spanne den Rumpf an und halte die Schultern unten.",
+        "Beuge einen Arm und führe die Hantel quer vor dem Körper zur gegenüberliegenden Schulter; atme dabei aus.",
+        "Halte oben kurz an, wenn die Hantel vor der Brust ist.",
+        "Senke die Hantel auf demselben Weg langsam zurück und atme dabei ein, dann wechselst du den Arm.",
+        "Drehe den Oberkörper nicht mit und lass das Handgelenk gerade.",
+        "Für die einarmige Ausführung machst du alle Wiederholungen erst mit einem Arm und wechselst dann."
+      ],
+      "en": [
+        "Stand upright, hold a dumbbell in each hand with a neutral grip and let your arms hang at your sides.",
+        "Brace your core and keep your shoulders down.",
+        "Bend one arm and bring the dumbbell across your body towards the opposite shoulder, breathing out.",
+        "Pause briefly at the top when the dumbbell is in front of your chest.",
+        "Lower the dumbbell slowly along the same path, breathing in, then switch arms.",
+        "Do not twist your torso and keep your wrist straight.",
+        "For the single-arm version, do all reps with one arm first and then switch."
+      ]
+    },
+    "primaryMuscles": [
+      "BICEPS"
+    ],
+    "secondaryMuscles": [
+      "FOREARMS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "DUMBBELL",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        1502
+      ],
+      "freeExerciseDb": [
+        "Cross_Body_Hammer_Curl"
+      ]
+    }
+  },
+  {
+    "key": "incline-dumbbell-hammer-curl",
+    "name": {
+      "de": "Hammercurl auf der Schrägbank (Kurzhantel)",
+      "en": "Incline dumbbell hammer curl"
+    },
+    "searchTerms": {
+      "de": [
+        "Incline Hammer Curl",
+        "Schrägbank-Hammercurl"
+      ],
+      "en": [
+        "Incline hammer curl"
+      ]
+    },
+    "summary": {
+      "de": "Hammercurl im Liegen auf der Schrägbank, der Brachialis und Bizeps aus einer gedehnten Position trainiert.",
+      "en": "Hammer curl lying back on an incline bench that trains the brachialis and biceps from a stretched position."
+    },
+    "instructions": {
+      "de": [
+        "Stelle die Lehne auf etwa 45 bis 60 Grad, setze dich mit je einer Kurzhantel hin und lehne dich mit dem Rücken an.",
+        "Lass die Arme senkrecht nach unten hängen, die Daumen zeigen nach vorn.",
+        "Beuge die Arme mit neutralem Griff und führe die Hanteln nach oben, ohne die Ellbogen nach vorn zu schieben; atme dabei aus.",
+        "Halte oben kurz an und spanne die Oberarme an.",
+        "Senke die Hanteln langsam ab, bis die Arme wieder gestreckt sind, und atme dabei ein.",
+        "Halte Kopf und Schultern an der Lehne und beginne mit leichteren Hanteln als im Stehen.",
+        "Für die einarmige Ausführung curlst du nur eine Hantel und lässt den anderen Arm locker hängen."
+      ],
+      "en": [
+        "Set the backrest to about 45 to 60 degrees, sit down with a dumbbell in each hand and lean back.",
+        "Let your arms hang straight down, thumbs pointing forward.",
+        "Bend your arms with a neutral grip and bring the dumbbells up without pushing your elbows forward, breathing out.",
+        "Pause briefly at the top and squeeze your upper arms.",
+        "Lower the dumbbells slowly until your arms are straight again, breathing in.",
+        "Keep your head and shoulders against the backrest and start lighter than when standing.",
+        "For the single-arm version, curl one dumbbell only and let the other arm hang relaxed."
+      ]
+    },
+    "primaryMuscles": [
+      "BICEPS"
+    ],
+    "secondaryMuscles": [
+      "FOREARMS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "DUMBBELL",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [],
+      "freeExerciseDb": [
+        "Incline_Hammer_Curls"
+      ]
+    }
+  },
+  {
+    "key": "cable-rope-hammer-curl",
+    "name": {
+      "de": "Hammercurl mit Seil (Kabelzug)",
+      "en": "Cable rope hammer curl"
+    },
+    "searchTerms": {
+      "de": [
+        "Rope Hammer Curl",
+        "Cable Hammer Curl",
+        "Rope Curl",
+        "Seilcurl",
+        "Hammercurl am Seil"
+      ],
+      "en": [
+        "Rope hammer curl",
+        "Cable hammer curl",
+        "Rope curl",
+        "Rope cable curl"
+      ]
+    },
+    "summary": {
+      "de": "Hammercurl am unteren Kabelzug mit Seil, der Brachialis und Unterarme über den ganzen Bewegungsweg gleichmäßig belastet.",
+      "en": "Hammer curl on the low pulley with a rope that loads the brachialis and forearms evenly through the whole range of motion."
+    },
+    "instructions": {
+      "de": [
+        "Hänge das Seil an die untere Rolle, greife beide Enden mit neutralem Griff und stelle dich nah vor den Kabelzug.",
+        "Lass die Arme gestreckt nach unten hängen und lege die Ellbogen an den Körper.",
+        "Beuge die Arme und ziehe die Seilenden nach oben Richtung Schultern; atme dabei aus.",
+        "Halte oben kurz an und ziehe die Seilenden leicht auseinander.",
+        "Lass das Seil langsam wieder nach unten, bis die Arme fast gestreckt sind, und atme dabei ein.",
+        "Halte die Oberarme still und lehne dich nicht nach hinten."
+      ],
+      "en": [
+        "Attach the rope to the low pulley, grab both ends with a neutral grip and stand close to the cable station.",
+        "Let your arms hang straight down and keep your elbows against your body.",
+        "Bend your arms and pull the rope ends up towards your shoulders, breathing out.",
+        "Pause briefly at the top and pull the rope ends slightly apart.",
+        "Let the rope down slowly until your arms are almost straight, breathing in.",
+        "Keep your upper arms still and do not lean back."
+      ]
+    },
+    "primaryMuscles": [
+      "BICEPS"
+    ],
+    "secondaryMuscles": [
+      "FOREARMS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "CABLE",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        275
+      ],
+      "freeExerciseDb": [
+        "Cable_Hammer_Curls_-_Rope_Attachment"
+      ]
+    }
+  },
+  {
+    "key": "incline-dumbbell-curl",
+    "name": {
+      "de": "Schrägbankcurl",
+      "en": "Incline dumbbell curl"
+    },
+    "searchTerms": {
+      "de": [
+        "Incline Curl",
+        "Incline Dumbbell Curl",
+        "Schrägbank-Curl",
+        "Kurzhantelcurl auf der Schrägbank"
+      ],
+      "en": [
+        "Incline curl",
+        "Incline biceps curl",
+        "Dumbbell incline curl"
+      ]
+    },
+    "summary": {
+      "de": "Kurzhantelcurl im Liegen auf der Schrägbank, der den Bizeps mit hinter dem Körper hängenden Armen in starker Dehnung trainiert.",
+      "en": "Dumbbell curl lying back on an incline bench that trains the biceps in a deep stretch with the arms hanging behind the body."
+    },
+    "instructions": {
+      "de": [
+        "Stelle die Lehne auf etwa 45 bis 60 Grad, setze dich mit je einer Kurzhantel hin und lehne dich mit dem Rücken an.",
+        "Lass die Arme senkrecht nach unten hängen, die Handflächen zeigen nach vorn.",
+        "Beuge die Arme und curle die Hanteln nach oben, während die Oberarme senkrecht bleiben; atme dabei aus.",
+        "Spanne den Bizeps oben kurz an.",
+        "Senke die Hanteln langsam bis zur vollen Streckung und spüre die Dehnung, ohne die Arme fallen zu lassen; atme dabei ein.",
+        "Halte die Schultern an der Lehne und ziehe die Ellbogen nicht nach vorn.",
+        "Für die einarmige Ausführung curlst du nur eine Hantel und hältst den anderen Arm ruhig hängend."
+      ],
+      "en": [
+        "Set the backrest to about 45 to 60 degrees, sit down with a dumbbell in each hand and lean back.",
+        "Let your arms hang straight down, palms facing forward.",
+        "Bend your arms and curl the dumbbells up while your upper arms stay vertical, breathing out.",
+        "Squeeze your biceps briefly at the top.",
+        "Lower the dumbbells slowly to full extension and feel the stretch without letting the arms drop, breathing in.",
+        "Keep your shoulders against the backrest and do not pull your elbows forward.",
+        "For the single-arm version, curl one dumbbell only and keep the other arm hanging still."
+      ]
+    },
+    "primaryMuscles": [
+      "BICEPS"
+    ],
+    "secondaryMuscles": [
+      "FOREARMS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "DUMBBELL",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        204
+      ],
+      "freeExerciseDb": [
+        "Incline_Dumbbell_Curl",
+        "Alternate_Incline_Dumbbell_Curl",
+        "Incline_Inner_Biceps_Curl",
+        "Flexor_Incline_Dumbbell_Curls"
+      ]
+    }
+  },
+  {
+    "key": "concentration-curl",
+    "name": {
+      "de": "Konzentrationscurl",
+      "en": "Concentration curl"
+    },
+    "searchTerms": {
+      "de": [
+        "Concentration Curl",
+        "Konzentrations-Curl"
+      ],
+      "en": [
+        "Seated concentration curl"
+      ]
+    },
+    "summary": {
+      "de": "Einarmiger Curl im Sitzen mit am Oberschenkel abgestütztem Ellbogen, der den Bizeps ohne Schwung isoliert.",
+      "en": "Seated single-arm curl with the elbow braced against the thigh that isolates the biceps without momentum."
+    },
+    "instructions": {
+      "de": [
+        "Setze dich mit gespreizten Beinen ans Ende einer Bank und nimm eine Kurzhantel im Untergriff.",
+        "Lehne dich leicht nach vorn und stütze die Rückseite des Oberarms an der Innenseite des Oberschenkels ab; der Arm hängt gestreckt nach unten.",
+        "Curle die Hantel Richtung Schulter, ohne den Oberarm vom Bein zu lösen; atme dabei aus.",
+        "Spanne den Bizeps oben fest an und halte kurz.",
+        "Senke die Hantel langsam ab, bis der Arm fast gestreckt ist, und atme dabei ein.",
+        "Bewege nur den Unterarm und richte den Oberkörper nicht auf, um das Gewicht hochzubekommen.",
+        "Mache alle Wiederholungen mit einem Arm und wechsle dann die Seite."
+      ],
+      "en": [
+        "Sit at the end of a bench with your legs apart and hold a dumbbell palm up.",
+        "Lean forward slightly and brace the back of your upper arm against the inside of your thigh, arm hanging straight down.",
+        "Curl the dumbbell towards your shoulder without lifting your upper arm off your leg, breathing out.",
+        "Squeeze your biceps hard at the top and hold briefly.",
+        "Lower the dumbbell slowly until your arm is almost straight, breathing in.",
+        "Move only your forearm and do not straighten your torso to get the weight up.",
+        "Do all reps with one arm, then switch sides."
+      ]
+    },
+    "primaryMuscles": [
+      "BICEPS"
+    ],
+    "secondaryMuscles": [
+      "FOREARMS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "DUMBBELL",
+    "laterality": "UNILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        202
+      ],
+      "freeExerciseDb": [
+        "Concentration_Curls",
+        "Standing_Concentration_Curl"
+      ]
+    }
+  },
+  {
+    "key": "ez-bar-preacher-curl",
+    "name": {
+      "de": "Scottcurl (SZ-Stange)",
+      "en": "EZ-bar preacher curl"
+    },
+    "searchTerms": {
+      "de": [
+        "Preacher Curl",
+        "Scott-Curl",
+        "Scott Curl",
+        "Larry-Scott-Curl",
+        "Bizepscurl am Scottpult",
+        "EZ Preacher Curl"
+      ],
+      "en": [
+        "Preacher curl",
+        "Scott curl",
+        "EZ bar preacher curl",
+        "EZ preacher curl"
+      ]
+    },
+    "summary": {
+      "de": "Curl mit aufgelegten Oberarmen am Scottpult, der den Bizeps ohne Schwung bis in die gestreckte Position isoliert.",
+      "en": "Curl with the upper arms resting on the preacher pad that isolates the biceps without momentum down to the stretched position."
+    },
+    "instructions": {
+      "de": [
+        "Stelle den Sitz so ein, dass die Achseln an der Oberkante des Pults liegen, und lege die Rückseiten der Oberarme flach auf das Polster.",
+        "Greife die SZ-Stange im Untergriff schulterbreit, die Arme sind fast gestreckt.",
+        "Curle die Stange nach oben, bis die Unterarme kurz vor der Senkrechten sind; atme dabei aus.",
+        "Spanne den Bizeps oben kurz an.",
+        "Senke die Stange langsam ab, bis die Arme fast gestreckt sind, und atme dabei ein.",
+        "Strecke die Arme unten nicht ruckartig durch, sondern bleib kontrolliert, um die Ellbogen zu schonen.",
+        "Lass die Oberarme auf dem Polster und hebe das Gesäß nicht an."
+      ],
+      "en": [
+        "Adjust the seat so your armpits are at the top edge of the pad and rest the backs of your upper arms flat on it.",
+        "Grip the EZ bar palms up at shoulder width, arms almost straight.",
+        "Curl the bar up until your forearms are just short of vertical, breathing out.",
+        "Squeeze your biceps briefly at the top.",
+        "Lower the bar slowly until your arms are almost straight, breathing in.",
+        "Do not snap your arms straight at the bottom; stay in control to protect your elbows.",
+        "Keep your upper arms on the pad and do not lift your hips."
+      ]
+    },
+    "primaryMuscles": [
+      "BICEPS"
+    ],
+    "secondaryMuscles": [
+      "FOREARMS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "EZ_BAR",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        465
+      ],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "barbell-preacher-curl",
+    "name": {
+      "de": "Scottcurl (Langhantel)",
+      "en": "Barbell preacher curl"
+    },
+    "searchTerms": {
+      "de": [
+        "Barbell Preacher Curl",
+        "Langhantel-Scottcurl",
+        "Scott-Curl mit Langhantel"
+      ],
+      "en": [
+        "Straight bar preacher curl",
+        "Barbell Scott curl"
+      ]
+    },
+    "summary": {
+      "de": "Scottcurl mit gerader Langhantel, der den Bizeps durch den vollen Untergriff besonders stark isoliert.",
+      "en": "Preacher curl with a straight barbell whose full underhand grip isolates the biceps especially strongly."
+    },
+    "instructions": {
+      "de": [
+        "Setze dich ans Scottpult, lege die Oberarme flach auf das Polster und lass dir die Langhantel reichen oder nimm sie aus der Ablage.",
+        "Greife die Stange im Untergriff etwa schulterbreit, die Arme sind fast gestreckt.",
+        "Curle die Stange nach oben, ohne die Oberarme vom Polster zu lösen; atme dabei aus.",
+        "Halte oben kurz an, bevor die Unterarme senkrecht stehen.",
+        "Senke die Stange langsam ab, bis die Arme fast gestreckt sind, und atme dabei ein.",
+        "Wenn die Handgelenke im geraden Griff unangenehm sind, nimm lieber die SZ-Stange."
+      ],
+      "en": [
+        "Sit at the preacher bench, rest your upper arms flat on the pad and have the barbell handed to you or take it from the rack.",
+        "Grip the bar palms up at about shoulder width, arms almost straight.",
+        "Curl the bar up without lifting your upper arms off the pad, breathing out.",
+        "Pause briefly at the top, before your forearms are vertical.",
+        "Lower the bar slowly until your arms are almost straight, breathing in.",
+        "If the straight grip hurts your wrists, use the EZ bar instead."
+      ]
+    },
+    "primaryMuscles": [
+      "BICEPS"
+    ],
+    "secondaryMuscles": [
+      "FOREARMS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "BARBELL",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [],
+      "freeExerciseDb": [
+        "Preacher_Curl"
+      ]
+    }
+  },
+  {
+    "key": "dumbbell-preacher-curl",
+    "name": {
+      "de": "Scottcurl (Kurzhantel)",
+      "en": "Dumbbell preacher curl"
+    },
+    "searchTerms": {
+      "de": [
+        "Dumbbell Preacher Curl",
+        "Kurzhantel-Scottcurl",
+        "Scott-Curl mit Kurzhantel",
+        "Einarmiger Scottcurl"
+      ],
+      "en": [
+        "Single-arm preacher curl",
+        "One-arm preacher curl",
+        "Dumbbell Scott curl"
+      ]
+    },
+    "summary": {
+      "de": "Scottcurl mit Kurzhanteln, bei dem jeder Arm seinen eigenen Weg geht und der Bizeps ohne Schwung isoliert arbeitet.",
+      "en": "Preacher curl with dumbbells that lets each arm follow its own path and isolates the biceps without momentum."
+    },
+    "instructions": {
+      "de": [
+        "Setze dich ans Scottpult und lege die Rückseiten der Oberarme flach auf das Polster.",
+        "Halte in jeder Hand eine Kurzhantel im Untergriff, die Arme sind fast gestreckt.",
+        "Curle die Hanteln nach oben, bis die Unterarme fast senkrecht stehen; atme dabei aus.",
+        "Spanne den Bizeps oben kurz an.",
+        "Senke die Hanteln langsam ab, bis die Arme fast gestreckt sind, und atme dabei ein.",
+        "Lass die Hanteln unten nicht fallen und halte die Handgelenke gerade.",
+        "Einarmig legst du nur einen Arm auf das Polster, oft an der steilen Seite des Pults, und stützt dich mit der freien Hand ab."
+      ],
+      "en": [
+        "Sit at the preacher bench and rest the backs of your upper arms flat on the pad.",
+        "Hold a dumbbell in each hand palms up, arms almost straight.",
+        "Curl the dumbbells up until your forearms are almost vertical, breathing out.",
+        "Squeeze your biceps briefly at the top.",
+        "Lower the dumbbells slowly until your arms are almost straight, breathing in.",
+        "Do not let the dumbbells drop at the bottom and keep your wrists straight.",
+        "For one arm, rest only one arm on the pad, often on the steep side of the bench, and brace yourself with your free hand."
+      ]
+    },
+    "primaryMuscles": [
+      "BICEPS"
+    ],
+    "secondaryMuscles": [
+      "FOREARMS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "DUMBBELL",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        584,
+        208,
+        1657,
+        1658
+      ],
+      "freeExerciseDb": [
+        "One_Arm_Dumbbell_Preacher_Curl",
+        "Two-Arm_Dumbbell_Preacher_Curl",
+        "Standing_One-Arm_Dumbbell_Curl_Over_Incline_Bench"
+      ]
+    }
+  },
+  {
+    "key": "machine-biceps-curl",
+    "name": {
+      "de": "Bizepscurl (Maschine)",
+      "en": "Machine biceps curl"
+    },
+    "searchTerms": {
+      "de": [
+        "Bizepsmaschine",
+        "Bizepscurl-Maschine",
+        "Curlmaschine",
+        "Scottcurl-Maschine",
+        "Machine Curl",
+        "Machine Preacher Curl"
+      ],
+      "en": [
+        "Machine curl",
+        "Machine bicep curl",
+        "Biceps curl machine",
+        "Machine preacher curl",
+        "Preacher curl machine"
+      ]
+    },
+    "summary": {
+      "de": "Geführter Curl an der Bizepsmaschine mit aufgelegten Oberarmen, der den Bizeps gleichmäßig und sicher belastet.",
+      "en": "Guided curl on the biceps machine with the upper arms on a pad that loads the biceps evenly and safely."
+    },
+    "instructions": {
+      "de": [
+        "Stelle den Sitz so ein, dass deine Ellbogen auf Höhe der Drehachse der Maschine liegen, und lege die Oberarme auf das Polster.",
+        "Greife die Griffe im Untergriff, die Arme sind fast gestreckt.",
+        "Beuge die Arme und ziehe die Griffe Richtung Schultern; atme dabei aus.",
+        "Spanne den Bizeps im oberen Punkt kurz an.",
+        "Lass die Griffe langsam zurück, bis die Arme fast gestreckt sind, und atme dabei ein, ohne das Gewicht abzulegen.",
+        "Lass die Oberarme auf dem Polster und rutsche nicht mit dem Gesäß nach vorn.",
+        "Für die einarmige Ausführung bewegst du nur einen Griff und hältst die Schultern dabei gerade."
+      ],
+      "en": [
+        "Adjust the seat so your elbows line up with the pivot point of the machine and rest your upper arms on the pad.",
+        "Grip the handles palms up, arms almost straight.",
+        "Bend your arms and pull the handles towards your shoulders, breathing out.",
+        "Squeeze your biceps briefly at the top.",
+        "Let the handles back slowly until your arms are almost straight, breathing in, without resting the weight.",
+        "Keep your upper arms on the pad and do not slide your hips forward.",
+        "For the single-arm version, move only one handle and keep your shoulders level."
+      ]
+    },
+    "primaryMuscles": [
+      "BICEPS"
+    ],
+    "secondaryMuscles": [
+      "FOREARMS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "MACHINE",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        1424,
+        2633
+      ],
+      "freeExerciseDb": [
+        "Machine_Bicep_Curl",
+        "Machine_Preacher_Curls"
+      ]
+    }
+  },
+  {
+    "key": "cable-preacher-curl",
+    "name": {
+      "de": "Scottcurl (Kabelzug)",
+      "en": "Cable preacher curl"
+    },
+    "searchTerms": {
+      "de": [
+        "Cable Preacher Curl",
+        "Kabel-Scottcurl",
+        "Scott-Curl am Kabel"
+      ],
+      "en": [
+        "Cable Scott curl"
+      ]
+    },
+    "summary": {
+      "de": "Scottcurl am unteren Kabelzug, der den Bizeps auch im oberen Bereich der Bewegung unter Spannung hält.",
+      "en": "Preacher curl on the low pulley that keeps the biceps under tension in the top part of the movement as well."
+    },
+    "instructions": {
+      "de": [
+        "Stelle ein Scottpult vor den unteren Kabelzug, hänge eine kurze Stange oder einen Einzelgriff ein und lege die Oberarme auf das Polster.",
+        "Greife im Untergriff, die Arme sind fast gestreckt und das Kabel ist gespannt.",
+        "Curle den Griff nach oben Richtung Schultern; atme dabei aus.",
+        "Halte oben kurz an und spanne den Bizeps an.",
+        "Lass den Griff langsam zurück, bis die Arme fast gestreckt sind, und atme dabei ein.",
+        "Lass die Oberarme auf dem Polster und arbeite ohne Ruck.",
+        "Einarmig nutzt du einen Einzelgriff und bewegst nur einen Arm."
+      ],
+      "en": [
+        "Place a preacher bench in front of the low pulley, attach a short bar or a single handle and rest your upper arms on the pad.",
+        "Grip palms up, arms almost straight and the cable under tension.",
+        "Curl the handle up towards your shoulders, breathing out.",
+        "Pause briefly at the top and squeeze your biceps.",
+        "Let the handle back slowly until your arms are almost straight, breathing in.",
+        "Keep your upper arms on the pad and avoid jerking the weight.",
+        "For one arm, use a single handle and move only one arm."
+      ]
+    },
+    "primaryMuscles": [
+      "BICEPS"
+    ],
+    "secondaryMuscles": [
+      "FOREARMS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "CABLE",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [],
+      "freeExerciseDb": [
+        "Cable_Preacher_Curl"
+      ]
+    }
+  },
+  {
+    "key": "dumbbell-spider-curl",
+    "name": {
+      "de": "Spider Curl (Kurzhantel)",
+      "en": "Dumbbell spider curl"
+    },
+    "searchTerms": {
+      "de": [
+        "Spidercurl",
+        "Dumbbell Spider Curl",
+        "Prone Incline Curl"
+      ],
+      "en": [
+        "Spider curl",
+        "Prone incline dumbbell curl",
+        "Prone incline curl"
+      ]
+    },
+    "summary": {
+      "de": "Curl in Bauchlage auf der Schrägbank mit senkrecht hängenden Armen, der den Bizeps vor allem in der verkürzten Position fordert.",
+      "en": "Curl lying face down on an incline bench with the arms hanging vertically that challenges the biceps mainly in the shortened position."
+    },
+    "instructions": {
+      "de": [
+        "Stelle die Lehne auf etwa 30 bis 45 Grad und lege dich mit der Brust darauf, die Füße stehen fest am Boden.",
+        "Lass die Arme mit je einer Kurzhantel im Untergriff senkrecht nach unten hängen.",
+        "Curle die Hanteln nach oben, ohne die Ellbogen nach hinten zu ziehen; atme dabei aus.",
+        "Spanne den Bizeps oben fest an und halte kurz.",
+        "Senke die Hanteln langsam, bis die Arme gestreckt sind, und atme dabei ein.",
+        "Bleib mit der Brust auf der Lehne und schwinge nicht mit dem Oberkörper.",
+        "Für die einarmige Ausführung curlst du nur eine Hantel und lässt den anderen Arm hängen."
+      ],
+      "en": [
+        "Set the backrest to about 30 to 45 degrees and lie chest down on it, feet planted on the floor.",
+        "Let your arms hang straight down with a dumbbell in each hand, palms facing forward.",
+        "Curl the dumbbells up without pulling your elbows back, breathing out.",
+        "Squeeze your biceps hard at the top and hold briefly.",
+        "Lower the dumbbells slowly until your arms are straight, breathing in.",
+        "Keep your chest on the backrest and do not swing your torso.",
+        "For the single-arm version, curl one dumbbell only and let the other arm hang."
+      ]
+    },
+    "primaryMuscles": [
+      "BICEPS"
+    ],
+    "secondaryMuscles": [
+      "FOREARMS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "DUMBBELL",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        1465
+      ],
+      "freeExerciseDb": [
+        "Dumbbell_Prone_Incline_Curl"
+      ]
+    }
+  },
+  {
+    "key": "ez-bar-spider-curl",
+    "name": {
+      "de": "Spider Curl (SZ-Stange)",
+      "en": "EZ-bar spider curl"
+    },
+    "searchTerms": {
+      "de": [
+        "EZ-Bar Spider Curl",
+        "EZ Spider Curl",
+        "SZ-Spidercurl"
+      ],
+      "en": [
+        "EZ bar spider curl",
+        "EZ spider curl"
+      ]
+    },
+    "summary": {
+      "de": "Spider Curl mit der SZ-Stange, entweder in Bauchlage auf der Schrägbank oder an der steilen Seite des Scottpults, für eine starke Kontraktion des Bizeps.",
+      "en": "Spider curl with the EZ bar, either lying face down on an incline bench or on the steep side of the preacher bench, for a strong biceps contraction."
+    },
+    "instructions": {
+      "de": [
+        "Lege dich mit der Brust auf eine Schrägbank oder an die steile Seite des Scottpults, sodass die Oberarme senkrecht nach unten zeigen.",
+        "Greife die SZ-Stange im Untergriff, die Arme sind gestreckt.",
+        "Curle die Stange nach oben Richtung Stirn, ohne die Oberarme zu bewegen; atme dabei aus.",
+        "Halte oben kurz an und spanne den Bizeps fest an.",
+        "Senke die Stange langsam, bis die Arme gestreckt sind, und atme dabei ein.",
+        "Nimm weniger Gewicht als beim stehenden Curl, weil du keinen Schwung nutzen kannst."
+      ],
+      "en": [
+        "Lie chest down on an incline bench or on the steep side of the preacher bench so your upper arms point straight down.",
+        "Grip the EZ bar palms up, arms straight.",
+        "Curl the bar up towards your forehead without moving your upper arms, breathing out.",
+        "Pause briefly at the top and squeeze your biceps hard.",
+        "Lower the bar slowly until your arms are straight, breathing in.",
+        "Use less weight than for the standing curl because you cannot use momentum."
+      ]
+    },
+    "primaryMuscles": [
+      "BICEPS"
+    ],
+    "secondaryMuscles": [
+      "FOREARMS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "EZ_BAR",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [],
+      "freeExerciseDb": [
+        "Spider_Curl"
+      ]
+    }
+  },
+  {
+    "key": "cable-curl",
+    "name": {
+      "de": "Bizepscurl (Kabelzug)",
+      "en": "Cable curl"
+    },
+    "searchTerms": {
+      "de": [
+        "Kabelcurl",
+        "Kabelzug-Curl",
+        "Bizeps am Kabel",
+        "Cable Curl",
+        "Cable Bicep Curl"
+      ],
+      "en": [
+        "Cable biceps curl",
+        "Cable bicep curl",
+        "Standing cable curl",
+        "Low pulley curl",
+        "Straight bar cable curl"
+      ]
+    },
+    "summary": {
+      "de": "Bizepscurl am unteren Kabelzug, der den Bizeps über den gesamten Bewegungsweg unter gleichmäßiger Spannung hält.",
+      "en": "Biceps curl on the low pulley that keeps the biceps under constant tension through the whole range of motion."
+    },
+    "instructions": {
+      "de": [
+        "Hänge eine gerade Stange oder eine SZ-Stange an die untere Rolle, greife im Untergriff schulterbreit und stelle dich nah vor den Kabelzug.",
+        "Lass die Arme gestreckt vor dem Körper hängen und lege die Ellbogen an den Körper.",
+        "Beuge die Arme und curle die Stange nach oben Richtung Brust; atme dabei aus.",
+        "Spanne den Bizeps oben kurz an.",
+        "Lass die Stange langsam zurück, bis die Arme fast gestreckt sind, und atme dabei ein.",
+        "Halte die Oberarme ruhig und lehne dich nicht nach hinten.",
+        "Einarmig nutzt du einen Einzelgriff, stellst dich leicht seitlich zur Rolle und curlst nur mit einem Arm."
+      ],
+      "en": [
+        "Attach a straight bar or EZ bar to the low pulley, grip it palms up at shoulder width and stand close to the cable station.",
+        "Let your arms hang straight in front of you and keep your elbows against your body.",
+        "Bend your arms and curl the bar up towards your chest, breathing out.",
+        "Squeeze your biceps briefly at the top.",
+        "Let the bar back slowly until your arms are almost straight, breathing in.",
+        "Keep your upper arms still and do not lean back.",
+        "For one arm, use a single handle, stand slightly side-on to the pulley and curl with one arm only."
+      ]
+    },
+    "primaryMuscles": [
+      "BICEPS"
+    ],
+    "secondaryMuscles": [
+      "FOREARMS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "CABLE",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        95,
+        1531,
+        912
+      ],
+      "freeExerciseDb": [
+        "Standing_Biceps_Cable_Curl",
+        "Standing_One-Arm_Cable_Curl"
+      ]
+    }
+  },
+  {
+    "key": "bayesian-curl",
+    "name": {
+      "de": "Bayesian Curl",
+      "en": "Bayesian curl"
+    },
+    "searchTerms": {
+      "de": [
+        "Bayesian Cable Curl",
+        "Face-Away Cable Curl",
+        "Kabelcurl hinter dem Körper"
+      ],
+      "en": [
+        "Face-away cable curl",
+        "Behind-the-body cable curl"
+      ]
+    },
+    "summary": {
+      "de": "Curl mit dem Rücken zum Kabelzug, bei dem der Arm hinter dem Körper startet und der Bizeps in der gedehnten Position belastet wird.",
+      "en": "Curl facing away from the cable station in which the arm starts behind the body and the biceps is loaded in the stretched position."
+    },
+    "instructions": {
+      "de": [
+        "Stelle die Rolle auf Hüft- oder Kniehöhe, greife einen Einzelgriff im Untergriff und stelle dich mit dem Rücken zum Kabelzug.",
+        "Mache einen Schritt nach vorn in eine Schrittstellung, bis der Arm gestreckt leicht hinter dem Körper ist und das Kabel spannt.",
+        "Curle den Griff nach vorn oben Richtung Schulter, während der Oberarm hinter dem Körper bleibt; atme dabei aus.",
+        "Spanne den Bizeps oben kurz an.",
+        "Lass den Griff langsam zurück, bis der Arm wieder gestreckt ist und du die Dehnung spürst; atme dabei ein.",
+        "Lass die Schulter nicht nach vorn kippen und halte den Oberkörper aufrecht.",
+        "Beidarmig stellst du dich mittig zwischen zwei Rollen und curlst beide Griffe gleichzeitig."
+      ],
+      "en": [
+        "Set the pulley to hip or knee height, grab a single handle palms up and stand with your back to the cable station.",
+        "Step forward into a split stance until your straight arm is slightly behind your body and the cable is taut.",
+        "Curl the handle forward and up towards your shoulder while your upper arm stays behind your body, breathing out.",
+        "Squeeze your biceps briefly at the top.",
+        "Let the handle back slowly until your arm is straight again and you feel the stretch, breathing in.",
+        "Do not let your shoulder roll forward and keep your torso upright.",
+        "For both arms, stand centred between two pulleys and curl both handles at the same time."
+      ]
+    },
+    "primaryMuscles": [
+      "BICEPS"
+    ],
+    "secondaryMuscles": [
+      "FOREARMS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "CABLE",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        1493
+      ],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "overhead-cable-curl",
+    "name": {
+      "de": "Bizepscurl von oben (Kabelzug)",
+      "en": "Overhead cable curl"
+    },
+    "searchTerms": {
+      "de": [
+        "Overhead Cable Curl",
+        "High Cable Curl",
+        "Crucifix Curl",
+        "Doppelbizeps-Curl am Kabel"
+      ],
+      "en": [
+        "High cable curl",
+        "High pulley curl",
+        "Crucifix curl",
+        "Double biceps cable curl"
+      ]
+    },
+    "summary": {
+      "de": "Curl zwischen zwei oberen Kabelrollen mit seitlich angehobenen Armen, der den Bizeps in der verkürzten Position stark kontrahiert.",
+      "en": "Curl between two high pulleys with the arms raised to the sides that strongly contracts the biceps in the shortened position."
+    },
+    "instructions": {
+      "de": [
+        "Stelle beide Rollen etwas über Schulterhöhe ein, greife die Einzelgriffe im Untergriff und stelle dich mittig zwischen die Kabel.",
+        "Hebe die Arme seitlich gestreckt auf Schulterhöhe an, sodass die Kabel spannen.",
+        "Beuge die Arme und ziehe die Griffe Richtung Kopf, während die Oberarme auf Schulterhöhe bleiben; atme dabei aus.",
+        "Spanne den Bizeps kurz an, wenn die Hände neben den Ohren sind.",
+        "Strecke die Arme langsam wieder, bis sie fast gerade sind, und atme dabei ein.",
+        "Lass die Ellbogen nicht absinken und zieh die Schultern nicht hoch.",
+        "Einarmig stellst du dich seitlich neben eine Rolle und curlst nur mit dem Arm auf dieser Seite."
+      ],
+      "en": [
+        "Set both pulleys slightly above shoulder height, grab the single handles palms up and stand centred between the cables.",
+        "Raise your straight arms out to the sides to shoulder height so the cables are taut.",
+        "Bend your arms and pull the handles towards your head while your upper arms stay at shoulder height, breathing out.",
+        "Squeeze your biceps briefly when your hands are next to your ears.",
+        "Straighten your arms slowly until they are almost straight, breathing in.",
+        "Do not let your elbows drop and do not shrug your shoulders.",
+        "For one arm, stand beside one pulley and curl only with the arm on that side."
+      ]
+    },
+    "primaryMuscles": [
+      "BICEPS"
+    ],
+    "secondaryMuscles": [
+      "FOREARMS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "CABLE",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [],
+      "freeExerciseDb": [
+        "High_Cable_Curls",
+        "Overhead_Cable_Curl"
+      ]
+    }
+  },
+  {
+    "key": "barbell-drag-curl",
+    "name": {
+      "de": "Drag Curl (Langhantel)",
+      "en": "Barbell drag curl"
+    },
+    "searchTerms": {
+      "de": [
+        "Barbell Drag Curl",
+        "Dragcurl",
+        "Langhantel-Drag-Curl"
+      ],
+      "en": [
+        "Drag curl"
+      ]
+    },
+    "summary": {
+      "de": "Curl, bei dem du die Stange eng am Körper nach oben ziehst und die Ellbogen nach hinten führst, um den Bizeps ohne Hilfe der vorderen Schulter zu fordern.",
+      "en": "Curl in which you drag the bar up close to your body and move the elbows back to challenge the biceps without help from the front delts."
+    },
+    "instructions": {
+      "de": [
+        "Stelle dich aufrecht hin, greife die Langhantel im Untergriff schulterbreit und lass sie vor den Oberschenkeln hängen.",
+        "Spanne den Rumpf an und ziehe die Schultern leicht nach hinten.",
+        "Ziehe die Stange am Körper entlang nach oben und führe die Ellbogen dabei nach hinten; atme dabei aus.",
+        "Halte kurz an, wenn die Stange etwa auf Höhe des unteren Brustbeins ist.",
+        "Senke die Stange auf demselben Weg langsam ab und atme dabei ein.",
+        "Halte die Stange die ganze Zeit in Kontakt mit dem Körper oder ganz nah daran und lass die Ellbogen nicht nach vorn wandern."
+      ],
+      "en": [
+        "Stand upright, grip the barbell palms up at shoulder width and let it hang in front of your thighs.",
+        "Brace your core and pull your shoulders slightly back.",
+        "Drag the bar up along your body while moving your elbows back, breathing out.",
+        "Pause briefly when the bar is at about the level of your lower breastbone.",
+        "Lower the bar slowly along the same path, breathing in.",
+        "Keep the bar in contact with or very close to your body the whole time and do not let your elbows drift forward."
+      ]
+    },
+    "primaryMuscles": [
+      "BICEPS"
+    ],
+    "secondaryMuscles": [
+      "FOREARMS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "BARBELL",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [],
+      "freeExerciseDb": [
+        "Drag_Curl"
+      ]
+    }
+  },
+  {
+    "key": "dumbbell-drag-curl",
+    "name": {
+      "de": "Drag Curl (Kurzhantel)",
+      "en": "Dumbbell drag curl"
+    },
+    "searchTerms": {
+      "de": [
+        "Dumbbell Drag Curl",
+        "Kurzhantel-Drag-Curl"
+      ],
+      "en": [
+        "DB drag curl"
+      ]
+    },
+    "summary": {
+      "de": "Drag Curl mit Kurzhanteln, bei dem die Hanteln dicht am Körper nach oben gleiten und die Ellbogen nach hinten wandern, um den Bizeps zu isolieren.",
+      "en": "Drag curl with dumbbells in which the dumbbells slide up close to the body and the elbows travel back to isolate the biceps."
+    },
+    "instructions": {
+      "de": [
+        "Stelle dich aufrecht hin und halte in jeder Hand eine Kurzhantel im Untergriff seitlich vor den Oberschenkeln.",
+        "Spanne den Rumpf an und halte die Brust aufrecht.",
+        "Ziehe die Hanteln eng am Körper nach oben und führe die Ellbogen nach hinten; atme dabei aus.",
+        "Halte kurz an, wenn die Hanteln seitlich auf Höhe der unteren Rippen sind.",
+        "Senke die Hanteln auf demselben Weg langsam ab und atme dabei ein.",
+        "Vermeide Schwung aus dem Oberkörper und zieh die Schultern nicht hoch.",
+        "Für die einarmige Ausführung arbeitest du mit einer Hantel und hältst den Oberkörper gerade."
+      ],
+      "en": [
+        "Stand upright and hold a dumbbell in each hand palms up at the sides of your thighs.",
+        "Brace your core and keep your chest up.",
+        "Drag the dumbbells up close to your body while moving your elbows back, breathing out.",
+        "Pause briefly when the dumbbells are at the level of your lower ribs.",
+        "Lower the dumbbells slowly along the same path, breathing in.",
+        "Avoid swinging your torso and do not shrug your shoulders.",
+        "For the single-arm version, work with one dumbbell and keep your torso straight."
+      ]
+    },
+    "primaryMuscles": [
+      "BICEPS"
+    ],
+    "secondaryMuscles": [
+      "FOREARMS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "DUMBBELL",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        1224
+      ],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "zottman-curl",
+    "name": {
+      "de": "Zottman Curl",
+      "en": "Zottman curl"
+    },
+    "searchTerms": {
+      "de": [
+        "Zottman-Curl",
+        "Zottmann Curl",
+        "Zottmancurl"
+      ],
+      "en": [
+        "Dumbbell Zottman curl",
+        "Zottmann curl"
+      ]
+    },
+    "summary": {
+      "de": "Curl, bei dem du im Untergriff hebst und im Obergriff absenkst, um Bizeps, Brachialis und Unterarme in einer Übung zu trainieren.",
+      "en": "Curl in which you lift palms up and lower palms down to train the biceps, brachialis and forearms in one exercise."
+    },
+    "instructions": {
+      "de": [
+        "Stelle dich aufrecht hin und halte in jeder Hand eine Kurzhantel im Untergriff, die Arme hängen seitlich.",
+        "Lege die Ellbogen an den Körper und spanne den Rumpf an.",
+        "Curle die Hanteln im Untergriff nach oben bis auf Schulterhöhe; atme dabei aus.",
+        "Drehe oben die Handflächen nach unten in den Obergriff.",
+        "Senke die Hanteln im Obergriff langsam ab, drehe sie unten wieder in den Untergriff und atme dabei ein.",
+        "Nimm ein Gewicht, das du im Obergriff noch kontrolliert absenken kannst.",
+        "Für die einarmige Ausführung arbeitest du mit einer Hantel und hältst den Oberkörper ruhig."
+      ],
+      "en": [
+        "Stand upright and hold a dumbbell in each hand palms up, arms hanging at your sides.",
+        "Keep your elbows against your body and brace your core.",
+        "Curl the dumbbells up palms up to shoulder height, breathing out.",
+        "At the top, turn your palms down into an overhand grip.",
+        "Lower the dumbbells slowly palms down, turn them back palms up at the bottom and breathe in.",
+        "Choose a weight you can still lower under control with the overhand grip.",
+        "For the single-arm version, work with one dumbbell and keep your torso still."
+      ]
+    },
+    "primaryMuscles": [
+      "BICEPS"
+    ],
+    "secondaryMuscles": [
+      "FOREARMS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "DUMBBELL",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        1683
+      ],
+      "freeExerciseDb": [
+        "Zottman_Curl"
+      ]
+    }
+  },
+  {
+    "key": "kettlebell-curl",
+    "name": {
+      "de": "Bizepscurl (Kettlebell)",
+      "en": "Kettlebell curl"
+    },
+    "searchTerms": {
+      "de": [
+        "Kettlebell Curl",
+        "Kettlebell-Curl",
+        "KB-Curl",
+        "Kugelhantel-Curl"
+      ],
+      "en": [
+        "Kettlebell biceps curl",
+        "Kettlebell bicep curl",
+        "KB curl"
+      ]
+    },
+    "summary": {
+      "de": "Bizepscurl mit Kettlebell, deren Schwerpunkt unter der Hand den Bizeps und die Unterarme anders fordert als eine Kurzhantel.",
+      "en": "Biceps curl with a kettlebell whose centre of mass below the hand challenges the biceps and forearms differently from a dumbbell."
+    },
+    "instructions": {
+      "de": [
+        "Stelle dich aufrecht hin und halte eine Kettlebell mit beiden Händen am Griff oder je eine Kettlebell in jeder Hand vor den Oberschenkeln.",
+        "Lege die Ellbogen an den Körper und spanne den Rumpf an.",
+        "Curle die Kettlebell nach oben bis vor die Brust; atme dabei aus.",
+        "Halte oben kurz an und spanne den Bizeps an.",
+        "Senke die Kettlebell langsam ab, bis die Arme fast gestreckt sind, und atme dabei ein.",
+        "Halte die Handgelenke gerade, auch wenn die Kugel nach unten zieht, und schwinge nicht mit.",
+        "Einarmig hältst du eine Kettlebell in einer Hand und stützt die freie Hand an der Hüfte ab."
+      ],
+      "en": [
+        "Stand upright and hold one kettlebell by the handle with both hands, or one kettlebell in each hand, in front of your thighs.",
+        "Keep your elbows against your body and brace your core.",
+        "Curl the kettlebell up to the front of your chest, breathing out.",
+        "Pause briefly at the top and squeeze your biceps.",
+        "Lower the kettlebell slowly until your arms are almost straight, breathing in.",
+        "Keep your wrists straight even as the bell pulls down, and do not swing.",
+        "For one arm, hold one kettlebell in one hand and rest your free hand on your hip."
+      ]
+    },
+    "primaryMuscles": [
+      "BICEPS"
+    ],
+    "secondaryMuscles": [
+      "FOREARMS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "KETTLEBELL",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        974,
+        975
+      ],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "band-biceps-curl",
+    "name": {
+      "de": "Bizepscurl (Band)",
+      "en": "Band biceps curl"
+    },
+    "searchTerms": {
+      "de": [
+        "Band Curl",
+        "Bandcurl",
+        "Resistance Band Curl",
+        "Theraband-Curl",
+        "Bizepscurl mit Widerstandsband"
+      ],
+      "en": [
+        "Band curl",
+        "Banded curl",
+        "Resistance band curl",
+        "Resistance band biceps curl"
+      ]
+    },
+    "summary": {
+      "de": "Bizepscurl mit Widerstandsband, der sich ohne Geräte überall durchführen lässt und den Bizeps oben am stärksten belastet.",
+      "en": "Biceps curl with a resistance band that can be done anywhere without equipment and loads the biceps most at the top."
+    },
+    "instructions": {
+      "de": [
+        "Stelle dich mit beiden Füßen mittig auf das Band und greife die Enden oder Griffe im Untergriff.",
+        "Lass die Arme gestreckt seitlich hängen und lege die Ellbogen an den Körper.",
+        "Curle die Hände nach oben Richtung Schultern; atme dabei aus.",
+        "Spanne den Bizeps oben kurz an, wenn das Band am stärksten gespannt ist.",
+        "Lass die Hände langsam gegen den Zug des Bandes nach unten und atme dabei ein.",
+        "Stelle die Füße weiter auseinander, wenn du mehr Widerstand brauchst.",
+        "Einarmig stehst du nur mit einem Fuß auf dem Band und curlst mit dem Arm auf derselben Seite."
+      ],
+      "en": [
+        "Stand with both feet on the middle of the band and grab the ends or handles palms up.",
+        "Let your arms hang straight at your sides and keep your elbows against your body.",
+        "Curl your hands up towards your shoulders, breathing out.",
+        "Squeeze your biceps briefly at the top, where the band is most stretched.",
+        "Lower your hands slowly against the pull of the band, breathing in.",
+        "Stand with your feet wider apart if you need more resistance.",
+        "For one arm, stand on the band with one foot only and curl with the arm on the same side."
+      ]
+    },
+    "primaryMuscles": [
+      "BICEPS"
+    ],
+    "secondaryMuscles": [
+      "FOREARMS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "BAND",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [],
+      "freeExerciseDb": []
+    }
+  },
+  {
+    "key": "suspension-biceps-curl",
+    "name": {
+      "de": "Bizepscurl (Schlingentrainer)",
+      "en": "Suspension biceps curl"
+    },
+    "searchTerms": {
+      "de": [
+        "TRX Bizepscurl",
+        "TRX Curl",
+        "TRX Biceps Curl",
+        "Schlingentrainer-Curl",
+        "Sling-Trainer-Curl"
+      ],
+      "en": [
+        "TRX biceps curl",
+        "TRX bicep curl",
+        "TRX curl",
+        "Suspension curl",
+        "Suspension trainer curl"
+      ]
+    },
+    "summary": {
+      "de": "Curl mit dem eigenen Körpergewicht am Schlingentrainer, bei dem du den Widerstand über den Körperwinkel einstellst.",
+      "en": "Bodyweight curl on the suspension trainer in which you adjust the resistance through your body angle."
+    },
+    "instructions": {
+      "de": [
+        "Greife beide Griffe im Untergriff, stelle dich mit dem Gesicht zum Ankerpunkt und lehne dich mit gestreckten Armen zurück.",
+        "Spanne Rumpf und Gesäß an, sodass dein Körper von Kopf bis Fuß eine gerade Linie bildet; die Oberarme zeigen etwa auf Schulterhöhe nach vorn.",
+        "Beuge die Arme und ziehe deinen Körper nach oben, bis die Hände neben der Stirn sind; atme dabei aus.",
+        "Halte oben kurz an und spanne den Bizeps an.",
+        "Strecke die Arme langsam und lass dich kontrolliert zurück, atme dabei ein.",
+        "Lass die Ellbogen nicht absinken und die Hüfte nicht durchhängen.",
+        "Einarmig greifst du beide Schlaufen mit einer Hand oder nutzt nur einen Griff und hältst den Körper gegen die Drehung stabil."
+      ],
+      "en": [
+        "Grab both handles palms up, face the anchor point and lean back with straight arms.",
+        "Brace your core and glutes so your body forms a straight line from head to feet, upper arms pointing forward at about shoulder height.",
+        "Bend your arms and pull your body up until your hands are beside your forehead, breathing out.",
+        "Pause briefly at the top and squeeze your biceps.",
+        "Straighten your arms slowly and lower yourself under control, breathing in.",
+        "Do not let your elbows drop or your hips sag.",
+        "For one arm, hold both loops in one hand or use a single handle and keep your body stable against the rotation."
+      ]
+    },
+    "primaryMuscles": [
+      "BICEPS"
+    ],
+    "secondaryMuscles": [
+      "FOREARMS",
+      "ABS"
+    ],
+    "category": "ISOLATION",
+    "equipment": "SUSPENSION",
+    "laterality": "EITHER",
+    "recommendedRestSeconds": 120,
+    "sources": {
+      "wger": [
+        958,
+        1262,
+        1260,
+        1261
+      ],
+      "freeExerciseDb": []
+    }
+  }
+]
