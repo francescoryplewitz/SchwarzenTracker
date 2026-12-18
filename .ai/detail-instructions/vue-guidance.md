@@ -184,7 +184,7 @@ Pages are composed from UI kit components (`ui-kit/ai-instructions/component-map
 
 ### Loading Indicators
 
-Use the kit states: `loading` on `UiActionButton`, `pending` on inputs (from `fieldPatch.bind`). The old `frontend/` loader utilities are not used.
+Use the kit states: `loading` on `UiActionButton`, `pending` on inputs (from `fieldPatch.bind`).
 
 ### Existing Helpers
 

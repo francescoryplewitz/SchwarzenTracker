@@ -1,6 +1,6 @@
 ## Frontend Tests Instruction 
 
-- frontend tests cover the app `app/` (specs in `app/tests/`, run with `npm run test:frontend`); the old `frontend/` is not tested anymore
+- frontend tests cover the app `app/` (specs in `app/tests/`, run with `npm run test:frontend`)
 - frontend tests are component wise 
 - evaluate sensefull test cases for the component. Goal is 80% coverage.
 - create a testing plan with all cases and show developer for approval

@@ -1,6 +1,6 @@
 # App Guidance (iOS, Android, Web for development)
 
-Scope: the mobile app in `app/` – one Vue/Quasar code base in a Capacitor web view for iOS and Android. The web build exists only for development, tests and CI; it has no real SQLite. The old `frontend/` is reference material until Etappe 7.
+Scope: the mobile app in `app/` – one Vue/Quasar code base in a Capacitor web view for iOS and Android. The web build exists only for development, tests and CI; it has no real SQLite.
 
 Read together with `vue-guidance.md`, `frontend-tests-guidance.md`, `crud-operations.md` (domain convention) and the kit entry point `ui-kit/ai-instructions/index.md`.
 

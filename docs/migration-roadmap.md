@@ -11,7 +11,6 @@ Ziel: SchwarzenTracker wird eine Mobile-only-App auf Capacitor-Basis mit eigenem
 - Diese Datei ist das gemeinsame Gedächtnis: Am Ende jeder Etappe werden Status und neue Entscheidungen hier nachgetragen.
 - Jede Domänen-Etappe startet mit einer Bestandsaufnahme der Domäne: was bleibt, was fliegt raus, was wird erweitert.
 - Gebaut wird pro Feature als vollständiger Durchstich: Prisma-Modell, Route, Service, Integrationstest, Provider-Test, Fixture und MSW-Handler, lokaler Store und Sync, Komponente, Komponententest.
-- `frontend/` (alt) bleibt bis Etappe 7 als Nachschlagewerk liegen und wird nicht mehr verändert.
 
 ## Quellprojekte
 
@@ -52,7 +51,7 @@ Nicht übernehmen: BRALE-Schriften und -Farben, App-ID und Development-Team aus 
 | Offline-Konflikte | Das Gerät gewinnt: offline gemachte Änderungen überschreiben beim Sync den Serverstand (Owner 2026-12-05) |
 | App | Eigenes Paket `app/` (`com.schwarzentracker.app`, „SchwarzenTracker“), Capacitor 8 mit reinem Vite. Untere Pille: Training, Pläne, Übungen, Statistik; Profil und Abmelden im Seitenmenü (Owner 2026-12-05) |
 | Offline-Daten | Vollständige Kopie der Nutzerdaten auf dem Gerät. Pro Domäne ein Snapshot-Endpunkt, die App ersetzt ihre Tabelle bis auf Datensätze mit offenen Outbox-Einträgen. Das Gerät vergibt UUIDs, Creates sind idempotent (Owner 2026-12-05, Regeln in `crud-operations.md` und `app-guidance.md`) |
-| Vertrags-Header | Jede `/api`-Anfrage außer den öffentlichen und `/api/dev/*` sendet `X-App-Contract: 1`; fehlend 400, veraltet 426. Das alte `frontend/` läuft gegen diesen Server nicht mehr |
+| Vertrags-Header | Jede `/api`-Anfrage außer den öffentlichen und `/api/dev/*` sendet `X-App-Contract: 1`; fehlend 400, veraltet 426. |
 | Sichtbarkeit Übungen | Ein Nutzer sieht nur System-Übungen und seine eigenen; der Snapshot liefert genau diese (Owner 2026-12-07) |
 | Übungs-Varianten und -Bilder | Entfernt samt Modellen, Endpunkten und UI; die Video-URL bleibt (Owner 2026-12-07) |
 | Löschen verwendeter Übungen | Steckt eine eigene Übung in einem Plan oder im Workout-Verlauf, lehnt der Server das Löschen mit `409 EXERCISE_IN_USE` ab; die App zeigt den Eintrag als „Nicht übertragen“ mit Grund. Seit Etappe 4 verhindert die App das Löschen einer Übung aus einem eigenen Plan schon lokal (Owner 2026-12-07, Etappe 4 #15) |
@@ -198,4 +197,5 @@ Hinweise für Etappe 7:
 - Bestandsdatenmigration aus dem Produktiv-Backup, das der Owner bereitstellt. Etappe 4: `WorkoutSet.exerciseId` (Pflicht) zweistufig befüllen (Spalte optional anlegen, aus `planExercise.exerciseId` füllen, dann Pflicht), `PlanExerciseSet` erst danach entfernen.
   Stand (2026-12-12): `npm run db:restore:dev -- <dump> <quell-schema>` (aus Sanierung übernommen) spielt einen Dump in das konfigurierte Schema; `npm run db:migrate:legacy -- <dump> <quell-schema> [--url …]` spielt den Dump der alten App in ein Hilfsschema `legacy`, überträgt die Daten per `scripts/legacy-migration.sql` in das Zielschema (Inhalt wird ersetzt, Struktur muss bereits neu sein) und löscht `legacy` wieder. Produktivdaten liegen auf dem Pi (`milei`) im Container `database-db-1`, Datenbank `cory`, Schema `schwarzentracker-dev` (App v0.1.5). Dump vom 2026-12-12 gegen `base-test` migriert: alle Zeilenzahlen stimmen (Notizen = 12 Historie + 5 ohne Historie). `PlanExerciseSet` war identisch mit `PlanExercise`, es gehen nur die 34 `PlanExerciseProgressSet`-Zeilen (wie entschieden) verloren; Varianten und Bilder waren leer.
 - Altes `frontend/` und alle verbliebenen Altlasten löschen.
+  Stand (2026-12-18): `frontend/` ist gelöscht, ebenso die Auslieferung der Web-App (`srv/server/production.js`), die CSP, `/api/device` mit `express-useragent`, die Skripte `start:frontend`, `app:build` und `commit`, ungenutzte Abhängigkeiten, `test/static/`, die alten Modul- und Anmelde-Dokumente, `SchwarzenTracker.md` und `CHANGELOG.md`. Offen bis zur Deployment-Strategie: `Dockerfile` (baut noch `frontend/` und läuft deshalb nicht), `docker-compose.pi.yml`, die `docker:*`- und `ecr:login`-Skripte, `scripts/build-image.sh` und `commands.txt`.
 - Deployment-Strategie.

@@ -23,12 +23,6 @@ describe('API contract', () => {
       expect(result.status).to.equal(200)
       expect(result.data.version).to.be.a('string')
     })
-
-    it('should serve device information', async () => {
-      const result = await GET('/device')
-      expect(result.status).to.equal(200)
-      expect(result.data.isMobile).to.be.a('boolean')
-    })
   })
 
   describe('error responses', () => {

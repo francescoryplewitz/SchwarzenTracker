@@ -101,13 +101,6 @@ Set by the worktree CLI (`wt-cli/`, commands and port mapping in [worktree-comma
 | `WT_DB_SCHEMA` | Schema of the current run (`st_<name>_dev` or `st_<name>_test`) | Set by `wt`, optional override | Not used |
 | `WT_DEV_SCHEMA` / `WT_TEST_SCHEMA` | Override the generated dev and test schema names | Optional | Not used |
 
-## Old frontend (`frontend/`, reference only until Etappe 7)
-
-| Variable | Description | Default |
-|----------|-------------|---------|
-| `VUE_ROUTER_MODE` | Router mode: `history` or `hash` | `hash` |
-| `VUE_ROUTER_BASE` | Base URL path | - |
-
 ---
 
 ## Setup
