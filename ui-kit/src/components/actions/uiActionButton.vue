@@ -34,13 +34,13 @@ export default defineComponent({
     tone: {
       type: String,
       default: 'primary',
-      validator: value => ['primary', 'secondary', 'negative', 'link'].includes(value)
+      validator: value => ['primary', 'secondary', 'warning', 'negative'].includes(value)
     },
     loading: { type: Boolean, default: false },
     disable: { type: Boolean, default: false },
     to: { type: [String, Object], default: undefined },
     block: { type: Boolean, default: false },
-    // Compact pill for the header row, e.g. "Fertig" next to glass icon buttons
+    // Compact capsule for the header row or a toast, e.g. "Fertig" next to icon buttons
     pill: { type: Boolean, default: false }
   },
 
@@ -49,17 +49,22 @@ export default defineComponent({
 </script>
 
 <style lang="scss">
+// Capsule with a tinted fill and a colored edge, flat without glow; primary is the one solid button
 .q-btn.ui-action-button {
-  min-height: 48px;
-  padding: 0 var(--ui-space-5);
-  border-radius: var(--ui-radius-button);
+  --ui-button-tone: var(--ui-text);
+
+  min-height: 52px;
+  padding: 0 var(--ui-space-large);
+  border-radius: var(--ui-radius-round);
+  background: color-mix(in srgb, var(--ui-button-tone) 16%, transparent);
+  color: var(--ui-button-tone);
   font-family: var(--ui-font-family);
-  font-size: var(--ui-font-15);
+  font-size: var(--ui-font-text);
   font-weight: var(--ui-weight-medium);
-  letter-spacing: 0.01em;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ui-button-tone) 60%, transparent);
 
   .q-btn__content {
-    gap: var(--ui-space-2);
+    gap: var(--ui-space-small);
     flex-wrap: nowrap;
   }
 
@@ -79,31 +84,25 @@ export default defineComponent({
 
 .q-btn.ui-action-button--pill {
   min-height: var(--ui-touch-min);
-  padding: 0 var(--ui-space-4);
-  border-radius: var(--ui-radius-pill);
 }
 
 .q-btn.ui-action-button--primary {
   background: var(--ui-primary-bg);
   color: var(--ui-primary-on);
+  box-shadow: none;
 }
 
 .q-btn.ui-action-button--secondary {
-  background: transparent;
-  color: var(--ui-text);
-  box-shadow: inset 0 0 0 1px var(--ui-line-strong);
+  background: color-mix(in srgb, var(--ui-text) 6%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ui-text) 22%, transparent);
+}
+
+.q-btn.ui-action-button--warning {
+  --ui-button-tone: var(--ui-warning);
 }
 
 .q-btn.ui-action-button--negative {
-  background: var(--ui-negative-soft);
-  color: var(--ui-negative);
-}
-
-.q-btn.ui-action-button--link {
-  min-height: var(--ui-touch-min);
-  background: transparent;
-  color: var(--ui-accent-text);
-  font-weight: var(--ui-weight-regular);
+  --ui-button-tone: var(--ui-negative);
 }
 
 .q-btn.ui-action-button.disabled {

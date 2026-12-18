@@ -5,7 +5,6 @@
   >
     <template #actions>
       <ui-icon-button
-        variant="glass"
         :label="t('plans.create.title')"
         :icon="icons.action.add"
         data-test="plans-create"
@@ -21,19 +20,19 @@
       test-id="plans-search"
       @filter="filterOpen = true"
     />
-    <div
+    <ui-inline-group
       v-if="chips.length > 0"
-      class="row q-gutter-sm"
+      test-id="plans-chips"
     >
-      <ui-filter-chip
+      <ui-choice-chip
         v-for="chip in chips"
         :key="chip.key"
+        selected
         :label="chip.label"
-        :remove-label="t('plans.filters.remove', { filter: chip.label })"
-        :test-id="`plans-chip-${chip.key}`"
-        @remove="chip.remove"
+        :data-test="`plans-chip-${chip.key}`"
+        @update:selected="chip.remove"
       />
-    </div>
+    </ui-inline-group>
     <plan-list
       v-if="visiblePlans.length > 0"
       :plans="visiblePlans"
@@ -77,7 +76,7 @@
 import { computed, defineComponent, reactive, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import { UiActionButton, UiAppPage, UiEmptyState, UiFilterChip, UiIconButton, UiSearchBar, icons } from '@schwarzentracker/ui-kit'
+import { UiActionButton, UiAppPage, UiEmptyState, UiChoiceChip, UiIconButton, UiInlineGroup, UiSearchBar, icons } from '@schwarzentracker/ui-kit'
 import { failedPlanIds, listPlans } from '../plans/planStore.js'
 import { lastSyncedAt } from '../offline/sync.js'
 import { failedCount } from '../outbox/unsentEntries.js'
@@ -94,8 +93,9 @@ export default defineComponent({
     UiActionButton,
     UiAppPage,
     UiEmptyState,
-    UiFilterChip,
+    UiChoiceChip,
     UiIconButton,
+    UiInlineGroup,
     UiSearchBar,
     UnsentNotice,
     PlanList,

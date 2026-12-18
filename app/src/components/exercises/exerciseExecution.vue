@@ -4,19 +4,15 @@
     :caption="t('exercises.detail.execution')"
     test-id="exercise-execution"
   >
-    <ol
-      v-if="steps.length > 0"
-      class="q-my-none q-py-md q-pr-md"
-      data-test="exercise-execution-steps"
-    >
-      <li
-        v-for="(step, index) in steps"
-        :key="index"
-        class="q-py-xs"
-      >
-        {{ step }}
-      </li>
-    </ol>
+    <ui-list-row
+      v-for="(step, index) in steps"
+      :key="index"
+      :label="t('exercises.detail.executionStep', { number: index + 1 })"
+      :description="step"
+      wrap
+      :clickable="false"
+      :test-id="`exercise-execution-step-${index + 1}`"
+    />
     <ui-list-row
       v-if="!exercise.isSystem"
       :label="t('exercises.detail.editExecution')"

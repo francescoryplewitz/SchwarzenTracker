@@ -7,7 +7,6 @@ export default {
     paused: 'Pausiert',
     pause: 'Workout pausieren',
     resume: 'Workout fortsetzen',
-    progress: '{done} von {total} Sätzen',
     legendPrefilled: 'vorbelegt',
     legendEntered: 'eingetragen',
     unknownExercise: 'Unbekannte Übung',
@@ -50,19 +49,14 @@ export default {
       fraction: 'Nachkommastelle'
     },
     rest: {
-      title: 'Satzpause',
-      subtitle: '{exercise} · nach Satz {number}',
-      minimize: 'Satzpause minimieren',
-      label: 'Satzpause',
       pill: 'Pause',
+      collapse: 'Satzpause zuklappen',
       total: 'von',
       minus: '−15 s',
       plus: '+15 s',
       skip: 'Überspringen',
       pause: 'Satzpause anhalten',
-      resume: 'Satzpause fortsetzen',
-      next: 'Als Nächstes',
-      nextSet: 'Satz {number} · {exercise}'
+      resume: 'Satzpause fortsetzen'
     },
     feedback: {
       title: 'Wie war Deine Ausführung bei {exercise}?',

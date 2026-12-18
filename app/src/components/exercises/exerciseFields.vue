@@ -7,19 +7,19 @@
     <ui-field-row
       :label="t('exercises.detail.category')"
       :icon="icons.tracker.category"
-      :value="t(`categories.${exercise.category}`)"
+      :description="t(`categories.${exercise.category}`)"
       test-id="exercise-field-category"
     />
     <ui-field-row
       :label="t('exercises.detail.equipment')"
       :icon="icons.tracker.equipment"
-      :value="equipmentLabel"
+      :description="equipmentLabel"
       test-id="exercise-field-equipment"
     />
     <ui-field-row
       :label="t('exercises.detail.rest')"
       :icon="icons.tracker.rest"
-      :value="restLabel"
+      :description="restLabel"
       test-id="exercise-field-rest"
     />
   </ui-list-group>
@@ -31,7 +31,7 @@
     <ui-field-row
       :label="t('exercises.detail.name')"
       :icon="icons.action.edit"
-      :value="exercise.name"
+      :description="exercise.name"
       editable
       :sheet-title="t('exercises.detail.name')"
       :close-label="t('exercises.close')"
@@ -84,7 +84,7 @@
     <ui-list-row
       :label="t('exercises.detail.rest')"
       :icon="icons.tracker.rest"
-      :value="restLabel"
+      :description="restLabel"
       chevron
       test-id="exercise-field-rest"
       @click="restOpen = true"
@@ -92,7 +92,7 @@
     <ui-field-row
       :label="t('exercises.detail.videoUrl')"
       :icon="icons.action.external"
-      :value="exercise.videoUrl || t('exercises.detail.notSet')"
+      :description="exercise.videoUrl || t('exercises.detail.notSet')"
       editable
       :sheet-title="t('exercises.detail.videoUrl')"
       :close-label="t('exercises.close')"

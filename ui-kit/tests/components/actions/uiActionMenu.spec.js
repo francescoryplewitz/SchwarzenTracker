@@ -28,18 +28,15 @@ describe('UiActionMenu', () => {
     expect(trigger.find('.q-icon').classes()).toContain(icons.action.more)
   })
 
-  it('passes the glass variant to the trigger', () => {
-    const wrapper = mountMenu({ variant: 'glass' })
-
-    expect(wrapper.find('[data-test="ui-action-menu-trigger"]').classes()).toContain('ui-glass--liquid')
+  it('uses the outline icon button as trigger', () => {
+    expect(mountMenu().find('[data-test="ui-action-menu-trigger"]').classes()).toContain('ui-icon-button--outline')
   })
 
-  it('opens a liquid glass panel with all actions and tones', async () => {
+  it('opens a panel with all actions and tones', async () => {
     const wrapper = mountMenu()
 
     await openMenu(wrapper)
 
-    expect(document.body.querySelector('.ui-action-menu__panel').classList).toContain('ui-glass--liquid')
     const copy = document.body.querySelector('[data-test="ui-action-menu-item-copy"]')
     const remove = document.body.querySelector('[data-test="ui-action-menu-item-delete"]')
     expect(copy.textContent).toContain('Duplizieren')

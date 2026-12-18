@@ -5,18 +5,10 @@
       subtitle="128 Übungen · 2 Filter aktiv"
       eyebrow="Bibliothek"
     >
-      <template #start>
-        <ui-icon-button
-          label="Menü"
-          :icon="icons.navigation.menu"
-          variant="glass"
-        />
-      </template>
       <template #end>
         <ui-icon-button
           label="Übung hinzufügen"
           :icon="icons.action.add"
-          variant="glass"
         />
       </template>
     </ui-page-header>
@@ -26,7 +18,6 @@
     </div>
     <ui-card
       title="Push Day A"
-      accent
     >
       <template #badge>
         <ui-status-badge
@@ -42,7 +33,8 @@
         <span class="surfaces-section__muted">Zuletzt: Mo, 30. Nov.</span>
         <ui-action-button
           label="Plan öffnen"
-          tone="link"
+          tone="secondary"
+          pill
         />
       </template>
     </ui-card>
@@ -56,23 +48,10 @@
         :key="exercise.label"
         :label="exercise.label"
         :icon="exercise.icon"
-        :value="exercise.value"
+        :description="exercise.value"
         :chevron="exercise.chevron"
         :selected="exercise.label === selectedExercise"
         @click="selectedExercise = exercise.label"
-      />
-      <ui-list-row
-        label="Übung hinzufügen"
-        :icon="icons.action.add"
-        tone="accent"
-        chevron
-        @click="lastEvent = 'Übung hinzufügen'"
-      />
-      <ui-list-row
-        label="Übung löschen"
-        :icon="icons.action.delete"
-        tone="negative"
-        @click="confirmOpen = true"
       />
     </ui-list-group>
 
@@ -94,7 +73,6 @@
           <ui-status-badge
             label="Eigene"
             tone="info"
-            :dot="false"
           />
         </template>
         <template #end>
@@ -188,27 +166,27 @@ export default defineComponent({
 
 <style lang="scss">
 .surfaces-section__caption {
-  margin: 20px 4px var(--ui-space-2);
+  margin: var(--ui-space-large) var(--ui-space-small) var(--ui-space-small);
 }
 
 .surfaces-section__group {
-  margin-top: 20px;
+  margin-top: var(--ui-space-large);
 }
 
 .surfaces-section__buttons {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  margin-top: var(--ui-space-4);
+  gap: var(--ui-space-small);
+  margin-top: var(--ui-space-large);
 }
 
 .surfaces-section__muted {
   color: var(--ui-text-muted);
-  font-size: var(--ui-font-13);
+  font-size: var(--ui-font-text);
 }
 
 .surfaces-section__event {
-  margin: var(--ui-space-2) 4px 0;
-  font-size: var(--ui-font-12);
+  margin: var(--ui-space-small) var(--ui-space-small) 0;
+  font-size: var(--ui-font-text);
 }
 </style>

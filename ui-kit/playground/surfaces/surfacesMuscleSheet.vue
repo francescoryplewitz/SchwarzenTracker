@@ -22,18 +22,10 @@
         v-for="muscle in visibleMuscles"
         :key="muscle.label"
         :label="muscle.label"
-        :value="`${muscle.count} Übungen`"
+        :description="`${muscle.count} Übungen`"
         :selected="muscle.label === selected"
         @click="$emit('select', muscle.label)"
-      >
-        <template #end>
-          <q-icon
-            v-if="muscle.label === selected"
-            class="surfaces-muscle-sheet__check"
-            :name="icons.form.check"
-          />
-        </template>
-      </ui-list-row>
+      />
     </ui-list-group>
   </ui-sheet>
 </template>
@@ -71,19 +63,14 @@ export default defineComponent({
 
 <style lang="scss">
 .surfaces-muscle-sheet__search {
-  margin-bottom: var(--ui-space-3);
-  padding: 0 var(--ui-space-3);
-  border-radius: var(--ui-radius-button);
+  margin-bottom: var(--ui-space-small);
+  padding: 0 var(--ui-space-small);
+  border-radius: var(--ui-radius);
   background: color-mix(in srgb, var(--ui-text-muted) 14%, transparent);
 
   .q-field__native,
   .q-field__prepend {
     color: var(--ui-text);
   }
-}
-
-.surfaces-muscle-sheet__check {
-  color: var(--ui-accent-text);
-  font-size: 22px;
 }
 </style>

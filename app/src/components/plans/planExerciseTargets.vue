@@ -8,8 +8,7 @@
       :key="row.key"
       :label="row.label"
       :icon="row.icon"
-      :value="row.value"
-      :value-muted="row.muted"
+      :description="row.value"
       :chevron="editable"
       :clickable="editable"
       :test-id="`plan-exercise-${row.key}`"
@@ -31,7 +30,7 @@
       v-else
       :label="t('plans.exercise.day')"
       :icon="icons.tracker.day"
-      :value="t(`dayTypes.${planExercise.dayType}`)"
+      :description="t(`dayTypes.${planExercise.dayType}`)"
       :clickable="false"
       test-id="plan-exercise-day"
     />
@@ -147,7 +146,7 @@ export default defineComponent({
       ? t('plans.exercise.noTarget')
       : t('plans.targets.weight', { weight: formatNumber(planExercise.value.targetWeight) }))
 
-    // An unset rest shows the rest that applies, dimmed
+    // An unset rest shows the rest that applies
     const restValue = () => (planExercise.value.restSeconds == null
       ? t('plans.exercise.restDefaultValue', { time: formatDuration(restSecondsOf(planExercise.value)) })
       : formatDuration(planExercise.value.restSeconds))
@@ -155,8 +154,8 @@ export default defineComponent({
     const rows = computed(() => [
       { key: 'sets', label: t('plans.exercise.sets'), icon: icons.tracker.sets, value: String(planExercise.value.sets) },
       { key: 'reps', label: t('plans.exercise.reps'), icon: icons.tracker.reps, value: repsLabel(planExercise.value) },
-      { key: 'weight', label: t('plans.exercise.weight'), icon: icons.tracker.weight, value: weightValue(), muted: planExercise.value.targetWeight == null },
-      { key: 'rest', label: t('plans.exercise.rest'), icon: icons.tracker.rest, value: restValue(), muted: planExercise.value.restSeconds == null }
+      { key: 'weight', label: t('plans.exercise.weight'), icon: icons.tracker.weight, value: weightValue() },
+      { key: 'rest', label: t('plans.exercise.rest'), icon: icons.tracker.rest, value: restValue() }
     ])
 
     const closePicker = () => {

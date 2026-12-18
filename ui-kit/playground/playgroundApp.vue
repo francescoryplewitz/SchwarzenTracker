@@ -104,32 +104,32 @@ export default defineComponent({
   position: sticky;
   top: 0;
   z-index: 10;
-  padding: var(--ui-space-2) var(--ui-space-4) 0;
+  padding: var(--ui-space-small) var(--ui-space-large) 0;
 }
 
 .playground-app__bar {
   display: flex;
   align-items: center;
-  gap: var(--ui-space-2);
+  gap: var(--ui-space-small);
   max-width: 430px;
   margin: 0 auto;
 }
 
 .playground-app__toggle {
   display: flex;
-  padding: 2px;
+  padding: 0;
   border: 1px solid var(--ui-line-strong);
-  border-radius: var(--ui-radius-pill);
+  border-radius: var(--ui-radius);
 }
 
 .playground-app__toggle-option {
   min-height: 32px;
-  padding: 0 var(--ui-space-3);
+  padding: 0 var(--ui-space-small);
   border: 0;
-  border-radius: var(--ui-radius-pill);
+  border-radius: var(--ui-radius);
   background: transparent;
   color: var(--ui-text-muted);
-  font: var(--ui-weight-medium) var(--ui-font-13) var(--ui-font-family);
+  font: var(--ui-weight-medium) var(--ui-font-text) var(--ui-font-family);
   cursor: pointer;
 }
 
@@ -140,16 +140,16 @@ export default defineComponent({
 
 .playground-app__nav {
   display: flex;
-  gap: var(--ui-space-4);
+  gap: var(--ui-space-large);
   max-width: 430px;
   margin: 0 auto;
-  padding: var(--ui-space-2) 0;
+  padding: var(--ui-space-small) 0;
   overflow-x: auto;
 }
 
 .playground-app__nav-link {
   color: var(--ui-text-muted);
-  font-size: var(--ui-font-13);
+  font-size: var(--ui-font-text);
   text-decoration: none;
   white-space: nowrap;
 }
@@ -161,7 +161,7 @@ export default defineComponent({
 .playground-app__main {
   max-width: 430px;
   margin: 0 auto;
-  padding: var(--ui-space-2) var(--ui-space-4) var(--ui-space-7);
+  padding: var(--ui-space-small) var(--ui-space-large) var(--ui-space-large);
 }
 
 .playground-app__section {
@@ -169,9 +169,9 @@ export default defineComponent({
 }
 
 .playground-app__section-title {
-  margin: var(--ui-space-6) 0 var(--ui-space-2);
-  font-size: var(--ui-font-20);
-  font-weight: var(--ui-weight-light);
+  margin: var(--ui-space-large) 0 var(--ui-space-small);
+  font-size: var(--ui-font-title);
+  font-weight: var(--ui-weight-regular);
   line-height: 26px;
 }
 </style>

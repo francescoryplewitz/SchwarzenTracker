@@ -12,8 +12,6 @@ The kit has no build step: the app compiles `ui-kit/src` itself (Vite with `@vit
 
 Peer dependencies the app installs: `vue`, `quasar`, `@quasar/extras`. Components with `to` render a `router-link`, so the app also needs `vue-router` (optional peer).
 
-Only for `@schwarzentracker/ui-kit/rich-text` (optional peers): `@tiptap/core`, `@tiptap/vue-3`, `@tiptap/pm`, `@tiptap/starter-kit`, `@tiptap/extensions`, `@tiptap/extension-table`, `dompurify`. Apps that never import `./rich-text` skip them.
-
 ## Boot
 
 ```js
@@ -43,8 +41,8 @@ createApp(App)
 Kit specs use `ui-kit/tests/setup/mountWithQuasar.js`; app specs mount the same way (Quasar with `Dark` and `mdi-v7`, plus `createUiKit`):
 
 ```js
-const { wrapper, locale } = mountWithQuasar(UiNumberInput, {
-  props: { label: 'Gewicht', modelValue: 82.5 },
+const { wrapper, locale } = mountWithQuasar(UiTextInput, {
+  props: { label: 'Name', modelValue: 'Bankdrücken' },
   locale: ref('en-US'), // default de-DE
   dark: true,           // default true
   attachTo: document.body // for sheets and dialogs

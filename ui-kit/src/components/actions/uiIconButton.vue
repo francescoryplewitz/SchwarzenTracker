@@ -3,7 +3,7 @@
     round
     unelevated
     class="ui-icon-button"
-    :class="[`ui-icon-button--${variant}`, tone && `ui-icon-button--tone-${tone}`, { 'ui-glass--liquid': variant === 'glass', 'ui-icon-button--active': active }]"
+    :class="[`ui-icon-button--${tone ? 'tint' : variant}`, tone && `ui-icon-button--tone-${tone}`, { 'ui-icon-button--active': active }]"
     :icon="icon"
     :aria-label="label"
     data-test="ui-icon-button"
@@ -32,14 +32,15 @@ export default defineComponent({
   props: {
     label: { type: String, required: true },
     icon: { type: String, required: true },
+    // outline: thin rim, the default for every header and inline action; tint: mint, the one highlighted action
     variant: {
       type: String,
-      default: 'plain',
-      validator: value => ['plain', 'tint', 'outline', 'glass'].includes(value)
+      default: 'outline',
+      validator: value => ['tint', 'outline'].includes(value)
     },
     count: { type: Number, default: 0 },
     active: { type: Boolean, default: false },
-    // Status color on a soft round background, e.g. the tappable execution feedback
+    // Status color in the tint form, e.g. the tappable execution feedback
     tone: {
       type: String,
       default: undefined,
@@ -53,6 +54,8 @@ export default defineComponent({
 
 <style lang="scss">
 .q-btn.ui-icon-button {
+  --ui-button-tone: var(--ui-accent);
+
   width: var(--ui-touch-min);
   height: var(--ui-touch-min);
   min-width: var(--ui-touch-min);
@@ -65,18 +68,23 @@ export default defineComponent({
   }
 }
 
-.q-btn.ui-icon-button--plain {
-  background: transparent;
+.q-btn.ui-icon-button--outline {
+  background: color-mix(in srgb, var(--ui-text) 4%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ui-text) 20%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
 }
 
 .q-btn.ui-icon-button--tint {
-  background: var(--ui-accent-soft);
-  color: var(--ui-accent-text);
+  background: color-mix(in srgb, var(--ui-button-tone) 22%, transparent);
+  color: var(--ui-button-tone);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ui-button-tone) 45%, transparent);
 }
 
-.q-btn.ui-icon-button--outline {
-  background: transparent;
-  box-shadow: inset 0 0 0 1px var(--ui-line-strong);
+@each $tone in positive, warning, negative {
+  .q-btn.ui-icon-button--tone-#{$tone} {
+    --ui-button-tone: var(--ui-#{$tone});
+  }
 }
 
 // Toggled on state, e.g. a set favorite star
@@ -84,20 +92,19 @@ export default defineComponent({
   color: var(--ui-accent);
 }
 
-@each $tone in positive, warning, negative {
-  .q-btn.ui-icon-button--tone-#{$tone} {
-    background: var(--ui-#{$tone}-soft);
-    color: var(--ui-#{$tone});
-  }
-}
-
+// Sits on the edge of the circle, never on the icon; the ring cuts it free from the button
 .ui-icon-button__count.q-badge {
-  min-width: 18px;
-  height: 18px;
+  top: -4px;
+  right: -4px;
+  min-width: 20px;
+  height: 20px;
   justify-content: center;
-  padding: 0 var(--ui-space-1);
+  padding: 0 var(--ui-space-small);
+  border-radius: var(--ui-radius-round);
   background: var(--ui-primary-bg);
+  box-shadow: 0 0 0 2px var(--ui-bg);
   color: var(--ui-primary-on);
-  font-size: var(--ui-font-11);
+  font-size: var(--ui-font-label);
+  font-weight: var(--ui-weight-medium);
 }
 </style>

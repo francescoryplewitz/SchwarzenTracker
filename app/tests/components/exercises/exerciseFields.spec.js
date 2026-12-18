@@ -59,9 +59,9 @@ describe('ExerciseFields', () => {
       await mountFields(systemExercise.id)
 
       expect(text('[data-test="exercise-fields-caption"]')).toBe('Details')
-      expect(text('[data-test="exercise-field-category-value"]')).toBe('Grundübung')
-      expect(text('[data-test="exercise-field-equipment-value"]')).toBe('Langhantel')
-      expect(text('[data-test="exercise-field-rest-value"]')).toBe('3:00 min')
+      expect(text('[data-test="exercise-field-category-description"]')).toBe('Grundübung')
+      expect(text('[data-test="exercise-field-equipment-description"]')).toBe('Langhantel')
+      expect(text('[data-test="exercise-field-rest-description"]')).toBe('3:00 min')
       expect(query('[data-test="exercise-field-category-chevron"]')).toBe(null)
       expect(query('[data-test="exercise-field-name"]')).toBe(null)
     })
@@ -72,12 +72,12 @@ describe('ExerciseFields', () => {
       await mountFields(ownExercise.id)
 
       expect(text('[data-test="exercise-fields-caption"]')).toBe('Allgemein')
-      expect(text('[data-test="exercise-field-name-value"]')).toBe('Kurzhantel-Curls')
-      expect(text('[data-test="exercise-field-category-value"]')).toBe('Isolation')
-      expect(text('[data-test="exercise-field-muscles-value"]')).toBe('Bizeps, Unterarme')
-      expect(text('[data-test="exercise-field-equipment-value"]')).toBe('Kurzhantel')
-      expect(text('[data-test="exercise-field-rest-value"]')).toBe('1:30 min')
-      expect(text('[data-test="exercise-field-video-value"]')).toBe('https://example.com/curls')
+      expect(text('[data-test="exercise-field-name-description"]')).toBe('Kurzhantel-Curls')
+      expect(text('[data-test="exercise-field-category-description"]')).toBe('Isolation')
+      expect(text('[data-test="exercise-field-muscles-description"]')).toBe('Bizeps, Unterarme')
+      expect(text('[data-test="exercise-field-equipment-description"]')).toBe('Kurzhantel')
+      expect(text('[data-test="exercise-field-rest-description"]')).toBe('1:30 min')
+      expect(text('[data-test="exercise-field-video-description"]')).toBe('https://example.com/curls')
     })
 
     it('saves the name on Enter and closes the sheet', async () => {
@@ -89,7 +89,7 @@ describe('ExerciseFields', () => {
       expect(exercise.name).toBe('Hammer-Curls')
       expect((await getExercise(ownExercise.id)).name).toBe('Hammer-Curls')
       expect(await patches()).toEqual([{ name: 'Hammer-Curls' }])
-      expect(text('[data-test="exercise-field-name-value"]')).toBe('Hammer-Curls')
+      expect(text('[data-test="exercise-field-name-description"]')).toBe('Hammer-Curls')
     })
 
     it('keeps an empty name unsaved with a message', async () => {
@@ -116,7 +116,7 @@ describe('ExerciseFields', () => {
       await click('[data-test="exercise-field-name-sheet-close"]')
 
       expect(await patches()).toEqual([{ name: 'Hammer-Curls' }])
-      expect(text('[data-test="exercise-field-name-value"]')).toBe('Hammer-Curls')
+      expect(text('[data-test="exercise-field-name-description"]')).toBe('Hammer-Curls')
     })
 
     it('keeps a video address without http or https unsaved with a message', async () => {
@@ -138,7 +138,7 @@ describe('ExerciseFields', () => {
       await click('[data-test="exercise-field-equipment-option-null"]')
 
       expect(exercise.equipment).toBe(null)
-      expect(text('[data-test="exercise-field-equipment-value"]')).toBe('Keine')
+      expect(text('[data-test="exercise-field-equipment-description"]')).toBe('Keine')
       expect(await patches()).toEqual([{ category: 'COMPOUND', equipment: null }])
     })
 
@@ -152,7 +152,7 @@ describe('ExerciseFields', () => {
       await click('[data-test="exercise-field-muscles-sheet-close"]')
 
       expect(await patches()).toEqual([{ muscleGroups: ['BICEPS', 'SHOULDERS'] }])
-      expect(text('[data-test="exercise-field-muscles-value"]')).toBe('Schultern, Bizeps')
+      expect(text('[data-test="exercise-field-muscles-description"]')).toBe('Schultern, Bizeps')
     })
 
     it('saves the rest from the picker on "Fertig"', async () => {
@@ -169,7 +169,7 @@ describe('ExerciseFields', () => {
       await click('[data-test="exercise-rest-picker-done"]')
 
       expect(await patches()).toEqual([{ recommendedRestSeconds: 150 }])
-      expect(text('[data-test="exercise-field-rest-value"]')).toBe('2:30 min')
+      expect(text('[data-test="exercise-field-rest-description"]')).toBe('2:30 min')
     })
 
     it('saves the video address and sends all changes as one patch', async () => {

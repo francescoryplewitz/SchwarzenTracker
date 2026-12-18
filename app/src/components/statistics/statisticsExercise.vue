@@ -24,14 +24,14 @@
       />
     </ui-list-group>
     <ui-card
-      class="q-mt-md"
+      class="ui-mt-large"
       :title="t('statistics.exercises.chart')"
       test-id="statistics-exercise-chart"
     >
       <template #meta>
         {{ t('statistics.exercises.description') }}
       </template>
-      <ui-line-chart
+      <line-chart
         v-model:selected-index="selectedIndex"
         :series="series"
         :x-labels="trend.map(point => dayLabel(point.date))"
@@ -47,14 +47,15 @@
 <script>
 import { computed, defineComponent, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { UiCard, UiEmptyState, UiLineChart, UiListGroup, UiSelectField, icons, useUiFormat } from '@schwarzentracker/ui-kit'
+import { UiCard, UiEmptyState, UiListGroup, UiSelectField, icons, useUiFormat } from '@schwarzentracker/ui-kit'
 import { exerciseTrend } from '../../statistics/statisticsMetrics.js'
 import { dayLabel } from './statisticsFormat.js'
+import LineChart from '../display/lineChart.vue'
 
 export default defineComponent({
   name: 'StatisticsExercise',
 
-  components: { UiCard, UiEmptyState, UiLineChart, UiListGroup, UiSelectField },
+  components: { UiCard, UiEmptyState, LineChart, UiListGroup, UiSelectField },
 
   props: {
     exerciseId: { type: String, default: null },

@@ -53,7 +53,7 @@ describe('WorkoutSummary', () => {
     it('shows the record card with the gain over all earlier workouts', async () => {
       await mountSummary(await loadWorkout(completedUpperA.id))
 
-      expect(query('[data-test="summary-records"]').classList).toContain('ui-card--highlight')
+      expect(query('[data-test="summary-records"]')).not.toBe(null)
       expect(text('[data-test="summary-records-title"]')).toBe('Eine neue Bestleistung')
       expect(text(`[data-test="summary-record-${benchPress.id}-label"]`)).toBe(benchPress.name)
       expect(text(`[data-test="summary-record-${benchPress.id}-description"]`)).toBe('82,5 kg · bisher 77,5 kg')
@@ -69,7 +69,7 @@ describe('WorkoutSummary', () => {
       expect(text('[data-test="summary-volume-value"]')).toBe('1.548kg')
       expect(text('[data-test="summary-exercises-value"]')).toBe('1')
       expect(text('[data-test="summary-record-count-value"]')).toBe('1')
-      expect(query('[data-test="summary-record-count"]').classList).toContain('ui-stat-tile--accent')
+      expect(query('[data-test="summary-record-count"]').classList).toContain('stat-tile--accent')
     })
 
     it('shows the sets of the exercise with the record set, the open set, feedback and the newest note', async () => {
@@ -83,10 +83,10 @@ describe('WorkoutSummary', () => {
       expect(text(`[data-test="${card}-set-${firstSet.id}-main"]`)).toBe('80 kg × 8')
       expect(query(`[data-test="${card}-set-${firstSet.id}-end"]`)).toBe(null)
       expect(text(`[data-test="${card}-set-${recordSet.id}-end"]`)).toBe('Bestleistung')
-      expect(query(`[data-test="${card}-set-${recordSet.id}"]`).classList).toContain('ui-set-row--record')
+      expect(query(`[data-test="${card}-set-${recordSet.id}"]`).classList).toContain('workout-set-row--record')
       expect(text(`[data-test="${card}-set-${openSet.id}-number"]`)).toBe('4.')
       expect(text(`[data-test="${card}-set-${openSet.id}-end"]`)).toBe('nicht erledigt')
-      expect(query(`[data-test="${card}-set-${openSet.id}"]`).classList).toContain('ui-set-row--missed')
+      expect(query(`[data-test="${card}-set-${openSet.id}"]`).classList).toContain('workout-set-row--missed')
       expect(query(`[data-test="${card}-feedback"]`).getAttribute('aria-label')).toBe('Feedback Sauber, auf Problematisch ändern')
       expect(text(`[data-test="${card}-note"]`)).toBe(benchPress.notes[0].note)
     })
@@ -113,7 +113,7 @@ describe('WorkoutSummary', () => {
       expect(query('[data-test="summary-day"]')).toBe(null)
       expect(query('[data-test="summary-records"]')).toBe(null)
       expect(text('[data-test="summary-record-count-value"]')).toBe('0')
-      expect(query('[data-test="summary-record-count"]').classList).not.toContain('ui-stat-tile--accent')
+      expect(query('[data-test="summary-record-count"]').classList).not.toContain('stat-tile--accent')
       expect(text('[data-test="summary-sets-value"]')).toBe('2/2')
       expect(text('[data-test="summary-volume-value"]')).toBe('823kg')
       expect(text('[data-test="summary-duration-value"]')).toBe('30:00')

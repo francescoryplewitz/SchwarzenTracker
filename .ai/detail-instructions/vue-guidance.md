@@ -101,49 +101,33 @@ Components are **reusable UI building blocks**. They:
 ```vue
 <!-- src/components/exercise/exerciseList.vue -->
 <template>
-  <ui-data-table
-    :rows="items"
-    :columns="columns"
-    :empty-title="t('exercises.empty')"
-    :actions-label="t('common.actions')"
-    @row-click="edit"
-  >
-    <template #actions="{ row }">
-      <ui-data-table-actions
-        :row="row"
-        :label="t('common.actions')"
-        :actions="[{ key: 'delete', label: t('common.delete'), icon: icons.action.delete, tone: 'negative' }]"
-        @select="remove"
-      />
-    </template>
-  </ui-data-table>
+  <ui-list-group :caption="t('exercises.title')">
+    <ui-list-row
+      v-for="exercise in exercises"
+      :key="exercise.id"
+      :label="exercise.name"
+      chevron
+      @click="edit(exercise)"
+    />
+  </ui-list-group>
 </template>
 
 <script>
-import { defineComponent, toRef } from 'vue'
-import { UiDataTable, UiDataTableActions, defineColumns, icons } from '@schwarzentracker/ui-kit'
-import { deleteExercise } from '../../domains/exercises.js'
+import { defineComponent } from 'vue'
+import { UiListGroup, UiListRow } from '@schwarzentracker/ui-kit'
 
 export default defineComponent({
   name: 'ExerciseList',
-  components: { UiDataTable, UiDataTableActions },
+  components: { UiListGroup, UiListRow },
   props: {
     exercises: { type: Array, required: true }
   },
-  setup (props) {
-    const items = toRef(props, 'exercises')
-    const columns = defineColumns([{ name: 'name', label: t('exercises.name'), primary: true }])
-
+  setup () {
     const edit = (exercise) => {
       // exercise IS the reference from the parent's array; open it in an edit sheet with useFieldPatch
     }
 
-    const remove = async (key, exercise) => {
-      await deleteExercise(exercise.id)
-      items.value.splice(items.value.indexOf(exercise), 1)
-    }
-
-    return { icons, items, columns, edit, remove }
+    return { edit }
   }
 })
 </script>
@@ -200,7 +184,7 @@ Pages are composed from UI kit components (`ui-kit/ai-instructions/component-map
 
 ### Loading Indicators
 
-Use the kit states: `loading` on `UiActionButton` and `UiDataTable`, `pending` on inputs (from `fieldPatch.bind`). The old `frontend/` loader utilities are not used.
+Use the kit states: `loading` on `UiActionButton`, `pending` on inputs (from `fieldPatch.bind`). The old `frontend/` loader utilities are not used.
 
 ### Existing Helpers
 
@@ -217,10 +201,6 @@ Icon-only actions use `UiIconButton` with its required `label` (accessible name)
   @click="edit"
 />
 ```
-
-### Rich Text Display
-
-Stored rich text renders with `v-sanitized-html` from `@schwarzentracker/ui-kit/rich-text`, never with `v-html`.
 
 ### Kit First
 

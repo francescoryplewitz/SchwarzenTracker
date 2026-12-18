@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { defineComponent, reactive } from 'vue'
 import { flushPromises } from '@vue/test-utils'
 import { mountWithQuasar } from '../../setup/mountWithQuasar.js'
-import { UiNumberInput, UiTextInput, UiToggleInput } from '../../../src/components/inputs/index.js'
+import { UiTextInput, UiToggleInput } from '../../../src/components/inputs/index.js'
 import { useFieldPatch } from '../../../src/composables/useFieldPatch.js'
 import { useDirtyGuard } from '../../../src/composables/useDirtyGuard.js'
 import { rules } from '../../../src/validation.js'
@@ -12,21 +12,20 @@ const errorTexts = { TOO_LONG: 'Der Name ist zu lang.' }
 
 // Mounts a form that binds kit inputs to useFieldPatch like an app page does
 const mountForm = (patch = vi.fn().mockResolvedValue({})) => {
-  const exercise = reactive({ name: 'Bankdrücken', restSeconds: 90, favorite: false })
+  const exercise = reactive({ name: 'Bankdrücken', favorite: false })
   const fieldPatch = useFieldPatch({
     model: exercise,
     patch,
-    rules: { restSeconds: [rules.required('Bitte gib eine Pause ein.')] },
+    rules: { name: [rules.required('Bitte gib einen Namen ein.')] },
     errorText: code => errorTexts[code] ?? 'Speichern fehlgeschlagen.'
   })
   const guard = useDirtyGuard({ fieldPatch })
   const ExerciseForm = defineComponent({
     name: 'ExerciseForm',
-    components: { UiNumberInput, UiTextInput, UiToggleInput },
+    components: { UiTextInput, UiToggleInput },
     setup: () => ({ fieldPatch }),
     template: `
       <ui-text-input v-bind="fieldPatch.bind('name')" label="Name" test-id="name" />
-      <ui-number-input v-bind="fieldPatch.bind('restSeconds')" label="Pause" :decimals="0" test-id="rest" />
       <ui-toggle-input v-bind="fieldPatch.bind('favorite')" label="Favorit" test-id="favorite" />
     `
   })
@@ -44,15 +43,6 @@ describe('kit inputs bound with useFieldPatch', () => {
     await blurField(field(wrapper, 'name').element)
 
     expect(patch.mock.calls).toEqual([[{ name: 'Schrägbank' }]])
-  })
-
-  it('sends the parsed number on blur', async () => {
-    const { wrapper, patch } = mountForm()
-
-    await field(wrapper, 'rest').setValue('120')
-    await blurField(field(wrapper, 'rest').element)
-
-    expect(patch.mock.calls).toEqual([[{ restSeconds: 120 }]])
   })
 
   it('sends the toggle value on click', async () => {
@@ -74,22 +64,22 @@ describe('kit inputs bound with useFieldPatch', () => {
     expect(field(wrapper, 'name').attributes('aria-invalid')).toBe('true')
   })
 
-  it('saves a typed number when leaving without a blur', async () => {
+  it('saves typed text when leaving without a blur', async () => {
     const { wrapper, patch, guard } = mountForm()
 
-    await field(wrapper, 'rest').setValue('75')
+    await field(wrapper, 'name').setValue('Schrägbank')
 
     expect(await guard.commitBeforeLeave()).toBe(true)
-    expect(patch.mock.calls).toEqual([[{ restSeconds: 75 }]])
+    expect(patch.mock.calls).toEqual([[{ name: 'Schrägbank' }]])
   })
 
-  it('blocks leaving while a typed number breaks a rule', async () => {
+  it('blocks leaving while typed text breaks a rule', async () => {
     const { wrapper, patch, guard } = mountForm()
 
-    await field(wrapper, 'rest').setValue('')
-    await blurField(field(wrapper, 'rest').element)
+    await field(wrapper, 'name').setValue('')
+    await blurField(field(wrapper, 'name').element)
 
-    expect(wrapper.get('[data-test="rest-error"]').text()).toBe('Bitte gib eine Pause ein.')
+    expect(wrapper.get('[data-test="name-error"]').text()).toBe('Bitte gib einen Namen ein.')
     expect(await guard.commitBeforeLeave()).toBe(false)
     expect(patch).not.toHaveBeenCalled()
   })

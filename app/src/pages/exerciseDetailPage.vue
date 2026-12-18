@@ -6,7 +6,6 @@
   >
     <template #start>
       <ui-icon-button
-        variant="glass"
         :label="t('exercises.detail.back')"
         :icon="icons.navigation.back"
         data-test="exercise-back"
@@ -15,7 +14,6 @@
     </template>
     <template #actions>
       <ui-icon-button
-        variant="glass"
         :label="t(exercise.isFavorite ? 'exercises.unfavorite' : 'exercises.favorite')"
         :icon="exercise.isFavorite ? icons.action.favorite : icons.action.favoriteOutline"
         :active="exercise.isFavorite"
@@ -24,7 +22,6 @@
       />
       <ui-icon-button
         v-if="exercise.isSystem"
-        variant="glass"
         :label="t('exercises.detail.copy')"
         :icon="icons.action.copy"
         data-test="exercise-copy"
@@ -32,7 +29,6 @@
       />
       <ui-action-menu
         v-else
-        variant="glass"
         :label="t('exercises.detail.more')"
         :actions="[{ key: 'delete', label: t('exercises.detail.delete'), icon: icons.action.delete, tone: 'negative' }]"
         test-id="exercise-menu"
@@ -51,12 +47,13 @@
     >
       <template #badge>
         <ui-status-badge
-          :tone="exercise.isSystem ? 'neutral' : 'info'"
-          :label="t(exercise.isSystem ? 'exercises.detail.system' : 'exercises.detail.own')"
+          v-if="!exercise.isSystem"
+          tone="info"
+          :label="t('exercises.detail.own')"
           data-test="exercise-kind"
         />
       </template>
-      <ui-muscle-map
+      <muscle-map
         :labels="muscleLabels(t)"
         :aria-label="t('exercises.detail.muscleMap')"
         :front-label="t('exercises.detail.front')"
@@ -119,7 +116,7 @@
         @click="openVideo"
       >
         <template #end>
-          <q-icon :name="icons.action.external" />
+          <ui-icon :name="icons.action.external" />
         </template>
       </ui-list-row>
     </ui-list-group>
@@ -163,10 +160,7 @@
 import { computed, defineComponent, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import {
-  UiActionButton, UiActionMenu, UiAppPage, UiCard, UiConfirmDialog, UiEmptyState, UiIconButton, UiListGroup, UiListRow,
-  UiMuscleMap, UiNoticeBanner, UiStatusBadge, icons
-} from '@schwarzentracker/ui-kit'
+import { UiActionButton, UiActionMenu, UiAppPage, UiCard, UiConfirmDialog, UiEmptyState, UiIcon, UiIconButton, UiListGroup, UiListRow, UiNoticeBanner, UiStatusBadge, icons } from '@schwarzentracker/ui-kit'
 import { copyExercise, deleteExercise, getExercise, setFavorite } from '../exercises/exerciseStore.js'
 import { lastSyncedAt } from '../offline/sync.js'
 import { planIdsUsingExercise } from '../plans/planStore.js'
@@ -176,6 +170,7 @@ import ExerciseExecution from '../components/exercises/exerciseExecution.vue'
 import ExerciseNotesSheet from '../components/exercises/exerciseNotesSheet.vue'
 import { muscleLabels } from '../components/exercises/exerciseOptions.js'
 import { noteDateText } from '../components/exercises/exerciseNoteDate.js'
+import MuscleMap from '../components/display/muscleMap.vue'
 
 export default defineComponent({
   name: 'ExerciseDetailPage',
@@ -187,10 +182,11 @@ export default defineComponent({
     UiCard,
     UiConfirmDialog,
     UiEmptyState,
+    UiIcon,
     UiIconButton,
     UiListGroup,
     UiListRow,
-    UiMuscleMap,
+    MuscleMap,
     UiNoticeBanner,
     UiStatusBadge,
     ExerciseFields,

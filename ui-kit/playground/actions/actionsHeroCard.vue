@@ -29,11 +29,9 @@
       <ui-icon-button
         label="Zurück"
         :icon="icons.navigation.back"
-        variant="glass"
       />
       <ui-action-menu
         label="Weitere Aktionen"
-        variant="glass"
         :actions="menuActions"
         @select="$emit('select', $event)"
       />
@@ -75,8 +73,8 @@ export default defineComponent({
   position: relative;
   height: 250px;
   overflow: hidden;
-  border-radius: var(--ui-radius-card);
-  background: var(--ui-navy-800);
+  border-radius: var(--ui-radius);
+  background: var(--ui-surface);
   box-shadow: inset 0 0 0 1px rgba(143, 160, 179, 0.16);
   color: var(--ui-white);
 }
@@ -95,20 +93,20 @@ export default defineComponent({
 
 .actions-hero-card__line {
   fill: none;
-  stroke: var(--ui-mint-signal);
+  stroke: var(--ui-accent);
   stroke-width: 1.5;
   stroke-linejoin: round;
 }
 
 .actions-hero-card__dot {
-  fill: var(--ui-mint-signal);
+  fill: var(--ui-accent);
 }
 
 .actions-hero-card__buttons {
   position: absolute;
-  top: var(--ui-space-3);
-  left: var(--ui-space-3);
-  right: var(--ui-space-3);
+  top: var(--ui-space-small);
+  left: var(--ui-space-small);
+  right: var(--ui-space-small);
   display: flex;
   justify-content: space-between;
 }
@@ -116,28 +114,28 @@ export default defineComponent({
 .actions-hero-card__kpi {
   position: absolute;
   top: 68px;
-  left: var(--ui-space-4);
-  font-size: var(--ui-font-28);
-  font-weight: var(--ui-weight-light);
+  left: var(--ui-space-large);
+  font-size: var(--ui-font-title);
+  font-weight: var(--ui-weight-regular);
 
   span {
-    margin-left: 6px;
-    color: var(--ui-mint-signal);
-    font-size: var(--ui-font-13);
+    margin-left: var(--ui-space-small);
+    color: var(--ui-accent);
+    font-size: var(--ui-font-text);
     font-weight: var(--ui-weight-medium);
   }
 }
 
 .actions-hero-card__title {
   position: absolute;
-  left: var(--ui-space-4);
+  left: var(--ui-space-large);
   bottom: 14px;
-  font-size: var(--ui-font-20);
-  font-weight: var(--ui-weight-light);
+  font-size: var(--ui-font-text);
+  font-weight: var(--ui-weight-regular);
 
   small {
     display: block;
-    color: var(--ui-slate-300);
+    color: var(--ui-text-muted);
   }
 }
 </style>

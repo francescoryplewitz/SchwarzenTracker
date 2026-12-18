@@ -4,20 +4,17 @@
     test-id="summary-head"
   >
     <template #badge>
-      <span class="row items-center no-wrap q-gutter-x-sm">
-        <ui-status-badge
-          :tone="completed ? 'positive' : 'warning'"
-          :label="t(`summary.status.${workout.status}`)"
-          data-test="summary-status"
-        />
-        <ui-status-badge
-          v-if="workout.dayType"
-          tone="info"
-          :dot="false"
-          :label="t(`dayTypes.${workout.dayType}`)"
-          data-test="summary-day"
-        />
-      </span>
+      <ui-status-badge
+        :tone="completed ? 'positive' : 'warning'"
+        :label="t(`summary.status.${workout.status}`)"
+        data-test="summary-status"
+      />
+      <ui-status-badge
+        v-if="workout.dayType"
+        tone="info"
+        :label="t(`dayTypes.${workout.dayType}`)"
+        data-test="summary-day"
+      />
     </template>
     <template #meta>
       <span data-test="summary-date">{{ startedText }}</span>
@@ -29,13 +26,12 @@
   </ui-card>
   <ui-card
     v-if="records.length"
-    highlight
     :title="t('summary.records.title', records.length)"
     test-id="summary-records"
   >
     <template #badge>
       <ui-status-badge
-        tone="accent"
+        tone="positive"
         :icon="icons.tracker.record"
         :label="t('summary.records.badge')"
       />
@@ -53,16 +49,15 @@
     >
       <template #end>
         <ui-status-badge
-          tone="accent"
-          :dot="false"
+          tone="positive"
           :label="deltaText(record)"
           :data-test="`summary-record-${record.exerciseId}-delta`"
         />
       </template>
     </ui-list-row>
   </ui-card>
-  <ui-stat-grid>
-    <ui-stat-tile
+  <stat-grid>
+    <stat-tile
       wide
       :label="t('summary.tiles.duration')"
       :description="t('summary.tiles.durationHint')"
@@ -70,34 +65,34 @@
       :icon="icons.data.duration"
       test-id="summary-duration"
     />
-    <ui-stat-tile
+    <stat-tile
       :label="t('summary.tiles.sets')"
       :value="progress.done"
       :unit="`/${progress.total}`"
       :icon="icons.tracker.sets"
       test-id="summary-sets"
     />
-    <ui-stat-tile
+    <stat-tile
       :label="t('summary.tiles.volume')"
       :value="format.formatNumber(workoutVolume(workout.sets), { decimals: 0 })"
       :unit="t('summary.units.kg')"
       :icon="icons.tracker.weight"
       test-id="summary-volume"
     />
-    <ui-stat-tile
+    <stat-tile
       :label="t('summary.tiles.exercises')"
       :value="groups.length"
       :icon="icons.tracker.exercise"
       test-id="summary-exercises"
     />
-    <ui-stat-tile
+    <stat-tile
       :label="t('summary.tiles.records')"
       :value="records.length"
       :accent="records.length > 0"
       :icon="icons.tracker.record"
       test-id="summary-record-count"
     />
-  </ui-stat-grid>
+  </stat-grid>
   <div
     class="ui-eyebrow"
     data-test="summary-exercises-caption"
@@ -135,23 +130,15 @@
 <script>
 import { computed, defineComponent, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import {
-  UiActionButton,
-  UiCard,
-  UiConfirmDialog,
-  UiListRow,
-  UiStatGrid,
-  UiStatTile,
-  UiStatusBadge,
-  icons,
-  useUiFormat
-} from '@schwarzentracker/ui-kit'
+import { UiActionButton, UiCard, UiConfirmDialog, UiListRow, UiStatusBadge, icons, useUiFormat } from '@schwarzentracker/ui-kit'
 import { completedSetsOfExercises, deleteWorkout } from '../../workouts/workoutStore.js'
 import {
   exerciseGroups, formatDuration, personalRecords, setProgress, workoutDurationMs, workoutVolume
 } from '../../workouts/workoutMetrics.js'
 import { WORKOUT_STATUSES } from '../../workouts/workoutOptions.js'
 import WorkoutSummaryExercise from './workoutSummaryExercise.vue'
+import StatGrid from '../display/statGrid.vue'
+import StatTile from '../display/statTile.vue'
 
 // Summary of a completed or abandoned workout (UI-19 V1). The page places it in UiAppPage and owns back and the menu;
 // "Löschen" in the menu sets v-model:confirmDelete, the component confirms, deletes and emits "deleted".
@@ -163,8 +150,8 @@ export default defineComponent({
     UiCard,
     UiConfirmDialog,
     UiListRow,
-    UiStatGrid,
-    UiStatTile,
+    StatGrid,
+    StatTile,
     UiStatusBadge,
     WorkoutSummaryExercise
   },

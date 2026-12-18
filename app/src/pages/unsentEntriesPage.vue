@@ -5,7 +5,6 @@
   >
     <template #start>
       <ui-icon-button
-        variant="glass"
         :label="t('unsent.back')"
         :icon="icons.navigation.back"
         data-test="unsent-back"

@@ -127,11 +127,11 @@ describe('ExercisesPage', () => {
       expect(rowLabels(wrapper)).toEqual([otherSystemExercise.name])
       expect(wrapper.find('[data-test="exercises-search-filter"]').text()).toContain('2')
 
-      await wrapper.find('[data-test="exercises-chip-equipment-MACHINE-remove"]').trigger('click')
+      await wrapper.find('[data-test="exercises-chip-equipment-MACHINE"]').trigger('click')
       await flushPromises()
 
       expect(rowLabels(wrapper)).toEqual([otherSystemExercise.name, ownExercise.name])
-      expect(wrapper.find('[data-test="exercises-chip-categories-ISOLATION"]').text()).toContain('Isolation')
+      expect(wrapper.find('[data-test="exercises-chips"] [data-test="exercises-chip-categories-ISOLATION"]').text()).toContain('Isolation')
     })
 
     it('keeps only favorites and own exercises with their chips', async () => {
@@ -144,7 +144,7 @@ describe('ExercisesPage', () => {
       expect(rowLabels(wrapper)).toEqual([systemExercise.name])
       expect(wrapper.find('[data-test="exercises-chip-favorites"]').text()).toContain('Favoriten')
 
-      await wrapper.find('[data-test="exercises-chip-favorites-remove"]').trigger('click')
+      await wrapper.find('[data-test="exercises-chip-favorites"]').trigger('click')
       await clickInDocument('[data-test="exercise-filter-own"]')
 
       expect(rowLabels(wrapper)).toEqual([ownExercise.name])

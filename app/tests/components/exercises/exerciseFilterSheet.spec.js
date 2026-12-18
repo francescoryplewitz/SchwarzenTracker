@@ -24,6 +24,9 @@ describe('ExerciseFilterSheet', () => {
 
     expect(document.querySelectorAll('[data-test="exercise-filter-sheet"] .ui-choice-chip')).toHaveLength(24)
     expect(query('[data-test="exercise-filter-sheet-title"]').textContent).toBe('Filter')
+    expect(['muscleGroups', 'equipment', 'categories'].map(section => query(`[data-test="exercise-filter-group-${section}-caption"]`).textContent.trim()))
+      .toEqual(['Muskelgruppe', 'Ausrüstung', 'Kategorie'])
+    expect(query('[data-test="exercise-filter-group-equipment"] [data-test="exercise-filter-CABLE"]')).not.toBe(null)
   })
 
   it('changes the filters at once', async () => {

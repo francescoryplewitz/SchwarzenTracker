@@ -54,29 +54,26 @@ describe('PlanExerciseTargets', () => {
     it('shows sets, repetitions, weight, rest and day', async () => {
       await mountTargets(ownPlan.id, firstBench.id)
 
-      expect(text('[data-test="plan-exercise-sets-value"]')).toBe('4')
-      expect(text('[data-test="plan-exercise-reps-value"]')).toBe('6–8')
-      expect(text('[data-test="plan-exercise-weight-value"]')).toBe('82,5 kg')
-      expect(text('[data-test="plan-exercise-rest-value"]')).toBe('2:30')
-      expect(text('[data-test="plan-exercise-day-value"]')).toBe('Tag A')
+      expect(text('[data-test="plan-exercise-sets-description"]')).toBe('4')
+      expect(text('[data-test="plan-exercise-reps-description"]')).toBe('6–8')
+      expect(text('[data-test="plan-exercise-weight-description"]')).toBe('82,5 kg')
+      expect(text('[data-test="plan-exercise-rest-description"]')).toBe('2:30')
+      expect(text('[data-test="plan-exercise-day-description"]')).toBe('Tag A')
       expect(query('[data-test="plan-exercise-sets-chevron"]')).not.toBe(null)
     })
 
-    it('shows unset weight as "Kein Ziel" and unset rest dimmed with the rest that applies', async () => {
+    it('shows unset weight as "Kein Ziel" and unset rest with the rest that applies', async () => {
       await mountTargets(ownPlan.id, ownCurls.id)
 
-      expect(text('[data-test="plan-exercise-weight-value"]')).toBe('Kein Ziel')
-      expect(query('[data-test="plan-exercise-weight-value"]').classList).toContain('ui-list-row__value--muted')
-      expect(text('[data-test="plan-exercise-rest-value"]')).toBe('Standard · 1:30')
-      expect(query('[data-test="plan-exercise-rest-value"]').classList).toContain('ui-list-row__value--muted')
-      expect(query('[data-test="plan-exercise-sets-value"]').classList).not.toContain('ui-list-row__value--muted')
+      expect(text('[data-test="plan-exercise-weight-description"]')).toBe('Kein Ziel')
+      expect(text('[data-test="plan-exercise-rest-description"]')).toBe('Standard · 1:30')
     })
 
     it('shows the values read-only without pickers when not editable', async () => {
       await mountTargets(systemPlan.id, systemBench.id, false)
 
-      expect(text('[data-test="plan-exercise-sets-value"]')).toBe('3')
-      expect(text('[data-test="plan-exercise-day-value"]')).toBe('Beide Tage')
+      expect(text('[data-test="plan-exercise-sets-description"]')).toBe('3')
+      expect(text('[data-test="plan-exercise-day-description"]')).toBe('Beide Tage')
       expect(query('[data-test="plan-exercise-sets-chevron"]')).toBe(null)
       expect(query('[data-test="plan-exercise-sets"]').tagName).not.toBe('BUTTON')
       expect(query('[data-test="plan-exercise-sets-picker-done"]')).toBe(null)
@@ -94,7 +91,7 @@ describe('PlanExerciseTargets', () => {
 
       expect(await patches()).toEqual([{ parentId: ownPlan.id, payload: { sets: 5 } }])
       expect(planExercise.sets).toBe(5)
-      expect(text('[data-test="plan-exercise-sets-value"]')).toBe('5')
+      expect(text('[data-test="plan-exercise-sets-description"]')).toBe('5')
     })
 
     it('saves both repetition values together from the range picker', async () => {
@@ -106,7 +103,7 @@ describe('PlanExerciseTargets', () => {
       await click('[data-test="plan-exercise-reps-picker-done"]')
 
       expect(await patches()).toEqual([{ parentId: ownPlan.id, payload: { minReps: 6, maxReps: 10 } }])
-      expect(text('[data-test="plan-exercise-reps-value"]')).toBe('6–10')
+      expect(text('[data-test="plan-exercise-reps-description"]')).toBe('6–10')
       expect((await storedPlanExercise(ownPlan.id, firstBench.id))).toMatchObject({ minReps: 6, maxReps: 10 })
     })
 
@@ -129,8 +126,8 @@ describe('PlanExerciseTargets', () => {
       await click('[data-test="plan-exercise-rest-picker-empty"]')
 
       expect(await patches()).toEqual([{ parentId: ownPlan.id, payload: { targetWeight: null, restSeconds: null } }])
-      expect(text('[data-test="plan-exercise-weight-value"]')).toBe('Kein Ziel')
-      expect(text('[data-test="plan-exercise-rest-value"]')).toBe('Standard · 3:00')
+      expect(text('[data-test="plan-exercise-weight-description"]')).toBe('Kein Ziel')
+      expect(text('[data-test="plan-exercise-rest-description"]')).toBe('Standard · 3:00')
     })
 
     it('starts an unset rest at the rest that applies and saves nothing without a change', async () => {
@@ -146,7 +143,7 @@ describe('PlanExerciseTargets', () => {
       await click('[data-test="plan-exercise-rest-picker-done"]')
 
       expect(await patches()).toEqual([{ parentId: ownPlan.id, payload: { restSeconds: 105 } }])
-      expect(text('[data-test="plan-exercise-rest-value"]')).toBe('1:45')
+      expect(text('[data-test="plan-exercise-rest-description"]')).toBe('1:45')
     })
 
     it('starts an unset weight at 0', async () => {
@@ -170,7 +167,7 @@ describe('PlanExerciseTargets', () => {
       await click('[data-test="plan-exercise-weight-picker-done"]')
 
       expect(await patches()).toEqual([{ parentId: ownPlan.id, payload: { targetWeight: 12.5 } }])
-      expect(text('[data-test="plan-exercise-weight-value"]')).toBe('12,5 kg')
+      expect(text('[data-test="plan-exercise-weight-description"]')).toBe('12,5 kg')
     })
 
     it('saves the training day at once', async () => {

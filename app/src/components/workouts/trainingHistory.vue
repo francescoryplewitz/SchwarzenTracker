@@ -1,9 +1,9 @@
 <template>
   <section data-test="training-history">
-    <div class="ui-eyebrow q-mt-lg q-mb-sm">
-      {{ t('training.history.title') }}
-    </div>
-    <div class="row q-gutter-sm q-mb-md">
+    <ui-inline-group
+      class="ui-mt-large ui-mb-large"
+      :caption="t('training.history.title')"
+    >
       <ui-choice-chip
         v-for="option in filterOptions"
         :key="option.key"
@@ -12,7 +12,7 @@
         :data-test="`training-filter-${option.key}`"
         @update:selected="filter = option.key"
       />
-    </div>
+    </ui-inline-group>
     <ui-list-group
       v-for="group in groups"
       :key="group.key"
@@ -34,14 +34,12 @@
           <ui-status-badge
             v-if="workout.dayType"
             tone="info"
-            :dot="false"
             :label="t(`dayTypes.${workout.dayType}`)"
             :data-test="`training-row-${workout.id}-day`"
           />
           <ui-status-badge
             v-if="!completed(workout)"
             tone="negative"
-            :dot="false"
             :label="t('training.history.abandoned')"
             :data-test="`training-row-${workout.id}-abandoned`"
           />
@@ -67,7 +65,7 @@
 <script>
 import { computed, defineComponent, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { UiChoiceChip, UiEmptyState, UiListGroup, UiListRow, UiStatusBadge, icons } from '@schwarzentracker/ui-kit'
+import { UiChoiceChip, UiEmptyState, UiInlineGroup, UiListGroup, UiListRow, UiStatusBadge, icons } from '@schwarzentracker/ui-kit'
 import { workoutDurationMs } from '../../workouts/workoutMetrics.js'
 import { WORKOUT_STATUSES } from '../../workouts/workoutOptions.js'
 import { dayText, historyGroups, shortDurationText } from './trainingFormat.js'
@@ -81,7 +79,7 @@ const filterOptions = [
 export default defineComponent({
   name: 'TrainingHistory',
 
-  components: { UiChoiceChip, UiEmptyState, UiListGroup, UiListRow, UiStatusBadge },
+  components: { UiChoiceChip, UiEmptyState, UiInlineGroup, UiListGroup, UiListRow, UiStatusBadge },
 
   props: {
     // Completed and abandoned workouts of listWorkouts, newest first

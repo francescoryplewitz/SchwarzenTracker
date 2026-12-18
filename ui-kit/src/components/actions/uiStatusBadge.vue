@@ -1,7 +1,7 @@
 <template>
   <span
     class="ui-status-badge"
-    :class="[`ui-status-badge--${tone}`, { 'ui-status-badge--dot': dot && !icon }]"
+    :class="[`ui-status-badge--${tone}`, { 'ui-status-badge--dot': !icon }]"
     data-test="ui-status-badge"
   >
     <q-icon
@@ -21,14 +21,12 @@ export default defineComponent({
 
   props: {
     label: { type: String, required: true },
-    // accent: mint pill for a gain, e.g. "+2,5 kg" on a record
+    // positive also marks gains and records ("+2,5 kg"); accent (mint) only highlights
     tone: {
       type: String,
-      default: 'neutral',
-      validator: value => ['positive', 'warning', 'negative', 'info', 'accent', 'neutral'].includes(value)
+      default: 'info',
+      validator: value => ['positive', 'warning', 'negative', 'info', 'accent'].includes(value)
     },
-    // Compact badges like "Eigene" go without the dot
-    dot: { type: Boolean, default: true },
     // Icon before the label, replaces the dot
     icon: { type: String, default: undefined }
   }
@@ -39,11 +37,11 @@ export default defineComponent({
 .ui-status-badge {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  height: 24px;
-  padding: 0 10px;
-  border-radius: var(--ui-radius-pill);
-  font-size: var(--ui-font-12);
+  gap: var(--ui-space-small);
+  height: 26px;
+  padding: 0 var(--ui-space-small);
+  border-radius: var(--ui-radius-round);
+  font-size: var(--ui-font-text);
   font-weight: var(--ui-weight-medium);
   white-space: nowrap;
 }
@@ -70,10 +68,5 @@ export default defineComponent({
 .ui-status-badge--accent {
   background: var(--ui-accent-soft);
   color: var(--ui-accent-text);
-}
-
-.ui-status-badge--neutral {
-  box-shadow: inset 0 0 0 1px var(--ui-line-strong);
-  color: var(--ui-text-muted);
 }
 </style>

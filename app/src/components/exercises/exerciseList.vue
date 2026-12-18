@@ -12,7 +12,6 @@
         <ui-status-badge
           v-if="!exercise.isSystem"
           tone="info"
-          :dot="false"
           :label="t('exercises.own')"
           :data-test="`exercise-row-${exercise.id}-own`"
         />

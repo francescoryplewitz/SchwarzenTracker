@@ -28,12 +28,20 @@ describe('UiNoticeBanner', () => {
     expect(wrapper.find('.ui-notice-banner__description').exists()).toBe(false)
   })
 
-  it('renders default slot content', () => {
+  it('renders as a plain block without a chevron by default', () => {
+    const { wrapper } = mountWithQuasar(UiNoticeBanner, { props: { title: 'Hinweis' } })
+
+    expect(wrapper.element.tagName).toBe('DIV')
+    expect(wrapper.find('[data-test="ui-notice-banner-chevron"]').exists()).toBe(false)
+  })
+
+  it('links the whole banner with a chevron when to is set', () => {
     const { wrapper } = mountWithQuasar(UiNoticeBanner, {
-      props: { title: 'Hinweis' },
-      slots: { default: '<span data-test="extra">Mehr</span>' }
+      props: { title: 'Nicht übertragen', tone: 'negative', to: '/unsent' },
+      global: { stubs: { RouterLink: { props: ['to'], template: '<a :href="to"><slot /></a>' } } }
     })
 
-    expect(wrapper.find('[data-test="extra"]').text()).toBe('Mehr')
+    expect(wrapper.attributes('href')).toBe('/unsent')
+    expect(wrapper.find('[data-test="ui-notice-banner-chevron"]').exists()).toBe(true)
   })
 })

@@ -28,7 +28,6 @@ describe('UiConfirmDialog', () => {
   it('renders icon, title, message and both buttons in the negative tone by default', async () => {
     await mountDialog()
 
-    expect(query('[data-test="ui-confirm-dialog"]').classList).toContain('ui-glass--liquid')
     const icon = query('[data-test="ui-confirm-dialog-icon"]')
     expect(icon.classList).toContain('ui-confirm-dialog__icon--negative')
     expect(icon.querySelector('.q-icon').classList).toContain(icons.action.delete)
@@ -42,20 +41,23 @@ describe('UiConfirmDialog', () => {
     expect(confirm.classList).toContain('ui-action-button--negative')
   })
 
-  it('renders no content and side by side actions by default', async () => {
+  it('renders no content by default and the confirm button above cancel', async () => {
     await mountDialog()
 
     expect(query('[data-test="ui-confirm-dialog-content"]')).toBe(null)
-    expect(query('[data-test="ui-confirm-dialog-actions"]').classList).not.toContain('ui-confirm-dialog__actions--stacked')
+    const actions = query('[data-test="ui-confirm-dialog-actions"]')
+    expect(actions.firstElementChild).toBe(query('[data-test="ui-confirm-dialog-confirm"]'))
+    expect(actions.lastElementChild).toBe(query('[data-test="ui-confirm-dialog-cancel"]'))
   })
 
-  it('renders the default slot below the message and stacks the actions', async () => {
-    await mountDialog({ stacked: true, tone: 'primary' }, { default: '<ul data-test="open-sets"><li>Seitheben · Satz 3</li></ul>' })
+  it('renders the default slot below the message', async () => {
+    await mountDialog({ tone: 'warning' }, { default: '<ul data-test="open-sets"><li>Seitheben · Satz 3</li></ul>' })
 
     const content = query('[data-test="ui-confirm-dialog-content"]')
     expect(content.previousElementSibling).toBe(query('[data-test="ui-confirm-dialog-message"]'))
     expect(content.querySelector('[data-test="open-sets"]').textContent).toBe('Seitheben · Satz 3')
-    expect(query('[data-test="ui-confirm-dialog-actions"]').classList).toContain('ui-confirm-dialog__actions--stacked')
+    expect(query('[data-test="ui-confirm-dialog-icon"]').classList).toContain('ui-confirm-dialog__icon--warning')
+    expect(query('[data-test="ui-confirm-dialog-confirm"]').classList).toContain('ui-action-button--warning')
   })
 
   it('uses the primary tone for icon and confirm button', async () => {
@@ -83,16 +85,15 @@ describe('UiConfirmDialog', () => {
     expect(wrapper.emitted('update:modelValue')).toEqual([[false]])
   })
 
-  it('stays open on escape and backdrop click because it is persistent', async () => {
+  it('cancels without confirm on a tap beside it', async () => {
     const wrapper = await mountDialog()
 
-    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', keyCode: 27 }))
-    window.dispatchEvent(new KeyboardEvent('keyup', { key: 'Escape', keyCode: 27 }))
-    query('.ui-confirm-dialog-root .q-dialog__backdrop').click()
+    // Quasar dismisses on the primary-button press, not on click
+    query('.ui-confirm-dialog-root .q-dialog__backdrop').dispatchEvent(new MouseEvent('mousedown', { bubbles: true, button: 0 }))
     await flushPromises()
 
-    expect(wrapper.emitted('update:modelValue')).toBeUndefined()
-    expect(query('[data-test="ui-confirm-dialog"]')).not.toBe(null)
+    expect(wrapper.emitted('confirm')).toBeUndefined()
+    expect(wrapper.emitted('update:modelValue')).toEqual([[false]])
   })
 
   it('renders nothing while closed', () => {

@@ -1,0 +1,16 @@
+// Distance between blocks of a page or sheet, from the two spacing tokens. They win over the margins of components
+.ui-mt-small {
+  margin-top: var(--ui-space-small) !important;
+}
+
+.ui-mt-large {
+  margin-top: var(--ui-space-large) !important;
+}
+
+.ui-mb-small {
+  margin-bottom: var(--ui-space-small) !important;
+}
+
+.ui-mb-large {
+  margin-bottom: var(--ui-space-large) !important;
+}

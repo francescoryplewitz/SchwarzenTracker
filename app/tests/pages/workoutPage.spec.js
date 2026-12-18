@@ -74,7 +74,10 @@ describe('WorkoutPage', () => {
       expect(text('[data-test="ui-app-page-header-badges"] [data-test="workout-day"]')).toBe('Tag B')
       expect(text('[data-test="ui-app-page-header-badges"] [data-test="workout-status"]')).toBe('Läuft')
       expect(text('[data-test="workout-duration-time"]')).toBe('0:00')
-      expect(text('[data-test="workout-duration-subtitle"]')).toBe('0 von 6 Sätzen')
+      expect(text('[data-test="workout-set-legend-prefilled"]')).toBe('80kgvorbelegt')
+      expect(query('[data-test="workout-set-legend-prefilled-sample"]').classList).toContain('ui-value-button--prefilled')
+      expect(text('[data-test="workout-set-legend-entered"]')).toBe('80kgeingetragen')
+      expect(query('[data-test="workout-set-legend-entered-sample"]').classList).not.toContain('ui-value-button--prefilled')
       expect(query('[data-test="ui-nav-pill-training"]')).toBe(null)
 
       await pass(65)
@@ -85,7 +88,7 @@ describe('WorkoutPage', () => {
       expect(text(`[data-test="workout-exercise-${curls.id}-progress"]`)).toBe('0/3')
       const [firstCurl] = workout.sets
       expect(text(`[data-test="workout-set-${firstCurl.id}-target"]`)).toBe('Ziel10–12')
-      expect(query(`[data-test="workout-set-${firstCurl.id}-weight"]`).classList).toContain('ui-set-row__value--prefilled')
+      expect(query(`[data-test="workout-set-${firstCurl.id}-weight"]`).classList).toContain('ui-value-button--prefilled')
     })
 
     it('shows the newest note of an exercise and an add row without notes', async () => {
@@ -93,8 +96,8 @@ describe('WorkoutPage', () => {
       await mountPage(workout.id)
 
       expect(text(`[data-test="workout-exercise-${benchPress.id}-note-label"]`)).toBe(benchPress.notes[0].note)
-      expect(text(`[data-test="workout-exercise-${benchPress.id}-note-value"]`)).toBe('vor 5 Tagen')
-      expect(text(`[data-test="workout-exercise-${curls.id}-add-note-label"]`)).toBe('Notiz hinzufügen')
+      expect(text(`[data-test="workout-exercise-${benchPress.id}-note-description"]`)).toBe('vor 5 Tagen')
+      expect(text(`[data-test="workout-exercise-${curls.id}-add-note"]`)).toBe('Notiz hinzufügen')
 
       await click(`[data-test="workout-exercise-${curls.id}-add-note"]`)
 
@@ -119,8 +122,8 @@ describe('WorkoutPage', () => {
 
       expect(await setPayloads()).toEqual([{ weight: 22.5 }])
       expect(text(`[data-test="workout-set-${firstCurl.id}-weight"]`)).toBe('22,5kg')
-      expect(query(`[data-test="workout-set-${firstCurl.id}-weight"]`).classList).not.toContain('ui-set-row__value--prefilled')
-      expect(query(`[data-test="workout-set-${firstCurl.id}-reps"]`).classList).toContain('ui-set-row__value--prefilled')
+      expect(query(`[data-test="workout-set-${firstCurl.id}-weight"]`).classList).not.toContain('ui-value-button--prefilled')
+      expect(query(`[data-test="workout-set-${firstCurl.id}-reps"]`).classList).toContain('ui-value-button--prefilled')
     })
 
     it('confirms unchanged reps as entered without saving', async () => {
@@ -132,7 +135,7 @@ describe('WorkoutPage', () => {
       await click('[data-test="workout-picker-done"]')
 
       expect(await setPayloads()).toEqual([])
-      expect(query(`[data-test="workout-set-${firstCurl.id}-reps"]`).classList).not.toContain('ui-set-row__value--prefilled')
+      expect(query(`[data-test="workout-set-${firstCurl.id}-reps"]`).classList).not.toContain('ui-value-button--prefilled')
     })
 
     it('goes back to the training page while the workout keeps running', async () => {
@@ -147,7 +150,7 @@ describe('WorkoutPage', () => {
   })
 
   describe('Sets and rest', () => {
-    it('completes a set, starts the rest of the set and minimizes it to the pill', async () => {
+    it('completes a set and expands the rest of the set, which pauses, adjusts, collapses and skips', async () => {
       const workout = await startDayB()
       const [firstCurl, secondCurl] = workout.sets
       await mountPage(workout.id)
@@ -157,25 +160,30 @@ describe('WorkoutPage', () => {
       expect(await setPayloads()).toEqual([{ completedAt: startTime.toISOString() }])
       expect(query(`[data-test="workout-set-${firstCurl.id}-toggle"]`).getAttribute('aria-pressed')).toBe('true')
       expect(text(`[data-test="workout-exercise-${curls.id}-progress"]`)).toBe('1/3')
-      expect(text('[data-test="workout-rest-subtitle"]')).toBe(`${curls.name} · nach Satz 1`)
-      expect(text('[data-test="ui-rest-timer-value"]')).toBe('01:30')
-      expect(text('[data-test="workout-rest-next-label"]')).toBe(`Satz 2 · ${curls.name}`)
+      expect(text('[data-test="ui-app-page-floating"] [data-test="ui-rest-timer-value"]')).toBe('01:30')
+      expect(text('[data-test="ui-rest-timer-total"]')).toBe('von 1:30')
       expect(scheduledNotifications()[0].body).toBe(`Zeit für Satz ${secondCurl.setNumber} · ${curls.name}`)
+
+      await click('[data-test="ui-rest-timer-toggle"]')
+      await pass(30)
+      expect(text('[data-test="ui-rest-timer-value"]')).toBe('01:30')
+      expect(scheduledNotifications()).toEqual([])
+      await click('[data-test="ui-rest-timer-toggle"]')
 
       await click('[data-test="ui-rest-timer-plus"]')
       expect(restState.value.totalSeconds).toBe(105)
-      await click('[data-test="workout-rest-minimize"]')
+      await click('[data-test="ui-rest-timer-minus"]')
+      expect(restState.value.totalSeconds).toBe(90)
+      await click('[data-test="ui-rest-timer-collapse"]')
       await pass(5)
 
-      expect(text('[data-test="ui-app-page-floating"] [data-test="ui-timer-pill-value"]')).toBe('01:40')
-      await click('[data-test="ui-timer-pill"]')
-      expect(query('[data-test="ui-rest-timer"]')).not.toBe(null)
-      expect(query('[data-test="ui-app-page-floating"]')).toBe(null)
+      expect(text('[data-test="ui-rest-timer-value"]')).toBe('01:25')
+      expect(query('[data-test="ui-rest-timer-skip"]')).toBe(null)
+      await click('[data-test="ui-rest-timer"]')
 
       await click('[data-test="ui-rest-timer-skip"]')
       expect(restState.value).toBe(null)
       expect(query('[data-test="ui-rest-timer"]')).toBe(null)
-      expect(query('[data-test="ui-timer-pill"]')).toBe(null)
     })
 
     it('removes the check again', async () => {
@@ -208,7 +216,8 @@ describe('WorkoutPage', () => {
 
       await click(`[data-test="workout-set-${workout.sets[2].id}-toggle"]`)
 
-      expect(query('[data-test="ui-timer-pill"]')).not.toBe(null)
+      expect(query('[data-test="ui-rest-timer"]')).not.toBe(null)
+      expect(query('[data-test="ui-rest-timer-collapse"]')).toBe(null)
       await click('[data-test="workout-feedback-NEGATIVE"]')
 
       expect((await getExercise(curls.id)).executionFeedback).toBe('NEGATIVE')
@@ -262,12 +271,12 @@ describe('WorkoutPage', () => {
       const workout = await startDayB()
       await mountPage(workout.id)
       await click(`[data-test="workout-set-${workout.sets[0].id}-toggle"]`)
-      await click('[data-test="workout-rest-minimize"]')
+      await click('[data-test="ui-rest-timer-collapse"]')
 
       await click('[data-test="workout-duration-toggle"]')
 
       expect(restState.value).toBe(null)
-      expect(query('[data-test="ui-timer-pill"]')).toBe(null)
+      expect(query('[data-test="ui-rest-timer"]')).toBe(null)
       expect(text('[data-test="workout-status"]')).toBe('Pausiert')
       expect(text('[data-test="workout-paused"]')).toContain('Workout pausiert')
       await pass(60)
@@ -315,7 +324,7 @@ describe('WorkoutPage', () => {
       expect(text('[data-test="workout-finish-dialog-message"]')).toBe('2 Sätze sind noch offen. Sie bleiben offen und zählen nicht.')
       // open sets are grouped per exercise
       expect(text(`[data-test="workout-open-sets-${benchPress.id}-label"]`)).toBe(benchPress.name)
-      expect(text(`[data-test="workout-open-sets-${benchPress.id}-value"]`)).toBe('Sätze 2, 3')
+      expect(text(`[data-test="workout-open-sets-${benchPress.id}-description"]`)).toBe('Sätze 2, 3')
       await click('[data-test="workout-finish-dialog-cancel"]')
 
       expect((await getWorkout(workout.id)).status).toBe('IN_PROGRESS')

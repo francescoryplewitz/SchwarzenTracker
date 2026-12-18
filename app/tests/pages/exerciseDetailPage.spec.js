@@ -72,8 +72,8 @@ describe('ExerciseDetailPage', () => {
 
       expect(title(wrapper)).toBe('Schrägbankdrücken (Langhantel)')
       expect(subtitle(wrapper)).toBe('Grundübung · Langhantel')
-      expect(wrapper.find('[data-test="exercise-kind"]').text()).toBe('System-Übung')
-      expect(wrapper.findAll('[data-test^="ui-muscle-map-legend-"]').map(entry => entry.text())).toEqual(['Brust', 'Schultern', 'Trizeps'])
+      expect(wrapper.find('[data-test="exercise-kind"]').exists()).toBe(false)
+      expect(wrapper.findAll('[data-test^="muscle-map-legend-"]').map(entry => entry.text())).toEqual(['Brust', 'Schultern', 'Trizeps'])
       expect(wrapper.find('[data-test="exercise-copy"]').exists()).toBe(true)
       expect(wrapper.find('[data-test="exercise-menu-trigger"]').exists()).toBe(false)
       expect(wrapper.find('[data-test="exercise-video"]').exists()).toBe(false)

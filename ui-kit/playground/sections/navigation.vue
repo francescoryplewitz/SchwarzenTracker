@@ -78,7 +78,6 @@
         search-placeholder="Gerät suchen"
         empty-text="Kein Gerät gefunden"
         close-label="Schließen"
-        remove-label="Entfernen"
         add-label="Hinzufügen"
         test-id="equipment-select"
         @commit="commits += 1"
@@ -92,14 +91,6 @@
         close-label="Schließen"
         disable
       />
-      <ui-date-input
-        v-model="startDate"
-        label="Startdatum"
-        picker-title="Startdatum wählen"
-        done-label="Fertig"
-        close-label="Schließen"
-        @commit="commits += 1"
-      />
     </div>
     <p class="navigation-section__event">
       Commits: {{ commits }} · Geräte: {{ equipment.join(', ') }}
@@ -112,7 +103,6 @@ import { defineComponent, ref } from 'vue'
 import { icons } from '../../src/constants/icons.js'
 import { UiNavPill, UiSearchBar, UiSelectField, UiSideMenu, UiTabPill } from '../../src/components/navigation/index.js'
 import { UiActionButton } from '../../src/components/actions/index.js'
-import { UiDateInput } from '../../src/components/inputs/index.js'
 
 const tabs = [
   { value: 'all', label: 'Alle', count: 128 },
@@ -155,7 +145,7 @@ const equipmentOptions = [
 export default defineComponent({
   name: 'NavigationSection',
   title: 'Navigation & Auswahl',
-  components: { UiActionButton, UiDateInput, UiNavPill, UiSearchBar, UiSelectField, UiSideMenu, UiTabPill },
+  components: { UiActionButton, UiNavPill, UiSearchBar, UiSelectField, UiSideMenu, UiTabPill },
   setup () {
     return {
       tabs,
@@ -171,7 +161,6 @@ export default defineComponent({
       menuSelection: ref('–'),
       muscle: ref('chest'),
       equipment: ref(['barbell', 'bench']),
-      startDate: ref('2026-12-05'),
       commits: ref(0)
     }
   }
@@ -180,26 +169,26 @@ export default defineComponent({
 
 <style lang="scss">
 .navigation-section__gap {
-  margin-top: var(--ui-space-3);
+  margin-top: var(--ui-space-small);
 }
 
 .navigation-section__caption {
-  margin: var(--ui-space-6) 4px var(--ui-space-2);
+  margin: var(--ui-space-large) var(--ui-space-small) var(--ui-space-small);
 }
 
 .navigation-section__fields {
   display: grid;
-  gap: var(--ui-space-4);
+  gap: var(--ui-space-large);
 }
 
 .navigation-section__event {
-  margin: var(--ui-space-2) 4px 0;
-  font-size: var(--ui-font-12);
+  margin: var(--ui-space-small) var(--ui-space-small) 0;
+  font-size: var(--ui-font-text);
 }
 
 .navigation-section__muted {
-  margin: 0 var(--ui-space-2);
+  margin: 0 var(--ui-space-small);
   color: var(--ui-text-muted);
-  font-size: var(--ui-font-13);
+  font-size: var(--ui-font-text);
 }
 </style>

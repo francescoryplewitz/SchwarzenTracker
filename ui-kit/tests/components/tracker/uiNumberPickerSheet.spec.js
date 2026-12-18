@@ -101,7 +101,6 @@ describe('UiNumberPickerSheet', () => {
       expect(query('[data-test="ui-number-picker-sheet-hint"]').textContent.trim()).toBe('Tippe auf den Wert, um ihn direkt einzugeben')
       expect(query('[data-test="ui-number-picker-sheet-done"]').textContent.trim()).toBe('Fertig')
       expect(query('[data-test="ui-number-picker-sheet-header-actions"] [data-test="ui-number-picker-sheet-done"]')).not.toBe(null)
-      expect(query('[data-test="ui-number-picker-sheet-close"]')).toBe(null)
       expect(query('.ui-number-picker-sheet__band-unit').textContent.trim()).toBe('kg')
     })
 

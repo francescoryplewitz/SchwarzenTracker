@@ -4,34 +4,31 @@
     :test-id="testId"
   >
     <template #badge>
-      <span class="row items-center no-wrap q-gutter-x-sm">
-        <ui-icon-button
-          v-if="group.exercise?.executionFeedback"
-          :label="t('workout.feedback.change', { feedback: t(`workout.feedback.${group.exercise.executionFeedback}`) })"
-          :icon="feedbackIcons[group.exercise.executionFeedback]"
-          :tone="feedbackTones[group.exercise.executionFeedback]"
-          :data-test="`${testId}-feedback`"
-          @click="$emit('feedback')"
-        />
-        <ui-icon-button
-          v-else-if="group.exercise && progress.done === progress.total"
-          :label="t('workout.feedback.give')"
-          :icon="icons.tracker.feedbackClean"
-          :data-test="`${testId}-feedback`"
-          @click="$emit('feedback')"
-        />
-        <ui-status-badge
-          :tone="progressTone"
-          :dot="false"
-          :label="`${progress.done}/${progress.total}`"
-          :data-test="`${testId}-progress`"
-        />
-      </span>
+      <ui-icon-button
+        v-if="group.exercise?.executionFeedback"
+        :label="t('workout.feedback.change', { feedback: t(`workout.feedback.${group.exercise.executionFeedback}`) })"
+        :icon="feedbackIcons[group.exercise.executionFeedback]"
+        :tone="feedbackTones[group.exercise.executionFeedback]"
+        :data-test="`${testId}-feedback`"
+        @click="$emit('feedback')"
+      />
+      <ui-icon-button
+        v-else-if="group.exercise && progress.done === progress.total"
+        :label="t('workout.feedback.give')"
+        :icon="icons.tracker.feedbackClean"
+        :data-test="`${testId}-feedback`"
+        @click="$emit('feedback')"
+      />
+      <ui-status-badge
+        :tone="progressTone"
+        :label="`${progress.done}/${progress.total}`"
+        :data-test="`${testId}-progress`"
+      />
     </template>
     <template #meta>
       {{ t('workout.exerciseMeta', { rest: format.formatDuration(group.sets[0].restSeconds) }, group.sets.length) }}
     </template>
-    <ui-set-row
+    <workout-set-row
       v-for="set in group.sets"
       :key="set.id"
       :number="set.setNumber"
@@ -59,18 +56,19 @@
       <ui-list-row
         v-if="latestNote"
         :label="latestNote.note"
-        :value="noteDateText(latestNote.createdAt)"
+        :description="noteDateText(latestNote.createdAt)"
         :icon="icons.data.note"
         chevron
         :test-id="`${testId}-note`"
         @click="$emit('notes')"
       />
-      <ui-list-row
+      <ui-action-button
         v-else
-        :label="t('workout.addNote')"
+        tone="secondary"
+        pill
         :icon="icons.action.add"
-        tone="accent"
-        :test-id="`${testId}-add-note`"
+        :label="t('workout.addNote')"
+        :data-test="`${testId}-add-note`"
         @click="$emit('notes')"
       />
     </template>
@@ -80,10 +78,11 @@
 <script>
 import { computed, defineComponent } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { UiCard, UiIconButton, UiListRow, UiSetRow, UiStatusBadge, icons, useUiFormat } from '@schwarzentracker/ui-kit'
+import { UiActionButton, UiCard, UiIconButton, UiListRow, UiStatusBadge, icons, useUiFormat } from '@schwarzentracker/ui-kit'
 import { setProgress } from '../../workouts/workoutMetrics.js'
 import { noteDateText } from '../exercises/exerciseNoteDate.js'
 import { repsText, targetText, weightText } from './workoutFormat.js'
+import WorkoutSetRow from './workoutSetRow.vue'
 
 const feedbackIcons = { POSITIVE: icons.tracker.feedbackClean, NEGATIVE: icons.tracker.feedbackIssue }
 const feedbackTones = { POSITIVE: 'positive', NEGATIVE: 'warning' }
@@ -94,7 +93,7 @@ const feedbackTones = { POSITIVE: 'positive', NEGATIVE: 'warning' }
 export default defineComponent({
   name: 'WorkoutExerciseCard',
 
-  components: { UiCard, UiIconButton, UiListRow, UiSetRow, UiStatusBadge },
+  components: { UiActionButton, UiCard, UiIconButton, UiListRow, UiStatusBadge, WorkoutSetRow },
 
   props: {
     // { exerciseId, exercise (null when not stored), sets } of exerciseGroups
@@ -111,12 +110,7 @@ export default defineComponent({
     const format = useUiFormat()
 
     const progress = computed(() => setProgress(props.group.sets))
-    const progressTone = computed(() => {
-      if (progress.value.done === progress.value.total) {
-        return 'positive'
-      }
-      return progress.value.done > 0 ? 'info' : 'neutral'
-    })
+    const progressTone = computed(() => progress.value.done === progress.value.total ? 'positive' : 'info')
     const latestNote = computed(() => props.group.exercise?.notes[0])
 
     const isPrefilled = (set, field) => set.completedAt == null && !props.entered.has(`${set.id}-${field}`)

@@ -3,15 +3,8 @@
     <!-- The transform makes the fixed header and pill sit inside this demo box instead of the window -->
     <div class="app-frame-section__device">
       <div class="app-frame-section__scroller">
-        <ui-app-frame>
-          <template #start>
-            <ui-icon-button
-              label="Menü öffnen"
-              :icon="icons.navigation.menu"
-              variant="glass"
-            />
-          </template>
-          <template #center>
+        <ui-app-frame @edge-swipe="swipes++">
+          <template #status>
             <ui-status-badge
               label="Offline"
               tone="warning"
@@ -20,13 +13,12 @@
 
           <ui-app-page
             :title="currentItem.label"
-            subtitle="Zurück und Aktionen von UiAppPage stehen in der Kopfzeile, Zurück ersetzt das Menü"
+            :subtitle="`Zurück links in der Nav-Kapsel, Aktionen neben dem Titel · Wisch vom Rand: ${swipes}`"
           >
             <template #badges>
               <ui-status-badge
                 label="Tag A"
                 tone="info"
-                :dot="false"
               />
               <ui-status-badge
                 label="Läuft"
@@ -37,14 +29,12 @@
               <ui-icon-button
                 label="Zurück"
                 :icon="icons.navigation.back"
-                variant="glass"
               />
             </template>
             <template #actions>
               <ui-icon-button
                 label="Hinzufügen"
                 :icon="icons.action.add"
-                variant="glass"
               />
             </template>
             <ui-list-group caption="Inhalt">
@@ -56,10 +46,19 @@
               />
             </ui-list-group>
             <template #floating>
-              <ui-timer-pill
+              <ui-rest-timer
                 :remaining-seconds="108"
                 :total-seconds="150"
+                :running="true"
+                :expanded="false"
                 label="Pause"
+                total-label="von"
+                minus-label="−15 s"
+                plus-label="+15 s"
+                skip-label="Überspringen"
+                pause-label="Pausieren"
+                resume-label="Fortsetzen"
+                collapse-label="Zuklappen"
               />
             </template>
           </ui-app-page>
@@ -82,7 +81,7 @@ import { icons } from '../../src/constants/icons.js'
 import { UiIconButton, UiStatusBadge } from '../../src/components/actions/index.js'
 import { UiNavPill } from '../../src/components/navigation/index.js'
 import { UiAppFrame, UiAppPage, UiListGroup, UiListRow } from '../../src/components/surfaces/index.js'
-import { UiTimerPill } from '../../src/components/tracker/index.js'
+import { UiRestTimer } from '../../src/components/tracker/index.js'
 
 const navItems = [
   { value: 'training', label: 'Training', icon: icons.navigation.training },
@@ -96,12 +95,12 @@ const rows = Array.from({ length: 12 }, (value, index) => index + 1)
 export default defineComponent({
   name: 'AppFrameSection',
   title: 'App-Rahmen',
-  components: { UiAppFrame, UiAppPage, UiIconButton, UiListGroup, UiListRow, UiNavPill, UiStatusBadge, UiTimerPill },
+  components: { UiAppFrame, UiAppPage, UiIconButton, UiListGroup, UiListRow, UiNavPill, UiRestTimer, UiStatusBadge },
   setup () {
     const page = ref('training')
     const currentItem = computed(() => navItems.find(item => item.value === page.value))
 
-    return { icons, navItems, rows, page, currentItem }
+    return { icons, navItems, rows, page, currentItem, swipes: ref(0) }
   }
 })
 </script>
@@ -111,7 +110,7 @@ export default defineComponent({
   height: 640px;
   overflow: hidden;
   border: 1px solid var(--ui-line);
-  border-radius: var(--ui-radius-panel);
+  border-radius: var(--ui-radius);
   transform: translateZ(0);
 }
 

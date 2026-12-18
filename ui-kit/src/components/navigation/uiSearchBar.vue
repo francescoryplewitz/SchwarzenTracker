@@ -1,6 +1,6 @@
 <template>
   <div
-    class="ui-search-bar ui-glass--liquid"
+    class="ui-search-bar ui-glass"
     :class="{ 'ui-search-bar--plain': !filterLabel }"
     :data-test="testId"
   >
@@ -18,9 +18,15 @@
       :data-test="`${testId}-input`"
       @input="$emit('update:modelValue', $event.target.value)"
     >
+    <span
+      v-if="filterLabel"
+      class="ui-search-bar__divider"
+    />
+    <!-- Set filters turn the button mint, so they stay visible -->
     <ui-icon-button
       v-if="filterLabel"
       class="ui-search-bar__filter"
+      :variant="filterCount > 0 ? 'tint' : 'outline'"
       :label="filterLabel"
       :icon="icons.form.filter"
       :count="filterCount"
@@ -58,20 +64,21 @@ export default defineComponent({
 </script>
 
 <style lang="scss">
+// Capsule like the Sanierung app; the filter button sits inside behind a divider
 .ui-search-bar {
   display: flex;
   align-items: center;
-  gap: var(--ui-space-2);
-  height: 48px;
-  padding: 0 2px 0 var(--ui-space-4);
-  border-radius: var(--ui-radius-pill);
+  gap: var(--ui-space-small);
+  height: 52px;
+  padding: 0 4px 0 var(--ui-space-large);
+  border-radius: var(--ui-radius-round);
   color: var(--ui-text-muted);
   font-family: var(--ui-font-family);
 }
 
 // Without the filter button the input keeps the same inset on both sides
 .ui-search-bar--plain {
-  padding-right: var(--ui-space-4);
+  padding-right: var(--ui-space-large);
 }
 
 .ui-search-bar__icon {
@@ -89,7 +96,7 @@ export default defineComponent({
   background: transparent;
   color: var(--ui-text);
   font: inherit;
-  font-size: var(--ui-font-15);
+  font-size: var(--ui-font-text);
   appearance: none;
 
   &::placeholder {
@@ -106,12 +113,14 @@ export default defineComponent({
   box-shadow: inset 0 0 0 1px var(--ui-accent), var(--ui-glass-shadow);
 }
 
-.q-btn.ui-search-bar__filter .q-icon {
-  font-size: 20px;
+.ui-search-bar__divider {
+  flex: none;
+  width: 1px;
+  height: 24px;
+  background: var(--ui-divider);
 }
 
-.ui-search-bar__filter .ui-icon-button__count.q-badge {
-  top: 2px;
-  right: 2px;
+.q-btn.ui-search-bar__filter .q-icon {
+  font-size: 20px;
 }
 </style>

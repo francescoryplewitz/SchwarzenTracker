@@ -30,8 +30,8 @@
         />
       </div>
       <ui-action-button
-        label="Verlauf anzeigen"
-        tone="link"
+        label="Trotzdem beenden"
+        tone="warning"
         block
       />
     </div>
@@ -65,41 +65,41 @@
       Badges &amp; Chips
     </div>
     <div class="actions-section__card actions-section__stack">
-      <div class="actions-section__chips">
+      <ui-inline-group>
         <ui-status-badge
           v-for="badge in badges"
           :key="badge.tone"
           :label="badge.label"
           :tone="badge.tone"
         />
+      </ui-inline-group>
+      <ui-inline-group
+        class="ui-mt-small"
+        caption="Trainingsziel"
+      >
+        <ui-choice-chip
+          v-for="goal in goals"
+          :key="goal.label"
+          v-model:selected="goal.selected"
+          :label="goal.label"
+        />
+      </ui-inline-group>
+    </div>
+
+    <div class="ui-eyebrow actions-section__caption">
+      Fortschritt &amp; Icon
+    </div>
+    <div class="actions-section__card">
+      <div class="actions-section__progress">
+        <ui-icon :name="icons.tracker.workout" />
+        7/12 Sätze
       </div>
-      <div>
-        <div class="actions-section__sub">
-          Aktiver Filter
-        </div>
-        <div class="actions-section__chips">
-          <ui-filter-chip
-            v-for="(filter, index) in filters"
-            :key="filter"
-            :label="filter"
-            remove-label="Filter entfernen"
-            @remove="filters.splice(index, 1)"
-          />
-        </div>
-      </div>
-      <div>
-        <div class="actions-section__sub">
-          Trainingsziel
-        </div>
-        <div class="actions-section__chips">
-          <ui-choice-chip
-            v-for="goal in goals"
-            :key="goal.label"
-            v-model:selected="goal.selected"
-            :label="goal.label"
-          />
-        </div>
-      </div>
+      <ui-progress-bar
+        class="ui-mt-small"
+        :value="7"
+        :max="12"
+        label="Sätze"
+      />
     </div>
 
     <div class="ui-eyebrow actions-section__caption">
@@ -114,10 +114,6 @@
         title="Offline"
         description="Deine Änderungen werden gespeichert, sobald du wieder online bist."
         tone="warning"
-      />
-      <ui-validation-summary
-        title="Eingaben konnten nicht gespeichert werden"
-        :messages="['Name der Variante fehlt.', 'Gewicht muss zwischen 0 und 500 kg liegen.']"
       />
     </div>
 
@@ -146,29 +142,30 @@ import {
   UiActionButton,
   UiChoiceChip,
   UiEmptyState,
-  UiFilterChip,
+  UiIcon,
   UiIconButton,
   UiNoticeBanner,
-  UiStatusBadge,
-  UiValidationSummary
+  UiProgressBar,
+  UiStatusBadge
 } from '../../src/components/actions/index.js'
+import { UiInlineGroup } from '../../src/components/surfaces/index.js'
 import ActionsHeroCard from '../actions/actionsHeroCard.vue'
 
 const iconButtons = [
-  { label: 'Bearbeiten', caption: 'Einfach', icon: icons.action.edit, variant: 'plain' },
-  { label: 'Hinzufügen', caption: 'Getönt', icon: icons.action.add, variant: 'tint' },
-  { label: 'Timer', caption: 'Kontur', icon: icons.data.duration, variant: 'outline' },
-  { label: 'Filter', caption: 'Zähler', icon: icons.form.filter, variant: 'plain', count: 2 },
-  { label: 'Feedback: Sauber', caption: 'Positiv', icon: icons.tracker.feedbackClean, variant: 'plain', tone: 'positive' },
-  { label: 'Feedback: Problematisch', caption: 'Warnung', icon: icons.tracker.feedbackIssue, variant: 'plain', tone: 'warning' }
+  { label: 'Bearbeiten', caption: 'Rahmen', icon: icons.action.edit, variant: 'outline' },
+  { label: 'Starten', caption: 'Mint', icon: icons.action.play, variant: 'tint' },
+  { label: 'Filter', caption: 'Zähler', icon: icons.form.filter, variant: 'outline', count: 2 },
+  { label: 'Feedback: Sauber', caption: 'Sauber', icon: icons.tracker.feedbackClean, tone: 'positive' },
+  { label: 'Feedback: Problematisch', caption: 'Unsauber', icon: icons.tracker.feedbackIssue, tone: 'warning' },
+  { label: 'Abgebrochen', caption: 'Abgebrochen', icon: icons.status.negative, tone: 'negative' }
 ]
 
 const badges = [
   { label: 'Abgeschlossen', tone: 'positive' },
   { label: 'Pausiert', tone: 'warning' },
   { label: 'Abgebrochen', tone: 'negative' },
-  { label: 'Geplant', tone: 'info' },
-  { label: 'Entwurf', tone: 'neutral' }
+  { label: 'Tag A', tone: 'info' },
+  { label: 'Neu', tone: 'accent' }
 ]
 
 export default defineComponent({
@@ -179,15 +176,15 @@ export default defineComponent({
     UiActionButton,
     UiChoiceChip,
     UiEmptyState,
-    UiFilterChip,
+    UiIcon,
     UiIconButton,
+    UiInlineGroup,
     UiNoticeBanner,
-    UiStatusBadge,
-    UiValidationSummary
+    UiProgressBar,
+    UiStatusBadge
   },
   setup () {
     const lastEvent = ref('–')
-    const filters = reactive(['Muskelgruppe: Brust', 'Gerät: Langhantel'])
     const goals = reactive([
       { label: 'Kraft', selected: true },
       { label: 'Hypertrophie', selected: false },
@@ -195,19 +192,19 @@ export default defineComponent({
       { label: 'Mobilität', selected: false }
     ])
 
-    return { icons, iconButtons, badges, lastEvent, filters, goals }
+    return { icons, iconButtons, badges, lastEvent, goals }
   }
 })
 </script>
 
 <style lang="scss">
 .actions-section__caption {
-  margin: 18px 4px var(--ui-space-2);
+  margin: var(--ui-space-large) var(--ui-space-small) var(--ui-space-small);
 }
 
 .actions-section__card {
-  padding: var(--ui-space-4);
-  border-radius: var(--ui-radius-card);
+  padding: var(--ui-space-large);
+  border-radius: var(--ui-radius);
   background: var(--ui-surface);
   box-shadow: inset 0 0 0 1px var(--ui-line);
 }
@@ -215,49 +212,44 @@ export default defineComponent({
 .actions-section__stack {
   display: flex;
   flex-direction: column;
-  gap: var(--ui-space-3);
+  gap: var(--ui-space-small);
 }
 
 .actions-section__grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  gap: var(--ui-space-small);
 }
 
 .actions-section__icons {
   display: flex;
   justify-content: space-around;
-  margin-top: var(--ui-space-3);
+  margin-top: var(--ui-space-small);
 }
 
 .actions-section__icon {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--ui-space-1);
+  gap: var(--ui-space-small);
   color: var(--ui-text-muted);
-  font-size: var(--ui-font-12);
+  font-size: var(--ui-font-text);
 }
 
 .actions-section__hero {
-  margin-top: var(--ui-space-3);
+  margin-top: var(--ui-space-small);
 }
 
 .actions-section__event {
-  margin: var(--ui-space-2) 4px 0;
+  margin: var(--ui-space-small) var(--ui-space-small) 0;
   color: var(--ui-text-muted);
-  font-size: var(--ui-font-12);
+  font-size: var(--ui-font-text);
 }
 
-.actions-section__chips {
+.actions-section__progress {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--ui-space-2);
-}
-
-.actions-section__sub {
-  margin-bottom: var(--ui-space-2);
+  align-items: center;
+  gap: var(--ui-space-small);
   color: var(--ui-text-muted);
-  font-size: var(--ui-font-13);
 }
 </style>

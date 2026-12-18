@@ -34,10 +34,15 @@ const click = async (selector) => {
   await flushPromises()
 }
 
-const openMenu = async (wrapper) => {
-  await wrapper.find('[data-test="app-menu-button"]').trigger('click')
+// Swipe from the left edge to the right, like a finger on the phone
+const edgeSwipe = async (wrapper) => {
+  const frame = wrapper.find('[data-test="ui-app-frame"]')
+  await frame.trigger('touchstart', { touches: [{ clientX: 5, clientY: 300 }] })
+  await frame.trigger('touchend', { changedTouches: [{ clientX: 150, clientY: 300 }] })
   await flushPromises()
 }
+
+const openMenu = edgeSwipe
 
 const failUserLoad = response => server.use(http.get(apiUrl('/user/current'), () => response))
 
@@ -67,18 +72,36 @@ afterEach(async () => {
 
 describe('AppRoot', () => {
   describe('Frame', () => {
-    it('shows menu and nav pill only once the first navigation ended', async () => {
+    it('shows the nav pill only once the first navigation ended', async () => {
       const router = createAppRouter(createMemoryHistory())
       const { wrapper } = mountWithQuasar(AppRoot, { router })
 
       expect(wrapper.find('[data-test="ui-app-frame"]').exists()).toBe(true)
-      expect(wrapper.find('[data-test="app-menu-button"]').exists()).toBe(false)
       expect(wrapper.find('[data-test="ui-nav-pill"]').exists()).toBe(false)
 
       await router.isReady()
       await flushPromises()
-      expect(wrapper.find('[data-test="app-menu-button"]').exists()).toBe(true)
       expect(wrapper.find('[data-test="ui-nav-pill"]').exists()).toBe(true)
+    })
+
+    it('opens the side menu with a swipe from the left edge on a main page', async () => {
+      const { wrapper } = await mountApp('/training')
+      expect(find('ui-side-menu')).toBe(null)
+
+      await edgeSwipe(wrapper)
+
+      expect(find('ui-side-menu-profile').textContent).toContain('Profil')
+    })
+
+    it('presses back with a swipe from the left edge on a sub page', async () => {
+      await syncNow()
+      const { wrapper, router } = await mountApp(`/exercises/${exerciseSnapshot[0].id}`)
+      expect(wrapper.find('[data-test="ui-nav-pill-start"] [data-test="exercise-back"]').exists()).toBe(true)
+
+      await edgeSwipe(wrapper)
+
+      expect(router.currentRoute.value.path).toBe('/exercises')
+      expect(find('ui-side-menu')).toBe(null)
     })
 
     it('shows the page in the frame with the nav pill bound to the route', async () => {
@@ -149,7 +172,8 @@ describe('AppRoot', () => {
       expect(syncBlocked.value).toBe('auth')
       expect(router.currentRoute.value.path).toBe('/training')
       expect(wrapper.find('[data-test="ui-app-page-header-title"]').text()).toBe('Training')
-      expect(wrapper.find('[data-test="app-menu-button"]').exists()).toBe(true)
+      await openMenu(wrapper)
+      expect(find('ui-side-menu-profile')).not.toBe(null)
     })
 
     it('asks for an app update instead of the page when the server no longer supports the app', async () => {
@@ -190,16 +214,14 @@ describe('AppRoot', () => {
     it('shows neither counter nor menu entry while every change was sent', async () => {
       const { wrapper } = await mountApp('/training')
 
-      expect(wrapper.find('[data-test="ui-icon-button-count"]').exists()).toBe(false)
       await openMenu(wrapper)
       expect(find('ui-side-menu-unsent')).toBe(null)
     })
 
-    it('counts rejected changes at the menu button and in the side menu', async () => {
+    it('counts rejected changes in the side menu', async () => {
       await failDeleteOfOwnExercise()
       const { wrapper } = await mountApp('/training')
 
-      expect(wrapper.find('[data-test="ui-icon-button-count"]').text()).toBe('1')
       await openMenu(wrapper)
       expect(find('ui-side-menu-unsent').textContent).toContain('Nicht übertragen')
       expect(find('ui-side-menu-unsent-count').textContent.trim()).toBe('1')

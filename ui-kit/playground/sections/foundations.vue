@@ -43,7 +43,7 @@
             <div
               class="foundations-section__radius-box"
               :class="{ 'foundations-section__radius-box--active': radius.active }"
-              :style="{ borderRadius: `var(${radius.token})` }"
+              :style="{ borderRadius: radius.token.startsWith('--') ? `var(${radius.token})` : radius.token }"
             />
             <div class="foundations-section__spec">
               {{ radius.label }}
@@ -57,15 +57,14 @@
         </div>
         <div class="foundations-section__card foundations-section__spacing">
           <div
-            v-for="(space, index) in spaces"
-            :key="space"
+            v-for="space in spaces"
+            :key="space.token"
             class="foundations-section__space"
           >
-            <span class="foundations-section__spec foundations-section__space-label">{{ space }}</span>
+            <span class="foundations-section__spec foundations-section__space-label">{{ space.label }}</span>
             <span
               class="foundations-section__space-bar"
-              :class="{ 'foundations-section__space-bar--active': space === 16 }"
-              :style="{ width: `calc(var(--ui-space-${index + 1}) * 2.4)` }"
+              :style="{ width: `calc(var(${space.token}) * 2.4)` }"
             />
           </div>
         </div>
@@ -86,9 +85,9 @@
       <div class="ui-glass foundations-section__glass-bar">
         <q-icon :name="icons.navigation.chevronLeft" />
         <span class="foundations-section__glass-title">Kniebeuge · Verlauf</span>
-        <span class="foundations-section__glass-tag">Flach</span>
+        <span class="foundations-section__glass-tag">Glas</span>
       </div>
-      <div class="ui-glass--liquid foundations-section__glass-pill">
+      <div class="ui-glass foundations-section__glass-pill">
         <span
           v-for="(icon, index) in navIcons"
           :key="icon"
@@ -98,13 +97,12 @@
           <q-icon :name="icon" />
         </span>
       </div>
-      <div class="ui-glass--liquid foundations-section__glass-fab">
+      <div class="ui-glass foundations-section__glass-fab">
         <q-icon :name="icons.action.add" />
       </div>
     </div>
     <div class="foundations-section__legend">
-      <span><b>Flach</b> · .ui-glass – Kopfzeilen, Leisten</span>
-      <span><b>Flüssig</b> · .ui-glass--liquid – Pills, Panels, Rahmen-Buttons</span>
+      <span><b>Glas</b> · .ui-glass – schwebende Elemente; Karten und Listen nutzen .ui-group</span>
     </div>
 
     <div class="ui-eyebrow foundations-section__caption">
@@ -154,28 +152,23 @@ import { icons, useUiFormat } from '../../src/index.js'
 import FoundationsPalette from '../foundations/foundationsPalette.vue'
 
 const typeScale = [
-  { text: 'Push Day', spec: '28 · 300', style: { fontSize: 'var(--ui-font-28)', fontWeight: 300, lineHeight: '34px' } },
-  { text: 'Woche 12', spec: '20 · 300', style: { fontSize: 'var(--ui-font-20)', fontWeight: 300 } },
-  { text: 'Heutiges Training', spec: '17,5 · 400', style: { fontSize: 'var(--ui-font-17)' } },
-  { text: 'Oberkörper A', spec: '16 · 400', style: { fontSize: 'var(--ui-font-16)' } },
-  { text: 'Bankdrücken', spec: '15 · 400 · Zeile', style: { fontSize: 'var(--ui-font-15)' } },
-  { text: 'Halte die Schulterblätter zusammen.', spec: '14 · 400', style: { fontSize: 'var(--ui-font-14)' } },
-  { text: '3×8 · 80 kg', spec: '13 · 500 Zahl', className: 'ui-num', style: { fontSize: 'var(--ui-font-13)' } },
-  { text: 'Zuletzt: Mo, 1. Dez.', spec: '12 · 400', style: { fontSize: 'var(--ui-font-12)', color: 'var(--ui-text-muted)' } },
-  { text: 'Satz 2 von 3', spec: '11 · Eyebrow', className: 'ui-eyebrow' }
+  { text: 'Push Day', spec: '28 · 400 Titel', style: { fontSize: 'var(--ui-font-title)', lineHeight: '34px' } },
+  { text: 'Bankdrücken', spec: '15 · 400 Text', style: { fontSize: 'var(--ui-font-text)' } },
+  { text: 'Heutiges Training', spec: '15 · 500 hervorgehoben', style: { fontSize: 'var(--ui-font-text)', fontWeight: 500 } },
+  { text: 'Zuletzt: Mo, 1. Dez.', spec: '15 · 400 gedämpft', style: { fontSize: 'var(--ui-font-text)', color: 'var(--ui-text-muted)' } },
+  { text: 'Satz 2 von 3', spec: '15 · 500 Eyebrow', className: 'ui-eyebrow' }
 ]
 
 const radii = [
-  { token: '--ui-radius-sm', label: '8' },
-  { token: '--ui-radius-button', label: '10 Button' },
-  { token: '--ui-radius-card', label: '14 Karte', active: true },
-  { token: '--ui-radius-menu', label: '18 Menü' },
-  { token: '--ui-radius-sheet', label: '24 Sheet' },
-  { token: '--ui-radius-panel', label: '28 Panel' },
-  { token: '--ui-radius-pill', label: 'Pill', wide: true }
+  { token: '--ui-radius', label: '10 Felder', active: true },
+  { token: '--ui-radius-large', label: '26 Karten' },
+  { token: '--ui-radius-round', label: 'Kapsel' }
 ]
 
-const spaces = [4, 8, 12, 16, 20, 24, 32]
+const spaces = [
+  { token: '--ui-space-small', label: '8 klein' },
+  { token: '--ui-space-large', label: '16 groß' }
+]
 
 const backdropBars = [
   { height: 38, tone: 'accent' },
@@ -223,30 +216,29 @@ export default defineComponent({
 
 <style lang="scss">
 .foundations-section__eyebrow {
-  margin-bottom: 2px;
+  margin-bottom: 0;
   color: var(--ui-accent-text);
 }
 
 .foundations-section__display {
-  font-size: var(--ui-font-28);
-  font-weight: var(--ui-weight-light);
+  font-size: var(--ui-font-title);
+  font-weight: var(--ui-weight-regular);
   line-height: 34px;
-  letter-spacing: -0.01em;
 }
 
 .foundations-section__meta {
   color: var(--ui-text-muted);
-  font-size: var(--ui-font-13);
+  font-size: var(--ui-font-text);
 }
 
 .foundations-section__caption {
-  margin: 18px 4px var(--ui-space-2);
+  margin: var(--ui-space-large) var(--ui-space-small) var(--ui-space-small);
 }
 
 .foundations-section__card {
-  padding: var(--ui-space-3);
+  padding: var(--ui-space-small);
   border: 1px solid var(--ui-line);
-  border-radius: var(--ui-radius-card);
+  border-radius: var(--ui-radius);
   background: var(--ui-surface);
 }
 
@@ -254,22 +246,22 @@ export default defineComponent({
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  margin-top: 10px;
+  gap: var(--ui-space-small);
+  margin-top: var(--ui-space-small);
   color: var(--ui-text-muted);
-  font-size: var(--ui-font-12);
+  font-size: var(--ui-font-text);
 }
 
 .foundations-section__type {
-  padding: var(--ui-space-1) var(--ui-space-3);
+  padding: var(--ui-space-small) var(--ui-space-small);
 }
 
 .foundations-section__type-row {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: var(--ui-space-2);
-  padding: 6px 0;
+  gap: var(--ui-space-small);
+  padding: var(--ui-space-small) 0;
   border-bottom: 1px solid var(--ui-line);
 
   &:last-child {
@@ -285,7 +277,7 @@ export default defineComponent({
 
 .foundations-section__spec {
   color: var(--ui-text-muted);
-  font-size: var(--ui-font-11);
+  font-size: var(--ui-font-text);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -293,7 +285,7 @@ export default defineComponent({
 .foundations-section__grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  gap: var(--ui-space-small);
 
   > div {
     display: flex;
@@ -308,12 +300,12 @@ export default defineComponent({
 .foundations-section__radii {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: var(--ui-space-2) 6px;
+  gap: var(--ui-space-small) var(--ui-space-small);
   text-align: center;
 
   .foundations-section__spec {
-    margin-top: 2px;
-    font-size: 10px;
+    margin-top: 0;
+    font-size: var(--ui-font-text);
   }
 }
 
@@ -339,7 +331,7 @@ export default defineComponent({
 .foundations-section__space {
   display: flex;
   align-items: center;
-  gap: var(--ui-space-2);
+  gap: var(--ui-space-small);
 }
 
 .foundations-section__space-label {
@@ -349,7 +341,7 @@ export default defineComponent({
 
 .foundations-section__space-bar {
   height: 10px;
-  border-radius: 3px;
+  border-radius: var(--ui-radius);
   background: var(--ui-text-muted);
   opacity: 0.55;
 }
@@ -364,7 +356,7 @@ export default defineComponent({
   height: 190px;
   overflow: hidden;
   border: 1px solid var(--ui-line);
-  border-radius: var(--ui-radius-sheet);
+  border-radius: var(--ui-radius);
   background: var(--ui-surface);
 }
 
@@ -373,11 +365,11 @@ export default defineComponent({
   inset: 36px 18px 0;
   display: flex;
   align-items: flex-end;
-  gap: 10px;
+  gap: var(--ui-space-small);
 
   span {
     flex: 1;
-    border-radius: 6px 6px 0 0;
+    border-radius: var(--ui-radius) var(--ui-radius) 0 0;
   }
 }
 
@@ -388,10 +380,10 @@ export default defineComponent({
   left: 0;
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--ui-space-small);
   height: var(--ui-touch-min);
-  padding: 0 var(--ui-space-3) 0 var(--ui-space-2);
-  font-size: var(--ui-font-15);
+  padding: 0 var(--ui-space-small) 0 var(--ui-space-small);
+  font-size: var(--ui-font-text);
 
   .q-icon {
     color: var(--ui-accent-text);
@@ -405,21 +397,19 @@ export default defineComponent({
 
 .foundations-section__glass-tag {
   color: var(--ui-text-muted);
-  font-size: var(--ui-font-11);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: var(--ui-font-text);
 }
 
 .foundations-section__glass-pill {
   position: absolute;
   bottom: 14px;
-  left: var(--ui-space-4);
+  left: var(--ui-space-large);
   display: flex;
   align-items: center;
-  gap: 2px;
+  gap: 0;
   height: 56px;
-  padding: 0 6px;
-  border-radius: var(--ui-radius-pill);
+  padding: 0 var(--ui-space-small);
+  border-radius: var(--ui-radius);
 }
 
 .foundations-section__pill-item {
@@ -428,7 +418,7 @@ export default defineComponent({
   justify-content: center;
   width: 52px;
   height: var(--ui-touch-min);
-  border-radius: var(--ui-radius-pill);
+  border-radius: var(--ui-radius);
   color: var(--ui-text);
   font-size: 23px;
 }
@@ -440,14 +430,14 @@ export default defineComponent({
 
 .foundations-section__glass-fab {
   position: absolute;
-  right: var(--ui-space-4);
+  right: var(--ui-space-large);
   bottom: 14px;
   display: flex;
   align-items: center;
   justify-content: center;
   width: 56px;
   height: 56px;
-  border-radius: var(--ui-radius-pill);
+  border-radius: var(--ui-radius);
   color: var(--ui-accent-text);
   font-size: 26px;
 }
@@ -455,10 +445,10 @@ export default defineComponent({
 .foundations-section__legend {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  margin: var(--ui-space-2) 4px 0;
+  gap: 0;
+  margin: var(--ui-space-small) var(--ui-space-small) 0;
   color: var(--ui-text-muted);
-  font-size: var(--ui-font-12);
+  font-size: var(--ui-font-text);
 
   b {
     color: var(--ui-text);
@@ -468,22 +458,21 @@ export default defineComponent({
 
 .foundations-section__buttons {
   display: grid;
-  gap: 10px;
+  gap: var(--ui-space-small);
 }
 
 .foundations-section__button {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: var(--ui-space-2);
+  gap: var(--ui-space-small);
   width: 100%;
   height: var(--ui-row-height);
   border: 0;
-  border-radius: var(--ui-radius-button);
+  border-radius: var(--ui-radius);
   background: var(--ui-primary-bg);
   color: var(--ui-primary-on);
-  font: var(--ui-weight-medium) var(--ui-font-16) var(--ui-font-family);
-  letter-spacing: 0.02em;
+  font: var(--ui-weight-medium) var(--ui-font-text) var(--ui-font-family);
 
   .q-icon {
     font-size: 21px;

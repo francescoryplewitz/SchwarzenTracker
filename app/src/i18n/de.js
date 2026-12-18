@@ -10,9 +10,7 @@ export default {
     profile: 'Profil'
   },
   frame: {
-    menu: 'Menü öffnen',
     menuTitle: 'Menü',
-    closeMenu: 'Menü schließen',
     offline: 'Offline',
     syncing: 'Wird aktualisiert …'
   },
@@ -37,8 +35,7 @@ export default {
     back: 'Zurück',
     notice: {
       title: 'Eine Änderung nicht übertragen | {count} Änderungen nicht übertragen',
-      description: 'Der Server hat sie abgelehnt. Prüfe sie, bevor Du weitermachst.',
-      show: 'Anzeigen'
+      description: 'Der Server hat sie abgelehnt. Prüfe sie, bevor Du weitermachst.'
     },
     discardHint: {
       title: 'Verwerfen stellt den Serverstand wieder her',
@@ -163,7 +160,6 @@ export default {
       onlyOwn: 'Nur eigene Übungen',
       favoritesChip: 'Favoriten',
       ownChip: 'Eigene',
-      remove: 'Filter {filter} entfernen',
       reset: 'Zurücksetzen',
       resetAll: 'Filter zurücksetzen'
     },
@@ -184,7 +180,6 @@ export default {
       deleteTitle: 'Übung löschen?',
       deleteMessage: '„{name}“ wird gelöscht. Das kannst Du nicht rückgängig machen.',
       cancel: 'Abbrechen',
-      system: 'System-Übung',
       own: 'Eigene Übung',
       muscleMap: 'Beanspruchte Muskelgruppen',
       front: 'Vorne',
@@ -208,6 +203,7 @@ export default {
       editExecution: 'Bearbeiten',
       executionEmpty: 'Noch keine Schritte beschrieben',
       executionHint: 'Ein Schritt pro Zeile',
+      executionStep: 'Schritt {number}',
       video: 'Video ansehen',
       progress: 'Fortschritt',
       missingTitle: 'Übung nicht gefunden',
@@ -223,7 +219,6 @@ export default {
     done: 'Fertig',
     undo: 'Rückgängig',
     own: 'Eigener',
-    system: 'System',
     unsent: 'Nicht übertragen',
     favorite: 'Als Favorit markieren',
     unfavorite: 'Favorit entfernen',
@@ -243,7 +238,6 @@ export default {
       favoritesChip: 'Favoriten',
       ownChip: 'Eigene',
       systemChip: 'System',
-      remove: 'Filter {filter} entfernen',
       reset: 'Zurücksetzen',
       resetAll: 'Filter zurücksetzen'
     },
@@ -264,7 +258,6 @@ export default {
       deleteTitle: 'Plan löschen?',
       deleteMessage: '„{name}“ wird gelöscht. Der Trainingsverlauf bleibt erhalten.',
       cancel: 'Abbrechen',
-      system: 'System-Plan',
       own: 'Eigener Plan',
       totalSets: 'Keine Sätze | Ein Satz | {count} Sätze',
       muscleMap: 'Trainierte Muskelgruppen',

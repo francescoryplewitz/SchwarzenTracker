@@ -92,18 +92,16 @@ import { icons } from '../../src/index.js'
 
 const brandColors = [
   { token: '--ui-navy-900', label: 'Navy 900', hex: '#040D16' },
-  { token: '--ui-navy-800', label: 'Navy 800', hex: '#0E1B2A' },
   { token: '--ui-slate-500', label: 'Slate 500', hex: '#5B6B7D' },
-  { token: '--ui-slate-300', label: 'Slate 300', hex: '#8FA0B3' },
-  { token: '--ui-paper', label: 'Paper', hex: '#F4F6F8' },
-  { token: '--ui-white', label: 'White', hex: '#FFFFFF' }
+  { token: '--ui-white', label: 'White', hex: '#FFFFFF' },
+  { token: '--ui-mint', label: 'Mint', hex: '#00A884' }
 ]
 
 const roles = [
-  { token: '--ui-bg', label: 'Hintergrund', dark: '#040D16', light: '#FFFFFF' },
-  { token: '--ui-surface', label: 'Fläche', dark: '#0E1B2A', light: '#F4F6F8' },
-  { token: '--ui-text', label: 'Text', dark: '#FFFFFF', light: '#040D16' },
-  { token: '--ui-text-muted', label: 'Gedämpft', dark: '#8FA0B3', light: '#5B6B7D' }
+  { token: '--ui-bg', label: 'Hintergrund', dark: 'Navy', light: 'Weiß' },
+  { token: '--ui-surface', label: 'Fläche', dark: 'Weiß 6 % auf Navy', light: 'Navy 4 % auf Weiß' },
+  { token: '--ui-text', label: 'Text', dark: 'Weiß', light: 'Navy' },
+  { token: '--ui-text-muted', label: 'Gedämpft', dark: 'Weiß 64 %', light: 'Slate 500' }
 ]
 
 const tones = [
@@ -121,14 +119,14 @@ export default defineComponent({
   setup (props) {
     const accentSwatches = computed(() => props.isDark
       ? [
-          { label: 'Signal Mint', hint: '#00FFC2 · Grafik, Text', color: 'var(--ui-accent)' },
-          { label: 'Weich 12 %', hint: 'Aktiv', color: 'var(--ui-accent-soft)' },
+          { label: 'Mint', hint: '#00A884 · Grafik, Text', color: 'var(--ui-accent)' },
+          { label: 'Weich 14 %', hint: 'Aktiv', color: 'var(--ui-accent-soft)' },
           { label: 'Auf Mint', hint: '#040D16 · Navy', color: 'var(--ui-primary-on)' }
         ]
       : [
-          { label: 'Mint 600', hint: '#00A884 · Grafik', color: 'var(--ui-accent)' },
-          { label: 'Deep Mint', hint: '#007A62 · Text', color: 'var(--ui-accent-text)' },
-          { label: 'Weich 10 %', hint: 'Aktiv', color: 'var(--ui-accent-soft)' }
+          { label: 'Mint', hint: '#00A884 · Grafik', color: 'var(--ui-accent)' },
+          { label: 'Navy', hint: 'Akzent-Text auf Weiß', color: 'var(--ui-accent-text)' },
+          { label: 'Weich 12 %', hint: 'Aktiv', color: 'var(--ui-accent-soft)' }
         ])
 
     return { icons, accentSwatches, brandColors, roles, tones }
@@ -138,93 +136,93 @@ export default defineComponent({
 
 <style lang="scss">
 .foundations-palette__caption {
-  margin: 18px 4px var(--ui-space-2);
+  margin: var(--ui-space-large) var(--ui-space-small) var(--ui-space-small);
 }
 
 .foundations-palette__card {
-  padding: var(--ui-space-3);
+  padding: var(--ui-space-small);
   border: 1px solid var(--ui-line);
-  border-radius: var(--ui-radius-card);
+  border-radius: var(--ui-radius);
   background: var(--ui-surface);
 }
 
 .foundations-palette__accents {
   display: grid;
   grid-template-columns: 1.3fr 1fr 1fr;
-  gap: var(--ui-space-2);
+  gap: var(--ui-space-small);
 }
 
 .foundations-palette__chip {
   height: 40px;
-  border-radius: var(--ui-radius-button);
+  border-radius: var(--ui-radius);
   box-shadow: inset 0 0 0 1px var(--ui-line);
 }
 
 .foundations-palette__swatch-label {
-  margin-top: 5px;
-  font-size: var(--ui-font-12);
+  margin-top: var(--ui-space-small);
+  font-size: var(--ui-font-text);
   font-weight: var(--ui-weight-medium);
   white-space: nowrap;
 }
 
 .foundations-palette__hint {
   color: var(--ui-text-muted);
-  font-size: 10.5px;
+  font-size: var(--ui-font-text);
   font-variant-numeric: tabular-nums;
 }
 
 .foundations-palette__note {
   display: flex;
   align-items: center;
-  gap: 6px;
-  margin-top: 10px;
-  padding-top: 10px;
+  gap: var(--ui-space-small);
+  margin-top: var(--ui-space-small);
+  padding-top: var(--ui-space-small);
   border-top: 1px solid var(--ui-line);
   color: var(--ui-text-muted);
-  font-size: var(--ui-font-12);
+  font-size: var(--ui-font-text);
 
   .q-icon {
     color: var(--ui-accent-text);
-    font-size: 15px;
+    font-size: var(--ui-font-text);
   }
 }
 
 .foundations-palette__brand {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
-  gap: 5px;
+  gap: var(--ui-space-small);
 
   .foundations-palette__swatch-label {
-    font-size: 10.5px;
+    font-size: var(--ui-font-text);
   }
 }
 
 .foundations-palette__brand-chip {
   height: 28px;
-  border-radius: var(--ui-radius-sm);
+  border-radius: var(--ui-radius);
   box-shadow: inset 0 0 0 1px var(--ui-line-strong);
 }
 
 .foundations-palette__roles {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 6px var(--ui-space-3);
-  margin-top: var(--ui-space-3);
-  padding-top: 10px;
+  gap: var(--ui-space-small) var(--ui-space-small);
+  margin-top: var(--ui-space-small);
+  padding-top: var(--ui-space-small);
   border-top: 1px solid var(--ui-line);
-  font-size: var(--ui-font-13);
+  font-size: var(--ui-font-text);
 }
 
 .foundations-palette__role {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: var(--ui-space-small);
 }
 
 .foundations-palette__role-dot {
   width: 14px;
   height: 14px;
-  border-radius: 4px;
+  border-radius: var(--ui-radius);
   box-shadow: inset 0 0 0 1px var(--ui-line-strong);
 }
 
@@ -235,13 +233,13 @@ export default defineComponent({
 .foundations-palette__tones {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: var(--ui-space-2);
-  margin-top: var(--ui-space-3);
+  gap: var(--ui-space-small);
+  margin-top: var(--ui-space-small);
 }
 
 .foundations-palette__tone {
   overflow: hidden;
-  border-radius: var(--ui-radius-button);
+  border-radius: var(--ui-radius);
 }
 
 .foundations-palette__tone-solid {
@@ -249,8 +247,8 @@ export default defineComponent({
   align-items: center;
   justify-content: center;
   height: 30px;
-  color: var(--ui-on-tone);
-  font-size: 17px;
+  color: var(--ui-bg);
+  font-size: var(--ui-font-text);
 }
 
 .foundations-palette__tone-soft {
@@ -258,7 +256,7 @@ export default defineComponent({
   align-items: center;
   justify-content: center;
   height: 28px;
-  font-size: var(--ui-font-12);
+  font-size: var(--ui-font-text);
   font-weight: var(--ui-weight-medium);
 }
 

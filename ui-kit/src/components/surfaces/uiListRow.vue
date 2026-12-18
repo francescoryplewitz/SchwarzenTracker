@@ -3,7 +3,7 @@
     :clickable="clickable"
     :to="to"
     class="ui-list-row"
-    :class="[`ui-list-row--${tone}`, { 'ui-list-row--icon': icon || number !== undefined, 'ui-list-row--selected': selected }]"
+    :class="{ 'ui-list-row--icon': icon || number !== undefined, 'ui-list-row--selected': selected }"
     :aria-current="selected ? 'true' : undefined"
     :data-test="testId"
     @click="$emit('click', $event)"
@@ -41,13 +41,13 @@
         :data-test="`${testId}-note`"
       >{{ note }}</span>
     </span>
-    <span
-      v-if="value !== undefined"
-      class="ui-list-row__value ui-num"
-      :class="{ 'ui-list-row__value--muted': valueMuted }"
-      :data-test="`${testId}-value`"
-    >{{ value }}</span>
     <slot name="end" />
+    <q-icon
+      v-if="selected"
+      class="ui-list-row__check"
+      :name="icons.form.check"
+      :data-test="`${testId}-check`"
+    />
     <q-icon
       v-if="chevron"
       class="ui-list-row__chevron"
@@ -81,19 +81,12 @@ export default defineComponent({
     wrap: { type: Boolean, default: false },
     // Third line in the negative tone that wraps, e.g. why an entry failed
     note: { type: String, default: undefined },
-    value: { type: [String, Number], default: undefined },
-    // Dims the value further, e.g. a default that applies while no own value is set
-    valueMuted: { type: Boolean, default: false },
     chevron: { type: Boolean, default: false },
+    // The chosen entry of a choice list: a mint check at the end
     selected: { type: Boolean, default: false },
     // Display-only rows (e.g. read-only values) are no button and take no focus
     clickable: { type: Boolean, default: true },
     to: { type: [String, Object], default: undefined },
-    tone: {
-      type: String,
-      default: 'default',
-      validator: value => ['default', 'accent', 'negative'].includes(value)
-    },
     testId: { type: String, default: 'ui-list-row' }
   },
 
@@ -109,12 +102,12 @@ export default defineComponent({
 .q-item.ui-list-row {
   position: relative;
   align-items: center;
-  gap: var(--ui-space-3);
+  gap: var(--ui-space-large);
   min-height: var(--ui-row-height);
-  padding: 0 var(--ui-space-4);
+  padding: 0 var(--ui-space-large);
   color: var(--ui-text);
   font-family: var(--ui-font-family);
-  font-size: var(--ui-font-15);
+  font-size: var(--ui-font-text);
   font-weight: var(--ui-weight-regular);
 }
 
@@ -122,17 +115,14 @@ export default defineComponent({
   display: grid;
   flex: none;
   place-items: center;
-  width: 32px;
-  height: 32px;
-  border-radius: var(--ui-radius-button);
-  background: color-mix(in srgb, var(--ui-text-muted) 14%, transparent);
+  width: 24px;
+  height: 24px;
   color: var(--ui-text-muted);
-  font-size: 18px;
+  font-size: 22px;
 }
 
 @each $tone in positive, negative, warning {
   .ui-list-row__icon--#{$tone} {
-    background: var(--ui-#{$tone}-soft);
     color: var(--ui-#{$tone});
   }
 }
@@ -141,15 +131,15 @@ export default defineComponent({
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 2px;
+  gap: 0;
   min-width: 0;
-  padding: var(--ui-space-2) 0;
+  padding: var(--ui-space-small) 0;
 }
 
 .ui-list-row__heading {
   display: flex;
   align-items: center;
-  gap: var(--ui-space-2);
+  gap: var(--ui-space-small);
   min-width: 0;
 
   // Badges keep their size, the label is cut off
@@ -168,7 +158,7 @@ export default defineComponent({
 
 .ui-list-row__description {
   color: var(--ui-text-muted);
-  font-size: var(--ui-font-13);
+  font-size: var(--ui-font-text);
 }
 
 .ui-list-row__description--wrap {
@@ -178,26 +168,12 @@ export default defineComponent({
 
 .ui-list-row__note {
   color: var(--ui-negative);
-  font-size: var(--ui-font-13);
-}
-
-.ui-list-row__value {
-  flex: none;
-  max-width: 50%;
-  overflow: hidden;
-  color: var(--ui-text-muted);
-  font-size: var(--ui-font-14);
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  font-size: var(--ui-font-text);
 }
 
 .ui-list-row__number {
   color: var(--ui-text);
-  font-size: var(--ui-font-13);
-}
-
-.ui-list-row__value--muted {
-  opacity: 0.75;
+  font-size: var(--ui-font-text);
 }
 
 .ui-list-row__chevron {
@@ -206,43 +182,9 @@ export default defineComponent({
   font-size: 20px;
 }
 
-.q-item.ui-list-row--selected {
-  background: var(--ui-accent-soft);
-  font-weight: var(--ui-weight-medium);
-
-  &::after {
-    content: '';
-    position: absolute;
-    top: 10px;
-    bottom: 10px;
-    left: 0;
-    width: 3px;
-    border-radius: 0 2px 2px 0;
-    background: var(--ui-accent);
-  }
-
-  .ui-list-row__icon,
-  .ui-list-row__chevron {
-    color: var(--ui-accent-text);
-  }
-}
-
-// Call to action, e.g. "Übung hinzufügen" below a list
-.q-item.ui-list-row--accent {
-  color: var(--ui-accent-text);
-
-  .ui-list-row__icon {
-    background: var(--ui-accent-soft);
-    color: var(--ui-accent-text);
-  }
-}
-
-.q-item.ui-list-row--negative {
-  color: var(--ui-negative);
-
-  .ui-list-row__icon {
-    background: var(--ui-negative-soft);
-    color: var(--ui-negative);
-  }
+.ui-list-row__check {
+  flex: none;
+  color: var(--ui-accent);
+  font-size: 22px;
 }
 </style>

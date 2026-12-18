@@ -71,7 +71,7 @@ describe('UnsentNotice', () => {
     await failTwoChanges()
     const { wrapper, router } = await mountNotice()
 
-    await wrapper.find('[data-test="unsent-notice-show"]').trigger('click')
+    await wrapper.find('[data-test="unsent-notice"]').trigger('click')
     await flushPromises()
 
     expect(router.currentRoute.value.path).toBe('/unsent')

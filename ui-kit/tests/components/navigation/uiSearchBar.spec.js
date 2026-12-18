@@ -20,7 +20,7 @@ describe('UiSearchBar', () => {
   it('renders a liquid glass pill with search icon, placeholder and filter button', () => {
     const wrapper = mountBar({ modelValue: 'Bank' })
 
-    expect(wrapper.get('[data-test="ui-search-bar"]').classes()).toContain('ui-glass--liquid')
+    expect(wrapper.get('[data-test="ui-search-bar"]').classes()).toContain('ui-glass')
     expect(wrapper.find(`.ui-search-bar__icon.${icons.form.search}`).exists()).toBe(true)
     const input = wrapper.get('[data-test="ui-search-bar-input"]')
     expect(input.element.value).toBe('Bank')
@@ -48,14 +48,15 @@ describe('UiSearchBar', () => {
     expect(wrapper.emitted('filter')).toHaveLength(1)
   })
 
-  it('shows the filter count as badge and hides it at zero', async () => {
+  it('turns the filter button mint with the count and back to the frame at zero', async () => {
     const wrapper = mountBar({ filterCount: 2 })
 
     expect(wrapper.get('[data-test="ui-search-bar-filter"] [data-test="ui-icon-button-count"]').text()).toBe('2')
-
+    expect(wrapper.get('[data-test="ui-search-bar-filter"]').classes()).toContain('ui-icon-button--tint')
     await wrapper.setProps({ filterCount: 0 })
 
     expect(wrapper.find('[data-test="ui-icon-button-count"]').exists()).toBe(false)
+    expect(wrapper.get('[data-test="ui-search-bar-filter"]').classes()).toContain('ui-icon-button--outline')
   })
 
   it('renders no filter button without filterLabel', () => {

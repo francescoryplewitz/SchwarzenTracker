@@ -72,7 +72,7 @@ describe('PlanDetailPage', () => {
 
       expect(title(wrapper)).toBe('Push')
       expect(subtitle(wrapper)).toBe('2 Übungen · ca. 12 min')
-      expect(text('[data-test="plan-kind"]')).toBe('System-Plan')
+      expect(query('[data-test="plan-kind"]')).toBe(null)
       expect(query('[data-test="plan-field-name"]')).toBe(null)
       expect(text('[data-test="plan-field-description-description"]')).toBe('Push-Plan nach Vorgabe.')
       expect(exerciseLabels(wrapper)).toEqual([benchPress.name, legExtension.name])
@@ -122,7 +122,7 @@ describe('PlanDetailPage', () => {
 
       expect(subtitle(wrapper)).toBe('3 Übungen · ca. 24 min')
       expect(text('[data-test="plan-kind"]')).toBe('Eigener Plan')
-      expect(text('[data-test="plan-field-name-value"]')).toBe(ownPlan.name)
+      expect(text('[data-test="plan-field-name-description"]')).toBe(ownPlan.name)
       expect(exerciseLabels(wrapper)).toEqual([benchPress.name, curls.name, benchPress.name])
       expect(query('[data-test="plan-menu-trigger"]')).not.toBe(null)
     })
@@ -201,7 +201,6 @@ describe('PlanDetailPage', () => {
       expect(query('[data-test="plan-muscles"]')).toBe(null)
       expect(query('[data-test="plan-general"]')).toBe(null)
       expect(query('[data-test="plan-back"]')).toBe(null)
-      expect(query('[data-test="app-menu-button"]')).toBe(null)
       expect(query('[data-test="ui-nav-pill-plans"]')).toBe(null)
       expect(text(`[data-test="plan-order-row-${firstBench.id}-number"]`)).toBe('1')
     })

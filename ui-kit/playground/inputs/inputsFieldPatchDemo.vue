@@ -5,21 +5,6 @@
       label="Name der Übung"
       test-id="demo-name"
     />
-    <ui-number-input
-      v-bind="fieldPatch.bind('weight')"
-      label="Arbeitsgewicht"
-      unit-label="kg"
-      :decimals="1"
-      test-id="demo-weight"
-    />
-    <ui-date-input
-      v-bind="fieldPatch.bind('startDate')"
-      label="Startdatum"
-      picker-title="Startdatum wählen"
-      done-label="Fertig"
-      close-label="Schließen"
-      test-id="demo-start"
-    />
     <ui-toggle-input
       v-bind="fieldPatch.bind('warmup')"
       label="Aufwärmsätze anzeigen"
@@ -44,7 +29,7 @@
 
 <script>
 import { defineComponent, ref } from 'vue'
-import { UiDateInput, UiNumberInput, UiTextInput, UiToggleInput, useFieldPatch } from '../../src/index.js'
+import { UiTextInput, UiToggleInput, useFieldPatch } from '../../src/index.js'
 import { rules } from '../../src/validation.js'
 
 const errorTexts = {
@@ -56,9 +41,9 @@ const wait = ms => new Promise(resolve => setTimeout(resolve, ms))
 
 export default defineComponent({
   name: 'InputsFieldPatchDemo',
-  components: { UiDateInput, UiNumberInput, UiTextInput, UiToggleInput },
+  components: { UiTextInput, UiToggleInput },
   setup () {
-    const item = ref({ name: 'Bankdrücken', weight: 80, startDate: '2026-12-01', warmup: false })
+    const item = ref({ name: 'Bankdrücken', warmup: false })
     const failNext = ref(false)
     const log = ref([])
 
@@ -78,8 +63,7 @@ export default defineComponent({
       model: item,
       patch,
       rules: {
-        name: [rules.required('Bitte gib einen Namen ein.'), rules.maxLength(40, 'Höchstens 40 Zeichen.')],
-        weight: [rules.number('Bitte gib eine Zahl ein.'), rules.max(500, 'Höchstens 500 kg.')]
+        name: [rules.required('Bitte gib einen Namen ein.'), rules.maxLength(40, 'Höchstens 40 Zeichen.')]
       },
       errorText: code => errorTexts[code] ?? errorTexts.INTERNAL_ERROR
     })
@@ -93,10 +77,10 @@ export default defineComponent({
 .inputs-field-patch-demo {
   display: flex;
   flex-direction: column;
-  gap: var(--ui-space-4);
-  padding: var(--ui-space-4);
+  gap: var(--ui-space-large);
+  padding: var(--ui-space-large);
   border: 1px solid var(--ui-line);
-  border-radius: var(--ui-radius-card);
+  border-radius: var(--ui-radius);
   background: var(--ui-surface);
 }
 
@@ -104,10 +88,10 @@ export default defineComponent({
   min-height: 60px;
   max-height: 140px;
   overflow-y: auto;
-  padding: var(--ui-space-2) var(--ui-space-3);
-  border-radius: var(--ui-radius-sm);
+  padding: var(--ui-space-small) var(--ui-space-small);
+  border-radius: var(--ui-radius);
   background: var(--ui-bg);
   color: var(--ui-text-muted);
-  font-size: var(--ui-font-12);
+  font-size: var(--ui-font-text);
 }
 </style>

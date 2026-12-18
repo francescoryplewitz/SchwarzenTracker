@@ -12,7 +12,7 @@
     </div>
     <div
       ref="rows"
-      class="ui-sortable-list__rows"
+      class="ui-sortable-list__rows ui-group"
       :class="{ 'ui-sortable-list__rows--dragging': drag }"
     >
       <div
@@ -187,15 +187,13 @@ export default defineComponent({
 
 <style lang="scss">
 .ui-sortable-list__caption {
-  margin: 0 var(--ui-space-1) var(--ui-space-2);
+  margin: 0 var(--ui-space-small) var(--ui-space-small);
   color: var(--ui-text-muted);
 }
 
-// No overflow clipping, so the lifted row may stand out with its glow
+// No overflow clipping, so the lifted row may stand out with its shadow
 .ui-sortable-list__rows {
-  position: relative;
-  border-radius: var(--ui-radius-card);
-  background: var(--ui-surface);
+  border-radius: var(--ui-radius-large);
 }
 
 .ui-sortable-list__rows--dragging {
@@ -211,20 +209,19 @@ export default defineComponent({
   display: flex;
   align-items: center;
   min-height: var(--ui-row-height);
-  padding-right: var(--ui-space-1);
-  border-radius: var(--ui-radius-card);
-  background: var(--ui-surface);
+  padding-right: var(--ui-space-small);
+  border-radius: var(--ui-radius-large);
 }
 
-// Hairline between rows, inset after the number or icon square of a UiListRow
+// Hairline between rows, inset after the number or icon of a UiListRow
 .ui-sortable-list__item + .ui-sortable-list__item::before {
   content: '';
   position: absolute;
   top: 0;
   right: 0;
-  left: calc(var(--ui-space-4) + 32px + var(--ui-space-3));
-  height: 1px;
-  background: var(--ui-line);
+  left: calc(2 * var(--ui-space-large) + 24px);
+  height: 0.5px;
+  background: var(--ui-divider);
 }
 
 .ui-sortable-list__content {
@@ -256,14 +253,13 @@ export default defineComponent({
 
 .ui-sortable-list__item--lifted {
   z-index: 2;
-  margin: 0 -6px;
-  padding-left: 6px;
-  padding-right: calc(var(--ui-space-1) + 6px);
-  background: var(--ui-surface-raised);
+  margin: 0 calc(-1 * var(--ui-space-small));
+  padding-left: var(--ui-space-small);
+  padding-right: calc(2 * var(--ui-space-small));
+  background: var(--ui-surface);
   box-shadow:
     0 0 0 1.5px var(--ui-accent),
-    0 0 28px color-mix(in srgb, var(--ui-accent) 30%, transparent),
-    0 22px 44px color-mix(in srgb, var(--ui-navy-900) 60%, transparent);
+    var(--ui-glass-shadow);
 
   &::before {
     display: none;
@@ -286,7 +282,7 @@ export default defineComponent({
   left: 10px;
   box-sizing: border-box;
   border: 1.5px dashed color-mix(in srgb, var(--ui-accent) 55%, transparent);
-  border-radius: var(--ui-radius-button);
+  border-radius: var(--ui-radius);
   background: color-mix(in srgb, var(--ui-accent) 6%, transparent);
 }
 </style>

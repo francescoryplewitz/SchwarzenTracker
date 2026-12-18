@@ -2,7 +2,6 @@ import { describe, expect, it, vi } from 'vitest'
 import { defineComponent, ref } from 'vue'
 import { flushPromises } from '@vue/test-utils'
 import { UiSheet } from '../../../src/components/surfaces/index.js'
-import { icons } from '../../../src/constants/icons.js'
 import { mountWithQuasar } from '../../setup/mountWithQuasar.js'
 
 const query = selector => document.body.querySelector(selector)
@@ -57,20 +56,19 @@ const drag = (target, distanceX, distanceY, endEvent = 'touchend') => {
 
 describe('UiSheet', () => {
   describe('Rendering', () => {
-    it('opens as a liquid glass bottom sheet with handle, title, subtitle, body and close button', async () => {
+    it('opens as a solid bottom sheet with the grip as close button, title, subtitle and body', async () => {
       await openSheet({ subtitle: 'Filtert die Übungsliste' })
 
       expect(query('.ui-sheet-dialog .q-dialog__inner--bottom')).not.toBe(null)
       const sheet = query('[data-test="host-sheet"]')
-      expect(sheet.classList).toContain('ui-glass--liquid')
-      expect(sheet.firstElementChild.classList).toContain('ui-sheet__handle')
-      expect(sheet.firstElementChild.getAttribute('aria-hidden')).toBe('true')
+      expect(sheet.classList).not.toContain('ui-glass')
+      expect(sheet.firstElementChild.dataset.test).toBe('host-sheet-close')
       expect(query('[data-test="host-sheet-title"]').textContent.trim()).toBe('Muskelgruppe wählen')
       expect(query('[data-test="host-sheet-subtitle"]').textContent.trim()).toBe('Filtert die Übungsliste')
       expect(query('[data-test="host-sheet-body"] [data-test="host-body"]')).not.toBe(null)
       const close = query('[data-test="host-sheet-close"]')
       expect(close.getAttribute('aria-label')).toBe('Schließen')
-      expect(close.querySelector('.q-icon').classList).toContain(icons.action.close)
+      expect(close.querySelector('.q-icon')).toBe(null)
     })
 
     it('renders neither subtitle nor footer without content', async () => {
@@ -86,10 +84,9 @@ describe('UiSheet', () => {
       expect(query('[data-test="host-sheet-footer"] [data-test="host-apply"]')).not.toBe(null)
     })
 
-    it('shows header actions instead of the close button', async () => {
+    it('shows header actions top right', async () => {
       const wrapper = await openSheet({ withHeaderActions: true })
 
-      expect(query('[data-test="host-sheet-close"]')).toBe(null)
       const done = query('.ui-sheet__header [data-test="host-sheet-header-actions"] [data-test="host-done"]')
       expect(done.textContent).toBe('Fertig')
 

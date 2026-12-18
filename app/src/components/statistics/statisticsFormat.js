@@ -1,4 +1,4 @@
-// Chart data of the statistics page: weekly points as UiBarChart bars, workout dates as short day labels
+// Chart data of the statistics page: weekly points as BarChart bars, workout dates as short day labels
 import { kitLocale } from '../../i18n/index.js'
 import { isoWeekNumber } from '../../statistics/statisticsMetrics.js'
 

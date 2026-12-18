@@ -8,33 +8,9 @@
       />
     </div>
 
-    <ui-workout-status-card
-      title="Oberkörper A/B"
-      :status-label="paused ? 'Pausiert' : 'Läuft'"
-      :paused="paused"
-      started-text="gestartet 9:12 Uhr"
-      duration="0:42:15"
-      :done="doneCount"
-      :total="sets.length"
-      sets-label="Sätze"
-      next-text="Als Nächstes: Bankdrücken · Satz 4 von 4"
-      paused-text="Uhr angehalten seit 9:55 Uhr"
-      action-label="Fortsetzen"
-      @action="log.unshift('Karte: action')"
-    >
-      <template #badges>
-        <ui-status-badge
-          label="Tag B"
-          tone="info"
-          :dot="false"
-        />
-      </template>
-    </ui-workout-status-card>
-
     <div class="tracker-workout-section__head">
       <ui-duration-display
         duration="0:24:37"
-        :subtitle="`${doneCount} von ${sets.length} Sätzen`"
         :paused="paused"
         pause-label="Pausieren"
         resume-label="Fortsetzen"
@@ -42,47 +18,46 @@
       />
     </div>
 
-    <ui-set-legend
-      sample="80"
-      prefilled-label="vorbelegt (letztes Workout)"
-      entered-label="eingetragen"
-    />
-
-    <ui-card
-      title="Bankdrücken"
-    >
-      <template #badge>
-        <ui-status-badge
-          :label="`${doneCount}/${sets.length}`"
-          tone="info"
-          :dot="false"
-        />
-      </template>
-      <template #meta>
-        <span>4 Sätze · Pause 2:30</span>
-      </template>
-      <ui-set-row
-        v-for="set in sets"
-        :key="set.number"
-        :number="set.number"
-        target-label="Ziel"
-        target-text="6–8 × 80 kg"
-        :weight-text="formatNumber(set.weight)"
-        weight-unit="kg"
-        :reps-text="String(set.reps)"
-        reps-unit="Wdh."
-        :weight-prefilled="set.prefilled"
-        :reps-prefilled="set.prefilled"
-        :complete="set.complete"
-        :weight-label="`Gewicht Satz ${set.number}`"
-        :reps-label="`Wiederholungen Satz ${set.number}`"
-        :complete-label="`Satz ${set.number} abhaken`"
-        :test-id="`tracker-workout-set-${set.number}`"
-        @edit-weight="set.prefilled = false; log.unshift(`Satz ${set.number}: edit-weight`)"
-        @edit-reps="set.prefilled = false; log.unshift(`Satz ${set.number}: edit-reps`)"
-        @toggle="set.complete = !set.complete"
+    <div class="ui-eyebrow tracker-workout-section__caption">
+      Wertfeld · eingetragen, vorbelegt, leer
+    </div>
+    <div class="tracker-workout-section__row">
+      <ui-value-button
+        v-for="field in fields"
+        :key="field.key"
+        :value="field.value"
+        unit="kg"
+        label="Gewicht"
+        :prefilled="field.prefilled"
+        @click="field.prefilled = false; log.unshift(`Wertfeld ${field.key}: click`)"
       />
-    </ui-card>
+    </div>
+
+    <div class="ui-eyebrow tracker-workout-section__caption">
+      Wertfeld als Anzeige · Legende
+    </div>
+    <div class="tracker-workout-section__row tracker-workout-section__legend">
+      <ui-value-button
+        value="80"
+        unit="kg"
+        static
+        prefilled
+      />
+      vorbelegt
+    </div>
+
+    <div class="ui-eyebrow tracker-workout-section__caption">
+      Abhaken
+    </div>
+    <div class="tracker-workout-section__row">
+      <ui-check-button
+        v-for="(checked, index) in checks"
+        :key="index"
+        :checked="checked"
+        :label="`Satz ${index + 1} abhaken`"
+        @toggle="checks[index] = !checked"
+      />
+    </div>
 
     <ui-action-button
       label="Beenden"
@@ -110,7 +85,6 @@
       cancel-label="Weiter trainieren"
       tone="primary"
       :icon="icons.tracker.finish"
-      stacked
       @confirm="log.unshift('Dialog: confirm')"
     >
       <ui-list-group>
@@ -118,7 +92,7 @@
           v-for="open in openSets"
           :key="open.label"
           :label="open.label"
-          :value="open.value"
+          :description="open.value"
           :clickable="false"
         />
       </ui-list-group>
@@ -127,47 +101,42 @@
 </template>
 
 <script>
-import { computed, defineComponent, reactive, ref } from 'vue'
+import { defineComponent, reactive, ref } from 'vue'
 import { icons } from '../../src/constants/icons.js'
-import { useUiFormat } from '../../src/composables/useUiFormat.js'
-import { UiActionButton, UiChoiceChip, UiStatusBadge } from '../../src/components/actions/index.js'
-import { UiCard, UiConfirmDialog, UiListGroup, UiListRow } from '../../src/components/surfaces/index.js'
-import { UiDurationDisplay, UiSetLegend, UiSetRow, UiWorkoutStatusCard } from '../../src/components/tracker/index.js'
+import { UiActionButton, UiChoiceChip } from '../../src/components/actions/index.js'
+import { UiCheckButton, UiValueButton } from '../../src/components/inputs/index.js'
+import { UiConfirmDialog, UiListGroup, UiListRow } from '../../src/components/surfaces/index.js'
+import { UiDurationDisplay } from '../../src/components/tracker/index.js'
 
 export default defineComponent({
   name: 'TrackerWorkoutSection',
   title: 'Workout',
   components: {
     UiActionButton,
-    UiCard,
+    UiCheckButton,
     UiChoiceChip,
     UiConfirmDialog,
     UiDurationDisplay,
     UiListGroup,
     UiListRow,
-    UiSetLegend,
-    UiSetRow,
-    UiStatusBadge,
-    UiWorkoutStatusCard
+    UiValueButton
   },
   setup () {
-    const { formatNumber } = useUiFormat()
     const paused = ref(false)
     const finishOpen = ref(false)
     const log = reactive([])
-    const sets = reactive([
-      { number: 1, weight: 80, reps: 8, prefilled: false, complete: true },
-      { number: 2, weight: 80, reps: 7, prefilled: false, complete: true },
-      { number: 3, weight: 82.5, reps: 6, prefilled: false, complete: true },
-      { number: 4, weight: 82.5, reps: 6, prefilled: true, complete: false }
+    const fields = reactive([
+      { key: 'entered', value: '80', prefilled: false },
+      { key: 'prefilled', value: '82,5', prefilled: true },
+      { key: 'empty', value: '–', prefilled: true }
     ])
-    const doneCount = computed(() => sets.filter(set => set.complete).length)
+    const checks = reactive([false, true])
     const openSets = [
       { label: 'Seitheben', value: 'Satz 3' },
       { label: 'Trizeps Pushdown', value: 'Satz 3' }
     ]
 
-    return { icons, formatNumber, paused, finishOpen, log, sets, doneCount, openSets }
+    return { icons, paused, finishOpen, log, fields, checks, openSets }
   }
 })
 </script>
@@ -176,7 +145,7 @@ export default defineComponent({
 .tracker-workout-section {
   display: flex;
   flex-direction: column;
-  gap: var(--ui-space-4);
+  gap: var(--ui-space-large);
 }
 
 .tracker-workout-section__head {
@@ -184,15 +153,26 @@ export default defineComponent({
   justify-content: flex-end;
 }
 
+.tracker-workout-section__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ui-space-small);
+}
+
+.tracker-workout-section__legend {
+  align-items: center;
+  color: var(--ui-text-muted);
+}
+
 .tracker-workout-section__caption {
-  margin: var(--ui-space-2) 4px 0;
+  margin: var(--ui-space-small) var(--ui-space-small) 0;
 }
 
 .tracker-workout-section__log {
   min-height: 24px;
   margin: 0;
-  padding: 0 0 0 var(--ui-space-5);
+  padding: 0 0 0 var(--ui-space-large);
   color: var(--ui-text-muted);
-  font-size: var(--ui-font-12);
+  font-size: var(--ui-font-text);
 }
 </style>

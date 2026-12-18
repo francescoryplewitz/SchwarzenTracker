@@ -3,7 +3,7 @@
     :title="t('statistics.muscles.mapTitle')"
     test-id="statistics-muscle-map"
   >
-    <ui-muscle-map
+    <muscle-map
       :labels="muscleLabels(t)"
       :aria-label="t('statistics.muscles.map')"
       :front-label="t('statistics.muscles.front')"
@@ -16,14 +16,14 @@
     />
   </ui-card>
   <ui-card
-    class="q-mt-md"
+    class="ui-mt-large"
     :title="t('statistics.muscles.chart', { muscle: t(`muscleGroups.${selectedKey}`) })"
     test-id="statistics-muscle-chart"
   >
     <template #meta>
       {{ t('statistics.muscles.description') }}
     </template>
-    <ui-bar-chart
+    <bar-chart
       :bars="weekBars(t, points)"
       :highlight-key="weeks.at(-1)"
       :empty-text="t('statistics.emptyChart')"
@@ -35,15 +35,17 @@
 <script>
 import { computed, defineComponent, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { UiBarChart, UiCard, UiMuscleMap } from '@schwarzentracker/ui-kit'
+import { UiCard } from '@schwarzentracker/ui-kit'
 import { setsPerMuscleGroup, setsPerWeekOfMuscleGroup } from '../../statistics/statisticsMetrics.js'
 import { muscleLabels } from '../exercises/exerciseOptions.js'
 import { weekBars } from './statisticsFormat.js'
+import BarChart from '../display/barChart.vue'
+import MuscleMap from '../display/muscleMap.vue'
 
 export default defineComponent({
   name: 'StatisticsMuscles',
 
-  components: { UiBarChart, UiCard, UiMuscleMap },
+  components: { BarChart, UiCard, MuscleMap },
 
   props: {
     weeks: { type: Array, required: true },

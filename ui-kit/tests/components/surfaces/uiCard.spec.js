@@ -17,38 +17,27 @@ const mountCard = (props, slots) => mountWithQuasar(UiCard, {
 }).wrapper
 
 describe('UiCard', () => {
-  it('renders the title on an opaque surface without accent, link or optional slots', () => {
+  it('renders the title on an opaque surface without link or optional slots', () => {
     const wrapper = mountCard()
 
     expect(wrapper.element.tagName).toBe('DIV')
     expect(wrapper.find('[data-test="ui-card-title"]').text()).toBe('Push Day A')
-    expect(wrapper.classes()).not.toContain('ui-card--accent')
-    expect(wrapper.classes()).not.toContain('ui-card--highlight')
+    expect(wrapper.find('.ui-card__badge').exists()).toBe(false)
     expect(wrapper.find('[data-test="ui-card-meta"]').exists()).toBe(false)
     expect(wrapper.find('[data-test="ui-card-footer"]').exists()).toBe(false)
   })
 
-  it('shows the accent stripe', () => {
-    const wrapper = mountCard({ accent: true })
-
-    expect(wrapper.classes()).toContain('ui-card--accent')
-  })
-
-  it('shows the mint highlight', () => {
-    const wrapper = mountCard({ highlight: true })
-
-    expect(wrapper.classes()).toContain('ui-card--highlight')
-  })
-
   it('renders badge, meta, default and footer slots', () => {
     const wrapper = mountCard({ testId: 'plan-card' }, {
-      badge: '<span data-test="badge">Aktiv</span>',
+      badge: '<span data-test="badge">Aktiv</span><span data-test="record">Rekord</span>',
       meta: '<span>4 Übungen</span>',
       default: '<p data-test="content">Inhalt</p>',
       footer: '<span>Zuletzt: Mo</span>'
     })
 
-    expect(wrapper.find('.ui-card__head [data-test="badge"]').text()).toBe('Aktiv')
+    // Several badges share the one badge row of the head
+    expect(wrapper.find('.ui-card__head > .ui-card__badge > [data-test="badge"]').text()).toBe('Aktiv')
+    expect(wrapper.find('.ui-card__head > .ui-card__badge > [data-test="record"]').text()).toBe('Rekord')
     expect(wrapper.find('[data-test="plan-card-meta"]').text()).toBe('4 Übungen')
     expect(wrapper.find('[data-test="content"]').exists()).toBe(true)
     expect(wrapper.find('[data-test="plan-card-footer"]').text()).toBe('Zuletzt: Mo')

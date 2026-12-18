@@ -1,6 +1,6 @@
 <template>
   <div
-    class="ui-empty-state"
+    class="ui-empty-state ui-group"
     data-test="ui-empty-state"
   >
     <div class="ui-empty-state__icon">
@@ -38,10 +38,8 @@ export default defineComponent({
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: var(--ui-space-7) var(--ui-space-6);
-  border-radius: var(--ui-radius-card);
-  background: var(--ui-surface);
-  box-shadow: inset 0 0 0 1px var(--ui-line);
+  padding: var(--ui-space-large) var(--ui-space-large);
+  border-radius: var(--ui-radius-large);
   text-align: center;
 }
 
@@ -50,23 +48,23 @@ export default defineComponent({
   place-items: center;
   width: 64px;
   height: 64px;
-  border-radius: var(--ui-radius-card);
+  border-radius: var(--ui-radius);
   box-shadow: inset 0 0 0 1px var(--ui-line-strong);
   color: var(--ui-accent);
   font-size: 30px;
 }
 
 .ui-empty-state__title {
-  margin: var(--ui-space-4) 0 0;
-  font-size: var(--ui-font-20);
-  font-weight: var(--ui-weight-light);
+  margin: var(--ui-space-large) 0 0;
+  font-size: var(--ui-font-text);
+  font-weight: var(--ui-weight-medium);
   line-height: 1.3;
 }
 
 .ui-empty-state__description {
-  margin: 6px 0 var(--ui-space-5);
+  margin: var(--ui-space-small) 0 var(--ui-space-large);
   color: var(--ui-text-muted);
-  font-size: var(--ui-font-14);
+  font-size: var(--ui-font-text);
   line-height: 1.45;
 }
 </style>

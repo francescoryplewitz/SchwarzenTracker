@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { h, nextTick, ref } from 'vue'
+import { h, nextTick } from 'vue'
 import { UiAppFrame, UiAppPage } from '../../../src/components/surfaces/index.js'
+import { UiNavPill } from '../../../src/components/navigation/index.js'
 import { mountWithQuasar } from '../../setup/mountWithQuasar.js'
 import pageSource from '../../../src/components/surfaces/uiAppPage.vue?raw'
 
@@ -29,7 +30,7 @@ describe('UiAppPage', () => {
     })
 
     const badges = wrapper.find('[data-test="workout-header-badges"]')
-    expect(wrapper.find('[data-test="workout-header-title"]').element.nextElementSibling).toBe(badges.element)
+    expect(wrapper.find('[data-test="workout-header-title"]').element.parentElement.nextElementSibling).toBe(badges.element)
     expect(badges.findAll('span').map(badge => badge.text())).toEqual(['Tag A', 'Läuft'])
   })
 
@@ -64,60 +65,78 @@ describe('UiAppPage', () => {
     expect(wrapper.find('[data-test="ui-app-page-header-end"] [data-test="back"]').exists()).toBe(false)
   })
 
-  it('moves start and actions into the frame header and hides the frame start meanwhile', async () => {
-    const showPage = ref(true)
-    const shell = {
-      render: () => h(UiAppFrame, null, {
-        start: () => h('button', { 'data-test': 'menu' }, 'Menü'),
-        default: () => showPage.value && h(UiAppPage, { title: 'Übung' }, {
-          start: () => h('button', { 'data-test': 'back' }, 'Zurück'),
-          actions: () => h('button', { 'data-test': 'add' }, 'Neu')
-        })
-      })
-    }
-    const wrapper = mountWithQuasar(shell).wrapper
+  const mountInFrame = (pageSlots, frameSlots = {}) => mountWithQuasar({
+    render: () => h(UiAppFrame, null, {
+      default: () => h(UiAppPage, { title: 'Übung' }, pageSlots),
+      ...frameSlots
+    })
+  }).wrapper
+
+  const navPill = () => h(UiNavPill, { items: [{ value: 'training', label: 'Training', icon: 'mdi-play' }] })
+
+  it('keeps start and actions in the title row inside a frame without nav capsule', async () => {
+    const wrapper = mountInFrame({
+      start: () => h('button', { 'data-test': 'back' }, 'Zurück'),
+      actions: () => h('button', { 'data-test': 'add' }, 'Neu')
+    })
     await nextTick()
 
-    expect(wrapper.find('[data-test="ui-app-frame-start"] [data-test="back"]').exists()).toBe(true)
-    expect(wrapper.find('[data-test="ui-app-frame-start"] [data-test="menu"]').exists()).toBe(false)
-    expect(wrapper.find('[data-test="ui-app-frame-end"] [data-test="add"]').exists()).toBe(true)
+    expect(wrapper.find('[data-test="ui-app-page-header-start"] [data-test="back"]').exists()).toBe(true)
+    expect(wrapper.find('[data-test="ui-app-page-header-end"] [data-test="add"]').exists()).toBe(true)
+  })
+
+  it('moves the start slot into the nav capsule while the frame shows one', async () => {
+    const wrapper = mountInFrame({ start: () => h('button', { 'data-test': 'back' }, 'Zurück') }, { bottom: navPill })
+    await nextTick()
+
+    expect(wrapper.find('[data-test="ui-nav-pill-start"] [data-test="back"]').exists()).toBe(true)
     expect(wrapper.find('[data-test="ui-app-page-header-start"]').exists()).toBe(false)
-
-    showPage.value = false
-    await nextTick()
-
-    expect(wrapper.find('[data-test="ui-app-frame-start"] [data-test="menu"]').exists()).toBe(true)
-    expect(wrapper.find('[data-test="ui-app-frame-start"] [data-test="back"]').exists()).toBe(false)
   })
 
-  it('keeps the frame start when the page has only actions and survives frame re-renders', async () => {
-    const status = ref('Offline')
-    const shell = {
-      render: () => h(UiAppFrame, null, {
-        start: () => h('button', { 'data-test': 'menu' }, 'Menü'),
-        center: () => h('span', { 'data-test': 'status' }, status.value),
-        default: () => h(UiAppPage, { title: 'Übungen' }, {
-          actions: () => h('button', { 'data-test': 'add' }, 'Neu')
-        })
-      })
-    }
-    const wrapper = mountWithQuasar(shell).wrapper
+  it('shows the glass bar with small title and controls once the large title scrolled under it', async () => {
+    const wrapper = mountInFrame({
+      start: () => h('button', { 'data-test': 'back' }, 'Zurück'),
+      actions: () => h('button', { 'data-test': 'add' }, 'Neu')
+    })
+    await nextTick()
+    const bar = wrapper.find('[data-test="ui-app-page-bar"]')
+    expect(bar.classes()).not.toContain('ui-app-page__bar--on')
+    expect(bar.find('[data-test="add"]').exists()).toBe(false)
+
+    window.dispatchEvent(new Event('scroll'))
+    await nextTick()
+    expect(bar.classes()).not.toContain('ui-app-page__bar--on')
+
+    // jsdom has no layout, so the title height is 0 and any scrolled distance collapses
+    Object.defineProperty(window, 'scrollY', { value: 120, configurable: true })
+    window.dispatchEvent(new Event('scroll'))
     await nextTick()
 
-    expect(wrapper.find('[data-test="ui-app-frame-start"] [data-test="menu"]').exists()).toBe(true)
-    expect(wrapper.find('[data-test="ui-app-frame-end"] [data-test="add"]').exists()).toBe(true)
-
-    status.value = 'Online'
-    await nextTick()
-
-    expect(wrapper.find('[data-test="status"]').text()).toBe('Online')
-    expect(wrapper.findAll('[data-test="ui-app-frame-end"] [data-test="add"]')).toHaveLength(1)
+    expect(bar.classes()).toContain('ui-app-page__bar--on')
+    expect(bar.find('[data-test="ui-app-page-bar-title"]').text()).toBe('Übung')
+    expect(bar.find('[data-test="back"]').exists()).toBe(true)
+    expect(bar.find('[data-test="add"]').exists()).toBe(true)
+    Object.defineProperty(window, 'scrollY', { value: 0, configurable: true })
+    wrapper.unmount()
   })
 
-  it('leaves the top and bottom safe areas to UiAppFrame and owns only the side insets', () => {
-    expect(pageSource).toContain('env(safe-area-inset-left)')
-    expect(pageSource).toContain('env(safe-area-inset-right)')
-    expect(pageSource).not.toContain('safe-area-inset-bottom')
-    expect(pageSource).not.toContain('safe-area-inset-top')
+  it('has no glass bar outside a frame', () => {
+    expect(mountPage().find('[data-test="ui-app-page-bar"]').exists()).toBe(false)
+  })
+
+  it('leaves the top and bottom safe areas of the content to UiAppFrame and owns only the side insets', () => {
+    const page = pageSource.match(/\n\.ui-app-page \{([^}]*)\}/)[1]
+
+    expect(page).toContain('env(safe-area-inset-left)')
+    expect(page).toContain('env(safe-area-inset-right)')
+    expect(page).not.toContain('safe-area-inset-bottom')
+    expect(page).not.toContain('safe-area-inset-top')
+  })
+
+  it('keeps the glass bar below the top safe area', () => {
+    const bar = pageSource.match(/\n\.ui-app-page__bar \{([^}]*)\}/)[1]
+
+    expect(bar).toContain('calc(env(safe-area-inset-top) + var(--ui-space-small))')
+    expect(bar).not.toContain('gradient')
   })
 })

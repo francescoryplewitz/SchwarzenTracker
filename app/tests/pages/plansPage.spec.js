@@ -122,12 +122,12 @@ describe('PlansPage', () => {
       await clickInDocument('[data-test="plan-filter-QUADS"]')
 
       expect(rowLabels(wrapper)).toEqual([systemPlan.name])
-      expect(wrapper.find('[data-test="plans-chip-muscleGroups-QUADS"]').text()).toContain('Quadrizeps')
+      expect(wrapper.find('[data-test="plans-chips"] [data-test="plans-chip-muscleGroups-QUADS"]').text()).toContain('Quadrizeps')
 
       await clickInDocument('[data-test="plan-filter-own"]')
 
       expect(rowLabels(wrapper)).toEqual([])
-      await wrapper.find('[data-test="plans-chip-muscleGroups-QUADS-remove"]').trigger('click')
+      await wrapper.find('[data-test="plans-chip-muscleGroups-QUADS"]').trigger('click')
       await flushPromises()
 
       expect(rowLabels(wrapper)).toEqual([emptyPlan.name, ownPlan.name])

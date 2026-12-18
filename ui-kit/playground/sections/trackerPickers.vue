@@ -65,10 +65,19 @@
       v-if="pickers.some(picker => picker.open)"
       class="tracker-pickers-section__timer"
     >
-      <ui-timer-pill
+      <ui-rest-timer
         :remaining-seconds="84"
         :total-seconds="120"
+        :running="true"
+        :expanded="false"
         label="Pause"
+        total-label="von"
+        minus-label="−15 s"
+        plus-label="+15 s"
+        skip-label="Überspringen"
+        pause-label="Pausieren"
+        resume-label="Fortsetzen"
+        collapse-label="Zuklappen"
       />
     </div>
   </div>
@@ -77,12 +86,12 @@
 <script>
 import { defineComponent, reactive, ref } from 'vue'
 import { useUiFormat } from '../../src/composables/useUiFormat.js'
-import { UiNumberPickerSheet, UiTimerPill, UiWheel } from '../../src/components/tracker/index.js'
+import { UiNumberPickerSheet, UiRestTimer, UiWheel } from '../../src/components/tracker/index.js'
 
 export default defineComponent({
   name: 'TrackerPickersSection',
   title: 'Gewicht & Wiederholungen',
-  components: { UiNumberPickerSheet, UiTimerPill, UiWheel },
+  components: { UiNumberPickerSheet, UiRestTimer, UiWheel },
   setup () {
     const { formatNumber, formatDuration } = useUiFormat()
     const pickers = reactive([
@@ -129,17 +138,17 @@ export default defineComponent({
 .tracker-pickers-section__values {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: var(--ui-space-3);
+  gap: var(--ui-space-small);
 }
 
 .tracker-pickers-section__value {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--ui-space-1);
-  padding: 14px var(--ui-space-4);
+  gap: var(--ui-space-small);
+  padding: var(--ui-space-large) var(--ui-space-large);
   border: 0;
-  border-radius: var(--ui-radius-card);
+  border-radius: var(--ui-radius);
   background: var(--ui-surface);
   box-shadow: inset 0 0 0 1px var(--ui-line);
   color: var(--ui-text);
@@ -148,20 +157,20 @@ export default defineComponent({
 }
 
 .tracker-pickers-section__number {
-  font-size: var(--ui-font-20);
+  font-size: var(--ui-font-text);
   font-weight: var(--ui-weight-medium);
 }
 
 .tracker-pickers-section__caption {
-  margin: 18px 4px var(--ui-space-2);
+  margin: var(--ui-space-large) var(--ui-space-small) var(--ui-space-small);
 }
 
 .tracker-pickers-section__log {
   min-height: 24px;
   margin: 0;
-  padding: 0 0 0 var(--ui-space-5);
+  padding: 0 0 0 var(--ui-space-large);
   color: var(--ui-text-muted);
-  font-size: var(--ui-font-12);
+  font-size: var(--ui-font-text);
 }
 
 .tracker-pickers-section__wheel {
@@ -172,7 +181,7 @@ export default defineComponent({
 // Above the Quasar dialog (z-index 6000), so the dimming does not cover the timer
 .tracker-pickers-section__timer {
   position: fixed;
-  top: calc(env(safe-area-inset-top) + var(--ui-space-4));
+  top: calc(env(safe-area-inset-top) + var(--ui-space-large));
   left: 50%;
   z-index: 6001;
   transform: translateX(-50%);

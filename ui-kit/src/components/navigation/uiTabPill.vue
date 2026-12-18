@@ -1,6 +1,6 @@
 <template>
   <div
-    class="ui-tab-pill ui-glass--liquid"
+    class="ui-tab-pill ui-glass"
     role="tablist"
     :style="{ '--ui-tab-pill-count': items.length }"
     :data-test="testId"
@@ -42,6 +42,7 @@ export default defineComponent({
 
   props: {
     modelValue: { type: [String, Number], default: null },
+    // { value, label, count? }: one shape for all tabs, the count is optional
     items: { type: Array, required: true },
     testId: { type: String, default: 'ui-tab-pill' }
   },
@@ -58,14 +59,14 @@ export default defineComponent({
 
 <style lang="scss">
 .ui-tab-pill {
-  --ui-tab-pill-gap: 4px;
+  --ui-tab-pill-gap: 0px;
 
   position: relative;
   display: flex;
   gap: var(--ui-tab-pill-gap);
   height: var(--ui-touch-min);
   padding: 4px;
-  border-radius: var(--ui-radius-pill);
+  border-radius: var(--ui-radius-round);
   font-family: var(--ui-font-family);
 }
 
@@ -75,7 +76,7 @@ export default defineComponent({
   bottom: 4px;
   left: 4px;
   width: calc((100% - 8px - (var(--ui-tab-pill-count) - 1) * var(--ui-tab-pill-gap)) / var(--ui-tab-pill-count));
-  border-radius: var(--ui-radius-pill);
+  border-radius: var(--ui-radius-round);
   background: var(--ui-bg);
   box-shadow: 0 1px 3px color-mix(in srgb, var(--ui-navy-900) 14%, transparent), 0 0 0 1px var(--ui-line);
   transform: translateX(calc(var(--ui-tab-pill-index) * (100% + var(--ui-tab-pill-gap))));
@@ -89,15 +90,15 @@ export default defineComponent({
   flex: 1 1 0;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: var(--ui-space-small);
   min-width: 0;
-  padding: 0 var(--ui-space-2);
+  padding: 0 var(--ui-space-small);
   border: 0;
-  border-radius: var(--ui-radius-pill);
+  border-radius: var(--ui-radius-round);
   background: transparent;
   color: var(--ui-text-muted);
   font: inherit;
-  font-size: var(--ui-font-14);
+  font-size: var(--ui-font-text);
   font-weight: var(--ui-weight-regular);
   cursor: pointer;
   transition: color 0.2s ease;
@@ -122,7 +123,7 @@ export default defineComponent({
 }
 
 .ui-tab-pill__count {
-  font-size: var(--ui-font-12);
+  font-size: var(--ui-font-text);
   font-weight: var(--ui-weight-medium);
 }
 

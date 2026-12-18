@@ -2,7 +2,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { UiToast } from '../../../src/components/actions/index.js'
 import { UiAppFrame } from '../../../src/components/surfaces/index.js'
 import { useUiToast } from '../../../src/composables/index.js'
-import { icons } from '../../../src/constants/icons.js'
 import { mountWithQuasar } from '../../setup/mountWithQuasar.js'
 
 const toast = useUiToast()
@@ -39,10 +38,10 @@ describe('UiToast', () => {
     const wrapper = mountToast()
     const onAction = vi.fn()
 
-    await shown(wrapper, { message: 'Bankdrücken auf Platz 2', actionLabel: 'Rückgängig', onAction, icon: icons.status.positive })
+    await shown(wrapper, { message: 'Bankdrücken auf Platz 2', actionLabel: 'Rückgängig', onAction, tone: 'positive' })
 
     expect(wrapper.find('[data-test="ui-toast-message"]').text()).toBe('Bankdrücken auf Platz 2')
-    expect(wrapper.find('[data-test="ui-toast-icon"]').classes()).toContain(icons.status.positive)
+    expect(wrapper.find('[data-test="ui-toast-icon"]').classes()).toContain('ui-toast__icon--positive')
     await wrapper.find('[data-test="ui-toast-action"]').trigger('click')
 
     expect(onAction).toHaveBeenCalledTimes(1)

@@ -30,22 +30,19 @@
         >
           <template #badge>
             <ui-status-badge
-              :tone="plan.isSystem ? 'neutral' : 'info'"
-              :dot="false"
-              :label="t(plan.isSystem ? 'plans.system' : 'plans.own')"
+              v-if="!plan.isSystem"
+              tone="info"
+              :label="t('plans.own')"
             />
           </template>
         </ui-list-row>
       </ui-list-group>
       <section
         v-if="suggestedDay"
-        class="q-mt-md"
+        class="ui-mt-large"
         data-test="start-workout-days"
       >
-        <div class="ui-eyebrow q-mb-sm">
-          {{ t('training.startSheet.day') }}
-        </div>
-        <div class="row q-gutter-sm">
+        <ui-inline-group :caption="t('training.startSheet.day')">
           <ui-choice-chip
             v-for="day in days"
             :key="day"
@@ -54,14 +51,14 @@
             :data-test="`start-workout-day-${day}`"
             @update:selected="dayType = day"
           />
-        </div>
-        <p
+        </ui-inline-group>
+        <div
           v-if="lastWorkout"
-          class="q-mt-sm q-mb-none"
+          class="ui-mt-small"
           data-test="start-workout-last"
         >
           {{ lastUsedText(t, lastWorkout) }}
-        </p>
+        </div>
       </section>
     </template>
     <template #footer>
@@ -92,7 +89,7 @@ import { computed, defineComponent, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import {
-  UiActionButton, UiChoiceChip, UiListGroup, UiListRow, UiNoticeBanner, UiSheet, UiStatusBadge, icons
+  UiActionButton, UiChoiceChip, UiInlineGroup, UiListGroup, UiListRow, UiNoticeBanner, UiSheet, UiStatusBadge, icons
 } from '@schwarzentracker/ui-kit'
 import { listPlans } from '../../plans/planStore.js'
 import { getActiveWorkout, lastCompletedWorkoutOfPlan, startWorkout } from '../../workouts/workoutStore.js'
@@ -107,7 +104,7 @@ const planRank = plan => (plan.isFavorite ? 0 : plan.isSystem ? 2 : 1)
 export default defineComponent({
   name: 'StartWorkoutSheet',
 
-  components: { UiActionButton, UiChoiceChip, UiListGroup, UiListRow, UiNoticeBanner, UiSheet, UiStatusBadge },
+  components: { UiActionButton, UiChoiceChip, UiInlineGroup, UiListGroup, UiListRow, UiNoticeBanner, UiSheet, UiStatusBadge },
 
   props: {
     modelValue: { type: Boolean, default: false },

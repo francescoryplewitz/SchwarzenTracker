@@ -42,7 +42,7 @@ describe('ExerciseCreateSheet', () => {
     await click('[data-test="exercise-create-submit"]')
 
     expect(query('[data-test="exercise-create-name-error"]').textContent).toContain('Bitte gib einen Namen ein.')
-    expect(query('[data-test="exercise-create-category-error"]').textContent).toContain('Bitte wähle eine Kategorie.')
+    expect(query('[data-test="exercise-create-category-description"]').textContent).toContain('Bitte wähle eine Kategorie.')
     expect(wrapper.emitted('created')).toBe(undefined)
     expect(await listEntries()).toEqual([])
   })

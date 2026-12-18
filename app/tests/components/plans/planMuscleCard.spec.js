@@ -26,11 +26,11 @@ afterEach(async () => {
 })
 
 describe('PlanMuscleCard', () => {
-  it('shows the total sets, the kind and the sets per muscle group of a system plan', async () => {
+  it('shows the total sets without a kind badge and the sets per muscle group of a system plan', async () => {
     await mountCard(systemPlan.id)
 
     expect(text('[data-test="plan-muscles-title"]')).toBe('5 Sätze')
-    expect(text('[data-test="plan-kind"]')).toBe('System-Plan')
+    expect(query('[data-test="plan-kind"]')).toBe(null)
     expect(text('[data-test="plan-muscle-map-legend-title"]')).toBe('Sätze je Muskelgruppe')
     expect(text('[data-test="plan-muscle-map-legend-QUADS"]')).toContain('Quadrizeps')
     expect(text('[data-test="plan-muscle-map-legend-QUADS"]')).toContain('2')

@@ -5,10 +5,9 @@ Editing an existing record autosaves single fields through commit events. Do not
 ## Commit Events
 
 - Text and number commit on blur or Enter, rich text on blur, only after a change and with valid rules.
-- `UiNumberInput` emits `update:modelValue` while typing whenever the text parses (rounded to `decimals`, clamped to `min`/`max`), so `useFieldPatch` and the dirty guard see the value before the blur. Unparsable text emits nothing.
 - Checkbox, toggle and single select commit immediately.
 - Multi select commits once when its sheet closes (removing a chip commits immediately).
-- `UiDateInput` and `UiNumberPickerSheet` commit on "done" only.
+- `UiNumberPickerSheet` commits on "done" only.
 - Each commit sends a PATCH with only the committed field. Details per input: [component-map.md](./component-map.md).
 
 ## `useFieldPatch`
@@ -54,12 +53,6 @@ const dirtyGuard = useDirtyGuard({ fieldPatch, onBlocked: messages => {} })
     v-bind="fieldPatch.bind('name')"
     :label="t('exercise.name')"
   />
-  <ui-number-input
-    v-bind="fieldPatch.bind('restSeconds')"
-    :label="t('exercise.rest')"
-    :unit-label="t('unit.seconds')"
-    :decimals="0"
-  />
   <ui-toggle-input
     v-bind="fieldPatch.bind('favorite')"
     :label="t('exercise.favorite')"
@@ -69,12 +62,12 @@ const dirtyGuard = useDirtyGuard({ fieldPatch, onBlocked: messages => {} })
 <script>
 import { defineComponent } from 'vue'
 import { onBeforeRouteLeave } from 'vue-router'
-import { UiNumberInput, UiTextInput, UiToggleInput, useDirtyGuard, useFieldPatch } from '@schwarzentracker/ui-kit'
+import { UiTextInput, UiToggleInput, useDirtyGuard, useFieldPatch } from '@schwarzentracker/ui-kit'
 import { rules } from '@schwarzentracker/ui-kit/validation'
 
 export default defineComponent({
   name: 'ExerciseForm',
-  components: { UiNumberInput, UiTextInput, UiToggleInput },
+  components: { UiTextInput, UiToggleInput },
   props: { exercise: { type: Object, required: true } },
 
   setup (props) {

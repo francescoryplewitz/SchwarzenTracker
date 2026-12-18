@@ -5,7 +5,6 @@
   >
     <template #start>
       <ui-icon-button
-        variant="glass"
         :label="t('workout.back')"
         :icon="icons.navigation.back"
         data-test="workout-back"
@@ -24,7 +23,6 @@
       <ui-status-badge
         v-if="workout.dayType"
         tone="info"
-        :dot="false"
         :label="t(`dayTypes.${workout.dayType}`)"
         data-test="workout-day"
       />
@@ -35,25 +33,32 @@
       />
     </template>
     <template
-      v-if="restVisible && !restOpen"
+      v-if="restVisible"
       #floating
     >
-      <ui-timer-pill
+      <ui-rest-timer
+        v-model:expanded="restOpen"
         :remaining-seconds="remainingSeconds"
         :total-seconds="restState.totalSeconds"
+        :running="restRunning"
         :label="t('workout.rest.pill')"
-        @click="restOpen = true"
+        :total-label="t('workout.rest.total')"
+        :minus-label="t('workout.rest.minus')"
+        :plus-label="t('workout.rest.plus')"
+        :skip-label="t('workout.rest.skip')"
+        :pause-label="t('workout.rest.pause')"
+        :resume-label="t('workout.rest.resume')"
+        :collapse-label="t('workout.rest.collapse')"
+        @pause="pauseRest"
+        @resume="resumeRest"
+        @adjust="adjustRest"
+        @skip="skipRest"
       />
     </template>
     <workout-active
       :workout="workout"
       @abandon="abandonOpen = true"
       @rest="restOpen = $event"
-    />
-    <workout-rest-sheet
-      v-if="restVisible"
-      v-model="restOpen"
-      :workout="workout"
     />
     <ui-confirm-dialog
       v-model="abandonOpen"
@@ -72,8 +77,7 @@
       :confirm-label="t('workout.finishConfirm')"
       :cancel-label="t('workout.continue')"
       :icon="icons.tracker.finish"
-      tone="primary"
-      stacked
+      tone="warning"
       test-id="workout-finish-dialog"
       @confirm="finish(WORKOUT_STATUSES.completed)"
     >
@@ -82,7 +86,7 @@
           v-for="group in exerciseGroups(openSets(workout.sets))"
           :key="group.exerciseId"
           :label="setExerciseName(t, group.sets[0])"
-          :value="t('workout.openSets', { numbers: group.sets.map(set => set.setNumber).join(', ') }, group.sets.length)"
+          :description="t('workout.openSets', { numbers: group.sets.map(set => set.setNumber).join(', ') }, group.sets.length)"
           :clickable="false"
           :test-id="`workout-open-sets-${group.exerciseId}`"
         />
@@ -98,7 +102,6 @@
       #start
     >
       <ui-icon-button
-        variant="glass"
         :label="t('workout.back')"
         :icon="icons.navigation.back"
         data-test="workout-back"
@@ -110,7 +113,6 @@
       #actions
     >
       <ui-action-menu
-        variant="glass"
         :label="t('workout.more')"
         :actions="menuActions"
         test-id="workout-menu"
@@ -153,18 +155,19 @@ import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import {
   UiActionButton, UiActionMenu, UiAppPage, UiConfirmDialog, UiEmptyState, UiIconButton, UiListGroup, UiListRow, UiStatusBadge,
-  UiTimerPill, icons
+  UiRestTimer, icons
 } from '@schwarzentracker/ui-kit'
-import { clearRest, remainingSeconds, restState } from '../workouts/restTimer.js'
+import {
+  adjustRest, clearRest, pauseRest, remainingSeconds, restState, resumeRest, running as restRunning, skipRest
+} from '../workouts/restTimer.js'
 import { exerciseGroups, openSets } from '../workouts/workoutMetrics.js'
 import { WORKOUT_STATUSES } from '../workouts/workoutOptions.js'
 import { finishWorkout, getWorkout } from '../workouts/workoutStore.js'
 import WorkoutActive from '../components/workouts/workoutActive.vue'
-import WorkoutRestSheet from '../components/workouts/workoutRestSheet.vue'
 import WorkoutSummary from '../components/workouts/workoutSummary.vue'
 import { setExerciseName } from '../components/workouts/workoutFormat.js'
 
-// Running workout (UI-17) with day and status badges under the title and the rest timer (sheet, minimized as floating pill),
+// Running workout (UI-17) with day and status badges under the title and the rest timer (floating capsule, expanded after a checked set),
 // or, once completed or abandoned, its summary (UI-19). "Beenden" with open sets asks first (#15),
 // finishing and abandoning end the rest timer; right after finishing the summary shows "Fertig" instead of back and menu.
 export default defineComponent({
@@ -180,9 +183,8 @@ export default defineComponent({
     UiListGroup,
     UiListRow,
     UiStatusBadge,
-    UiTimerPill,
+    UiRestTimer,
     WorkoutActive,
-    WorkoutRestSheet,
     WorkoutSummary
   },
 
@@ -246,6 +248,11 @@ export default defineComponent({
       restVisible,
       restState,
       remainingSeconds,
+      restRunning,
+      adjustRest,
+      pauseRest,
+      resumeRest,
+      skipRest,
       menuActions,
       WORKOUT_STATUSES,
       back,

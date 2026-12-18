@@ -6,7 +6,6 @@
   >
     <template #start>
       <ui-icon-button
-        variant="glass"
         :label="t('plans.detail.back')"
         :icon="icons.navigation.back"
         data-test="plan-exercise-back"
@@ -43,15 +42,16 @@
         :to="`/exercises/${planExercise.exerciseId}`"
         test-id="plan-exercise-view"
       />
-      <ui-list-row
-        v-if="!plan.isSystem"
-        :label="t('plans.exercise.remove')"
-        :icon="icons.action.delete"
-        tone="negative"
-        test-id="plan-exercise-remove"
-        @click="confirmOpen = true"
-      />
     </ui-list-group>
+    <ui-action-button
+      v-if="!plan.isSystem"
+      tone="negative"
+      block
+      :icon="icons.action.delete"
+      :label="t('plans.exercise.remove')"
+      data-test="plan-exercise-remove"
+      @click="confirmOpen = true"
+    />
     <ui-confirm-dialog
       v-model="confirmOpen"
       :title="t('plans.exercise.removeTitle')"

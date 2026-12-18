@@ -1,40 +1,20 @@
 <template>
   <div
+    ref="root"
     class="ui-app-frame"
-    :class="{
-      'ui-app-frame--header': !!($slots.start || $slots.center || $slots.end),
-      'ui-app-frame--bottom': !!$slots.bottom
-    }"
+    :class="{ 'ui-app-frame--bottom': !!$slots.bottom }"
     :data-test="testId"
+    @touchstart.passive="startSwipe"
+    @touchend="endSwipe"
+    @touchcancel="swipeStart = null"
   >
-    <header
-      class="ui-app-frame__header"
-      :data-test="`${testId}-header`"
+    <div
+      v-if="$slots.status"
+      class="ui-app-frame__status"
+      :data-test="`${testId}-status`"
     >
-      <div
-        ref="startCell"
-        class="ui-app-frame__start"
-        :data-test="`${testId}-start`"
-      >
-        <slot
-          v-if="!frame.pageStart"
-          name="start"
-        />
-      </div>
-      <div
-        class="ui-app-frame__center"
-        :data-test="`${testId}-center`"
-      >
-        <slot name="center" />
-      </div>
-      <div
-        ref="endCell"
-        class="ui-app-frame__end"
-        :data-test="`${testId}-end`"
-      >
-        <slot name="end" />
-      </div>
-    </header>
+      <slot name="status" />
+    </div>
 
     <div
       class="ui-app-frame__page"
@@ -56,10 +36,15 @@
 <script>
 import { defineComponent, provide, reactive, ref } from 'vue'
 
-// App shell: fixed header row with glass controls, page area and a fixed bottom slot for UiNavPill.
+// Start zone at the left edge and the distance a swipe to the right must cover
+const EDGE = 20
+const DISTANCE = 80
+
+// App shell without a header row: the page brings its own title row (UiAppPage), a fixed bottom slot
+// holds UiNavPill and the status slot floats under the title row (e.g. offline).
 // The frame owns the top and bottom safe areas, UiAppPage only the left and right ones.
-// UiAppPage teleports its start and actions slots into this header row; while a page brings
-// its own start control (e.g. back), the frame hides its start slot (e.g. menu).
+// A swipe from the left edge works like iOS: on a page with a start control (back) it presses that
+// control, on a page without one the frame emits edge-swipe (the app opens its side menu).
 export default defineComponent({
   name: 'UiAppFrame',
 
@@ -67,12 +52,34 @@ export default defineComponent({
     testId: { type: String, default: 'ui-app-frame' }
   },
 
-  setup () {
-    const startCell = ref(null)
-    const endCell = ref(null)
-    const frame = reactive({ pageStart: 0, start: startCell, end: endCell })
+  emits: ['edge-swipe'],
+
+  setup (props, { emit }) {
+    const root = ref(null)
+    const frame = reactive({ pageStart: 0, navStart: null })
     provide('uiAppFrame', frame)
-    return { frame, startCell, endCell }
+
+    const swipeStart = ref(null)
+    const startSwipe = (event) => {
+      const touch = event.touches[0]
+      swipeStart.value = touch.clientX <= EDGE ? { x: touch.clientX, y: touch.clientY } : null
+    }
+
+    const endSwipe = (event) => {
+      if (!swipeStart.value) {return}
+      const touch = event.changedTouches[0]
+      const dx = touch.clientX - swipeStart.value.x
+      const dy = Math.abs(touch.clientY - swipeStart.value.y)
+      swipeStart.value = null
+      if (dx < DISTANCE || dy > dx / 2) {return}
+      if (frame.pageStart) {
+        root.value.querySelector('.ui-app-page__start button')?.click()
+        return
+      }
+      emit('edge-swipe')
+    }
+
+    return { root, frame, swipeStart, startSwipe, endSwipe }
   }
 })
 </script>
@@ -80,80 +87,45 @@ export default defineComponent({
 <style lang="scss">
 .ui-app-frame {
   // Distance of floating page content (UiAppPage slot floating) from the bottom edge
-  --ui-app-frame-bottom-inset: calc(env(safe-area-inset-bottom) + var(--ui-space-3));
+  --ui-app-frame-bottom-inset: calc(env(safe-area-inset-bottom) + var(--ui-space-small));
 
   min-height: 100%;
-  background: var(--ui-bg);
   color: var(--ui-text);
   font-family: var(--ui-font-family);
 }
 
-// The header has no bar: its controls float above the page, the row itself lets touches through
-.ui-app-frame__header {
+// Floats centered under the title row and lets touches through
+.ui-app-frame__status {
   position: fixed;
-  top: 0;
+  top: calc(env(safe-area-inset-top) + var(--ui-space-small) + var(--ui-touch-min) + var(--ui-space-small));
   right: 0;
   left: 0;
-  z-index: 2000;
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  box-sizing: border-box;
-  min-height: calc(env(safe-area-inset-top) + var(--ui-space-3) + var(--ui-touch-min));
-  padding:
-    calc(env(safe-area-inset-top) + var(--ui-space-3))
-    calc(env(safe-area-inset-right) + var(--ui-space-4))
-    0
-    calc(env(safe-area-inset-left) + var(--ui-space-4));
-  pointer-events: none;
-
-  // Only the slotted controls take touches, the empty space of their cells does not
-  > * > * {
-    pointer-events: auto;
-  }
-}
-
-.ui-app-frame__start,
-.ui-app-frame__end {
-  display: flex;
-  align-items: center;
-  gap: var(--ui-space-2);
-  min-width: 0;
-}
-
-.ui-app-frame__end {
-  justify-content: flex-end;
-}
-
-.ui-app-frame__center {
+  z-index: 2001;
   display: flex;
   justify-content: center;
+  pointer-events: none;
 }
 
 .ui-app-frame__page {
-  padding-top: calc(env(safe-area-inset-top) + var(--ui-space-4));
+  padding-top: calc(env(safe-area-inset-top) + var(--ui-space-small));
   padding-bottom: env(safe-area-inset-bottom);
-}
-
-.ui-app-frame--header .ui-app-frame__page {
-  padding-top: calc(env(safe-area-inset-top) + var(--ui-space-3) + var(--ui-touch-min) + var(--ui-space-4));
 }
 
 // Floating page content sits above the pill (64px) instead of behind it
 .ui-app-frame--bottom {
-  --ui-app-frame-bottom-inset: calc(env(safe-area-inset-bottom) + var(--ui-space-3) + 64px + var(--ui-space-3));
+  --ui-app-frame-bottom-inset: calc(env(safe-area-inset-bottom) + var(--ui-space-small) + 64px + var(--ui-space-small));
 }
 
 // Room for the floating pill (64px) and its offset, so the last entry stays reachable
 .ui-app-frame--bottom .ui-app-frame__page {
-  padding-bottom: calc(env(safe-area-inset-bottom) + 64px + var(--ui-space-7));
+  padding-bottom: calc(env(safe-area-inset-bottom) + 64px + var(--ui-space-large));
 }
 
 .ui-app-frame__bottom {
   position: fixed;
-  right: calc(env(safe-area-inset-right) + var(--ui-space-4));
-  bottom: calc(env(safe-area-inset-bottom) + var(--ui-space-3));
-  left: calc(env(safe-area-inset-left) + var(--ui-space-4));
+  right: calc(env(safe-area-inset-right) + var(--ui-space-large));
+  bottom: calc(env(safe-area-inset-bottom) + var(--ui-space-small));
+  left: calc(env(safe-area-inset-left) + var(--ui-space-large));
   z-index: 2000;
   max-width: 440px;
   margin: 0 auto;
