@@ -53,10 +53,9 @@ import { useI18n } from 'vue-i18n'
 import { UiCard, UiIcon, UiIconButton, UiStatusBadge, icons, useUiFormat } from '@schwarzentracker/ui-kit'
 import { setExecutionFeedback } from '../../exercises/exerciseStore.js'
 import { setProgress } from '../../workouts/workoutMetrics.js'
-import { repsText, weightText } from './workoutFormat.js'
+import { feedbackIcons, repsText, weightText } from './workoutFormat.js'
 import WorkoutSetRow from './workoutSetRow.vue'
 
-const feedbackIcons = { POSITIVE: icons.tracker.feedbackClean, NEGATIVE: icons.tracker.feedbackIssue }
 const feedbackTones = { POSITIVE: 'positive', NEGATIVE: 'warning' }
 
 // One exercise of the summary (UI-19): its sets read-only, the record set highlighted, open sets "nicht erledigt",

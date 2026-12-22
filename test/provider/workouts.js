@@ -2,7 +2,7 @@ const { randomUUID } = require('crypto')
 const { workoutRecordMatcher, workoutSetRecordMatcher, workoutExerciseRecordMatcher } = require('./matchers/workouts')
 const { validateAgainstMatcher } = require('./matchers/exercises')
 
-const { GET, POST, PATCH, DELETE } = server.httpOperations()
+const { GET, POST, PUT, PATCH, DELETE } = server.httpOperations()
 
 const expectMatch = (data, matcher) => {
   const errors = validateAgainstMatcher(data, matcher)
@@ -96,6 +96,55 @@ describe('Workout API Contract Tests', () => {
       const result = await PATCH(`/workouts/${workout.id}/exercises/${workout.exercises[0].id}`, { warmupCompletedAt: new Date().toISOString() })
       expect(result.status).to.equal(200)
       expectMatch(result.data, workoutExerciseRecordMatcher)
+    })
+  })
+
+  describe('Workout structure', () => {
+    let addedSet
+    let addedExercise
+
+    const setBody = (exerciseId, overrides) => ({
+      id: randomUUID(), exerciseId, setNumber: 1, sortOrder: 1, targetMinReps: 8, targetMaxReps: 12, restSeconds: 90, ...overrides
+    })
+
+    it('POST /workouts/:id/sets should return the workout record, also for a resend', async () => {
+      addedSet = setBody(workout.sets[0].exerciseId, { setNumber: 2, weight: 50, reps: 10, completedAt: new Date().toISOString() })
+      const result = await POST(`/workouts/${workout.id}/sets`, addedSet)
+      expect(result.status).to.equal(201)
+      expectWorkoutRecord(result.data)
+      expect(result.data.sets).to.have.length(2)
+      const resend = await POST(`/workouts/${workout.id}/sets`, addedSet)
+      expect(resend.status).to.equal(200)
+      expectWorkoutRecord(resend.data)
+    })
+
+    it('POST /workouts/:id/exercises should return the workout record, also for a resend', async () => {
+      const exercise = (await GET('/exercises/snapshot')).data.find(item => item.isSystem && item.id !== workout.sets[0].exerciseId)
+      addedExercise = { id: randomUUID(), exerciseId: exercise.id, warmupRestSeconds: 90, sets: [setBody(exercise.id, { sortOrder: 2 })] }
+      const result = await POST(`/workouts/${workout.id}/exercises`, addedExercise)
+      expect(result.status).to.equal(201)
+      expectWorkoutRecord(result.data)
+      expect(result.data.exercises).to.have.length(2)
+      const resend = await POST(`/workouts/${workout.id}/exercises`, addedExercise)
+      expect(resend.status).to.equal(200)
+      expectWorkoutRecord(resend.data)
+    })
+
+    it('PUT /workouts/:id/exercise-order should return the workout record', async () => {
+      const result = await PUT(`/workouts/${workout.id}/exercise-order`, { ids: [addedExercise.id] })
+      expect(result.status).to.equal(200)
+      expectWorkoutRecord(result.data)
+      expect(result.data.sets).to.have.length(3)
+    })
+
+    it('DELETE /workouts/:id/sets/:setId should return 204 without body', async () => {
+      const result = await DELETE(`/workouts/${workout.id}/sets/${addedSet.id}`)
+      expect(result.status).to.equal(204)
+    })
+
+    it('DELETE /workouts/:id/exercises/:workoutExerciseId should return 204 without body', async () => {
+      const result = await DELETE(`/workouts/${workout.id}/exercises/${addedExercise.id}`)
+      expect(result.status).to.equal(204)
     })
   })
 

@@ -16,6 +16,47 @@
     </div>
 
     <div class="ui-eyebrow tracker-workout-section__caption">
+      Wertfeld groß · ein Satz als Schritt
+    </div>
+    <div class="tracker-workout-section__row">
+      <ui-value-button
+        value="60"
+        unit="kg"
+        label="Gewicht"
+        size="large"
+        prefilled
+        @click="log.unshift('Wertfeld groß Gewicht: click')"
+      />
+      <ui-value-button
+        value="11"
+        unit="Wdh."
+        label="Wiederholungen"
+        size="large"
+        @click="log.unshift('Wertfeld groß Wiederholungen: click')"
+      />
+    </div>
+
+    <div class="ui-eyebrow tracker-workout-section__caption">
+      Schrittpunkte · erledigt, aktuell, offen
+    </div>
+    <ui-step-dots
+      :items="['done', 'current', 'open', 'open']"
+      :icon="icons.tracker.rest"
+      icon-state="done"
+      label="Satz 2 von 4"
+    />
+    <ui-step-dots
+      :items="['open', 'open', 'open']"
+      :icon="icons.tracker.rest"
+      icon-state="current"
+      label="Aufwärmen, danach 3 Sätze"
+    />
+    <ui-step-dots
+      :items="['done', 'done', 'current']"
+      label="Satz 3 von 3"
+    />
+
+    <div class="ui-eyebrow tracker-workout-section__caption">
       Wertfeld als Anzeige · Legende
     </div>
     <div class="tracker-workout-section__row tracker-workout-section__legend">
@@ -85,7 +126,7 @@
 <script>
 import { defineComponent, reactive, ref } from 'vue'
 import { icons } from '../../src/constants/icons.js'
-import { UiActionButton } from '../../src/components/actions/index.js'
+import { UiActionButton, UiStepDots } from '../../src/components/actions/index.js'
 import { UiCheckButton, UiValueButton } from '../../src/components/inputs/index.js'
 import { UiConfirmDialog, UiListGroup, UiListRow } from '../../src/components/surfaces/index.js'
 
@@ -98,6 +139,7 @@ export default defineComponent({
     UiConfirmDialog,
     UiListGroup,
     UiListRow,
+    UiStepDots,
     UiValueButton
   },
   setup () {

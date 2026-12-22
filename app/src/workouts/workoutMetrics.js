@@ -10,14 +10,37 @@
 //                                                    exercise with the warm-up rest of its first plan exercise
 // workoutDurationMs(workout, now)                    started → completed (or now) without the pauses, a running pause included (#14)
 // formatDuration(ms)                                 "m:ss", from one hour "h:mm:ss" (#14)
-// exerciseGroups(sets, workoutExercises)             [{ exerciseId, exercise, sets, workoutExercise }] in workout order;
-//                                                    workoutExercise is the workoutStore record of the exercise, null without one
-//                                                    (workouts started before the warm-up was stored)
+// exerciseGroups(sets, workoutExercises)             [{ exerciseId, exercise, sets, workoutExercise }] in workout order: exercises by
+//                                                    their first set in the given list (workout.sets is in sortOrder), the sets
+//                                                    of a group by setNumber; workoutExercise is the workoutStore record of the
+//                                                    exercise, null without one (workouts started before the warm-up was stored)
+// workoutSteps(groups)                               steps of the guided view in workout order: per group the warm-up
+//                                                    { key: 'warmup-<workoutExerciseId>', kind: 'warmup', group } (only with a
+//                                                    workout exercise and while no set of the exercise is completed or the
+//                                                    warm-up is done), then per set { key: <setId>, kind: 'set', group, set }
+// isStepDone(step)                                   warm-up: warmupCompletedAt is set, set: completedAt is set
+// canStepBack(steps, step)                           false on the first step; true without a step (all done: back to the last)
+// nextOpenStep(steps, afterKey)                      next step that is not done after the step with the key, then the earlier ones
+//                                                    up to that step itself; the first open step for an unknown key, null when
+//                                                    all are done
+// canAddSet(group)                                   false once the exercise has the highest set number (WORKOUT_SET_LIMITS)
+// buildAddedSet(group)                               new set of the exercise of the group without id, workoutId and updatedAt:
+//                                                    next set number, sortOrder, targets, rest, weight and reps of its last set
+//                                                    (sets of one exercise may share a sortOrder: exercises are ordered by
+//                                                    their smallest sortOrder, the sets of an exercise by setNumber)
+// buildAddedExercise(exercise, history, sortOrder)   { workoutExercise: { exerciseId, warmupRestSeconds }, sets } of an exercise added
+//                                                    during the workout: 3 sets of 8–12 reps without target weight and plan exercise,
+//                                                    rest and warm-up rest of the exercise (else 90 s), prefilled from the history,
+//                                                    sortOrder counted from the given value
+// renumberSets(sets)                                 numbers the sets of one exercise 1…n in the given order (mutated)
+// reorderSets(sets, workoutExercises, ids)           sorts the sets by the exercise order (ids of the workout exercises, one
+//                                                    that is not listed follows the listed ones like on the server), then by
+//                                                    setNumber, and sets sortOrder 0…N (list and sets mutated)
 // workoutVolume(sets)                                Σ weight × reps of the completed sets
 // setExerciseName(t, set)                            name of the exercise of a set; "Unbekannte Übung" (t = i18n translate)
 //                                                    for a set whose exercise is not stored
-// openSets(sets)                                     sets without completedAt in their order
-// nextOpenSet(sets)                                  first open set, null when all are done
+// openSets(sets)                                     sets without completedAt in the order of exerciseGroups
+// nextOpenSet(sets)                                  first open set in that order, null when all are done
 // setProgress(sets)                                  { done, total }
 // isBetter(set, best)                                true when the set beats the best one: higher weight, at the same weight
 //                                                    more reps (records #29, statistics top set)
@@ -39,9 +62,10 @@ const isOfDay = (planExercise, dayType) => dayType == null || planExercise.dayTy
 const planExercisesOfDay = (planExercises, dayType) => planExercises.filter(planExercise => isOfDay(planExercise, dayType))
   .sort((a, b) => a.sortOrder - b.sortOrder)
 
-// Same set number of the same plan exercise, else of the same exercise, else the targets; 0 is a value like any other
+// Same set number of the same plan exercise (an added exercise has none), else of the same exercise, else the targets;
+// 0 is a value like any other
 function prefill (planExercise, setNumber, history) {
-  const sameSet = history.find(set => set.planExerciseId === planExercise.id && set.setNumber === setNumber) ??
+  const sameSet = history.find(set => planExercise.id != null && set.planExerciseId === planExercise.id && set.setNumber === setNumber) ??
     history.find(set => set.exerciseId === planExercise.exerciseId && set.setNumber === setNumber)
   return sameSet == null
     ? { weight: planExercise.targetWeight, reps: planExercise.maxReps }
@@ -107,12 +131,79 @@ export function exerciseGroups (sets, workoutExercises = []) {
     }
     groups.get(set.exerciseId).sets.push(set)
   }
-  return [...groups.values()]
+  const list = [...groups.values()]
+  list.forEach(group => group.sets.sort((a, b) => a.setNumber - b.setNumber))
+  return list
+}
+
+const hasWarmupStep = ({ workoutExercise, sets }) => workoutExercise != null &&
+  (workoutExercise.warmupCompletedAt != null || sets.every(set => set.completedAt == null))
+
+export function workoutSteps (groups) {
+  return groups.flatMap(group => [
+    ...(hasWarmupStep(group) ? [{ key: `warmup-${group.workoutExercise.id}`, kind: 'warmup', group }] : []),
+    ...group.sets.map(set => ({ key: set.id, kind: 'set', group, set }))
+  ])
+}
+
+export const isStepDone = step => (step.kind === 'warmup' ? step.group.workoutExercise.warmupCompletedAt : step.set.completedAt) != null
+
+export const canStepBack = (steps, step) => !step || steps.indexOf(step) > 0
+
+export function nextOpenStep (steps, afterKey) {
+  const index = steps.findIndex(step => step.key === afterKey)
+  return [...steps.slice(index + 1), ...steps.slice(0, index + 1)].find(step => !isStepDone(step)) ?? null
+}
+
+export const canAddSet = group => group.sets.length < WORKOUT_SET_LIMITS.setNumber.max
+
+export function buildAddedSet (group) {
+  const last = group.sets.at(-1)
+  return {
+    planExerciseId: last.planExerciseId,
+    exerciseId: last.exerciseId,
+    setNumber: group.sets.length + 1,
+    sortOrder: last.sortOrder,
+    weight: last.weight,
+    reps: last.reps,
+    targetWeight: last.targetWeight,
+    targetMinReps: last.targetMinReps,
+    targetMaxReps: last.targetMaxReps,
+    restSeconds: last.restSeconds,
+    completedAt: null
+  }
+}
+
+// Targets of an exercise added during the workout, the defaults of a plan exercise (planStore); it has no plan exercise
+const addedExerciseTargets = { id: null, sets: 3, minReps: 8, maxReps: 12, targetWeight: null, restSeconds: null, warmupRestSeconds: null }
+
+export function buildAddedExercise (exercise, history, sortOrder) {
+  const planExercises = [{ ...addedExerciseTargets, exerciseId: exercise.id, exercise }]
+  const sets = buildWorkoutSets(planExercises, null, history)
+  sets.forEach((set, index) => {
+    set.sortOrder = sortOrder + index
+  })
+  return { workoutExercise: buildWorkoutExercises(planExercises, null)[0], sets }
+}
+
+export function renumberSets (sets) {
+  sets.forEach((set, index) => {
+    set.setNumber = index + 1
+  })
+}
+
+export function reorderSets (sets, workoutExercises, ids) {
+  const position = group => (ids.includes(group.workoutExercise.id) ? ids.indexOf(group.workoutExercise.id) : ids.length)
+  const groups = exerciseGroups(sets, workoutExercises).sort((a, b) => position(a) - position(b))
+  sets.splice(0, sets.length, ...groups.flatMap(group => group.sets))
+  sets.forEach((set, index) => {
+    set.sortOrder = index
+  })
 }
 
 export const setExerciseName = (t, set) => set.exercise?.name ?? t('workout.unknownExercise')
 
-export const openSets = sets => sets.filter(set => set.completedAt == null)
+export const openSets = sets => exerciseGroups(sets).flatMap(group => group.sets).filter(set => set.completedAt == null)
 
 export const nextOpenSet = sets => openSets(sets)[0] ?? null
 

@@ -36,7 +36,7 @@ const workoutExerciseRecordMatcher = {
   updatedAt: isString
 }
 
-// Matcher for a workout record (snapshot, create and patch responses), sets and exercises are checked separately
+// Matcher for a workout record (snapshot, create, patch, set and exercise create and exercise order responses), sets and exercises are checked separately
 const workoutRecordMatcher = {
   id: isString,
   planId: isOptionalString,

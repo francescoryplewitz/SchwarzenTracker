@@ -9,19 +9,14 @@ export default {
     resume: 'Workout fortsetzen',
     durationRunning: 'Workout läuft seit',
     durationPaused: 'Workout pausiert bei',
-    legendPrefilled: 'vorbelegt',
-    legendEntered: 'eingetragen',
     unknownExercise: 'Unbekannte Übung',
     exerciseMeta: 'Keine Sätze · Pause {rest} | Ein Satz · Pause {rest} | {count} Sätze · Pause {rest}',
-    target: 'Ziel',
     targetReps: '{min}–{max}',
-    targetWithWeight: '{reps} × {weight} kg',
     weight: 'Gewicht',
     reps: 'Wiederholungen',
     kg: 'kg',
     repsUnit: 'Wdh.',
     complete: 'Satz abhaken',
-    addNote: 'Notiz hinzufügen',
     pausedTitle: 'Workout pausiert',
     pausedDescription: 'Die Dauer steht, bis Du fortsetzt. Sätze kannst Du weiter bearbeiten.',
     abandon: 'Workout abbrechen',
@@ -77,8 +72,70 @@ export default {
       NEGATIVE: 'Problematisch',
       negativeDescription: 'Etwas hat nicht gepasst – Notiz folgt',
       skip: 'Überspringen',
-      change: 'Ausführung: {feedback} – ändern',
-      give: 'Ausführung bewerten'
+      last: 'Ausführung zuletzt: {feedback}'
+    },
+    undo: 'Rückgängig',
+    views: {
+      guided: 'Geführt',
+      overview: 'Übersicht'
+    },
+    actions: {
+      more: 'Aktionen zur Übung',
+      later: 'Später machen',
+      addSet: 'Satz hinzufügen',
+      removeSet: 'Satz {number} entfernen',
+      removeLastSet: 'Letzten Satz entfernen',
+      continue: 'Hier weitermachen',
+      notes: 'Notizen',
+      details: 'Übungsdetails',
+      removeExercise: 'Übung entfernen',
+      addExercise: 'Übung hinzufügen'
+    },
+    guided: {
+      exercise: 'Übung {number} von {total}',
+      sets: '{done} von {count} Satz | {done} von {count} Sätzen',
+      progress: 'Erledigte Sätze',
+      set: 'Satz {number} von {total}',
+      target: 'Ziel {target}',
+      targetReps: '{reps} Wdh.',
+      targetWithWeight: '{reps} Wdh. · {weight} kg',
+      warmupMeta: 'Vor Satz 1 · danach Pause {time}',
+      warmupHint: 'Mach ein paar leichte Sätze, bis Du Dich bereit fühlst. Die Aufwärm-Pause startet, sobald Du abhakst.',
+      next: 'Danach',
+      nextSet: 'Satz {number} · {target}',
+      nextExercise: '{exercise} · ein Satz | {exercise} · {count} Sätze',
+      nextFinish: 'Workout beenden',
+      back: 'Vorheriger Schritt',
+      forward: 'Nächster Schritt',
+      uncheck: 'Haken entfernen',
+      note: 'Notiz · {date}',
+      doneTitle: 'Alle Sätze erledigt',
+      doneDescription: 'Stark! Beende Dein Workout oder ergänze in der Übersicht noch Sätze und Übungen.',
+      finish: 'Workout beenden',
+      laterMoved: '{name} kommt nach {after}'
+    },
+    overview: {
+      set: 'Satz {number}',
+      handle: 'Ziehen zum Sortieren',
+      progress: '{done}/{count} Satz | {done}/{count} Sätze',
+      rest: 'Pause {rest}',
+      current: 'Jetzt',
+      moved: '{name} auf Platz {position}',
+      added: '{name} hinzugefügt'
+    },
+    remove: {
+      setTitle: 'Satz {number} entfernen?',
+      setMessage: 'Der abgehakte Satz geht verloren. Dein Trainingsplan bleibt unverändert.',
+      exerciseTitle: '{name} entfernen?',
+      exerciseMessage: 'Ein abgehakter Satz geht verloren. Dein Trainingsplan bleibt unverändert. | {count} abgehakte Sätze gehen verloren. Dein Trainingsplan bleibt unverändert.',
+      confirm: 'Entfernen',
+      cancel: 'Abbrechen'
+    },
+    details: {
+      close: 'Schließen',
+      lastTime: 'Letztes Mal',
+      lastSets: '{weight} kg × {reps}',
+      lastText: '{sets} · {date}'
     }
   },
   notes: {

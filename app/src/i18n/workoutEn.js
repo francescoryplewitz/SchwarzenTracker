@@ -9,19 +9,14 @@ export default {
     resume: 'Resume workout',
     durationRunning: 'Workout running for',
     durationPaused: 'Workout paused at',
-    legendPrefilled: 'prefilled',
-    legendEntered: 'entered',
     unknownExercise: 'Unknown exercise',
     exerciseMeta: 'No sets · Rest {rest} | One set · Rest {rest} | {count} sets · Rest {rest}',
-    target: 'Target',
     targetReps: '{min}–{max}',
-    targetWithWeight: '{reps} × {weight} kg',
     weight: 'Weight',
     reps: 'Reps',
     kg: 'kg',
     repsUnit: 'reps',
     complete: 'Complete set',
-    addNote: 'Add note',
     pausedTitle: 'Workout paused',
     pausedDescription: 'The duration stops until you resume. You can still edit your sets.',
     abandon: 'Abandon workout',
@@ -77,8 +72,70 @@ export default {
       NEGATIVE: 'Problematic',
       negativeDescription: 'Something was off – note follows',
       skip: 'Skip',
-      change: 'Form: {feedback} – change',
-      give: 'Rate your form'
+      last: 'Last form: {feedback}'
+    },
+    undo: 'Undo',
+    views: {
+      guided: 'Guided',
+      overview: 'Overview'
+    },
+    actions: {
+      more: 'Exercise actions',
+      later: 'Do later',
+      addSet: 'Add set',
+      removeSet: 'Remove set {number}',
+      removeLastSet: 'Remove last set',
+      continue: 'Continue here',
+      notes: 'Notes',
+      details: 'Exercise details',
+      removeExercise: 'Remove exercise',
+      addExercise: 'Add exercise'
+    },
+    guided: {
+      exercise: 'Exercise {number} of {total}',
+      sets: '{done} of {count} set | {done} of {count} sets',
+      progress: 'Completed sets',
+      set: 'Set {number} of {total}',
+      target: 'Target {target}',
+      targetReps: '{reps} reps',
+      targetWithWeight: '{reps} reps · {weight} kg',
+      warmupMeta: 'Before set 1 · then rest {time}',
+      warmupHint: 'Do a few light sets until you feel ready. The warm-up rest starts as soon as you check it off.',
+      next: 'Next',
+      nextSet: 'Set {number} · {target}',
+      nextExercise: '{exercise} · one set | {exercise} · {count} sets',
+      nextFinish: 'Finish workout',
+      back: 'Previous step',
+      forward: 'Next step',
+      uncheck: 'Remove check',
+      note: 'Note · {date}',
+      doneTitle: 'All sets done',
+      doneDescription: 'Well done! Finish your workout or add more sets and exercises in the overview.',
+      finish: 'Finish workout',
+      laterMoved: '{name} comes after {after}'
+    },
+    overview: {
+      set: 'Set {number}',
+      handle: 'Drag to reorder',
+      progress: '{done}/{count} set | {done}/{count} sets',
+      rest: 'Rest {rest}',
+      current: 'Now',
+      moved: '{name} moved to position {position}',
+      added: '{name} added'
+    },
+    remove: {
+      setTitle: 'Remove set {number}?',
+      setMessage: 'The completed set will be lost. Your training plan stays unchanged.',
+      exerciseTitle: 'Remove {name}?',
+      exerciseMessage: 'One completed set will be lost. Your training plan stays unchanged. | {count} completed sets will be lost. Your training plan stays unchanged.',
+      confirm: 'Remove',
+      cancel: 'Cancel'
+    },
+    details: {
+      close: 'Close',
+      lastTime: 'Last time',
+      lastSets: '{weight} kg × {reps}',
+      lastText: '{sets} · {date}'
     }
   },
   notes: {

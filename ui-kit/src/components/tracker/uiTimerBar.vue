@@ -4,6 +4,7 @@
     :class="{
       'ui-timer-bar--panel': open,
       'ui-timer-bar--rest': hasRest,
+      'ui-timer-bar--actions': $slots.start || $slots.action,
       'ui-timer-bar--paused': paused
     }"
     data-test="ui-timer-bar"
@@ -104,58 +105,72 @@
       </div>
     </template>
     <template v-else>
-      <ui-icon-button
-        variant="tint"
-        :icon="paused ? icons.action.play : icons.action.pause"
-        :label="paused ? resumeLabel : pauseLabel"
-        data-test="ui-timer-bar-toggle"
-        @click="$emit('toggle')"
-      />
-      <span
-        class="ui-timer-bar__duration ui-num"
-        role="timer"
-        data-test="ui-timer-bar-duration"
-      >{{ duration }}</span>
-      <template v-if="hasRest">
-        <span class="ui-timer-bar__divider" />
-        <button
-          type="button"
-          class="ui-timer-bar__rest"
-          data-test="ui-timer-bar-rest"
-          @click="$emit('update:expanded', true)"
-        >
-          <svg
-            viewBox="0 0 26 26"
-            class="ui-timer-bar__mini-ring"
-            aria-hidden="true"
+      <template v-if="$slots.start">
+        <div class="ui-timer-bar__side">
+          <slot name="start" />
+        </div>
+        <span class="ui-timer-bar__rule" />
+      </template>
+      <div class="ui-timer-bar__timer">
+        <ui-icon-button
+          variant="tint"
+          :icon="paused ? icons.action.play : icons.action.pause"
+          :label="paused ? resumeLabel : pauseLabel"
+          data-test="ui-timer-bar-toggle"
+          @click="$emit('toggle')"
+        />
+        <span
+          class="ui-timer-bar__duration ui-num"
+          role="timer"
+          data-test="ui-timer-bar-duration"
+        >{{ duration }}</span>
+        <template v-if="hasRest">
+          <span class="ui-timer-bar__divider" />
+          <button
+            type="button"
+            class="ui-timer-bar__rest"
+            data-test="ui-timer-bar-rest"
+            @click="$emit('update:expanded', true)"
           >
-            <circle
-              cx="13"
-              cy="13"
-              :r="CAPSULE_RADIUS"
-              class="ui-timer-bar__track"
+            <svg
+              viewBox="0 0 26 26"
+              class="ui-timer-bar__mini-ring"
+              aria-hidden="true"
+            >
+              <circle
+                cx="13"
+                cy="13"
+                :r="CAPSULE_RADIUS"
+                class="ui-timer-bar__track"
+              />
+              <circle
+                cx="13"
+                cy="13"
+                :r="CAPSULE_RADIUS"
+                class="ui-timer-bar__progress"
+                transform="rotate(-90 13 13)"
+                :stroke-dasharray="ringCircumference(CAPSULE_RADIUS)"
+                :stroke-dashoffset="dashOffset(CAPSULE_RADIUS)"
+                data-test="ui-timer-bar-progress"
+              />
+            </svg>
+            <span class="ui-timer-bar__rest-label ui-timer-bar__muted">{{ restLabel }}</span>
+            <span
+              class="ui-timer-bar__value ui-num"
+              data-test="ui-timer-bar-value"
+            >{{ remainingText }}</span>
+            <q-icon
+              :name="icons.navigation.chevronUp"
+              class="ui-timer-bar__chevron ui-timer-bar__muted"
             />
-            <circle
-              cx="13"
-              cy="13"
-              :r="CAPSULE_RADIUS"
-              class="ui-timer-bar__progress"
-              transform="rotate(-90 13 13)"
-              :stroke-dasharray="ringCircumference(CAPSULE_RADIUS)"
-              :stroke-dashoffset="dashOffset(CAPSULE_RADIUS)"
-              data-test="ui-timer-bar-progress"
-            />
-          </svg>
-          <span class="ui-timer-bar__rest-label ui-timer-bar__muted">{{ restLabel }}</span>
-          <span
-            class="ui-timer-bar__value ui-num"
-            data-test="ui-timer-bar-value"
-          >{{ remainingText }}</span>
-          <q-icon
-            :name="icons.navigation.chevronUp"
-            class="ui-timer-bar__chevron ui-timer-bar__muted"
-          />
-        </button>
+          </button>
+        </template>
+      </div>
+      <template v-if="$slots.action">
+        <span class="ui-timer-bar__rule" />
+        <div class="ui-timer-bar__side">
+          <slot name="action" />
+        </div>
       </template>
     </template>
   </div>
@@ -251,6 +266,61 @@ export default defineComponent({
   display: flex;
   width: 100%;
   padding: var(--ui-space-small);
+}
+
+// Pause button, duration and rest; in the plain capsule its children lie directly in the capsule
+.ui-timer-bar__timer {
+  display: contents;
+}
+
+// With the slot `start` or `action` the capsule is one bar over the full width in groups set apart by hairlines:
+// start, the timer centred in the free width, action. The rest shrinks to ring and time in the text size
+.ui-timer-bar--actions {
+  display: flex;
+  width: 100%;
+  padding: var(--ui-space-small);
+
+  .ui-timer-bar__timer {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    gap: var(--ui-space-small);
+    min-width: 0;
+  }
+
+  .ui-timer-bar__divider,
+  .ui-timer-bar__rest-label,
+  .ui-timer-bar__chevron {
+    display: none;
+  }
+
+  .ui-timer-bar__rest {
+    flex: none;
+    padding: 0;
+  }
+
+  .ui-timer-bar__value {
+    font-size: var(--ui-font-text);
+    font-weight: var(--ui-weight-medium);
+  }
+}
+
+.ui-timer-bar--actions.ui-timer-bar--rest:not(.ui-timer-bar--paused) .ui-timer-bar__duration {
+  color: var(--ui-text-muted);
+}
+
+.ui-timer-bar__side {
+  display: flex;
+  flex: none;
+  gap: var(--ui-space-small);
+}
+
+.ui-timer-bar__rule {
+  flex: none;
+  width: 1px;
+  height: 28px;
+  background: var(--ui-line-strong);
 }
 
 .ui-timer-bar--panel {

@@ -71,6 +71,7 @@ Nicht übernehmen: BRALE-Schriften und -Farben, App-ID und Development-Team aus 
 | Timer-Anzeige | Laufzeit und Pause stehen dauerhaft in einer schwebenden Leiste unten (`UiTimerBar`); `UiRestTimer` und `UiDurationDisplay` sind entfernt (Owner 2026-12-18, Pausentimer UI-01 V1) |
 | Aufwärmen | Je Übung eines Workouts ein Datensatz `WorkoutExercise` (Geräte-UUID, `warmupRestSeconds` als Kopie aus dem Plan, `warmupCompletedAt`), synchronisiert wie Sätze; `PlanExercise.warmupRestSeconds` optional, ohne Wert gilt die Satzpause. Sichtbar nur im laufenden Workout, nicht in Zusammenfassung und Statistik; kein Backfill für alte Workouts (Owner 2026-12-18, Pausentimer #2, #3, #11, #21) |
 | Live Activity | iOS zeigt das laufende Workout in Dynamic Island und auf dem Sperrbildschirm (nur Anzeige, keine Knöpfe): eigenes Capacitor-Plugin `WorkoutActivity` im App-Target und Widget-Target `WorkoutActivityWidget`; Deployment-Target iOS 16.2. Kein Android-Gegenstück (Owner 2026-12-18, Pausentimer #5, #8, #15, UI-03 V1) |
+| Workout-Führung | Das laufende Workout hat eine geführte Ansicht (ein Schritt = Aufwärmen oder ein Satz) und eine Übersicht aller Übungen (`?view=overview`). Es ist frei anpassbar (Sätze und Übungen hinzufügen und entfernen, Übungen sortieren, „Später machen“), ohne in den Trainingsplan zurückzuschreiben. Die Reihenfolge steht in `WorkoutSet.sortOrder`, es gibt keine Schemaänderung. Workouts ohne Workout-Übungen (vor dem Aufwärm-Modell gestartet) sind nicht anpassbar (Owner 2026-12-21, `.ai/features/workout-fuehrung.md`) |
 | Anmeldung | Zustandslos wie der Dev-Weg der Sanierung-App: kein Session-Cookie, kein CSRF, kein Web-OIDC, keine Dev-Login-Seite. In development/test läuft jede Anfrage als Mock-Nutzer `devUserId` (Tests: Header `x-dev-user-id`), Produktion antwortet `401` bis zur Entscheidung über den IdP (Hydra/Kratos oder Cognito). Danach folgt der Gerätelogin mit Bearer-Token nach Sanierung. Echte Geräte: gebündelter Build gegen einen Tunnel auf das Backend (Owner 2026-12-13, `.ai/features/mobile-login.md`) |
 | Statistiken | Auf dem Gerät aus dem lokalen Verlauf gerechnet, die Endpunkte `/api/stats/*` sind entfernt. Bereiche Training (Ø pro Woche, Workouts, Volumen pro Woche), Übungen (Top-Satz und e1RM je Workout) und Muskelgruppen (abgeschlossene Sätze pro Woche; der frühere Muskelgruppen-Index ist entfernt); Einstieg „Fortschritt“ aus der Übungsdetailseite (Owner 2026-12-12, Etappe 6 #2–#4) |
 | Entwicklungs-DB Etappe 5 | Für das neue Schema (Notizen, ohne `PlanExerciseProgressSet`, `startedAt` ohne Default, Indizes) wird die Entwicklungs-DB zurückgesetzt statt befüllt (Owner 2026-12-11, Etappe 5 #21) |
@@ -225,3 +226,15 @@ Für den Owner:
 - Die App braucht Server und Schema dieses Stands: ohne `exercises` lehnt der Server das Anlegen eines Workouts mit `422` ab. Der Vertrags-Header bleibt bei Version 1 (keine veröffentlichte App).
 - Im Simulator geprüft (iPhone 18 Pro): Leiste, Aufwärm-Zeile, Panel, kompakte und erweiterte Insel, Karte und Benachrichtigung auf dem Sperrbildschirm, Ende der Activity mit dem Workout. Nicht geprüft: echtes Gerät, Signierung der Widget-Bundle-ID `com.schwarzentracker.app.WorkoutActivityWidget`, Ton der Benachrichtigung bei offener App, Android.
 - Bekannte Grenze: Am Ende einer Pause zeigt der Sperrbildschirm 0:00 und einen vollen Balken, die Überschrift wechselt erst beim Öffnen der App auf „Pause vorbei“; die Benachrichtigung meldet das Ende (Plan #16).
+
+### Workout-Führung
+
+Plan und Entscheidungen: `.ai/features/workout-fuehrung.md` (Scope, Mockups UI-01 bis UI-08, Contract).
+
+Status (2026-12-22): umgesetzt und committet im Branch `workout_fuehrung` (baut auf `pausentimer` auf). Lint, Frontend- und Kit-Tests grün; Backend-Tests (`wt test:ci`, `wt test:provider`) liefen grün, bevor die späteren reinen UI-Runden (UI-04 bis UI-08) dazukamen.
+
+Ergebnis:
+- App: geführte Ansicht und Übersicht des laufenden Workouts, Übungsdetails als Sheet, Sätze und Übungen hinzufügen und entfernen, Übungen sortieren, „Später machen“; der Plan bleibt unverändert.
+- Backend: `srv/services/workout-structure.js` mit `POST|DELETE /api/workouts/:id/sets`, `POST|DELETE /api/workouts/:id/exercises` und `PUT /api/workouts/:id/exercise-order`; keine Schemaänderung, die Reihenfolge steht in `WorkoutSet.sortOrder`.
+- Kit: `UiStepDots`, Erweiterungen an `UiSortableList` und `UiValueButton`.
+- Regeln in `app-guidance.md` (Abschnitte 6 „Workouts“ und 9) und `crud-operations.md`.

@@ -1,5 +1,5 @@
 const { randomUUID } = require('crypto')
-const { GET, POST, PATCH, DELETE } = server.httpOperations()
+const { GET, POST, PUT, PATCH, DELETE } = server.httpOperations()
 
 const RECORD_KEYS = [
   'id', 'planId', 'planName', 'dayType', 'status', 'startedAt', 'completedAt', 'pausedAt',
@@ -422,6 +422,323 @@ describe('Workout endpoints', () => {
       server.setAuth('admin')
       const result = await PATCH(`/workouts/${foreignWorkoutId}/exercises/${foreignWorkoutExerciseId}`, { warmupCompletedAt: null })
       expectApiError(result, 404, 'NOT_FOUND')
+    })
+  })
+
+  describe('Workout structure', () => {
+    let addedExerciseId
+    let structure
+    let ownSets
+    let ownWorkoutExercise
+    let systemWorkoutExercise
+    let addedWorkoutExercise
+
+    const findStructure = async () => (await loadSnapshot()).find(item => item.id === structure.id)
+    const setsOf = (record, id) => record.sets.filter(set => set.exerciseId === id)
+
+    before(async () => {
+      addedExerciseId = (await POST('/exercises', { id: randomUUID(), name: 'Added Exercise', category: 'COMPOUND' })).data.id
+      ownSets = [1, 2, 3].map(setNumber => setBody(exerciseId, { planExerciseId, setNumber, sortOrder: setNumber - 1 }))
+      ownWorkoutExercise = workoutExerciseBody(exerciseId)
+      systemWorkoutExercise = workoutExerciseBody(systemExerciseId)
+      const result = await POST('/workouts', workoutBody([...ownSets, setBody(systemExerciseId, { sortOrder: 3 })], {
+        planId, exercises: [ownWorkoutExercise, systemWorkoutExercise]
+      }))
+      expect(result.status).to.equal(201)
+      structure = result.data
+    })
+
+    describe('POST /workouts/:id/sets', () => {
+      let body
+
+      it('should add the set and return the workout record', async () => {
+        body = setBody(exerciseId, { planExerciseId, setNumber: 4, sortOrder: 4, weight: 40, reps: 8, completedAt: '2026-12-10T08:20:00.000Z' })
+        const result = await POST(`/workouts/${structure.id}/sets`, body)
+        expect(result.status).to.equal(201)
+        expect(result.data).to.have.all.keys(RECORD_KEYS)
+        expect(result.data.sets).to.have.length(5)
+        expect(result.data.sets[4]).to.have.all.keys(SET_RECORD_KEYS)
+        expect(result.data.sets[4]).to.include({
+          id: body.id, workoutId: structure.id, planExerciseId, exerciseId, setNumber: 4, sortOrder: 4, weight: 40, reps: 8, completedAt: body.completedAt
+        })
+        expect(result.data.exercises).to.deep.equal(structure.exercises)
+        structure = result.data
+      })
+
+      it('should return the stored workout for a resend and ignore the body', async () => {
+        const result = await POST(`/workouts/${structure.id}/sets`, { ...body, weight: 100 })
+        expect(result.status).to.equal(200)
+        expect(result.data).to.deep.equal(structure)
+      })
+
+      it('should store null for a plan exercise that is not in the plan of the workout', async () => {
+        const result = await POST(`/workouts/${structure.id}/sets`, setBody(systemExerciseId, { planExerciseId: randomUUID(), setNumber: 2, sortOrder: 5 }))
+        expect(result.status).to.equal(201)
+        expect(result.data.sets[5]).to.include({ exerciseId: systemExerciseId, planExerciseId: null })
+        structure = result.data
+      })
+
+      it('should return 409 CONFLICT for a set id of another workout', async () => {
+        const result = await POST(`/workouts/${structure.id}/sets`, setBody(exerciseId, { id: workout.sets[0].id }))
+        expectApiError(result, 409, 'CONFLICT')
+      })
+
+      it('should reject an exercise without a workout exercise in the workout', async () => {
+        const result = await POST(`/workouts/${structure.id}/sets`, setBody(addedExerciseId))
+        expectFieldErrors(result, { exerciseId: 'INVALID_OPTION' })
+      })
+
+      it('should reject values off the step and min above max reps', async () => {
+        const result = await POST(`/workouts/${structure.id}/sets`, setBody(exerciseId, { weight: 2.25, targetMinReps: 12, targetMaxReps: 8 }))
+        expectFieldErrors(result, { weight: 'OUT_OF_RANGE', targetMinReps: 'OUT_OF_RANGE' })
+      })
+
+      it('should require the set fields', async () => {
+        const result = await POST(`/workouts/${structure.id}/sets`, { id: 'not-a-uuid' })
+        expectFieldErrors(result, {
+          id: 'INVALID_TYPE',
+          exerciseId: 'REQUIRED',
+          setNumber: 'REQUIRED',
+          sortOrder: 'REQUIRED',
+          targetMinReps: 'REQUIRED',
+          targetMaxReps: 'REQUIRED',
+          restSeconds: 'REQUIRED'
+        })
+      })
+
+      it('should return 404 for a foreign and an unknown workout', async () => {
+        const foreign = await POST(`/workouts/${foreignWorkoutId}/sets`, setBody(foreignExerciseId))
+        expectApiError(foreign, 404, 'NOT_FOUND')
+        const unknown = await POST(`/workouts/${randomUUID()}/sets`, setBody(exerciseId))
+        expectApiError(unknown, 404, 'NOT_FOUND')
+      })
+    })
+
+    describe('DELETE /workouts/:id/sets/:setId', () => {
+      it('should delete the set and renumber the remaining sets of the exercise', async () => {
+        const result = await DELETE(`/workouts/${structure.id}/sets/${ownSets[1].id}`)
+        expect(result.status).to.equal(204)
+        const stored = await findStructure()
+        expect(stored.sets).to.have.length(5)
+        const remaining = setsOf(stored, exerciseId)
+        expect(remaining.map(set => set.id)).to.deep.equal([ownSets[0].id, ownSets[2].id, structure.sets[4].id])
+        expect(remaining.map(set => set.setNumber)).to.deep.equal([1, 2, 3])
+        // Sets of other exercises keep their numbers
+        expect(setsOf(stored, systemExerciseId).map(set => set.setNumber)).to.deep.equal([1, 2])
+        structure = stored
+      })
+
+      it('should renumber sets that share a number by their sortOrder', async () => {
+        const [later, earlier, last] = [[4, 9], [4, 8], [5, 10]].map(([setNumber, sortOrder]) => setBody(exerciseId, { setNumber, sortOrder }))
+        for (const body of [later, earlier, last]) {
+          expect((await POST(`/workouts/${structure.id}/sets`, body)).status).to.equal(201)
+        }
+
+        expect((await DELETE(`/workouts/${structure.id}/sets/${last.id}`)).status).to.equal(204)
+
+        const numbers = Object.fromEntries(setsOf(await findStructure(), exerciseId).map(set => [set.id, set.setNumber]))
+        expect([numbers[earlier.id], numbers[later.id]]).to.deep.equal([4, 5])
+
+        // The following tests work on the three sets from before
+        expect((await DELETE(`/workouts/${structure.id}/sets/${later.id}`)).status).to.equal(204)
+        expect((await DELETE(`/workouts/${structure.id}/sets/${earlier.id}`)).status).to.equal(204)
+        structure = await findStructure()
+      })
+
+      it('should return 404 for a deleted set and a set of another workout', async () => {
+        const deleted = await DELETE(`/workouts/${structure.id}/sets/${ownSets[1].id}`)
+        expectApiError(deleted, 404, 'NOT_FOUND')
+        const other = await DELETE(`/workouts/${structure.id}/sets/${workout.sets[0].id}`)
+        expectApiError(other, 404, 'NOT_FOUND')
+      })
+
+      it('should return 404 for a foreign and an unknown workout', async () => {
+        server.setAuth('standard')
+        const foreignSetId = (await loadSnapshot())[0].sets[0].id
+        server.setAuth('admin')
+        const foreign = await DELETE(`/workouts/${foreignWorkoutId}/sets/${foreignSetId}`)
+        expectApiError(foreign, 404, 'NOT_FOUND')
+        const unknown = await DELETE(`/workouts/${randomUUID()}/sets/${ownSets[0].id}`)
+        expectApiError(unknown, 404, 'NOT_FOUND')
+      })
+
+      it('should return 409 CONFLICT for the last set of an exercise', async () => {
+        const [first, last] = setsOf(structure, systemExerciseId)
+        expect((await DELETE(`/workouts/${structure.id}/sets/${first.id}`)).status).to.equal(204)
+        const result = await DELETE(`/workouts/${structure.id}/sets/${last.id}`)
+        expectApiError(result, 409, 'CONFLICT')
+        structure = await findStructure()
+        expect(setsOf(structure, systemExerciseId).map(set => set.setNumber)).to.deep.equal([1])
+      })
+    })
+
+    describe('POST /workouts/:id/exercises', () => {
+      const exerciseBody = (id, sets, overrides = {}) => ({ ...workoutExerciseBody(id, { warmupRestSeconds: 60 }), sets, ...overrides })
+
+      it('should add the workout exercise with its sets and return the workout record', async () => {
+        addedWorkoutExercise = exerciseBody(addedExerciseId, [
+          setBody(addedExerciseId, { sortOrder: 10, planExerciseId }),
+          setBody(addedExerciseId, { setNumber: 2, sortOrder: 11, weight: 20, reps: 12 })
+        ])
+        const result = await POST(`/workouts/${structure.id}/exercises`, addedWorkoutExercise)
+        expect(result.status).to.equal(201)
+        expect(result.data).to.have.all.keys(RECORD_KEYS)
+        expect(result.data.exercises).to.have.length(3)
+        const stored = result.data.exercises.find(workoutExercise => workoutExercise.id === addedWorkoutExercise.id)
+        expect(stored).to.have.all.keys(EXERCISE_RECORD_KEYS)
+        expect(stored).to.include({ workoutId: structure.id, exerciseId: addedExerciseId, warmupRestSeconds: 60, warmupCompletedAt: null })
+        expect(result.data.sets).to.have.length(6)
+        expect(result.data.sets.slice(4).map(set => set.id)).to.deep.equal(addedWorkoutExercise.sets.map(set => set.id))
+        // The plan exercise belongs to the plan of the workout, so it is kept
+        expect(result.data.sets[4]).to.include({ exerciseId: addedExerciseId, planExerciseId, sortOrder: 10 })
+        expect(result.data.sets[5]).to.include({ setNumber: 2, weight: 20, reps: 12 })
+        structure = result.data
+      })
+
+      it('should return the stored workout for a resend and ignore the body', async () => {
+        const result = await POST(`/workouts/${structure.id}/exercises`, exerciseBody(systemExerciseId, [setBody(systemExerciseId)], { id: addedWorkoutExercise.id }))
+        expect(result.status).to.equal(200)
+        expect(result.data).to.deep.equal(structure)
+      })
+
+      it('should return 409 CONFLICT for ids of another workout', async () => {
+        const freeExerciseId = (await GET('/exercises/snapshot')).data.find(exercise => exercise.isSystem && exercise.id !== systemExerciseId).id
+        const takenExercise = await POST(`/workouts/${structure.id}/exercises`, exerciseBody(freeExerciseId, [setBody(freeExerciseId)], { id: workout.exercises[0].id }))
+        expectApiError(takenExercise, 409, 'CONFLICT')
+        const takenSet = await POST(`/workouts/${structure.id}/exercises`, exerciseBody(freeExerciseId, [setBody(freeExerciseId, { id: workout.sets[0].id })]))
+        expectApiError(takenSet, 409, 'CONFLICT')
+        expect((await findStructure()).exercises).to.have.length(3)
+      })
+
+      it('should reject an exercise that is not visible', async () => {
+        const result = await POST(`/workouts/${structure.id}/exercises`, exerciseBody(foreignExerciseId, [setBody(foreignExerciseId)]))
+        expectFieldErrors(result, { exerciseId: 'INVALID_OPTION' })
+      })
+
+      it('should reject an exercise that is already in the workout', async () => {
+        const result = await POST(`/workouts/${structure.id}/exercises`, exerciseBody(exerciseId, [setBody(exerciseId)]))
+        expectFieldErrors(result, { exerciseId: 'DUPLICATE_VALUE' })
+      })
+
+      it('should reject no sets, duplicate set ids and sets of another exercise', async () => {
+        const empty = await POST(`/workouts/${structure.id}/exercises`, exerciseBody(addedExerciseId, []))
+        expectFieldErrors(empty, { sets: 'REQUIRED' })
+        const set = setBody(addedExerciseId)
+        const duplicate = await POST(`/workouts/${structure.id}/exercises`, exerciseBody(addedExerciseId, [set, { ...set, setNumber: 2 }]))
+        expectFieldErrors(duplicate, { sets: 'DUPLICATE_VALUE' })
+        const other = await POST(`/workouts/${structure.id}/exercises`, exerciseBody(addedExerciseId, [setBody(addedExerciseId), setBody(exerciseId)]))
+        expectFieldErrors(other, { sets: 'INVALID_OPTION' })
+      })
+
+      it('should require the fields and reject values off the step', async () => {
+        const missing = await POST(`/workouts/${structure.id}/exercises`, {})
+        expectFieldErrors(missing, { id: 'REQUIRED', exerciseId: 'REQUIRED', warmupRestSeconds: 'REQUIRED', sets: 'REQUIRED' })
+        const steps = await POST(`/workouts/${structure.id}/exercises`, exerciseBody(addedExerciseId, [setBody(addedExerciseId, { weight: 2.25 })], { warmupRestSeconds: 1.5 }))
+        expectFieldErrors(steps, { warmupRestSeconds: 'OUT_OF_RANGE', 'sets[0].weight': 'OUT_OF_RANGE' })
+      })
+
+      it('should return 404 for a foreign and an unknown workout', async () => {
+        const foreign = await POST(`/workouts/${foreignWorkoutId}/exercises`, exerciseBody(addedExerciseId, [setBody(addedExerciseId)]))
+        expectApiError(foreign, 404, 'NOT_FOUND')
+        const unknown = await POST(`/workouts/${randomUUID()}/exercises`, exerciseBody(addedExerciseId, [setBody(addedExerciseId)]))
+        expectApiError(unknown, 404, 'NOT_FOUND')
+      })
+    })
+
+    describe('PUT /workouts/:id/exercise-order', () => {
+      const exerciseOrder = (record) => [...new Set(record.sets.map(set => set.exerciseId))]
+
+      it('should put the listed exercises first and rewrite the sort order of all sets', async () => {
+        const storedIds = structure.sets.map(set => set.id)
+        const result = await PUT(`/workouts/${structure.id}/exercise-order`, { ids: [addedWorkoutExercise.id, systemWorkoutExercise.id] })
+        expect(result.status).to.equal(200)
+        expect(result.data).to.have.all.keys(RECORD_KEYS)
+        expect(exerciseOrder(result.data)).to.deep.equal([addedExerciseId, systemExerciseId, exerciseId])
+        expect(result.data.sets.map(set => set.sortOrder)).to.deep.equal([0, 1, 2, 3, 4, 5])
+        // Stored order was own (3 sets), system (1 set), added (2 sets)
+        expect(result.data.sets.map(set => set.id)).to.deep.equal([storedIds[4], storedIds[5], storedIds[3], storedIds[0], storedIds[1], storedIds[2]])
+        expect(setsOf(result.data, exerciseId).map(set => set.setNumber)).to.deep.equal([1, 2, 3])
+        expect(result.data.exercises).to.deep.equal(structure.exercises)
+        expect(await findStructure()).to.deep.equal(result.data)
+        structure = result.data
+      })
+
+      it('should ignore unknown ids and keep the order of the unlisted exercises behind', async () => {
+        const result = await PUT(`/workouts/${structure.id}/exercise-order`, { ids: [randomUUID(), ownWorkoutExercise.id] })
+        expect(result.status).to.equal(200)
+        expect(exerciseOrder(result.data)).to.deep.equal([exerciseId, addedExerciseId, systemExerciseId])
+        expect(result.data.sets.map(set => set.sortOrder)).to.deep.equal([0, 1, 2, 3, 4, 5])
+        structure = result.data
+      })
+
+      it('should order the sets of one exercise by set number', async () => {
+        const sets = [setBody(exerciseId, { setNumber: 2, sortOrder: 0 }), setBody(systemExerciseId, { sortOrder: 1 }), setBody(exerciseId, { sortOrder: 2 })]
+        const created = await POST('/workouts', workoutBody(sets, { exercises: [workoutExerciseBody(exerciseId), workoutExerciseBody(systemExerciseId)] }))
+        const result = await PUT(`/workouts/${created.data.id}/exercise-order`, { ids: [] })
+        expect(result.status).to.equal(200)
+        expect(result.data.sets.map(set => set.id)).to.deep.equal([sets[2].id, sets[0].id, sets[1].id])
+        expect(result.data.sets.map(set => set.sortOrder)).to.deep.equal([0, 1, 2])
+      })
+
+      it('should keep exercises without a workout exercise at the end', async () => {
+        const sets = [setBody(exerciseId, { sortOrder: 0 }), setBody(systemExerciseId, { sortOrder: 1 }), setBody(addedExerciseId, { sortOrder: 2 })]
+        const listed = workoutExerciseBody(addedExerciseId)
+        const created = await POST('/workouts', workoutBody(sets, { exercises: [workoutExerciseBody(systemExerciseId), listed] }))
+        const result = await PUT(`/workouts/${created.data.id}/exercise-order`, { ids: [listed.id] })
+        expect(result.status).to.equal(200)
+        expect(exerciseOrder(result.data)).to.deep.equal([addedExerciseId, systemExerciseId, exerciseId])
+      })
+
+      it('should reject missing and invalid ids', async () => {
+        const missing = await PUT(`/workouts/${structure.id}/exercise-order`, {})
+        expectFieldErrors(missing, { ids: 'REQUIRED' })
+        const invalid = await PUT(`/workouts/${structure.id}/exercise-order`, { ids: ['not-a-uuid'] })
+        expectFieldErrors(invalid, { 'ids[0]': 'INVALID_TYPE' })
+      })
+
+      it('should return 404 for a foreign and an unknown workout', async () => {
+        const foreign = await PUT(`/workouts/${foreignWorkoutId}/exercise-order`, { ids: [] })
+        expectApiError(foreign, 404, 'NOT_FOUND')
+        const unknown = await PUT(`/workouts/${randomUUID()}/exercise-order`, { ids: [] })
+        expectApiError(unknown, 404, 'NOT_FOUND')
+      })
+    })
+
+    describe('DELETE /workouts/:id/exercises/:workoutExerciseId', () => {
+      it('should delete the workout exercise with its sets', async () => {
+        const result = await DELETE(`/workouts/${structure.id}/exercises/${addedWorkoutExercise.id}`)
+        expect(result.status).to.equal(204)
+        const stored = await findStructure()
+        expect(stored.exercises.map(workoutExercise => workoutExercise.id)).to.have.members([ownWorkoutExercise.id, systemWorkoutExercise.id])
+        expect(setsOf(stored, addedExerciseId)).to.have.length(0)
+        expect(stored.sets).to.have.length(4)
+      })
+
+      it('should return 404 for a deleted workout exercise and one of another workout', async () => {
+        const deleted = await DELETE(`/workouts/${structure.id}/exercises/${addedWorkoutExercise.id}`)
+        expectApiError(deleted, 404, 'NOT_FOUND')
+        const other = await DELETE(`/workouts/${structure.id}/exercises/${workout.exercises[0].id}`)
+        expectApiError(other, 404, 'NOT_FOUND')
+      })
+
+      it('should return 404 for a foreign and an unknown workout', async () => {
+        server.setAuth('standard')
+        const foreignWorkoutExerciseId = (await loadSnapshot())[0].exercises[0].id
+        server.setAuth('admin')
+        const foreign = await DELETE(`/workouts/${foreignWorkoutId}/exercises/${foreignWorkoutExerciseId}`)
+        expectApiError(foreign, 404, 'NOT_FOUND')
+        const unknown = await DELETE(`/workouts/${randomUUID()}/exercises/${ownWorkoutExercise.id}`)
+        expectApiError(unknown, 404, 'NOT_FOUND')
+      })
+
+      it('should return 409 CONFLICT for the last workout exercise', async () => {
+        expect((await DELETE(`/workouts/${structure.id}/exercises/${systemWorkoutExercise.id}`)).status).to.equal(204)
+        const result = await DELETE(`/workouts/${structure.id}/exercises/${ownWorkoutExercise.id}`)
+        expectApiError(result, 409, 'CONFLICT')
+        const stored = await findStructure()
+        expect(stored.exercises).to.have.length(1)
+        expect(stored.sets).to.have.length(3)
+      })
     })
   })
 

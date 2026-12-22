@@ -73,7 +73,12 @@ export default {
       workoutPatch: 'Workout geändert',
       workoutDelete: 'Workout gelöscht',
       workoutSetPatch: 'Satz geändert',
-      workoutExercisePatch: 'Aufwärmen geändert'
+      workoutExercisePatch: 'Aufwärmen geändert',
+      workoutOrderPatch: 'Reihenfolge geändert',
+      workoutSetCreate: 'Satz hinzugefügt',
+      workoutSetDelete: 'Satz entfernt',
+      workoutExerciseCreate: 'Übung hinzugefügt',
+      workoutExerciseDelete: 'Übung entfernt'
     },
     titles: {
       workoutSet: '{exercise} · Satz {number}'
@@ -152,6 +157,9 @@ export default {
     emptyDescription: 'Lege Deine erste Übung an.',
     noResultsTitle: 'Keine Treffer',
     noResultsDescription: 'Keine Übung passt zu Deiner Suche und den Filtern.',
+    picker: {
+      emptyDescription: 'Keine Übung passt zu Deiner Suche.'
+    },
     filters: {
       title: 'Filter',
       muscleGroups: 'Muskelgruppe',
@@ -284,12 +292,6 @@ export default {
       reps: '{sets} × {reps}',
       weight: '{weight} kg',
       rest: '{time} Pause'
-    },
-    picker: {
-      title: 'Übung hinzufügen',
-      search: 'Übungen suchen',
-      emptyTitle: 'Keine Treffer',
-      emptyDescription: 'Keine Übung passt zu Deiner Suche.'
     },
     order: {
       title: 'Reihenfolge',

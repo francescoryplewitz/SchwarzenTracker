@@ -11,6 +11,11 @@
         tone="secondary"
         @click="startRest('Pause · danach Satz 2 · Bankdrücken')"
       />
+      <ui-action-button
+        :label="actions ? 'Ohne Aktionen' : 'Mit Aktionen'"
+        tone="secondary"
+        @click="actions = !actions"
+      />
     </ui-inline-group>
     <div class="tracker-timer-bar-section__stage">
       <ui-timer-bar
@@ -37,14 +42,35 @@
         @rest-resume="restRunning = true"
         @adjust="adjust"
         @skip="endRest"
-      />
+      >
+        <template
+          v-if="actions"
+          #start
+        >
+          <ui-icon-button
+            label="Zurück"
+            :icon="icons.navigation.back"
+          />
+        </template>
+        <template
+          v-if="actions"
+          #action
+        >
+          <ui-icon-button
+            variant="solid"
+            label="Satz abhaken"
+            :icon="icons.form.check"
+          />
+        </template>
+      </ui-timer-bar>
     </div>
   </div>
 </template>
 
 <script>
 import { computed, defineComponent, onBeforeUnmount, ref } from 'vue'
-import { UiActionButton } from '../../src/components/actions/index.js'
+import { UiActionButton, UiIconButton } from '../../src/components/actions/index.js'
+import { icons } from '../../src/constants/icons.js'
 import { UiInlineGroup } from '../../src/components/surfaces/index.js'
 import { UiTimerBar } from '../../src/components/tracker/index.js'
 
@@ -53,7 +79,7 @@ const TOTAL = 120
 export default defineComponent({
   name: 'TrackerTimerBarSection',
   title: 'Timer-Leiste',
-  components: { UiActionButton, UiInlineGroup, UiTimerBar },
+  components: { UiActionButton, UiIconButton, UiInlineGroup, UiTimerBar },
   setup () {
     const elapsed = ref(330)
     const pad = value => String(value).padStart(2, '0')
@@ -64,6 +90,7 @@ export default defineComponent({
     const restRunning = ref(false)
     const expanded = ref(false)
     const nextLabel = ref('')
+    const actions = ref(false)
 
     const startRest = (next) => {
       total.value = TOTAL
@@ -92,7 +119,7 @@ export default defineComponent({
     }, 1000)
     onBeforeUnmount(() => clearInterval(tick))
 
-    return { duration, paused, total, remaining, restRunning, expanded, nextLabel, startRest, endRest, adjust }
+    return { icons, actions, duration, paused, total, remaining, restRunning, expanded, nextLabel, startRest, endRest, adjust }
   }
 })
 </script>

@@ -4,6 +4,7 @@ const { USER_ROLES } = require('../constants/user-roles')
 const { WORKOUT_STATUSES, WORKOUT_DAY_TYPES } = require('../constants/exercise-options')
 const { WORKOUT_SET_LIMITS, WORKOUT_EXERCISE_LIMITS, WORKOUT_LIMITS } = require('../constants/workout-options')
 const service = require('../services/workouts')
+const structure = require('../services/workout-structure')
 
 const { setNumber, sortOrder, weight, reps, targetWeight, targetMinReps, targetMaxReps, restSeconds } = WORKOUT_SET_LIMITS
 
@@ -62,4 +63,19 @@ module.exports = (app) => {
   app.patch('/api/workouts/:id/exercises/:workoutExerciseId', authorize([USER_ROLES.USER]), validate({
     warmupCompletedAt: { type: 'TIMESTAMP' }
   }), service.updateWorkoutExercise)
+
+  app.post('/api/workouts/:id/sets', authorize([USER_ROLES.USER]), validate(setCreateFields), structure.createWorkoutSet)
+
+  app.delete('/api/workouts/:id/sets/:setId', authorize([USER_ROLES.USER]), structure.deleteWorkoutSet)
+
+  app.post('/api/workouts/:id/exercises', authorize([USER_ROLES.USER]), validate({
+    ...exerciseCreateFields,
+    sets: Object.assign([setCreateFields], { required: true })
+  }), structure.createWorkoutExercise)
+
+  app.delete('/api/workouts/:id/exercises/:workoutExerciseId', authorize([USER_ROLES.USER]), structure.deleteWorkoutExercise)
+
+  app.put('/api/workouts/:id/exercise-order', authorize([USER_ROLES.USER]), validate({
+    ids: Object.assign([{ type: 'UUID' }], { required: true })
+  }), structure.setWorkoutExerciseOrder)
 }

@@ -21,6 +21,21 @@ describe('UiValueButton', () => {
     expect(mountButton({ prefilled: true }).classes()).toContain('ui-value-button--prefilled')
   })
 
+  it('shows the large size as a button and as a static value', () => {
+    expect(mountButton().classes()).not.toContain('ui-value-button--large')
+    expect(mountButton({ size: 'large' }).classes()).toContain('ui-value-button--large')
+
+    const sample = mountWithQuasar(UiValueButton, { props: { value: '60', unit: 'kg', static: true, size: 'large' } }).wrapper
+    expect(sample.element.tagName).toBe('SPAN')
+    expect(sample.classes()).toContain('ui-value-button--large')
+    expect(sample.find('small').text()).toBe('kg')
+  })
+
+  it('drops the capsule with plain', () => {
+    expect(mountButton().classes()).not.toContain('ui-value-button--plain')
+    expect(mountButton({ plain: true }).classes()).toContain('ui-value-button--plain')
+  })
+
   it('emits click', async () => {
     const wrapper = mountButton({ testId: 'set-weight' })
 

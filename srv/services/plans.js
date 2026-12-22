@@ -340,6 +340,7 @@ module.exports = {
   updatePlan,
   deletePlan,
   setFavorite,
+  buildExerciseOrder,
   setExerciseOrder,
   createPlanExercise,
   updatePlanExercise,

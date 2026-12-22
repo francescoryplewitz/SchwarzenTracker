@@ -1,19 +1,19 @@
 <template>
   <ui-sheet
     :model-value="modelValue"
-    :title="t('plans.picker.title')"
-    :close-label="t('plans.close')"
-    test-id="plan-picker-sheet"
+    :title="title"
+    :close-label="t('exercises.close')"
+    test-id="exercise-picker-sheet"
     @update:model-value="$emit('update:modelValue', $event)"
   >
     <ui-search-bar
       v-model="search"
-      :placeholder="t('plans.picker.search')"
-      test-id="plan-picker-search"
+      :placeholder="t('exercises.search')"
+      test-id="exercise-picker-search"
     />
     <ui-list-group
       v-if="visibleExercises.length > 0"
-      test-id="plan-picker-list"
+      test-id="exercise-picker-list"
     >
       <ui-list-row
         v-for="exercise in visibleExercises"
@@ -21,16 +21,16 @@
         :label="exercise.name"
         :description="exercise.muscleGroups.map(key => t(`muscleGroups.${key}`)).join(', ')"
         :icon="icons.action.add"
-        :test-id="`plan-picker-row-${exercise.id}`"
-        @click="add(exercise)"
+        :test-id="`exercise-picker-row-${exercise.id}`"
+        @click="pick(exercise)"
       />
     </ui-list-group>
     <ui-empty-state
       v-else
-      :title="t('plans.picker.emptyTitle')"
-      :description="t('plans.picker.emptyDescription')"
+      :title="t('exercises.noResultsTitle')"
+      :description="t('exercises.picker.emptyDescription')"
       :icon="icons.form.search"
-      data-test="plan-picker-empty"
+      data-test="exercise-picker-empty"
     />
   </ui-sheet>
 </template>
@@ -40,50 +40,51 @@ import { computed, defineComponent, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { UiEmptyState, UiListGroup, UiListRow, UiSearchBar, UiSheet, icons } from '@schwarzentracker/ui-kit'
 import { listExercises } from '../../exercises/exerciseStore.js'
-import { addPlanExercise } from '../../plans/planStore.js'
 
+// Choice of one exercise of the library (plan: add a plan exercise, workout: add an exercise): search by name,
+// tapping a row closes the sheet and hands the exercise over with `pick`; the caller adds it
 export default defineComponent({
-  name: 'PlanExercisePickerSheet',
+  name: 'ExercisePickerSheet',
 
   components: { UiEmptyState, UiListGroup, UiListRow, UiSearchBar, UiSheet },
 
   props: {
     modelValue: { type: Boolean, default: false },
-    plan: { type: Object, required: true }
+    title: { type: String, required: true },
+    // Ids of exercises that are not offered, e.g. those already in the workout
+    excludedIds: { type: Array, default: () => [] }
   },
 
-  emits: ['update:modelValue', 'added'],
+  emits: ['update:modelValue', 'pick'],
 
   setup (props, { emit }) {
     const { t } = useI18n()
     const exercises = ref([])
     const search = ref('')
+    let picked = false
 
     const visibleExercises = computed(() => exercises.value.filter(exercise =>
-      exercise.name.toLowerCase().includes(search.value.trim().toLowerCase())))
+      !props.excludedIds.includes(exercise.id) && exercise.name.toLowerCase().includes(search.value.trim().toLowerCase())))
 
     // The library may have changed since the last opening (new own exercise)
     watch(() => props.modelValue, async (open) => {
       if (open) {
+        picked = false
         exercises.value = await listExercises()
       }
     }, { immediate: true })
 
-    let adding = false
-
-    // Adds with the default targets (#19); the caller opens the plan exercise
-    const add = async (exercise) => {
-      if (adding) {
+    // One pick per opening: a double tap hands over one exercise
+    const pick = (exercise) => {
+      if (picked) {
         return
       }
-      adding = true
-      const planExercise = await addPlanExercise(props.plan, exercise)
-      adding = false
+      picked = true
       emit('update:modelValue', false)
-      emit('added', planExercise)
+      emit('pick', exercise)
     }
 
-    return { t, icons, search, visibleExercises, add }
+    return { t, icons, search, visibleExercises, pick }
   }
 })
 </script>

@@ -3,7 +3,7 @@
 // (#6, #30); a vibration is added when the rest ends while the app is open.
 //
 // restState                ref: { workoutId, kind: 'set' | 'warmup', setId, workoutExerciseId,
-//                          next: { setNumber, exerciseName } | null (the set the rest leads to),
+//                          next: { setId, setNumber, exerciseName } | null (the set the rest leads to),
 //                          startedAt, endsAt (ISO, null while paused; endsAt − startedAt = totalSeconds, the Live Activity
 //                          draws its progress from them), totalSeconds, pausedRemaining (seconds, null while running),
 //                          notification: { title, body } } or null without rest
@@ -14,6 +14,9 @@
 //                          the first rest asks for the notification permission, denied → no notification, only vibration;
 //                          a rest of 0 seconds does not start
 // adjustRest(delta)        adds delta seconds (e.g. ±15) to the rest and its total; reaching 0 left ends the rest (clearRest)
+// retargetRest({ next, body })
+//                          the rest leads to another set (the order of the exercises changed): sets next and the body of
+//                          the notification and schedules the notification of a running rest again
 // pauseRest()              stops the countdown and cancels the notification
 // resumeRest()             continues the countdown and schedules the notification again
 // skipRest(), clearRest()  end the rest without vibration and cancel the notification
@@ -149,6 +152,16 @@ export async function adjustRest (delta) {
   countDown(state, left)
   await store(state)
   await scheduleNotification(state)
+}
+
+export async function retargetRest ({ next, body }) {
+  const state = restState.value
+  state.next = next
+  state.notification.body = body
+  await store(state)
+  if (state.pausedRemaining == null) {
+    await scheduleNotification(state)
+  }
 }
 
 export async function pauseRest () {

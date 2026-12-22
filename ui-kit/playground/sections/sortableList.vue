@@ -41,6 +41,36 @@
       Letztes Ereignis: {{ lastEvent }}
     </p>
 
+    <ui-sortable-list
+      class="sortable-list-section__rows"
+      :items="exercises"
+      :expanded-id="expandedId"
+      caption="Aufklappbar · Zeile antippen · nach links wischen entfernt"
+      handle-label="Ziehen zum Sortieren"
+      removable
+      test-id="workout-order"
+      @reorder="reorder"
+      @remove="lastEvent = `Entfernen: ${$event}`"
+    >
+      <template #default="{ item, index }">
+        <ui-list-row
+          :label="item.name"
+          :number="index + 1"
+          description="3 Sätze · Pause 1:30"
+          @click="expandedId = expandedId === item.id ? null : item.id"
+        />
+      </template>
+      <template #expanded="{ item }">
+        <ui-list-row
+          v-for="set in 3"
+          :key="set"
+          :label="`Satz ${set}`"
+          :description="`${item.name} · 8–10 Wdh.`"
+          :clickable="false"
+        />
+      </template>
+    </ui-sortable-list>
+
     <ui-list-group
       class="sortable-list-section__rows"
       caption="Nummerierte Zeilen"
@@ -79,6 +109,7 @@ export default defineComponent({
   setup () {
     const toast = useUiToast()
     const lastEvent = ref('–')
+    const expandedId = ref('p2')
     const exercises = reactive([
       { id: 'p1', name: 'Bankdrücken', day: 'Tag A' },
       { id: 'p2', name: 'Schulterdrücken', day: 'Tag A' },
@@ -107,7 +138,7 @@ export default defineComponent({
       })
     }
 
-    return { toast, lastEvent, exercises, reorder }
+    return { toast, lastEvent, expandedId, exercises, reorder }
   }
 })
 </script>

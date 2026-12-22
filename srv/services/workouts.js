@@ -290,6 +290,14 @@ const updateWorkoutExercise = async (req, res, next) => {
 }
 
 module.exports = {
+  recordInclude,
+  toWorkoutRecord,
+  stepErrors,
+  childStepErrors,
+  hasDuplicates,
+  hasErrors,
+  allExercisesVisible,
+  withExistingPlanExercises,
   getWorkoutSnapshot,
   createWorkout,
   updateWorkout,

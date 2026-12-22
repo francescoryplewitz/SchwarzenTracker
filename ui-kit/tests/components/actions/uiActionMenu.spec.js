@@ -20,6 +20,11 @@ const openMenu = async (wrapper) => {
 }
 
 describe('UiActionMenu', () => {
+  it('shows the trigger with a rim by default and without a frame with variant plain', () => {
+    expect(mountMenu().find('[data-test="ui-action-menu-trigger"]').classes()).toContain('ui-icon-button--outline')
+    expect(mountMenu({ variant: 'plain' }).find('[data-test="ui-action-menu-trigger"]').classes()).toContain('ui-icon-button--plain')
+  })
+
   it('renders an icon button trigger with the more icon and aria-label', () => {
     const wrapper = mountMenu()
     const trigger = wrapper.find('[data-test="ui-action-menu-trigger"]')

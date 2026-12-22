@@ -191,10 +191,24 @@ export default defineComponent({
   }
 }
 
+// A short page with a floating element still fills the frame, so the element sits at the bottom edge instead of
+// right under the content
+.ui-app-frame__page:has(.ui-app-page__floating) {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-height: 100dvh;
+}
+
+.ui-app-page:has(> .ui-app-page__floating) {
+  flex: 1;
+}
+
 // Only the slotted content takes touches, the rest of the row lets them through
 .ui-app-page__floating {
   position: sticky;
   bottom: var(--ui-app-frame-bottom-inset, var(--ui-space-small));
+  margin-top: auto;
   z-index: 10;
   display: flex;
   flex-wrap: wrap;

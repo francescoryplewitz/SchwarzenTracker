@@ -10,5 +10,9 @@
   "planExerciseNotFound": { "code": "NOT_FOUND", "message": "Plan exercise not found" },
   "planExerciseValidationFailed": { "code": "VALIDATION_FAILED", "message": "Validation failed", "fieldErrors": { "minReps": "OUT_OF_RANGE" } },
   "workoutNotFound": { "code": "NOT_FOUND", "message": "Workout not found" },
-  "workoutSetValidationFailed": { "code": "VALIDATION_FAILED", "message": "Validation failed", "fieldErrors": { "weight": "OUT_OF_RANGE" } }
+  "workoutSetValidationFailed": { "code": "VALIDATION_FAILED", "message": "Validation failed", "fieldErrors": { "weight": "OUT_OF_RANGE" } },
+  "workoutSetNotFound": { "code": "NOT_FOUND", "message": "Workout set not found" },
+  "workoutSetConflict": { "code": "CONFLICT", "message": "Last set of the exercise cannot be deleted" },
+  "workoutExerciseNotFound": { "code": "NOT_FOUND", "message": "Workout exercise not found" },
+  "workoutExerciseConflict": { "code": "CONFLICT", "message": "Last exercise of the workout cannot be deleted" }
 }

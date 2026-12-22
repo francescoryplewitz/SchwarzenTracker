@@ -21,6 +21,7 @@ import {
   listWorkouts, patchWorkoutExercise, patchWorkoutSet, pauseWorkout, resumeWorkout, startWorkout, trainedExerciseIds, workoutIdsUsingExercise
 } from '../../src/workouts/workoutStore.js'
 
+// Sets, exercises and their order changed during the workout are covered in workoutStructure.spec.js
 const [abandonedPush, completedUpperA, completedWithoutPlan] = workoutSnapshot
 const [systemPlan, ownPlan] = planSnapshot
 const [benchPress, curls, legExtension] = exerciseSnapshot
