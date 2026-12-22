@@ -6,12 +6,12 @@ import {
 import { vibrations } from '../mocks/capacitor/haptics.js'
 import { getValue, setValue } from '../../src/offline/kvStore.js'
 import {
-  adjustRest, clearRest, pauseRest, remainingSeconds, restState, restoreRest, resumeRest, running, skipRest, startRest
+  adjustRest, clearRest, pauseRest, remainingSeconds, restState, restoreRest, resumeRest, retargetRest, running, skipRest, startRest
 } from '../../src/workouts/restTimer.js'
 
 const now = new Date('2026-12-11T10:00:00.000Z')
 const at = seconds => new Date(now.getTime() + seconds * 1000)
-const next = { setNumber: 2, exerciseName: 'Bankdrücken' }
+const next = { setId: 'set-2', setNumber: 2, exerciseName: 'Bankdrücken' }
 const rest = { workoutId: 'workout-1', kind: 'set', setId: 'set-1', next, seconds: 90, title: 'Pause vorbei', body: 'Zeit für Satz 2 · Bankdrücken' }
 const notification = { title: rest.title, body: rest.body }
 
@@ -220,6 +220,38 @@ describe('Rest timer', () => {
       expect(restState.value).toBe(null)
       expect(remainingSeconds.value).toBe(0)
       expect(scheduledNotifications()).toEqual([])
+    })
+  })
+
+  describe('Retarget', () => {
+    const target = { next: { setId: 'set-9', setNumber: 1, exerciseName: 'Curls' }, body: 'Zeit für Satz 1 · Curls' }
+
+    it('leads the running rest to another set and announces it at the same time', async () => {
+      await startRest(rest)
+      await pass(10)
+
+      await retargetRest(target)
+
+      expect(restState.value).toMatchObject({ setId: 'set-1', next: target.next, totalSeconds: 90 })
+      expect(remainingSeconds.value).toBe(80)
+      expect(interval()).toEqual(intervalOf(0, 90))
+      expect(scheduledNotifications()).toHaveLength(1)
+      expect(scheduledNotifications()[0]).toMatchObject({ title: rest.title, body: target.body, schedule: { at: at(90) } })
+      expect(await getValue('restTimer')).toMatchObject({ next: target.next, notification: { title: rest.title, body: target.body } })
+    })
+
+    it('schedules no notification for a paused rest and announces the new set after the resume', async () => {
+      await startRest(rest)
+      await pauseRest()
+
+      await retargetRest(target)
+
+      expect(restState.value).toMatchObject({ next: target.next, pausedRemaining: 90 })
+      expect(scheduledNotifications()).toEqual([])
+
+      await resumeRest()
+
+      expect(scheduledNotifications()[0]).toMatchObject({ body: target.body })
     })
   })
 

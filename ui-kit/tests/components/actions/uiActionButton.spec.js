@@ -8,6 +8,11 @@ const mountButton = props => mountWithQuasar(UiActionButton, {
 }).wrapper
 
 describe('UiActionButton', () => {
+  it('drops the surface with plain', () => {
+    expect(mountButton().find('[data-test="ui-action-button"]').classes()).not.toContain('ui-action-button--plain')
+    expect(mountButton({ plain: true }).find('[data-test="ui-action-button"]').classes()).toContain('ui-action-button--plain')
+  })
+
   it('renders the label and icon and emits click', async () => {
     const wrapper = mountButton({ icon: icons.action.play })
     const button = wrapper.find('[data-test="ui-action-button"]')

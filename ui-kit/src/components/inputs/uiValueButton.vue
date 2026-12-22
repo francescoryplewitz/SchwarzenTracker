@@ -2,7 +2,7 @@
   <span
     v-if="$props.static"
     class="ui-value-button ui-value-button--static ui-num"
-    :class="{ 'ui-value-button--prefilled': prefilled }"
+    :class="{ 'ui-value-button--prefilled': prefilled, 'ui-value-button--large': size === 'large' }"
     :data-test="testId"
   >
     {{ value }}<small>{{ unit }}</small>
@@ -11,7 +11,7 @@
     v-else
     type="button"
     class="ui-value-button ui-num"
-    :class="{ 'ui-value-button--prefilled': prefilled }"
+    :class="{ 'ui-value-button--prefilled': prefilled, 'ui-value-button--large': size === 'large', 'ui-value-button--plain': plain }"
     :aria-label="`${label} ${value} ${unit}`"
     :data-test="testId"
     @click="$emit('click')"
@@ -37,6 +37,10 @@ export default defineComponent({
     // Display only with the same look (no button, no focus, no click), e.g. the sample of a legend
     // Reserved word in template expressions, so the template reads it through $props
     static: { type: Boolean, default: false },
+    // 'large' shows the number in the title size in a taller capsule, e.g. the one set of a guided step
+    size: { type: String, default: 'default' },
+    // No capsule: the value stands on the page, a thin line below it marks it as tappable
+    plain: { type: Boolean, default: false },
     testId: { type: String, default: 'ui-value-button' }
   },
 
@@ -76,6 +80,25 @@ export default defineComponent({
   box-shadow: inset 0 0 0 1px var(--ui-line-strong);
   color: var(--ui-text-muted);
   font-weight: var(--ui-weight-regular);
+}
+
+.ui-value-button--large {
+  height: 72px;
+  padding: 0 var(--ui-space-large);
+  font-size: var(--ui-font-title);
+  line-height: 72px;
+}
+
+.ui-value-button--plain {
+  border-radius: 0;
+  background: transparent;
+  box-shadow: inset 0 -1px 0 var(--ui-line-strong);
+}
+
+.ui-value-button--large.ui-value-button--plain {
+  min-width: 104px;
+  height: 52px;
+  line-height: 52px;
 }
 
 .ui-value-button--static {

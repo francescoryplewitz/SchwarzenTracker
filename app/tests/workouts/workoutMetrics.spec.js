@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { i18n } from '../../src/i18n/index.js'
 import {
-  buildWorkoutExercises, buildWorkoutSets, exerciseGroups, formatDuration, hasSplitDays, nextOpenSet, openSets, personalRecords, setExerciseName, setProgress, suggestedDayType, workoutDurationMs, workoutVolume
+  buildAddedExercise, buildAddedSet, buildWorkoutExercises, buildWorkoutSets, canAddSet, exerciseGroups, formatDuration, hasSplitDays, isStepDone, nextOpenSet, nextOpenStep,
+  openSets, personalRecords, renumberSets, reorderSets, setExerciseName, setProgress, suggestedDayType, workoutDurationMs, workoutSteps, workoutVolume
 } from '../../src/workouts/workoutMetrics.js'
 
 const bench = { id: 'bench', recommendedRestSeconds: 180 }
@@ -158,6 +159,18 @@ describe('Workout metrics', () => {
       ])
     })
 
+    it('sorts the sets of a group by set number and keeps the exercises in the order of their first set', () => {
+      // Set 3 of bench was added after the curls, set 1 and 2 of the curls swapped places in the list
+      const sets = [
+        set({ id: 'bench-1' }), set({ id: 'curls-2', exerciseId: curls.id, setNumber: 2 }), set({ id: 'curls-1', exerciseId: curls.id }),
+        set({ id: 'bench-3', setNumber: 3 }), set({ id: 'bench-2', setNumber: 2 })
+      ]
+
+      expect(exerciseGroups(sets).map(group => group.sets.map(item => item.id))).toEqual([['bench-1', 'bench-2', 'bench-3'], ['curls-1', 'curls-2']])
+      // The given list keeps its order
+      expect(sets.map(item => item.id)).toEqual(['bench-1', 'curls-2', 'curls-1', 'bench-3', 'bench-2'])
+    })
+
     it('names the exercise of a set and a set without stored exercise as unknown', () => {
       expect(setExerciseName(i18n.global.t, set({ exercise: { name: 'Bankdrücken' } }))).toBe('Bankdrücken')
       expect(setExerciseName(i18n.global.t, set({ exercise: null }))).toBe('Unbekannte Übung')
@@ -193,6 +206,178 @@ describe('Workout metrics', () => {
 
     it('counts done and total sets', () => {
       expect(setProgress(sets)).toEqual({ done: 2, total: 4 })
+    })
+  })
+
+  describe('Open sets in workout order', () => {
+    it('lists a set added to an earlier exercise before the sets of the later exercises', () => {
+      const sets = [
+        set({ id: 'bench-1' }),
+        set({ id: 'curls-1', exerciseId: curls.id, completedAt: null }),
+        set({ id: 'bench-2', setNumber: 2, completedAt: null })
+      ]
+
+      expect(openSets(sets).map(item => item.id)).toEqual(['bench-2', 'curls-1'])
+      expect(nextOpenSet(sets).id).toBe('bench-2')
+      expect(exerciseGroups(openSets(sets)).map(group => group.exerciseId)).toEqual([bench.id, curls.id])
+    })
+  })
+
+  describe('Steps', () => {
+    const open = fields => set({ completedAt: null, ...fields })
+    const workoutExercise = (exercise, fields) => ({ id: `we-${exercise.id}`, exerciseId: exercise.id, warmupRestSeconds: 60, warmupCompletedAt: null, ...fields })
+    const stepsOf = (sets, workoutExercises) => workoutSteps(exerciseGroups(sets, workoutExercises))
+    const keys = steps => steps.map(step => step.key)
+
+    it('lists the warm-up and the sets of every exercise in workout order', () => {
+      const sets = [open({ id: 'bench-1' }), open({ id: 'bench-2', setNumber: 2 }), open({ id: 'curls-1', exerciseId: curls.id })]
+      const groups = exerciseGroups(sets, [workoutExercise(curls), workoutExercise(bench)])
+
+      expect(workoutSteps(groups)).toEqual([
+        { key: 'warmup-we-bench', kind: 'warmup', group: groups[0] },
+        { key: 'bench-1', kind: 'set', group: groups[0], set: sets[0] },
+        { key: 'bench-2', kind: 'set', group: groups[0], set: sets[1] },
+        { key: 'warmup-we-curls', kind: 'warmup', group: groups[1] },
+        { key: 'curls-1', kind: 'set', group: groups[1], set: sets[2] }
+      ])
+    })
+
+    it.each([
+      ['has no warm-up step without a workout exercise', [open({ id: 'a' })], [], ['a']],
+      ['drops a skipped warm-up once a set of the exercise is completed', [set({ id: 'a' }), open({ id: 'b', setNumber: 2 })], [workoutExercise(bench)], ['a', 'b']],
+      ['keeps a done warm-up after completed sets', [set({ id: 'a' })], [workoutExercise(bench, { warmupCompletedAt: '2026-12-10T09:55:00.000Z' })],
+        ['warmup-we-bench', 'a']]
+    ])('%s', (label, sets, workoutExercises, expected) => {
+      expect(keys(stepsOf(sets, workoutExercises))).toEqual(expected)
+    })
+
+    it('knows a done warm-up and a done set', () => {
+      const steps = stepsOf([set({ id: 'a' }), open({ id: 'b', setNumber: 2 })], [workoutExercise(bench, { warmupCompletedAt: '2026-12-10T09:55:00.000Z' })])
+
+      expect(steps.map(isStepDone)).toEqual([true, true, false])
+      expect(isStepDone(stepsOf([open({ id: 'a' })], [workoutExercise(bench)])[0])).toBe(false)
+    })
+
+    describe('Next open step', () => {
+      const sets = [
+        open({ id: 'bench-1' }), set({ id: 'bench-2', setNumber: 2 }), open({ id: 'bench-3', setNumber: 3 }),
+        open({ id: 'curls-1', exerciseId: curls.id }), set({ id: 'curls-2', exerciseId: curls.id, setNumber: 2 })
+      ]
+      // Bench has no warm-up step anymore, the warm-up of the curls is done
+      const steps = stepsOf(sets, [workoutExercise(bench), workoutExercise(curls, { warmupCompletedAt: '2026-12-10T09:55:00.000Z' })])
+
+      it.each([
+        ['the next open step after a step', 'bench-1', 'bench-3'],
+        ['an open step of the next exercise, skipping its done warm-up', 'bench-3', 'curls-1'],
+        ['an earlier open step after the last open one', 'curls-1', 'bench-1'],
+        ['the first open step after the last step', 'curls-2', 'bench-1'],
+        ['the first open step without a known step', null, 'bench-1']
+      ])('finds %s', (label, afterKey, expected) => {
+        expect(nextOpenStep(steps, afterKey).key).toBe(expected)
+      })
+
+      it('finds an open warm-up as next step', () => {
+        const withWarmup = stepsOf([set({ id: 'bench-1' }), open({ id: 'curls-1', exerciseId: curls.id })], [workoutExercise(curls)])
+
+        expect(nextOpenStep(withWarmup, 'bench-1').key).toBe('warmup-we-curls')
+      })
+
+      it('stays on the step when it is the only open one and finds none when all are done', () => {
+        const last = stepsOf([set({ id: 'a' }), open({ id: 'b', setNumber: 2 })], [])
+
+        expect(nextOpenStep(last, 'b').key).toBe('b')
+        expect(nextOpenStep(stepsOf([set({ id: 'a' })], []), 'a')).toBe(null)
+      })
+    })
+  })
+
+  describe('Changes of a running workout', () => {
+    const storedSet = fields => set({ planExerciseId: 'pe', sortOrder: 0, targetWeight: 80, targetMinReps: 6, targetMaxReps: 8, restSeconds: 150, ...fields })
+
+    it('builds an added set with the next number and the sortOrder, targets and values of the last set of the exercise', () => {
+      const [group] = exerciseGroups([storedSet({ id: 'b', setNumber: 2, weight: 82.5, reps: 6, sortOrder: 1 }), storedSet({ id: 'a' })])
+
+      expect(buildAddedSet(group)).toEqual({
+        planExerciseId: 'pe',
+        exerciseId: bench.id,
+        setNumber: 3,
+        sortOrder: 1,
+        weight: 82.5,
+        reps: 6,
+        targetWeight: 80,
+        targetMinReps: 6,
+        targetMaxReps: 8,
+        restSeconds: 150,
+        completedAt: null
+      })
+    })
+
+    it('builds an added exercise with three sets of 8–12 reps, the rest of the exercise and the history of the same set number', () => {
+      const history = [
+        // Sets without plan exercise of another exercise and a set of a plan exercise of this one
+        set({ exerciseId: curls.id, setNumber: 1, weight: 10, reps: 15 }),
+        set({ planExerciseId: 'pe', setNumber: 1, weight: 77.5, reps: 9 }),
+        set({ setNumber: 1, weight: 70, reps: 10 }),
+        set({ setNumber: 3, weight: 0, reps: 0 })
+      ]
+      const expectedSet = fields => ({
+        planExerciseId: null, exerciseId: bench.id, targetWeight: null, targetMinReps: 8, targetMaxReps: 12, restSeconds: 180, completedAt: null, ...fields
+      })
+
+      expect(buildAddedExercise(bench, history, 5)).toEqual({
+        workoutExercise: { exerciseId: bench.id, warmupRestSeconds: 180 },
+        sets: [
+          expectedSet({ setNumber: 1, sortOrder: 5, weight: 77.5, reps: 9 }),
+          expectedSet({ setNumber: 2, sortOrder: 6, weight: null, reps: 12 }),
+          expectedSet({ setNumber: 3, sortOrder: 7, weight: 0, reps: 0 })
+        ]
+      })
+    })
+
+    it('has room for a set up to the highest set number', () => {
+      const setsOf = count => Array.from({ length: count }, (_, index) => storedSet({ setNumber: index + 1 }))
+
+      expect(canAddSet({ sets: setsOf(99) })).toBe(true)
+      expect(canAddSet({ sets: setsOf(100) })).toBe(false)
+    })
+
+    it('rests 90 seconds for an added exercise without a recommended rest', () => {
+      const { workoutExercise, sets } = buildAddedExercise(curls, [], 0)
+
+      expect([workoutExercise.warmupRestSeconds, ...sets.map(item => item.restSeconds)]).toEqual([90, 90, 90, 90])
+    })
+
+    it('numbers the given sets from 1', () => {
+      const sets = [storedSet({ setNumber: 1 }), storedSet({ setNumber: 3 }), storedSet({ setNumber: 4 })]
+
+      renumberSets(sets)
+
+      expect(sets.map(item => item.setNumber)).toEqual([1, 2, 3])
+    })
+
+    it('sorts the sets by the order of the workout exercises and the set number and counts sortOrder from 0', () => {
+      const benchOne = storedSet({ id: 'bench-1', sortOrder: 0 })
+      const curlsOne = storedSet({ id: 'curls-1', exerciseId: curls.id, sortOrder: 1 })
+      const legsOne = storedSet({ id: 'legs-1', exerciseId: 'legs', sortOrder: 2 })
+      const benchTwo = storedSet({ id: 'bench-2', setNumber: 2, sortOrder: 3 })
+      const sets = [benchOne, curlsOne, legsOne, benchTwo]
+      const workoutExercises = [{ id: 'we-bench', exerciseId: bench.id }, { id: 'we-curls', exerciseId: curls.id }, { id: 'we-legs', exerciseId: 'legs' }]
+
+      reorderSets(sets, workoutExercises, ['we-legs', 'we-bench', 'we-curls'])
+
+      // The same objects in the same list
+      expect(sets).toEqual([legsOne, benchOne, benchTwo, curlsOne])
+      expect(sets.map(item => item.sortOrder)).toEqual([0, 1, 2, 3])
+      expect(exerciseGroups(sets).map(group => group.exerciseId)).toEqual(['legs', bench.id, curls.id])
+    })
+
+    it('sorts the exercises that are not listed behind the listed ones in their order', () => {
+      const sets = ['bench', 'curls', 'legs'].map((exerciseId, sortOrder) => storedSet({ id: exerciseId, exerciseId, sortOrder }))
+      const workoutExercises = sets.map(item => ({ id: `we-${item.exerciseId}`, exerciseId: item.exerciseId }))
+
+      reorderSets(sets, workoutExercises, ['we-legs'])
+
+      expect(sets.map(item => [item.exerciseId, item.sortOrder])).toEqual([['legs', 0], ['bench', 1], ['curls', 2]])
     })
   })
 

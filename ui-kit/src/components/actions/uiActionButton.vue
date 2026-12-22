@@ -4,7 +4,7 @@
     no-caps
     :ripple="false"
     class="ui-action-button"
-    :class="[`ui-action-button--${tone}`, { 'ui-action-button--block': block, 'ui-action-button--pill': pill }]"
+    :class="[`ui-action-button--${tone}`, { 'ui-action-button--block': block, 'ui-action-button--pill': pill, 'ui-action-button--plain': plain }]"
     :icon="icon"
     :icon-right="iconRight"
     :label="label"
@@ -41,7 +41,10 @@ export default defineComponent({
     to: { type: [String, Object], default: undefined },
     block: { type: Boolean, default: false },
     // Compact capsule for the header row or a toast, e.g. "Fertig" next to icon buttons
-    pill: { type: Boolean, default: false }
+    pill: { type: Boolean, default: false },
+    // Text button without surface and edge for a quiet secondary action, e.g. the footer of a card: muted with
+    // tone secondary, accent with primary, red with negative
+    plain: { type: Boolean, default: false }
   },
 
   emits: ['click']
@@ -109,5 +112,22 @@ export default defineComponent({
   background: transparent;
   color: var(--ui-text-muted);
   box-shadow: inset 0 0 0 1px var(--ui-line);
+}
+
+// After the tones: no surface, the tone only colours the text
+.q-btn.ui-action-button--plain {
+  min-height: var(--ui-touch-min);
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--ui-text-muted);
+}
+
+.q-btn.ui-action-button--plain.ui-action-button--primary {
+  color: var(--ui-accent-text);
+}
+
+.q-btn.ui-action-button--plain.ui-action-button--negative {
+  color: var(--ui-negative);
 }
 </style>

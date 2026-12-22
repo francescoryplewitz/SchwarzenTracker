@@ -21,6 +21,10 @@ describe('UiIconButton', () => {
     expect(wrapper.emitted('click')).toHaveLength(1)
   })
 
+  it.each(['outline', 'tint', 'solid', 'plain'])('shows the variant %s', (variant) => {
+    expect(mountButton({ variant }).classes()).toContain(`ui-icon-button--${variant}`)
+  })
+
   it('shows the label as tooltip on hover', async () => {
     const wrapper = mountButton()
 

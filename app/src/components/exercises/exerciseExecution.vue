@@ -1,6 +1,6 @@
 <template>
   <ui-list-group
-    v-if="steps.length > 0 || !exercise.isSystem"
+    v-if="steps.length > 0 || editable"
     :caption="t('exercises.detail.execution')"
     test-id="exercise-execution"
   >
@@ -14,7 +14,7 @@
       :test-id="`exercise-execution-step-${index + 1}`"
     />
     <ui-list-row
-      v-if="!exercise.isSystem"
+      v-if="editable"
       :label="t('exercises.detail.editExecution')"
       :description="steps.length === 0 ? t('exercises.detail.executionEmpty') : undefined"
       :icon="icons.action.edit"
@@ -24,7 +24,7 @@
     />
   </ui-list-group>
   <ui-sheet
-    v-if="!exercise.isSystem"
+    v-if="editable"
     v-model="editOpen"
     :title="t('exercises.detail.execution')"
     :close-label="t('exercises.close')"
@@ -56,7 +56,9 @@ export default defineComponent({
   components: { UiListGroup, UiListRow, UiSheet, UiTextInput },
 
   props: {
-    exercise: { type: Object, required: true }
+    exercise: { type: Object, required: true },
+    // Steps only, without the edit row and sheet (exercise details in the running workout)
+    readonly: { type: Boolean, default: false }
   },
 
   setup (props) {
@@ -72,8 +74,9 @@ export default defineComponent({
     const dirtyGuard = useDirtyGuard({ fieldPatch })
 
     const steps = computed(() => toSteps(exercise.value.description))
+    const editable = computed(() => !exercise.value.isSystem && !props.readonly)
 
-    return { t, icons, editOpen, fieldPatch, dirtyGuard, steps }
+    return { t, icons, editOpen, fieldPatch, dirtyGuard, steps, editable }
   }
 })
 </script>

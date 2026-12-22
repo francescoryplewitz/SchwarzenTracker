@@ -69,11 +69,11 @@
       :plan="plan"
       @add="pickerOpen = true"
     />
-    <plan-exercise-picker-sheet
+    <exercise-picker-sheet
       v-if="!plan.isSystem"
       v-model="pickerOpen"
-      :plan="plan"
-      @added="openPlanExercise"
+      :title="t('plans.detail.addExercise')"
+      @pick="addExercise"
     />
     <start-workout-sheet
       v-model="startOpen"
@@ -116,12 +116,12 @@ import { computed, defineComponent, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { UiActionButton, UiActionMenu, UiAppPage, UiConfirmDialog, UiEmptyState, UiIconButton, icons } from '@schwarzentracker/ui-kit'
-import { copyPlan, deletePlan, getPlan, setPlanFavorite } from '../plans/planStore.js'
+import { addPlanExercise, copyPlan, deletePlan, getPlan, setPlanFavorite } from '../plans/planStore.js'
 import { lastSyncedAt } from '../offline/sync.js'
 import PlanMuscleCard from '../components/plans/planMuscleCard.vue'
 import PlanGeneral from '../components/plans/planGeneral.vue'
 import PlanExerciseList from '../components/plans/planExerciseList.vue'
-import PlanExercisePickerSheet from '../components/plans/planExercisePickerSheet.vue'
+import ExercisePickerSheet from '../components/exercises/exercisePickerSheet.vue'
 import PlanOrderList from '../components/plans/planOrderList.vue'
 import { planOverview } from '../components/plans/planOptions.js'
 import StartWorkoutSheet from '../components/workouts/startWorkoutSheet.vue'
@@ -139,7 +139,7 @@ export default defineComponent({
     PlanMuscleCard,
     PlanGeneral,
     PlanExerciseList,
-    PlanExercisePickerSheet,
+    ExercisePickerSheet,
     PlanOrderList,
     StartWorkoutSheet
   },
@@ -215,7 +215,11 @@ export default defineComponent({
       }
     }
 
-    const openPlanExercise = planExercise => router.push(`/plans/${props.id}/exercises/${planExercise.id}`)
+    // Adds with the default targets (#19) and opens the plan exercise
+    const addExercise = async (exercise) => {
+      const planExercise = await addPlanExercise(plan.value, exercise)
+      router.push(`/plans/${props.id}/exercises/${planExercise.id}`)
+    }
 
     return {
       t,
@@ -232,7 +236,7 @@ export default defineComponent({
       remove,
       endSorting,
       selectAction,
-      openPlanExercise,
+      addExercise,
       setPlanFavorite
     }
   }

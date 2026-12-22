@@ -1,7 +1,7 @@
 <template>
   <div
     class="muscle-map"
-    :class="{ 'muscle-map--interactive': interactive }"
+    :class="{ 'muscle-map--interactive': interactive, 'muscle-map--compact': compact || mini, 'muscle-map--mini': mini }"
     :data-test="testId"
   >
     <div
@@ -52,7 +52,10 @@
             />
           </g>
         </svg>
-        <figcaption class="ui-eyebrow muscle-map__caption">
+        <figcaption
+          v-if="!compact && !mini"
+          class="ui-eyebrow muscle-map__caption"
+        >
           {{ view.label }}
         </figcaption>
       </figure>
@@ -140,6 +143,10 @@ export default defineComponent({
     selected: { type: String, default: null },
     interactive: { type: Boolean, default: false },
     showLegend: { type: Boolean, default: false },
+    // Preview: figures in 56 x 160 without captions
+    compact: { type: Boolean, default: false },
+    // Thumbnail for a list entry: figures in 20 x 56 without captions
+    mini: { type: Boolean, default: false },
     // dots: names of the active muscles; bars: name, bar relative to the largest value and the value
     legend: {
       type: String,
@@ -221,6 +228,28 @@ export default defineComponent({
   width: 104px;
   height: 296px;
   overflow: visible;
+}
+
+.muscle-map--compact {
+  .muscle-map__figures {
+    gap: var(--ui-space-small);
+  }
+
+  .muscle-map__svg {
+    width: 56px;
+    height: 160px;
+  }
+}
+
+.muscle-map--mini {
+  .muscle-map__figures {
+    gap: calc(var(--ui-space-small) / 2);
+  }
+
+  .muscle-map__svg {
+    width: 20px;
+    height: 56px;
+  }
 }
 
 .muscle-map__silhouette {

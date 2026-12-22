@@ -177,4 +177,57 @@ describe('UiTimerBar', () => {
       expect(wrapper.emitted('update:expanded')).toEqual([[false]])
     })
   })
+
+  describe('Actions', () => {
+    const slots = {
+      start: '<i data-test="start" />',
+      action: '<i data-test="action" />'
+    }
+    const mountActions = (props, used = slots) => mountWithQuasar(UiTimerBar, {
+      props: { duration: '0:05:30', expanded: false, ...labels, ...props },
+      slots: used
+    }).wrapper
+
+    it('without the slots: is the plain capsule without places and hairlines', () => {
+      const wrapper = mountBar(rest)
+
+      expect(wrapper.classes()).not.toContain('ui-timer-bar--actions')
+      expect(wrapper.find('.ui-timer-bar__side').exists()).toBe(false)
+      expect(wrapper.find('.ui-timer-bar__rule').exists()).toBe(false)
+    })
+
+    it('shows start, the timer and the action as three groups with a hairline between them', () => {
+      const wrapper = mountActions()
+
+      expect(wrapper.classes()).toContain('ui-timer-bar--actions')
+      expect(Array.from(wrapper.element.children, child => child.className)).toEqual([
+        'ui-timer-bar__side', 'ui-timer-bar__rule', 'ui-timer-bar__timer', 'ui-timer-bar__rule', 'ui-timer-bar__side'
+      ])
+      expect(wrapper.find('.ui-timer-bar__side [data-test="start"]').exists()).toBe(true)
+      expect(wrapper.find('.ui-timer-bar__side:last-child [data-test="action"]').exists()).toBe(true)
+      expect(wrapper.find('.ui-timer-bar__timer [data-test="ui-timer-bar-duration"]').text()).toBe('0:05:30')
+      expect(wrapper.find('.ui-timer-bar__timer [data-test="ui-timer-bar-toggle"]').exists()).toBe(true)
+    })
+
+    it('keeps the rest inside the timer group', () => {
+      const wrapper = mountActions(rest)
+
+      expect(wrapper.find('.ui-timer-bar__timer [data-test="ui-timer-bar-value"]').text()).toBe('01:24')
+    })
+
+    it('is a bar with one hairline when only start is used', () => {
+      const wrapper = mountActions({}, { start: slots.start })
+
+      expect(wrapper.classes()).toContain('ui-timer-bar--actions')
+      expect(wrapper.findAll('.ui-timer-bar__rule')).toHaveLength(1)
+      expect(wrapper.findAll('.ui-timer-bar__side')).toHaveLength(1)
+    })
+
+    it('leaves the slots out of the expanded panel', () => {
+      const wrapper = mountActions({ ...rest, expanded: true })
+
+      expect(wrapper.find('[data-test="action"]').exists()).toBe(false)
+      expect(wrapper.find('[data-test="start"]').exists()).toBe(false)
+    })
+  })
 })

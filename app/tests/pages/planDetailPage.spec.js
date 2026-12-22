@@ -142,7 +142,7 @@ describe('PlanDetailPage', () => {
       const { router } = await mountPage(`/plans/${ownPlan.id}`)
 
       await click('[data-test="plan-exercise-add"]')
-      await click(`[data-test="plan-picker-row-${legExtension.id}"]`)
+      await click(`[data-test="exercise-picker-row-${legExtension.id}"]`)
 
       const [entry] = await listEntries()
       expect(entry).toMatchObject({ kind: 'planExerciseCreate', parentId: ownPlan.id, payload: { exerciseId: legExtension.id, sortOrder: 3 } })

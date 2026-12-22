@@ -32,11 +32,12 @@ export default defineComponent({
   props: {
     label: { type: String, required: true },
     icon: { type: String, required: true },
-    // outline: thin rim, the default for every header and inline action; tint: mint, the one highlighted action
+    // outline: thin rim, the default for every header and inline action; tint: mint, the one highlighted action;
+    // solid: the main action as an icon; plain: no frame, only on a bar that is a surface itself (UiTimerBar)
     variant: {
       type: String,
       default: 'outline',
-      validator: value => ['tint', 'outline'].includes(value)
+      validator: value => ['tint', 'outline', 'solid', 'plain'].includes(value)
     },
     count: { type: Number, default: 0 },
     active: { type: Boolean, default: false },
@@ -79,6 +80,15 @@ export default defineComponent({
   background: color-mix(in srgb, var(--ui-button-tone) 22%, transparent);
   color: var(--ui-button-tone);
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ui-button-tone) 45%, transparent);
+}
+
+.q-btn.ui-icon-button--solid {
+  background: var(--ui-primary-bg);
+  color: var(--ui-primary-on);
+}
+
+.q-btn.ui-icon-button--plain {
+  background: transparent;
 }
 
 @each $tone in positive, warning, negative {

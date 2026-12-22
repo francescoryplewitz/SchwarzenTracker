@@ -23,9 +23,9 @@ function runningWorkout () {
     pausedAt: null,
     totalPausedMs: 60000,
     sets: [
-      { id: 'set-1', setNumber: 1, exercise: benchPress, completedAt: null },
-      { id: 'set-2', setNumber: 2, exercise: benchPress, completedAt: null },
-      { id: 'set-3', setNumber: 1, exercise: null, completedAt: null }
+      { id: 'set-1', exerciseId: 'bench', setNumber: 1, exercise: benchPress, completedAt: null },
+      { id: 'set-2', exerciseId: 'bench', setNumber: 2, exercise: benchPress, completedAt: null },
+      { id: 'set-3', exerciseId: 'unknown', setNumber: 1, exercise: null, completedAt: null }
     ]
   })
 }

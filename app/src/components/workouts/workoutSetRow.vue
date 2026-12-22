@@ -30,19 +30,16 @@
     :class="{ 'workout-set-row--missed': missed }"
     :data-test="testId"
   >
-    <span
-      class="workout-set-row__number ui-num"
-      :data-test="`${testId}-number`"
-    >{{ number }}</span>
-    <span
-      class="workout-set-row__target"
-      :data-test="`${testId}-target`"
-    >
-      <template v-if="targetText">
-        <span class="workout-set-row__target-label">{{ targetLabel }}</span>{{ targetText }}
-      </template>
+    <span class="workout-set-row__label">
+      <span :data-test="`${testId}-number`">{{ label }}</span>
+      <span
+        v-if="targetText"
+        class="workout-set-row__target"
+        :data-test="`${testId}-target`"
+      >{{ targetText }}</span>
     </span>
     <ui-value-button
+      plain
       :value="weightText"
       :unit="weightUnit"
       :label="weightLabel"
@@ -55,6 +52,7 @@
       aria-hidden="true"
     >×</span>
     <ui-value-button
+      plain
       :value="repsText"
       :unit="repsUnit"
       :label="repsLabel"
@@ -75,7 +73,8 @@
 import { defineComponent } from 'vue'
 import { UiCheckButton, UiIcon, UiValueButton, icons } from '@schwarzentracker/ui-kit'
 
-// One set of an exercise: in the running workout number, target, weight and reps (kit value buttons) and the kit check;
+// One set of an exercise: in the running workout its label ("Satz 1"; below it the target while the sets of the
+// exercise differ in it), weight and reps as kit value buttons without frame and the kit check;
 // readonly as summary line "1. 80 kg × 8" with record or missed note
 export default defineComponent({
   name: 'WorkoutSetRow',
@@ -91,7 +90,8 @@ export default defineComponent({
     weightPrefilled: { type: Boolean, default: false },
     repsPrefilled: { type: Boolean, default: false },
     complete: { type: Boolean, default: false },
-    targetLabel: { type: String, default: undefined },
+    // "Satz 1", in the running workout
+    label: { type: String, default: undefined },
     targetText: { type: String, default: undefined },
     weightLabel: { type: String, default: undefined },
     repsLabel: { type: String, default: undefined },
@@ -121,39 +121,29 @@ export default defineComponent({
 
 .workout-set-row--edit {
   display: grid;
-  grid-template-columns: 26px minmax(0, 1fr) 84px 12px 76px var(--ui-touch-min);
+  grid-template-columns: minmax(0, 1fr) 84px 12px 76px var(--ui-touch-min);
   align-items: center;
   gap: var(--ui-space-small);
   min-height: var(--ui-row-height);
 }
 
-.workout-set-row--edit + .workout-set-row--edit {
-  border-top: 1px solid var(--ui-line);
+.workout-set-row__label {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
 }
 
+.workout-set-row__target {
+  color: var(--ui-text-muted);
+}
+
+// Icon of the warm-up row
 .workout-set-row__number {
   display: grid;
   place-items: center;
   width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--ui-text-muted) 14%, transparent);
-}
-
-.workout-set-row--missed .workout-set-row__number {
-  background: var(--ui-warning-soft);
-  color: var(--ui-warning);
-}
-
-.workout-set-row__target {
-  min-width: 0;
-  overflow: hidden;
   color: var(--ui-text-muted);
-  line-height: 1.25;
-}
-
-.workout-set-row__target-label {
-  display: block;
+  font-size: 20px;
 }
 
 .workout-set-row__times,

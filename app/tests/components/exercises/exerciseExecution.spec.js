@@ -14,8 +14,8 @@ const [systemExercise, ownExercise] = exerciseSnapshot
 const query = selector => document.querySelector(selector)
 const steps = wrapper => wrapper.findAll('[data-test^="exercise-execution-step-"][data-test$="-description"]').map(step => step.text())
 
-const mountExecution = async (exercise) => {
-  const { wrapper } = mountWithQuasar(ExerciseExecution, { props: { exercise: reactive(exercise) }, attachTo: document.body })
+const mountExecution = async (exercise, props = {}) => {
+  const { wrapper } = mountWithQuasar(ExerciseExecution, { props: { exercise: reactive(exercise), ...props }, attachTo: document.body })
   await flushPromises()
   return wrapper
 }
@@ -54,6 +54,20 @@ describe('ExerciseExecution', () => {
 
     expect(steps(wrapper)).toEqual([])
     expect(wrapper.find('[data-test="exercise-execution-edit-description"]').text()).toBe('Noch keine Schritte beschrieben')
+  })
+
+  it('shows only the steps of an own exercise when it is read only', async () => {
+    const exercise = await createExercise({ name: 'Ausfallschritte', category: 'COMPOUND', description: 'Mache einen großen Schritt' })
+    const wrapper = await mountExecution(exercise, { readonly: true })
+
+    expect(steps(wrapper)).toEqual(['Mache einen großen Schritt'])
+    expect(wrapper.find('[data-test="exercise-execution-edit"]').exists()).toBe(false)
+  })
+
+  it('hides the group of an own exercise without description when it is read only', async () => {
+    const wrapper = await mountExecution(await getExercise(ownExercise.id), { readonly: true })
+
+    expect(wrapper.find('[data-test="exercise-execution"]').exists()).toBe(false)
   })
 
   it('saves the edited description when the sheet closes', async () => {

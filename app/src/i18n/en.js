@@ -73,7 +73,12 @@ export default {
       workoutPatch: 'Workout changed',
       workoutDelete: 'Workout deleted',
       workoutSetPatch: 'Set changed',
-      workoutExercisePatch: 'Warm-up changed'
+      workoutExercisePatch: 'Warm-up changed',
+      workoutOrderPatch: 'Order changed',
+      workoutSetCreate: 'Set added',
+      workoutSetDelete: 'Set removed',
+      workoutExerciseCreate: 'Exercise added',
+      workoutExerciseDelete: 'Exercise removed'
     },
     titles: {
       workoutSet: '{exercise} · Set {number}'
@@ -152,6 +157,9 @@ export default {
     emptyDescription: 'Create your first exercise.',
     noResultsTitle: 'No matches',
     noResultsDescription: 'No exercise matches your search and filters.',
+    picker: {
+      emptyDescription: 'No exercise matches your search.'
+    },
     filters: {
       title: 'Filter',
       muscleGroups: 'Muscle group',
@@ -284,12 +292,6 @@ export default {
       reps: '{sets} × {reps}',
       weight: '{weight} kg',
       rest: '{time} rest'
-    },
-    picker: {
-      title: 'Add exercise',
-      search: 'Search exercises',
-      emptyTitle: 'No matches',
-      emptyDescription: 'No exercise matches your search.'
     },
     order: {
       title: 'Order',

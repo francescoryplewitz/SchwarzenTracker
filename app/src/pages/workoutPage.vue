@@ -3,23 +3,26 @@
     v-if="workout && running"
     :title="workout.planName"
   >
-    <template #start>
-      <ui-icon-button
-        :label="t('workout.back')"
-        :icon="icons.navigation.back"
-        data-test="workout-back"
-        @click="back"
-      />
-    </template>
     <template #actions>
+      <ui-icon-button
+        :variant="view === 'overview' ? 'tint' : 'outline'"
+        :label="t(view === 'overview' ? 'workout.views.guided' : 'workout.views.overview')"
+        :icon="icons.data.list"
+        data-test="workout-view"
+        @click="active.setView(view === 'overview' ? 'guided' : 'overview')"
+      />
       <ui-action-button
         pill
+        tone="secondary"
         :label="t('workout.end')"
         data-test="workout-end"
         @click="end"
       />
     </template>
-    <template #badges>
+    <template
+      v-if="view === 'overview'"
+      #badges
+    >
       <ui-status-badge
         v-if="workout.dayType"
         tone="info"
@@ -36,11 +39,21 @@
       <workout-timer-bar
         v-model:expanded="restOpen"
         :workout="workout"
+        :guided="view === 'guided' && active != null"
+        :step="active?.currentStep"
+        :addable="view === 'overview' && active?.editable"
         @toggle="togglePause"
+        @leave="back"
+        @check="active.checkStep()"
+        @finish="end"
+        @add-exercise="active.pickExercise()"
       />
     </template>
     <workout-active
+      ref="active"
       :workout="workout"
+      :view="view"
+      @update:view="setView"
       @abandon="abandonOpen = true"
       @resume="togglePause"
       @rest="restOpen = $event"
@@ -136,7 +149,7 @@
 
 <script>
 import { computed, defineComponent, ref, watch } from 'vue'
-import { useRouter } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import {
   UiActionButton, UiActionMenu, UiAppPage, UiConfirmDialog, UiEmptyState, UiIconButton, UiListGroup, UiListRow, UiStatusBadge, icons
@@ -150,11 +163,14 @@ import WorkoutActive from '../components/workouts/workoutActive.vue'
 import WorkoutSummary from '../components/workouts/workoutSummary.vue'
 import WorkoutTimerBar from '../components/workouts/workoutTimerBar.vue'
 
-// Running workout (UI-17) with day and status badges under the title and the permanent timer bar (UI-01 V1: floating
-// capsule with duration and pause, its rest expanded after a checked set or warm-up), or, once completed or abandoned,
-// its summary (UI-19). The page owns pause and resume (a pause ends a running rest, #31). "Beenden" with open sets asks
-// first (#15), finishing and abandoning end the rest timer; right after finishing the summary shows "Fertig" instead of
-// back and menu. A running workout is handed to the Live Activity, which follows it also after the page is left.
+// Running workout (UI-17) with day and status badges under the title (overview only, UI-04) and the permanent timer bar (UI-01 V1: floating
+// capsule with duration and pause, its rest expanded after a set or warm-up checked in the overview), or, once completed or abandoned,
+// its summary (UI-19). The running workout has two views: the guided one and, as `?view=overview` in the route, the
+// overview (#10), switched by the list button in the title row (tinted while the overview shows); "Beenden" is a neutral capsule, the one mint button belongs to the step of the guided view (#13)
+// and sits with back and forward in the timer bar (UI-05 V1).
+// The page owns pause and resume (a pause ends a running rest, #31). "Beenden" with open sets asks first (#15),
+// finishing and abandoning end the rest timer; right after finishing the summary shows "Fertig" instead of back and
+// menu. A running workout is handed to the Live Activity, which follows it also after the page is left.
 export default defineComponent({
   name: 'WorkoutPage',
 
@@ -179,6 +195,7 @@ export default defineComponent({
 
   setup (props) {
     const { t } = useI18n()
+    const route = useRoute()
     const router = useRouter()
     // undefined while loading, null when the workout is not stored (e.g. deleted)
     const workout = ref(undefined)
@@ -187,9 +204,15 @@ export default defineComponent({
     const finishOpen = ref(false)
     const deleteOpen = ref(false)
     const restOpen = ref(false)
+    // workoutActive.vue: the timer bar shows and moves its current step in the guided view
+    const active = ref(null)
 
     const running = computed(() => [WORKOUT_STATUSES.inProgress, WORKOUT_STATUSES.paused].includes(workout.value.status))
     const paused = computed(() => workout.value.status === WORKOUT_STATUSES.paused)
+    const view = computed(() => (route.query.view === 'overview' ? 'overview' : 'guided'))
+
+    // Replace: switching the view adds no history entry, back still leaves the workout
+    const setView = value => router.replace({ query: value === 'overview' ? { view: value } : {} })
 
     watch(() => props.id, async () => {
       workout.value = await getWorkout(props.id)
@@ -240,8 +263,11 @@ export default defineComponent({
       finishOpen,
       deleteOpen,
       restOpen,
+      active,
       running,
       paused,
+      view,
+      setView,
       menuActions,
       WORKOUT_STATUSES,
       back,

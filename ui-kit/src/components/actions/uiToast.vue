@@ -88,6 +88,11 @@ export default defineComponent({
   bottom: calc(env(safe-area-inset-bottom) + var(--ui-space-small) + 64px + var(--ui-space-small));
 }
 
+// Above a floating element of the page (e.g. the timer capsule, 64px), which sits where the toast would
+.ui-app-frame:has(.ui-app-page__floating) .ui-toast {
+  bottom: calc(var(--ui-app-frame-bottom-inset) + 64px + var(--ui-space-small));
+}
+
 // Solid raised surface like the action menu
 .ui-toast__panel {
   display: flex;
