@@ -4,7 +4,6 @@ global.Logger = require('./server/logger')
 const LOG = new Logger('SERVER')
 const express = require('express')
 const bodyParser = require('body-parser')
-const useragent = require('express-useragent')
 
 const app = express()
 app.set('trust proxy', 1)
@@ -14,7 +13,6 @@ const registerRoutes = require('./routes/index')
 const registerHeaders = require('./server/headers')
 const registerAuthentication = require('./server/authentication/index')
 const registerAppContract = require('./server/app-contract')
-const registerProduction = require('./server/production')
 const { apiLimiter } = require('./server/rate-limit')
 const { handleUnexpectedError, sendNotFoundError } = require('./server/api-errors')
 const dg = require('./data/data-generator')
@@ -30,14 +28,12 @@ const registerTestShutdown = (server) => {
 }
 
 const startServer = async () => {
-  app.use(useragent.express())
   app.use(bodyParser.json({ limit: '50mb' }))
   app.use((req, _res, next) => {
     LOG.http(req)
     next()
   })
 
-  registerProduction(app)
   registerHeaders(app)
   app.use(apiLimiter)
   registerAppContract(app)

@@ -1,5 +1,5 @@
 const { randomUUID } = require('crypto')
-const { workoutRecordMatcher, workoutSetRecordMatcher } = require('./matchers/workouts')
+const { workoutRecordMatcher, workoutSetRecordMatcher, workoutExerciseRecordMatcher } = require('./matchers/workouts')
 const { validateAgainstMatcher } = require('./matchers/exercises')
 
 const { GET, POST, PATCH, DELETE } = server.httpOperations()
@@ -13,6 +13,7 @@ const expectMatch = (data, matcher) => {
 const expectWorkoutRecord = (workout) => {
   expectMatch(workout, workoutRecordMatcher)
   workout.sets.forEach(set => expectMatch(set, workoutSetRecordMatcher))
+  workout.exercises.forEach(workoutExercise => expectMatch(workoutExercise, workoutExerciseRecordMatcher))
 }
 
 describe('Workout API Contract Tests', () => {
@@ -48,7 +49,8 @@ describe('Workout API Contract Tests', () => {
           targetMaxReps: 12,
           restSeconds: 90,
           completedAt: new Date().toISOString()
-        }]
+        }],
+        exercises: [{ id: randomUUID(), exerciseId: planExercise.exerciseId, warmupRestSeconds: 120 }]
       })
       expect(result.status).to.equal(201)
       expectWorkoutRecord(result.data)
@@ -56,18 +58,19 @@ describe('Workout API Contract Tests', () => {
     })
 
     it('should return the stored workout record for a resend', async () => {
-      const result = await POST('/workouts', { id: workout.id, planName: 'Resend', startedAt: workout.startedAt, sets: [] })
+      const result = await POST('/workouts', { id: workout.id, planName: 'Resend', startedAt: workout.startedAt, sets: [], exercises: [] })
       expect(result.status).to.equal(200)
       expectWorkoutRecord(result.data)
     })
   })
 
   describe('GET /workouts/snapshot', () => {
-    it('should return workout records with their sets', async () => {
+    it('should return workout records with their sets and exercises', async () => {
       const result = await GET('/workouts/snapshot')
       expect(result.status).to.equal(200)
       expect(result.data).to.be.an('array').that.is.not.empty
       expect(result.data[0].sets).to.not.be.empty
+      expect(result.data[0].exercises).to.not.be.empty
       result.data.forEach(expectWorkoutRecord)
     })
   })
@@ -85,6 +88,14 @@ describe('Workout API Contract Tests', () => {
       const result = await PATCH(`/workouts/${workout.id}/sets/${workout.sets[0].id}`, { weight: null, reps: 8, completedAt: null })
       expect(result.status).to.equal(200)
       expectMatch(result.data, workoutSetRecordMatcher)
+    })
+  })
+
+  describe('PATCH /workouts/:id/exercises/:workoutExerciseId', () => {
+    it('should return the updated workout exercise record', async () => {
+      const result = await PATCH(`/workouts/${workout.id}/exercises/${workout.exercises[0].id}`, { warmupCompletedAt: new Date().toISOString() })
+      expect(result.status).to.equal(200)
+      expectMatch(result.data, workoutExerciseRecordMatcher)
     })
   })
 

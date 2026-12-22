@@ -54,7 +54,7 @@ describe('App contract header', () => {
   })
 
   describe('exempt paths', () => {
-    for (const path of ['/health', '/version', '/device', '/dev/test/user-only']) {
+    for (const path of ['/health', '/version', '/dev/test/user-only']) {
       it(`should serve ${path} without header`, async () => {
         const result = await GET(path, '/api', jsonOnly)
         expect(result.status).to.equal(200)

@@ -74,6 +74,7 @@ model Exercise {
   exerciseNotes ExerciseNote[]
   planExercises PlanExercise[]
   workoutSets   WorkoutSet[]
+  workoutExercises WorkoutExercise[]
 }
 
 // Every note of a user on an exercise, the device sends id and createdAt
@@ -211,6 +212,8 @@ model PlanExercise {
   maxReps      Int      @default(12)
   targetWeight Float?
   restSeconds  Int?
+  // Pause nach dem Aufwärmen (in Sekunden), null = die Satzpause gilt
+  warmupRestSeconds Int?
   notes        String?  @db.Text
 
   workoutSets  WorkoutSet[]
@@ -252,11 +255,30 @@ model Workout {
   totalPausedMs Int           @default(0) // Akkumulierte Pausenzeit
 
   sets          WorkoutSet[]
+  exercises     WorkoutExercise[]
 
   createdAt     DateTime      @default(now())
   updatedAt     DateTime      @updatedAt
 
   @@index([userId])
+}
+
+// Aufwärmen je Übung eines Workouts, die Id kommt vom Gerät
+model WorkoutExercise {
+  id                String    @id
+  workoutId         String
+  workout           Workout   @relation(fields: [workoutId], references: [id], onDelete: Cascade)
+  exerciseId        String
+  exercise          Exercise  @relation(fields: [exerciseId], references: [id])
+
+  warmupRestSeconds Int       // Snapshot aus dem Plan
+  warmupCompletedAt DateTime?
+
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  @@unique([workoutId, exerciseId])
+  @@index([workoutId])
 }
 
 model WorkoutSet {

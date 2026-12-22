@@ -46,18 +46,22 @@
               />
             </ui-list-group>
             <template #floating>
-              <ui-rest-timer
-                :remaining-seconds="108"
-                :total-seconds="150"
-                :running="true"
+              <ui-timer-bar
+                duration="0:05:30"
+                :rest-remaining-seconds="108"
+                :rest-total-seconds="150"
+                rest-running
                 :expanded="false"
-                label="Pause"
+                pause-label="Pausieren"
+                resume-label="Fortsetzen"
+                duration-label="Läuft seit"
+                rest-label="Pause"
                 total-label="von"
                 minus-label="−15 s"
                 plus-label="+15 s"
                 skip-label="Überspringen"
-                pause-label="Pausieren"
-                resume-label="Fortsetzen"
+                rest-pause-label="Pause anhalten"
+                rest-resume-label="Pause fortsetzen"
                 collapse-label="Zuklappen"
               />
             </template>
@@ -81,7 +85,7 @@ import { icons } from '../../src/constants/icons.js'
 import { UiIconButton, UiStatusBadge } from '../../src/components/actions/index.js'
 import { UiNavPill } from '../../src/components/navigation/index.js'
 import { UiAppFrame, UiAppPage, UiListGroup, UiListRow } from '../../src/components/surfaces/index.js'
-import { UiRestTimer } from '../../src/components/tracker/index.js'
+import { UiTimerBar } from '../../src/components/tracker/index.js'
 
 const navItems = [
   { value: 'training', label: 'Training', icon: icons.navigation.training },
@@ -95,7 +99,7 @@ const rows = Array.from({ length: 12 }, (value, index) => index + 1)
 export default defineComponent({
   name: 'AppFrameSection',
   title: 'App-Rahmen',
-  components: { UiAppFrame, UiAppPage, UiIconButton, UiListGroup, UiListRow, UiNavPill, UiRestTimer, UiStatusBadge },
+  components: { UiAppFrame, UiAppPage, UiIconButton, UiListGroup, UiListRow, UiNavPill, UiStatusBadge, UiTimerBar },
   setup () {
     const page = ref('training')
     const currentItem = computed(() => navItems.find(item => item.value === page.value))

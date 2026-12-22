@@ -72,7 +72,8 @@ export default {
       workoutCreate: 'Workout gestartet',
       workoutPatch: 'Workout geändert',
       workoutDelete: 'Workout gelöscht',
-      workoutSetPatch: 'Satz geändert'
+      workoutSetPatch: 'Satz geändert',
+      workoutExercisePatch: 'Aufwärmen geändert'
     },
     titles: {
       workoutSet: '{exercise} · Satz {number}'
@@ -312,6 +313,7 @@ export default {
       restUnit: 'min',
       restDefault: 'Standard',
       restDefaultValue: 'Standard · {time}',
+      warmupRest: 'Aufwärm-Pause',
       day: 'Trainingstag',
       note: 'Notiz',
       view: 'Übung ansehen',
@@ -408,7 +410,20 @@ export default {
   ...statisticsTexts,
   restTimer: {
     notificationTitle: 'Pause vorbei',
+    warmupNotificationTitle: 'Aufwärm-Pause vorbei',
     notificationBody: 'Zeit für Satz {number} · {exercise}'
+  },
+  workoutActivity: {
+    running: 'Training läuft',
+    paused: 'Training pausiert',
+    elapsed: 'Training',
+    sets: '{done}/{total} Sätze',
+    next: 'Nächster Satz',
+    nextSet: 'Satz {number} · {exercise}',
+    rest: 'Pause',
+    warmupRest: 'Aufwärm-Pause',
+    restDone: 'Pause vorbei',
+    restDoneNext: 'Jetzt dran'
   },
   errors: {
     AUTHENTICATION_REQUIRED: 'Bitte melde Dich an.',

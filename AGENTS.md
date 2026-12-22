@@ -42,7 +42,7 @@
 - Use camelCase for variables and functions.
 - Use PascalCase for classes.
 - Use kebab-case for file names in `srv/`.
-- Use camelCase for file names in `frontend/`.
+- Use camelCase for file names in `app/`.
 - Use single quotes for strings.
 - Do not use semicolons unless absolutely necessary.
 - Avoid bloated methods. Break complex logic into small, single-purpose helper functions.
@@ -55,7 +55,7 @@
 - Vue components always have multi-word names (`vue/multi-word-component-names`).
 - Never add `// eslint-disable` or `// eslint-disable-next-line`. If ESLint reports an error, fix the code pattern.
 - Never show server error messages to the user. Map the error `code` from the API to a fixed German text.
-- The frontend is the mobile app in `app/` (Vite, Quasar, Capacitor for iOS and Android). The old `frontend/` is reference material only until Etappe 7 and is no longer developed.
+- The frontend is the mobile app in `app/` (Vite, Quasar, Capacitor for iOS and Android).
 - New UI is built only from the UI kit `ui-kit/` (`@schwarzentracker/ui-kit`). Entry point: `ui-kit/ai-instructions/index.md`.
 - App data is read from the local store and written through the offline outbox, never with direct API calls from pages (`.ai/detail-instructions/app-guidance.md`).
 - Kit candidate rule: a missing or recurring UI building block is built in the kit first (component, spec, playground section), then used in the app. No local generic components or CSS.
@@ -63,7 +63,7 @@
 ## Backend Rules
 
 - All routes live under `/api`.
-- Every non-public route uses `authorize` with role constants from `srv/constants/user-roles.js`, e.g. `authorize([USER_ROLES.USER])`. Public routes: `/api/health`, `/api/version`, `/api/device` and `/api/dev/*` (registered only in development/test).
+- Every non-public route uses `authorize` with role constants from `srv/constants/user-roles.js`, e.g. `authorize([USER_ROLES.USER])`. Public routes: `/api/health`, `/api/version` and `/api/dev/*` (registered only in development/test).
 - Authentication is stateless: no session, no cookies, no CSRF. In development and test every request runs as the mock user `devUserId` (tests pick a user with the header `x-dev-user-id`, read only with `NODE_ENV=test`); production has no login until the identity provider is decided.
 - Error responses always have the shape `{ code, message, fieldErrors? }`. Use the helpers in `srv/server/api-errors.js` and the codes in `srv/constants/api-error-codes.js`. Never hand-roll `{ error: ... }` or plain-text error bodies.
 - Input validation failures return `422 VALIDATION_FAILED` with `fieldErrors`.

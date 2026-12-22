@@ -5,6 +5,10 @@ export const WORKOUT_SET_LIMITS = {
   restSeconds: { min: 0, max: 600, step: 1 }
 }
 
+export const WORKOUT_EXERCISE_LIMITS = {
+  warmupRestSeconds: { min: 0, max: 600, step: 1 }
+}
+
 export const WORKOUT_STATUSES = {
   inProgress: 'IN_PROGRESS',
   paused: 'PAUSED',

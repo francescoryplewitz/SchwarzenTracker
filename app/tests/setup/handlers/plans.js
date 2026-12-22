@@ -13,6 +13,7 @@ const planExerciseRecord = (planId, body) => ({
   maxReps: 12,
   targetWeight: null,
   restSeconds: null,
+  warmupRestSeconds: null,
   notes: null,
   ...body,
   planId,

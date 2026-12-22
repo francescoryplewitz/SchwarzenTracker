@@ -32,32 +32,17 @@
         data-test="workout-status"
       />
     </template>
-    <template
-      v-if="restVisible"
-      #floating
-    >
-      <ui-rest-timer
+    <template #floating>
+      <workout-timer-bar
         v-model:expanded="restOpen"
-        :remaining-seconds="remainingSeconds"
-        :total-seconds="restState.totalSeconds"
-        :running="restRunning"
-        :label="t('workout.rest.pill')"
-        :total-label="t('workout.rest.total')"
-        :minus-label="t('workout.rest.minus')"
-        :plus-label="t('workout.rest.plus')"
-        :skip-label="t('workout.rest.skip')"
-        :pause-label="t('workout.rest.pause')"
-        :resume-label="t('workout.rest.resume')"
-        :collapse-label="t('workout.rest.collapse')"
-        @pause="pauseRest"
-        @resume="resumeRest"
-        @adjust="adjustRest"
-        @skip="skipRest"
+        :workout="workout"
+        @toggle="togglePause"
       />
     </template>
     <workout-active
       :workout="workout"
       @abandon="abandonOpen = true"
+      @resume="togglePause"
       @rest="restOpen = $event"
     />
     <ui-confirm-dialog
@@ -154,22 +139,22 @@ import { computed, defineComponent, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import {
-  UiActionButton, UiActionMenu, UiAppPage, UiConfirmDialog, UiEmptyState, UiIconButton, UiListGroup, UiListRow, UiStatusBadge,
-  UiRestTimer, icons
+  UiActionButton, UiActionMenu, UiAppPage, UiConfirmDialog, UiEmptyState, UiIconButton, UiListGroup, UiListRow, UiStatusBadge, icons
 } from '@schwarzentracker/ui-kit'
-import {
-  adjustRest, clearRest, pauseRest, remainingSeconds, restState, resumeRest, running as restRunning, skipRest
-} from '../workouts/restTimer.js'
-import { exerciseGroups, openSets } from '../workouts/workoutMetrics.js'
+import { clearRest } from '../workouts/restTimer.js'
+import { setActivityWorkout } from '../workouts/workoutActivity.js'
+import { exerciseGroups, openSets, setExerciseName } from '../workouts/workoutMetrics.js'
 import { WORKOUT_STATUSES } from '../workouts/workoutOptions.js'
-import { finishWorkout, getWorkout } from '../workouts/workoutStore.js'
+import { finishWorkout, getWorkout, pauseWorkout, resumeWorkout } from '../workouts/workoutStore.js'
 import WorkoutActive from '../components/workouts/workoutActive.vue'
 import WorkoutSummary from '../components/workouts/workoutSummary.vue'
-import { setExerciseName } from '../components/workouts/workoutFormat.js'
+import WorkoutTimerBar from '../components/workouts/workoutTimerBar.vue'
 
-// Running workout (UI-17) with day and status badges under the title and the rest timer (floating capsule, expanded after a checked set),
-// or, once completed or abandoned, its summary (UI-19). "Beenden" with open sets asks first (#15),
-// finishing and abandoning end the rest timer; right after finishing the summary shows "Fertig" instead of back and menu.
+// Running workout (UI-17) with day and status badges under the title and the permanent timer bar (UI-01 V1: floating
+// capsule with duration and pause, its rest expanded after a checked set or warm-up), or, once completed or abandoned,
+// its summary (UI-19). The page owns pause and resume (a pause ends a running rest, #31). "Beenden" with open sets asks
+// first (#15), finishing and abandoning end the rest timer; right after finishing the summary shows "Fertig" instead of
+// back and menu. A running workout is handed to the Live Activity, which follows it also after the page is left.
 export default defineComponent({
   name: 'WorkoutPage',
 
@@ -183,9 +168,9 @@ export default defineComponent({
     UiListGroup,
     UiListRow,
     UiStatusBadge,
-    UiRestTimer,
     WorkoutActive,
-    WorkoutSummary
+    WorkoutSummary,
+    WorkoutTimerBar
   },
 
   props: {
@@ -203,13 +188,15 @@ export default defineComponent({
     const deleteOpen = ref(false)
     const restOpen = ref(false)
 
-    watch(() => props.id, async () => {
-      workout.value = await getWorkout(props.id)
-    }, { immediate: true })
-
     const running = computed(() => [WORKOUT_STATUSES.inProgress, WORKOUT_STATUSES.paused].includes(workout.value.status))
     const paused = computed(() => workout.value.status === WORKOUT_STATUSES.paused)
-    const restVisible = computed(() => restState.value?.workoutId === workout.value.id)
+
+    watch(() => props.id, async () => {
+      workout.value = await getWorkout(props.id)
+      if (workout.value != null && running.value) {
+        setActivityWorkout(workout.value)
+      }
+    }, { immediate: true })
 
     const menuActions = computed(() => [
       { key: 'delete', label: t('workout.delete'), icon: icons.action.delete, tone: 'negative' }
@@ -219,6 +206,16 @@ export default defineComponent({
 
     // The workout keeps running
     const back = () => (router.options.history.state.back ? router.back() : toTraining())
+
+    const togglePause = async () => {
+      if (paused.value) {
+        await resumeWorkout(workout.value)
+        return
+      }
+      // A pause ends a running rest (#31)
+      await pauseWorkout(workout.value)
+      await clearRest()
+    }
 
     const finish = async (status) => {
       await finishWorkout(workout.value, status)
@@ -245,17 +242,10 @@ export default defineComponent({
       restOpen,
       running,
       paused,
-      restVisible,
-      restState,
-      remainingSeconds,
-      restRunning,
-      adjustRest,
-      pauseRest,
-      resumeRest,
-      skipRest,
       menuActions,
       WORKOUT_STATUSES,
       back,
+      togglePause,
       end,
       finish,
       toTraining,

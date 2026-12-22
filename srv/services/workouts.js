@@ -1,7 +1,7 @@
 const prisma = require('../data/prisma')
 const LOG = new Logger('WORKOUTS')
 const { FIELD_ERROR_CODES } = require('../constants/api-error-codes')
-const { WORKOUT_SET_LIMITS, WORKOUT_LIMITS } = require('../constants/workout-options')
+const { WORKOUT_SET_LIMITS, WORKOUT_EXERCISE_LIMITS, WORKOUT_LIMITS } = require('../constants/workout-options')
 const { visibleWhere } = require('./exercises')
 const {
   sendValidationError,
@@ -9,9 +9,13 @@ const {
   sendConflictError
 } = require('../server/api-errors')
 
-const DATE_FIELDS = ['startedAt', 'completedAt', 'pausedAt']
+const DATE_FIELDS = ['startedAt', 'completedAt', 'pausedAt', 'warmupCompletedAt']
 
-const recordInclude = { sets: { orderBy: [{ sortOrder: 'asc' }, { id: 'asc' }] } }
+// Workout exercises of one create share their createdAt, so their stable order is the id
+const recordInclude = {
+  sets: { orderBy: [{ sortOrder: 'asc' }, { id: 'asc' }] },
+  exercises: { orderBy: { id: 'asc' } }
+}
 
 const toWorkoutSetRecord = (set) => ({
   id: set.id,
@@ -30,6 +34,15 @@ const toWorkoutSetRecord = (set) => ({
   updatedAt: set.updatedAt
 })
 
+const toWorkoutExerciseRecord = (workoutExercise) => ({
+  id: workoutExercise.id,
+  workoutId: workoutExercise.workoutId,
+  exerciseId: workoutExercise.exerciseId,
+  warmupRestSeconds: workoutExercise.warmupRestSeconds,
+  warmupCompletedAt: workoutExercise.warmupCompletedAt,
+  updatedAt: workoutExercise.updatedAt
+})
+
 const toWorkoutRecord = (workout) => ({
   id: workout.id,
   planId: workout.planId,
@@ -41,7 +54,8 @@ const toWorkoutRecord = (workout) => ({
   pausedAt: workout.pausedAt,
   totalPausedMs: workout.totalPausedMs,
   updatedAt: workout.updatedAt,
-  sets: workout.sets.map(toWorkoutSetRecord)
+  sets: workout.sets.map(toWorkoutSetRecord),
+  exercises: workout.exercises.map(toWorkoutExerciseRecord)
 })
 
 // The device sends ISO timestamps, the database needs dates
@@ -59,22 +73,40 @@ const stepErrors = (fields, limits, prefix = '') => {
   return errors
 }
 
-const workoutBodyErrors = (body) => {
-  const ids = body.sets.map(set => set.id)
-  const errors = body.sets.reduce((all, set, index) => ({
-    ...all,
-    ...stepErrors(set, WORKOUT_SET_LIMITS, `sets[${index}].`)
-  }), stepErrors(body, WORKOUT_LIMITS))
-  if (new Set(ids).size !== ids.length) errors.sets = FIELD_ERROR_CODES.DUPLICATE_VALUE
+const hasDuplicates = (values) => new Set(values).size !== values.length
+
+const childStepErrors = (children, limits, field) => children.reduce((all, child, index) => ({
+  ...all,
+  ...stepErrors(child, limits, `${field}[${index}].`)
+}), {})
+
+// A workout has one workout exercise per exercise, so a repeated exerciseId is a duplicate as well
+const workoutBodyErrors = ({ sets, exercises, ...workout }) => {
+  const errors = {
+    ...stepErrors(workout, WORKOUT_LIMITS),
+    ...childStepErrors(sets, WORKOUT_SET_LIMITS, 'sets'),
+    ...childStepErrors(exercises, WORKOUT_EXERCISE_LIMITS, 'exercises')
+  }
+  if (hasDuplicates(sets.map(set => set.id))) errors.sets = FIELD_ERROR_CODES.DUPLICATE_VALUE
+  if (hasDuplicates(exercises.map(workoutExercise => workoutExercise.id)) || hasDuplicates(exercises.map(workoutExercise => workoutExercise.exerciseId))) {
+    errors.exercises = FIELD_ERROR_CODES.DUPLICATE_VALUE
+  }
   return errors
 }
 
 const hasErrors = (errors) => Object.keys(errors).length > 0
 
-const allExercisesVisible = async (sets, userId) => {
-  const exerciseIds = new Set(sets.map(set => set.exerciseId))
+const allExercisesVisible = async (children, userId) => {
+  const exerciseIds = new Set(children.map(child => child.exerciseId))
   const visible = await prisma.exercise.count({ where: { id: { in: [...exerciseIds] }, ...visibleWhere(userId) } })
   return visible === exerciseIds.size
+}
+
+// Names the first child list of the body that references an exercise the user cannot see
+const invisibleExerciseField = async ({ sets, exercises }, userId) => {
+  if (!(await allExercisesVisible(sets, userId))) return 'sets'
+  if (!(await allExercisesVisible(exercises, userId))) return 'exercises'
+  return null
 }
 
 const findPlan = (planId) => {
@@ -90,8 +122,10 @@ const withExistingPlanExercises = async (sets, planId) => {
   return sets.map(set => withDates({ ...set, planExerciseId: kept.has(set.planExerciseId) ? set.planExerciseId : null }))
 }
 
-const hasTakenSetIds = async (sets) => {
-  return await prisma.workoutSet.count({ where: { id: { in: sets.map(set => set.id) } } }) > 0
+const hasTakenChildIds = async ({ sets, exercises }) => {
+  const takenSets = await prisma.workoutSet.count({ where: { id: { in: sets.map(set => set.id) } } })
+  const takenExercises = await prisma.workoutExercise.count({ where: { id: { in: exercises.map(workoutExercise => workoutExercise.id) } } })
+  return takenSets + takenExercises > 0
 }
 
 const getWorkoutSnapshot = async (req, res, next) => {
@@ -124,7 +158,7 @@ const answeredExistingWorkout = async (res, id, userId) => {
 
 // No server rule on a single running workout, offline creates may arrive late (#8)
 const createWorkout = async (req, res, next) => {
-  const { id, planId, sets } = req.body
+  const { id, planId, sets, exercises } = req.body
   const userId = req.user.id
   const errors = workoutBodyErrors(req.body)
 
@@ -133,9 +167,10 @@ const createWorkout = async (req, res, next) => {
   try {
     if (await answeredExistingWorkout(res, id, userId)) return
 
-    if (!(await allExercisesVisible(sets, userId))) {
-      LOG.info(`Workout ${id} references exercises not visible for user ${userId}`)
-      return sendValidationError(res, { sets: FIELD_ERROR_CODES.INVALID_OPTION })
+    const invisibleField = await invisibleExerciseField(req.body, userId)
+    if (invisibleField) {
+      LOG.info(`Workout ${id} references exercises not visible for user ${userId} in ${invisibleField}`)
+      return sendValidationError(res, { [invisibleField]: FIELD_ERROR_CODES.INVALID_OPTION })
     }
 
     // Device wins: a deleted plan is saved as null, an existing plan must be visible (#27)
@@ -145,9 +180,9 @@ const createWorkout = async (req, res, next) => {
       return sendValidationError(res, { planId: FIELD_ERROR_CODES.INVALID_OPTION })
     }
 
-    if (await hasTakenSetIds(sets)) {
-      LOG.info(`Set ids of the new workout ${id} already exist`)
-      return sendConflictError(res, 'Workout set id already exists')
+    if (await hasTakenChildIds(req.body)) {
+      LOG.info(`Set or exercise ids of the new workout ${id} already exist`)
+      return sendConflictError(res, 'Workout set or exercise id already exists')
     }
 
     const storedPlanId = plan ? plan.id : null
@@ -156,11 +191,12 @@ const createWorkout = async (req, res, next) => {
         ...withDates(req.body),
         planId: storedPlanId,
         userId,
-        sets: { create: await withExistingPlanExercises(sets, storedPlanId) }
+        sets: { create: await withExistingPlanExercises(sets, storedPlanId) },
+        exercises: { create: exercises }
       },
       include: recordInclude
     })
-    LOG.info(`Created workout ${id} with ${sets.length} sets for user ${userId}`)
+    LOG.info(`Created workout ${id} with ${sets.length} sets and ${exercises.length} exercises for user ${userId}`)
     return res.status(201).send(toWorkoutRecord(workout))
   } catch (e) {
     return next(e)
@@ -234,10 +270,30 @@ const updateWorkoutSet = async (req, res, next) => {
   }
 }
 
+const updateWorkoutExercise = async (req, res, next) => {
+  const { id, workoutExerciseId } = req.params
+  const userId = req.user.id
+
+  try {
+    const stored = await prisma.workoutExercise.count({ where: { id: workoutExerciseId, workoutId: id, workout: { userId } } })
+    if (stored === 0) {
+      LOG.info(`Workout exercise ${workoutExerciseId} not found in workout ${id} of user ${userId}`)
+      return sendNotFoundError(res, 'Workout exercise not found')
+    }
+
+    const workoutExercise = await prisma.workoutExercise.update({ where: { id: workoutExerciseId }, data: withDates(req.body) })
+    LOG.info(`Updated workout exercise ${workoutExerciseId} of workout ${id} with ${Object.keys(req.body).join(', ')}`)
+    return res.status(200).send(toWorkoutExerciseRecord(workoutExercise))
+  } catch (e) {
+    return next(e)
+  }
+}
+
 module.exports = {
   getWorkoutSnapshot,
   createWorkout,
   updateWorkout,
   deleteWorkout,
-  updateWorkoutSet
+  updateWorkoutSet,
+  updateWorkoutExercise
 }

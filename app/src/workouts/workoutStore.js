@@ -1,13 +1,16 @@
 // Workout domain: reads the local tables, writes locally and through the outbox, sends the writes and pulls the snapshot.
 // The device runs the whole workout (#1): ids, timestamps (device clock, ISO UTC), pause time and prefill are computed here.
 //
-// Workout = { id, planId, planName, dayType, status, startedAt, completedAt, pausedAt, totalPausedMs, updatedAt, sets: WorkoutSet[] }
-//           (server WorkoutRecord)
+// Workout = { id, planId, planName, dayType, status, startedAt, completedAt, pausedAt, totalPausedMs, updatedAt, sets: WorkoutSet[],
+//             exercises: WorkoutExercise[] } (server WorkoutRecord)
 // WorkoutSet = { id, workoutId, planExerciseId, exerciseId, setNumber, sortOrder, weight, reps, targetWeight, targetMinReps,
 //                targetMaxReps, restSeconds, completedAt, updatedAt, exercise } (server WorkoutSetRecord plus the local exercise
 //                record of exerciseStore, null when it is not stored)
+// WorkoutExercise = { id, workoutId, exerciseId, warmupRestSeconds, warmupCompletedAt, updatedAt } (server WorkoutExerciseRecord):
+//                   the warm-up of one exercise of the workout; workouts started before the warm-up was stored have none
 // listWorkouts()                              all workouts without sets, with setsDone and setsTotal, newest start first
-// getWorkout(id)                              one workout with its sets in sortOrder, null when it is not stored
+// getWorkout(id)                              one workout with its sets in sortOrder and its exercises (in no particular
+//                                             order, exerciseGroups finds them by exerciseId), null when it is not stored
 // getActiveWorkout()                          the running or paused workout (the newest one), null without one (#8)
 // lastCompletedWorkoutOfPlan(planId)          newest completed workout of the plan without sets, null without one (#18)
 // completedSetsOfExercises(exerciseIds, before)
@@ -19,16 +22,19 @@
 // trainedExerciseIds()                        ids of the exercises with a completed set in a completed workout, latest trained first
 // failedWorkoutIds()                          Set of the workout ids with a failed entry of the workout or one of its sets
 // workoutIdsUsingExercise(exerciseId)         ids of the workouts with a set of the exercise (delete lock #19)
-// startWorkout(plan, dayType)                 new running workout with the sets of the day of the plan (getPlan record), returns it
+// startWorkout(plan, dayType)                 new running workout with the sets and exercises of the day of the plan (getPlan record),
+//                                             returns it
 // pauseWorkout(workout)                       pauses the running workout (mutated)
 // resumeWorkout(workout)                      adds the pause to totalPausedMs and runs the workout again (mutated)
 // finishWorkout(workout, status)              ends the workout as 'COMPLETED' or 'ABANDONED' (mutated), a running pause counts as pause
 // patchWorkoutSet(set, fields)                changes weight, reps and/or completedAt of the set (mutated) and sends only them
-// deleteWorkout(workout)                      removes the workout with its sets
+// patchWorkoutExercise(workoutExercise, fields)
+//                                             changes warmupCompletedAt of the workout exercise (mutated) and sends only it
+// deleteWorkout(workout)                      removes the workout with its sets and exercises
 //
-// Set entries carry their workout as outbox parentId: the flush holds them behind the writes of the workout, and a workout is
-// held while it or one of its sets has outbox entries (#23): the pull keeps its device state and the senders store an answer
-// only while the sent entry is its only one.
+// Set and workout exercise entries carry their workout as outbox parentId: the flush holds them behind the writes of the workout,
+// and a workout is held while it or one of its sets or exercises has outbox entries (#23): the pull keeps its device state and
+// the senders store an answer only while the sent entry is its only one.
 import { icons } from '@schwarzentracker/ui-kit'
 import { api } from '../api/client.js'
 import { i18n } from '../i18n/index.js'
@@ -37,24 +43,27 @@ import { placeholders, queryRows, runStatements } from '../offline/database.js'
 import { enqueue, listEntries, registerSender } from '../offline/outbox.js'
 import { registerPull } from '../offline/sync.js'
 import { registerEntryLabel } from '../outbox/entryLabels.js'
-import { buildWorkoutSets } from './workoutMetrics.js'
+import { buildWorkoutExercises, buildWorkoutSets } from './workoutMetrics.js'
 import { WORKOUT_STATUSES } from './workoutOptions.js'
 
 // Outbox kinds with the icon of their entry in the "Nicht übertragen" list; entity of the workout kinds is the workout,
-// of the set kind the set with the workout as parentId
+// of the set kind the set and of the workout exercise kind the workout exercise, both with the workout as parentId
 const kindIcons = {
   workoutCreate: icons.tracker.workout,
   workoutPatch: icons.action.edit,
   workoutDelete: icons.action.delete,
-  workoutSetPatch: icons.action.edit
+  workoutSetPatch: icons.action.edit,
+  workoutExercisePatch: icons.action.edit
 }
 const kinds = Object.keys(kindIcons)
 const workoutColumns = ['id', 'planId', 'planName', 'dayType', 'status', 'startedAt', 'completedAt', 'pausedAt', 'totalPausedMs', 'updatedAt']
 const setColumns = ['id', 'workoutId', 'planExerciseId', 'exerciseId', 'setNumber', 'sortOrder', 'weight', 'reps', 'targetWeight',
   'targetMinReps', 'targetMaxReps', 'restSeconds', 'completedAt', 'updatedAt']
+const workoutExerciseColumns = ['id', 'workoutId', 'exerciseId', 'warmupRestSeconds', 'warmupCompletedAt', 'updatedAt']
 const workoutCreateFields = ['id', 'planId', 'planName', 'dayType', 'status', 'startedAt', 'completedAt', 'pausedAt', 'totalPausedMs']
 const setCreateFields = ['id', 'planExerciseId', 'exerciseId', 'setNumber', 'sortOrder', 'weight', 'reps', 'targetWeight',
   'targetMinReps', 'targetMaxReps', 'restSeconds', 'completedAt']
+const workoutExerciseCreateFields = ['id', 'exerciseId', 'warmupRestSeconds']
 const runningStatuses = [WORKOUT_STATUSES.inProgress, WORKOUT_STATUSES.paused]
 
 const pick = (record, fields) => Object.fromEntries(fields.map(field => [field, record[field]]))
@@ -68,11 +77,15 @@ const workoutRowStatement = workout => insertStatement('workouts', workoutColumn
 
 const setStatement = set => insertStatement('workoutSets', setColumns, set)
 
-// Workout row and sets, replaced as a whole
+const workoutExerciseStatement = workoutExercise => insertStatement('workoutExercises', workoutExerciseColumns, workoutExercise)
+
+// Workout row, sets and workout exercises, replaced as a whole
 const workoutStatements = workout => [
   workoutRowStatement(workout),
   { statement: 'DELETE FROM workoutSets WHERE workoutId = ?', values: [workout.id] },
-  ...workout.sets.map(setStatement)
+  { statement: 'DELETE FROM workoutExercises WHERE workoutId = ?', values: [workout.id] },
+  ...workout.sets.map(setStatement),
+  ...workout.exercises.map(workoutExerciseStatement)
 ]
 
 export async function listWorkouts () {
@@ -86,8 +99,9 @@ export async function getWorkout (id) {
     return null
   }
   const sets = await queryRows('SELECT * FROM workoutSets WHERE workoutId = ? ORDER BY sortOrder, id', [id])
+  const workoutExercises = await queryRows('SELECT * FROM workoutExercises WHERE workoutId = ?', [id])
   const exercises = new Map((await listExercises()).map(exercise => [exercise.id, exercise]))
-  return { ...row, sets: sets.map(set => ({ ...set, exercise: exercises.get(set.exerciseId) ?? null })) }
+  return { ...row, sets: sets.map(set => ({ ...set, exercise: exercises.get(set.exerciseId) ?? null })), exercises: workoutExercises }
 }
 
 export async function getActiveWorkout () {
@@ -155,18 +169,25 @@ export async function startWorkout (plan, dayType) {
     updatedAt: now,
     sets: buildWorkoutSets(plan.exercises, dayType, history).map(set => ({
       ...set, id: crypto.randomUUID(), workoutId: id, updatedAt: now, exercise: exercises.get(set.exerciseId)
+    })),
+    exercises: buildWorkoutExercises(plan.exercises, dayType).map(workoutExercise => ({
+      ...workoutExercise, id: crypto.randomUUID(), workoutId: id, warmupCompletedAt: null, updatedAt: now
     }))
   }
   await runStatements(workoutStatements(workout))
   await enqueue({
     kind: 'workoutCreate',
     entityId: id,
-    payload: { ...pick(workout, workoutCreateFields), sets: workout.sets.map(set => pick(set, setCreateFields)) }
+    payload: {
+      ...pick(workout, workoutCreateFields),
+      sets: workout.sets.map(set => pick(set, setCreateFields)),
+      exercises: workout.exercises.map(workoutExercise => pick(workoutExercise, workoutExerciseCreateFields))
+    }
   })
   return workout
 }
 
-// Sets the fields and updatedAt on the mutated record (workout or set)
+// Sets the fields and updatedAt on the mutated record (workout, set or workout exercise)
 function applyFields (record, fields) {
   for (const [field, value] of Object.entries(fields)) {
     record[field] = value
@@ -212,17 +233,24 @@ export async function patchWorkoutSet (set, fields) {
   await enqueue({ kind: 'workoutSetPatch', entityId: set.id, parentId: set.workoutId, payload: fields })
 }
 
-// The server deletes the sets with the workout, so their open writes are dropped; the plan name labels the entry
+export async function patchWorkoutExercise (workoutExercise, fields) {
+  applyFields(workoutExercise, fields)
+  await runStatements([workoutExerciseStatement(workoutExercise)])
+  await enqueue({ kind: 'workoutExercisePatch', entityId: workoutExercise.id, parentId: workoutExercise.workoutId, payload: fields })
+}
+
+// The server deletes the sets and workout exercises with the workout, so their open writes are dropped; the plan name labels the entry
 export async function deleteWorkout (workout) {
   await runStatements([
     { statement: 'DELETE FROM workoutSets WHERE workoutId = ?', values: [workout.id] },
+    { statement: 'DELETE FROM workoutExercises WHERE workoutId = ?', values: [workout.id] },
     { statement: 'DELETE FROM workouts WHERE id = ?', values: [workout.id] },
     { statement: 'DELETE FROM outbox WHERE parentId = ?', values: [workout.id] }
   ])
   await enqueue({ kind: 'workoutDelete', entityId: workout.id, payload: { name: workout.planName } })
 }
 
-// The answer is stored only while the sent entry, unchanged, is the only outbox entry of the workout and its sets:
+// The answer is stored only while the sent entry, unchanged, is the only outbox entry of the workout, its sets and its exercises:
 // a later write (or one merged during the send) keeps its device values until it is sent itself (device wins)
 const onlySentEntryOfWorkout = 'NOT EXISTS (SELECT 1 FROM outbox WHERE (entityId = ? OR parentId = ?) AND NOT (id = ? AND payload = ?))'
 const sentEntryValues = (workoutId, entry) => [workoutId, workoutId, entry.id, JSON.stringify(entry.payload)]
@@ -235,10 +263,11 @@ async function storeWorkout (entry, workout) {
   }
 }
 
-async function storeWorkoutSet (entry, set) {
-  const [row] = await queryRows(`SELECT id FROM workoutSets WHERE id = ? AND ${onlySentEntryOfWorkout}`, [set.id, ...sentEntryValues(set.workoutId, entry)])
+// record is the answer for a set (table workoutSets) or a workout exercise (table workoutExercises)
+async function storeWorkoutChild (entry, table, columns, record) {
+  const [row] = await queryRows(`SELECT id FROM ${table} WHERE id = ? AND ${onlySentEntryOfWorkout}`, [record.id, ...sentEntryValues(record.workoutId, entry)])
   if (row != null) {
-    await runStatements([setStatement(set)])
+    await runStatements([insertStatement(table, columns, record)])
   }
 }
 
@@ -254,20 +283,24 @@ registerSender('workoutDelete', ({ entityId }) => api.delete(`/workouts/${entity
 }))
 
 registerSender('workoutSetPatch', async entry =>
-  storeWorkoutSet(entry, (await api.patch(`/workouts/${entry.parentId}/sets/${entry.entityId}`, entry.payload)).data))
+  storeWorkoutChild(entry, 'workoutSets', setColumns, (await api.patch(`/workouts/${entry.parentId}/sets/${entry.entityId}`, entry.payload)).data))
+
+registerSender('workoutExercisePatch', async entry => storeWorkoutChild(entry, 'workoutExercises', workoutExerciseColumns,
+  (await api.patch(`/workouts/${entry.parentId}/exercises/${entry.entityId}`, entry.payload)).data))
 
 async function heldWorkoutIds () {
   const rows = await queryRows(`SELECT DISTINCT COALESCE(parentId, entityId) AS workoutId FROM outbox WHERE kind IN (${placeholders(kinds)})`, kinds)
   return rows.map(row => row.workoutId)
 }
 
-// Held workouts keep their row and all their sets and are not inserted again (#23, device wins). Sets whose exercise is not
-// stored stay (history); the pages show them as unknown exercise. Registered after the exercises and plans pulls (main.js)
+// Held workouts keep their row, all their sets and workout exercises and are not inserted again (#23, device wins). Sets whose
+// exercise is not stored stay (history); the pages show them as unknown exercise. Registered after the exercises and plans pulls (main.js)
 registerPull('workouts', async () => {
   const { data } = await api.get('/workouts/snapshot')
   const keep = await heldWorkoutIds()
   await runStatements([
     { statement: `DELETE FROM workoutSets WHERE workoutId NOT IN (${placeholders(keep)})`, values: keep },
+    { statement: `DELETE FROM workoutExercises WHERE workoutId NOT IN (${placeholders(keep)})`, values: keep },
     { statement: `DELETE FROM workouts WHERE id NOT IN (${placeholders(keep)})`, values: keep },
     ...data.filter(workout => !keep.includes(workout.id)).flatMap(workoutStatements)
   ])
@@ -287,9 +320,18 @@ async function setTitle (entityId) {
   return t('unsent.titles.workoutSet', { exercise: row.name ?? t('workout.unknownExercise'), number: row.setNumber })
 }
 
+// Name of the exercise; workout exercise entries are dropped with their workout, so the row is stored
+async function workoutExerciseTitle (entityId) {
+  const [row] = await queryRows(`SELECT exercises.name FROM workoutExercises
+    LEFT JOIN exercises ON exercises.id = workoutExercises.exerciseId WHERE workoutExercises.id = ?`, [entityId])
+  return row.name ?? i18n.global.t('workout.unknownExercise')
+}
+
+const childTitles = { workoutSetPatch: setTitle, workoutExercisePatch: workoutExerciseTitle }
+
 kinds.forEach(kind => registerEntryLabel(kind, async ({ entityId }) => ({
   domain: 'workouts',
-  title: kind === 'workoutSetPatch' ? await setTitle(entityId) : await workoutTitle(entityId),
+  title: await (childTitles[kind] ?? workoutTitle)(entityId),
   action: `unsent.actions.${kind}`,
   icon: kindIcons[kind]
 })))

@@ -88,6 +88,20 @@
       @update:model-value="rest['onUpdate:modelValue']"
       @commit="rest.onCommit"
     />
+    <ui-number-picker-sheet
+      :open="openPicker === 'warmup'"
+      :model-value="planExercise.warmupRestSeconds"
+      :title="t('plans.exercise.warmupRest')"
+      :unit-label="t('plans.exercise.restUnit')"
+      :empty-label="t('plans.exercise.restDefault')"
+      :empty-start="restSecondsOf(planExercise)"
+      format="duration"
+      v-bind="pickerProps('warmupRestSeconds')"
+      test-id="plan-exercise-warmup-picker"
+      @update:open="closePicker"
+      @update:model-value="warmup['onUpdate:modelValue']"
+      @commit="warmup.onCommit"
+    />
   </template>
 </template>
 
@@ -128,6 +142,7 @@ export default defineComponent({
     const sets = computed(() => fieldPatch.bind('sets'))
     const weight = computed(() => fieldPatch.bind('targetWeight'))
     const rest = computed(() => fieldPatch.bind('restSeconds'))
+    const warmup = computed(() => fieldPatch.bind('warmupRestSeconds'))
 
     // Min and max are one value of the range picker and are saved together, so the server never sees min above max
     const saveReps = ([minReps, maxReps]) => patchPlanExercise(planExercise.value, { minReps, maxReps })
@@ -146,16 +161,17 @@ export default defineComponent({
       ? t('plans.exercise.noTarget')
       : t('plans.targets.weight', { weight: formatNumber(planExercise.value.targetWeight) }))
 
-    // An unset rest shows the rest that applies
-    const restValue = () => (planExercise.value.restSeconds == null
+    // An unset rest shows the rest that applies, an unset warm-up rest the rest between the sets
+    const restValue = seconds => (seconds == null
       ? t('plans.exercise.restDefaultValue', { time: formatDuration(restSecondsOf(planExercise.value)) })
-      : formatDuration(planExercise.value.restSeconds))
+      : formatDuration(seconds))
 
     const rows = computed(() => [
       { key: 'sets', label: t('plans.exercise.sets'), icon: icons.tracker.sets, value: String(planExercise.value.sets) },
       { key: 'reps', label: t('plans.exercise.reps'), icon: icons.tracker.reps, value: repsLabel(planExercise.value) },
       { key: 'weight', label: t('plans.exercise.weight'), icon: icons.tracker.weight, value: weightValue() },
-      { key: 'rest', label: t('plans.exercise.rest'), icon: icons.tracker.rest, value: restValue() }
+      { key: 'rest', label: t('plans.exercise.rest'), icon: icons.tracker.rest, value: restValue(planExercise.value.restSeconds) },
+      { key: 'warmup', label: t('plans.exercise.warmupRest'), icon: icons.tracker.rest, value: restValue(planExercise.value.warmupRestSeconds) }
     ])
 
     const closePicker = () => {
@@ -163,7 +179,7 @@ export default defineComponent({
     }
 
     return {
-      t, icons, fieldPatch, sets, weight, rest, saveReps, pickerProps, rows, openPicker, closePicker, dayTypeOptions, restSecondsOf
+      t, icons, fieldPatch, sets, weight, rest, warmup, saveReps, pickerProps, rows, openPicker, closePicker, dayTypeOptions, restSecondsOf
     }
   }
 })

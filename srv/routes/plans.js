@@ -4,7 +4,7 @@ const { USER_ROLES } = require('../constants/user-roles')
 const { PLAN_DAY_TYPES, PLAN_EXERCISE_LIMITS } = require('../constants/plan-options')
 const service = require('../services/plans')
 
-const { sets, minReps, maxReps, targetWeight, restSeconds } = PLAN_EXERCISE_LIMITS
+const { sets, minReps, maxReps, targetWeight, restSeconds, warmupRestSeconds } = PLAN_EXERCISE_LIMITS
 
 const planExerciseFields = {
   dayType: { type: 'STRING', notNull: true, values: PLAN_DAY_TYPES },
@@ -13,6 +13,7 @@ const planExerciseFields = {
   maxReps: { type: 'NUMBER', notNull: true, ...maxReps },
   targetWeight: { type: 'NUMBER', ...targetWeight },
   restSeconds: { type: 'NUMBER', ...restSeconds },
+  warmupRestSeconds: { type: 'NUMBER', ...warmupRestSeconds },
   notes: { type: 'STRING' }
 }
 

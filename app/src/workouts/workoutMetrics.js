@@ -1,4 +1,4 @@
-// Workout figures computed on the device (#1): sets of a new workout, day suggestion, duration, volume, progress, records.
+// Workout figures computed on the device (#1): sets and exercises of a new workout, day suggestion, duration, volume, progress, records.
 // Sets are workoutStore records (WorkoutSet), history sets come from completedSetsOfExercises (newest workout first).
 //
 // hasSplitDays(planExercises)                        true when the plan has exercises of day A or B
@@ -6,18 +6,24 @@
 //                                                    workout of the plan, else 'A', #18), null without split days
 // buildWorkoutSets(planExercises, dayType, history)  new sets of the day in plan order without id, workoutId and updatedAt,
 //                                                    prefilled from the history (#2)
+// buildWorkoutExercises(planExercises, dayType)      [{ exerciseId, warmupRestSeconds }] of the day in plan order, one per
+//                                                    exercise with the warm-up rest of its first plan exercise
 // workoutDurationMs(workout, now)                    started → completed (or now) without the pauses, a running pause included (#14)
 // formatDuration(ms)                                 "m:ss", from one hour "h:mm:ss" (#14)
-// exerciseGroups(sets)                               [{ exerciseId, exercise, sets }] in workout order
+// exerciseGroups(sets, workoutExercises)             [{ exerciseId, exercise, sets, workoutExercise }] in workout order;
+//                                                    workoutExercise is the workoutStore record of the exercise, null without one
+//                                                    (workouts started before the warm-up was stored)
 // workoutVolume(sets)                                Σ weight × reps of the completed sets
+// setExerciseName(t, set)                            name of the exercise of a set; "Unbekannte Übung" (t = i18n translate)
+//                                                    for a set whose exercise is not stored
 // openSets(sets)                                     sets without completedAt in their order
 // nextOpenSet(sets)                                  first open set, null when all are done
 // setProgress(sets)                                  { done, total }
 // isBetter(set, best)                                true when the set beats the best one: higher weight, at the same weight
 //                                                    more reps (records #29, statistics top set)
 // personalRecords(sets, history)                     [{ exerciseId, setId, type: 'WEIGHT' | 'REPS', weight, reps, delta }] (#5, #29)
-import { restSecondsOf } from '../plans/planMetrics.js'
-import { WORKOUT_SET_LIMITS } from './workoutOptions.js'
+import { restSecondsOf, warmupRestSecondsOf } from '../plans/planMetrics.js'
+import { WORKOUT_EXERCISE_LIMITS, WORKOUT_SET_LIMITS } from './workoutOptions.js'
 
 export const hasSplitDays = planExercises => planExercises.some(planExercise => planExercise.dayType !== 'BOTH')
 
@@ -30,6 +36,9 @@ export function suggestedDayType (planExercises, lastWorkout) {
 
 const isOfDay = (planExercise, dayType) => dayType == null || planExercise.dayType === 'BOTH' || planExercise.dayType === dayType
 
+const planExercisesOfDay = (planExercises, dayType) => planExercises.filter(planExercise => isOfDay(planExercise, dayType))
+  .sort((a, b) => a.sortOrder - b.sortOrder)
+
 // Same set number of the same plan exercise, else of the same exercise, else the targets; 0 is a value like any other
 function prefill (planExercise, setNumber, history) {
   const sameSet = history.find(set => set.planExerciseId === planExercise.id && set.setNumber === setNumber) ??
@@ -40,8 +49,7 @@ function prefill (planExercise, setNumber, history) {
 }
 
 export function buildWorkoutSets (planExercises, dayType, history) {
-  const sets = planExercises.filter(planExercise => isOfDay(planExercise, dayType))
-    .sort((a, b) => a.sortOrder - b.sortOrder)
+  const sets = planExercisesOfDay(planExercises, dayType)
     .flatMap(planExercise => Array.from({ length: planExercise.sets }, (_, index) => ({
       planExerciseId: planExercise.id,
       exerciseId: planExercise.exerciseId,
@@ -54,6 +62,19 @@ export function buildWorkoutSets (planExercises, dayType, history) {
       completedAt: null
     })))
   return sets.map((set, sortOrder) => ({ ...set, sortOrder }))
+}
+
+export function buildWorkoutExercises (planExercises, dayType) {
+  const workoutExercises = new Map()
+  for (const planExercise of planExercisesOfDay(planExercises, dayType)) {
+    if (!workoutExercises.has(planExercise.exerciseId)) {
+      workoutExercises.set(planExercise.exerciseId, {
+        exerciseId: planExercise.exerciseId,
+        warmupRestSeconds: Math.min(warmupRestSecondsOf(planExercise), WORKOUT_EXERCISE_LIMITS.warmupRestSeconds.max)
+      })
+    }
+  }
+  return [...workoutExercises.values()]
 }
 
 const msOf = timestamp => new Date(timestamp).getTime()
@@ -73,16 +94,23 @@ export function formatDuration (ms) {
   return hours > 0 ? `${hours}:${pad(minutes)}:${pad(seconds % 60)}` : `${minutes}:${pad(seconds % 60)}`
 }
 
-export function exerciseGroups (sets) {
+export function exerciseGroups (sets, workoutExercises = []) {
   const groups = new Map()
   for (const set of sets) {
     if (!groups.has(set.exerciseId)) {
-      groups.set(set.exerciseId, { exerciseId: set.exerciseId, exercise: set.exercise, sets: [] })
+      groups.set(set.exerciseId, {
+        exerciseId: set.exerciseId,
+        exercise: set.exercise,
+        sets: [],
+        workoutExercise: workoutExercises.find(workoutExercise => workoutExercise.exerciseId === set.exerciseId) ?? null
+      })
     }
     groups.get(set.exerciseId).sets.push(set)
   }
   return [...groups.values()]
 }
+
+export const setExerciseName = (t, set) => set.exercise?.name ?? t('workout.unknownExercise')
 
 export const openSets = sets => sets.filter(set => set.completedAt == null)
 

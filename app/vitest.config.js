@@ -18,6 +18,7 @@ export default defineConfig({
     dedupe: ['vue', 'quasar', 'vue-router'],
     // Native Capacitor plugins are replaced by in-memory fakes at the plugin boundary
     alias: {
+      '@capacitor/core': capacitorFake('core'),
       '@capacitor-community/sqlite': capacitorFake('sqlite'),
       '@capacitor/network': capacitorFake('network'),
       '@capacitor/app': capacitorFake('app'),

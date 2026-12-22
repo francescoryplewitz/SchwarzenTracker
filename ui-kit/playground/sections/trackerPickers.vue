@@ -65,18 +65,22 @@
       v-if="pickers.some(picker => picker.open)"
       class="tracker-pickers-section__timer"
     >
-      <ui-rest-timer
-        :remaining-seconds="84"
-        :total-seconds="120"
-        :running="true"
+      <ui-timer-bar
+        duration="0:05:30"
+        :rest-remaining-seconds="84"
+        :rest-total-seconds="120"
+        rest-running
         :expanded="false"
-        label="Pause"
+        pause-label="Pausieren"
+        resume-label="Fortsetzen"
+        duration-label="Läuft seit"
+        rest-label="Pause"
         total-label="von"
         minus-label="−15 s"
         plus-label="+15 s"
         skip-label="Überspringen"
-        pause-label="Pausieren"
-        resume-label="Fortsetzen"
+        rest-pause-label="Pause anhalten"
+        rest-resume-label="Pause fortsetzen"
         collapse-label="Zuklappen"
       />
     </div>
@@ -86,12 +90,12 @@
 <script>
 import { defineComponent, reactive, ref } from 'vue'
 import { useUiFormat } from '../../src/composables/useUiFormat.js'
-import { UiNumberPickerSheet, UiRestTimer, UiWheel } from '../../src/components/tracker/index.js'
+import { UiNumberPickerSheet, UiTimerBar, UiWheel } from '../../src/components/tracker/index.js'
 
 export default defineComponent({
   name: 'TrackerPickersSection',
   title: 'Gewicht & Wiederholungen',
-  components: { UiNumberPickerSheet, UiRestTimer, UiWheel },
+  components: { UiNumberPickerSheet, UiTimerBar, UiWheel },
   setup () {
     const { formatNumber, formatDuration } = useUiFormat()
     const pickers = reactive([
@@ -182,8 +186,8 @@ export default defineComponent({
 .tracker-pickers-section__timer {
   position: fixed;
   top: calc(env(safe-area-inset-top) + var(--ui-space-large));
-  left: 50%;
+  right: var(--ui-space-large);
+  left: var(--ui-space-large);
   z-index: 6001;
-  transform: translateX(-50%);
 }
 </style>

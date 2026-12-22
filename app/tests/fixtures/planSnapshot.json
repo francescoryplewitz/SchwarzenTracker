@@ -19,6 +19,7 @@
         "maxReps": 15,
         "targetWeight": 59,
         "restSeconds": 180,
+        "warmupRestSeconds": null,
         "notes": null,
         "updatedAt": "2026-12-07T08:12:40.118Z"
       },
@@ -33,6 +34,7 @@
         "maxReps": 8,
         "targetWeight": 100,
         "restSeconds": 120,
+        "warmupRestSeconds": null,
         "notes": null,
         "updatedAt": "2026-12-07T08:12:40.118Z"
       }
@@ -58,6 +60,7 @@
         "maxReps": 8,
         "targetWeight": 82.5,
         "restSeconds": 150,
+        "warmupRestSeconds": 60,
         "notes": "Schulterblätter zusammenziehen",
         "updatedAt": "2026-12-07T09:41:17.302Z"
       },
@@ -72,6 +75,7 @@
         "maxReps": 12,
         "targetWeight": null,
         "restSeconds": null,
+        "warmupRestSeconds": null,
         "notes": null,
         "updatedAt": "2026-12-07T09:41:17.302Z"
       },
@@ -86,6 +90,7 @@
         "maxReps": 12,
         "targetWeight": 70,
         "restSeconds": null,
+        "warmupRestSeconds": null,
         "notes": null,
         "updatedAt": "2026-12-07T09:41:17.302Z"
       }

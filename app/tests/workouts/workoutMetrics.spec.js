@@ -1,13 +1,14 @@
 import { describe, expect, it } from 'vitest'
+import { i18n } from '../../src/i18n/index.js'
 import {
-  buildWorkoutSets, exerciseGroups, formatDuration, hasSplitDays, nextOpenSet, openSets, personalRecords, setProgress, suggestedDayType, workoutDurationMs, workoutVolume
+  buildWorkoutExercises, buildWorkoutSets, exerciseGroups, formatDuration, hasSplitDays, nextOpenSet, openSets, personalRecords, setExerciseName, setProgress, suggestedDayType, workoutDurationMs, workoutVolume
 } from '../../src/workouts/workoutMetrics.js'
 
 const bench = { id: 'bench', recommendedRestSeconds: 180 }
 const curls = { id: 'curls', recommendedRestSeconds: null }
 
 const planExercise = (id, exercise, fields) => ({
-  id, exerciseId: exercise.id, exercise, dayType: 'BOTH', sortOrder: 0, sets: 1, minReps: 8, maxReps: 12, targetWeight: 50, restSeconds: null, ...fields
+  id, exerciseId: exercise.id, exercise, dayType: 'BOTH', sortOrder: 0, sets: 1, minReps: 8, maxReps: 12, targetWeight: 50, restSeconds: null, warmupRestSeconds: null, ...fields
 })
 
 const set = fields => ({ id: 'set', exerciseId: bench.id, planExerciseId: null, setNumber: 1, weight: 50, reps: 10, completedAt: '2026-12-10T10:00:00.000Z', ...fields })
@@ -91,6 +92,34 @@ describe('Workout metrics', () => {
     })
   })
 
+  describe('Exercises of a new workout', () => {
+    it('builds one exercise per exercise of the day in plan order with the warm-up rest of its first plan exercise', () => {
+      const planExercises = [
+        planExercise('b-curls', curls, { dayType: 'B', sortOrder: 3, restSeconds: 60 }),
+        planExercise('both-bench-again', bench, { sortOrder: 2, warmupRestSeconds: 30 }),
+        planExercise('a-bench', bench, { dayType: 'A', sortOrder: 0, warmupRestSeconds: 45 }),
+        planExercise('both-bench', bench, { sortOrder: 1, restSeconds: 150 })
+      ]
+
+      expect(buildWorkoutExercises(planExercises, 'A')).toEqual([{ exerciseId: bench.id, warmupRestSeconds: 45 }])
+      expect(buildWorkoutExercises(planExercises, 'B')).toEqual([
+        { exerciseId: bench.id, warmupRestSeconds: 150 },
+        { exerciseId: curls.id, warmupRestSeconds: 60 }
+      ])
+      expect(buildWorkoutExercises(planExercises, null).map(item => item.exerciseId)).toEqual([bench.id, curls.id])
+    })
+
+    it('keeps a warm-up rest of 0 seconds and limits it to 600 seconds', () => {
+      const planExercises = [planExercise('a', bench, { warmupRestSeconds: 0 }), planExercise('b', curls, { sortOrder: 1, warmupRestSeconds: 900 })]
+
+      expect(buildWorkoutExercises(planExercises, null).map(item => item.warmupRestSeconds)).toEqual([0, 600])
+    })
+
+    it('has no exercises for a day without plan exercises', () => {
+      expect(buildWorkoutExercises([], null)).toEqual([])
+    })
+  })
+
   describe('Duration', () => {
     const startedAt = '2026-12-10T10:00:00.000Z'
     const now = new Date('2026-12-10T10:30:00.000Z').getTime()
@@ -124,9 +153,23 @@ describe('Workout metrics', () => {
       const second = set({ id: 'c', setNumber: 2 })
 
       expect(exerciseGroups([first, other, second])).toEqual([
-        { exerciseId: bench.id, exercise: undefined, sets: [first, second] },
-        { exerciseId: curls.id, exercise: curls, sets: [other] }
+        { exerciseId: bench.id, exercise: undefined, sets: [first, second], workoutExercise: null },
+        { exerciseId: curls.id, exercise: curls, sets: [other], workoutExercise: null }
       ])
+    })
+
+    it('names the exercise of a set and a set without stored exercise as unknown', () => {
+      expect(setExerciseName(i18n.global.t, set({ exercise: { name: 'Bankdrücken' } }))).toBe('Bankdrücken')
+      expect(setExerciseName(i18n.global.t, set({ exercise: null }))).toBe('Unbekannte Übung')
+    })
+
+    it('attaches the workout exercise of each group and null for an exercise without one', () => {
+      const workoutExercise = { id: 'we', exerciseId: curls.id, warmupRestSeconds: 60, warmupCompletedAt: null }
+      const groups = exerciseGroups([set({ id: 'a' }), set({ id: 'b', exerciseId: curls.id })], [workoutExercise])
+
+      expect(groups[0].workoutExercise).toBe(null)
+      // The stored record itself, so a write on it shows in the group
+      expect(groups[1].workoutExercise).toBe(workoutExercise)
     })
   })
 

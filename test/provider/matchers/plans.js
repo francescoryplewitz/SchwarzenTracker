@@ -21,6 +21,7 @@ const planExerciseRecordMatcher = {
   maxReps: isNumber,
   targetWeight: isOptionalNumber,
   restSeconds: isOptionalNumber,
+  warmupRestSeconds: isOptionalNumber,
   notes: isOptionalString,
   updatedAt: isString
 }

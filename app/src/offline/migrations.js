@@ -126,5 +126,22 @@ export const migrations = [
       // Execution feedback of the user per exercise (POSITIVE or NEGATIVE)
       'ALTER TABLE exercises ADD COLUMN executionFeedback TEXT'
     ]
+  },
+  {
+    toVersion: 5,
+    statements: [
+      // Own warm-up rest of a plan exercise; null uses its rest between two sets
+      'ALTER TABLE planExercises ADD COLUMN warmupRestSeconds INTEGER',
+      // One record per exercise of a workout with its warm-up (rest as a copy from the plan, time the warm-up was done);
+      // workouts started before this version have none
+      `CREATE TABLE workoutExercises (
+        id TEXT PRIMARY KEY NOT NULL,
+        workoutId TEXT NOT NULL,
+        exerciseId TEXT NOT NULL,
+        warmupRestSeconds INTEGER NOT NULL,
+        warmupCompletedAt TEXT,
+        updatedAt TEXT NOT NULL
+      )`
+    ]
   }
 ]

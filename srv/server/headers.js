@@ -1,42 +1,11 @@
 const helmet = require('helmet')
 const cors = require('cors')
-const crypto = require('crypto')
 const { APP_CONTRACT } = require('../constants/app-contract')
 const LOG = new Logger('SERVER')
-
-const isProduction = process.env.NODE_ENV === 'production'
 
 // 1️⃣ Helmet Security Headers
 const registerHelmet = (app) => {
   LOG.info('Register Helmet')
-
-  // Generate a nonce per request for inline scripts
-  app.use((req, res, next) => {
-    res.locals.cspNonce = crypto.randomBytes(16).toString('hex')
-    next()
-  })
-
-  // Content Security Policy
-  app.use(helmet.contentSecurityPolicy({
-    useDefaults: false,
-    directives: {
-      defaultSrc: ["'self'", 'https://cdn.jsdelivr.net'],
-      scriptSrc: [
-        "'self'",
-        (req, res) => `'nonce-${res.locals.cspNonce}'`,
-        'https://cdn.jsdelivr.net'
-      ],
-      styleSrc: ["'self'", 'https://cdn.jsdelivr.net'],
-      imgSrc: ["'self'", 'data:'],
-      connectSrc: ["'self'"],
-      fontSrc: ["'self'"],
-      objectSrc: ["'none'"],
-      baseUri: ["'self'"],
-      formAction: ["'self'"],
-      frameAncestors: ["'none'"],
-      ...(isProduction ? { upgradeInsecureRequests: [] } : {})
-    }
-  }))
 
   // Cross-Origin Resource Policy
   app.use(helmet.crossOriginResourcePolicy({

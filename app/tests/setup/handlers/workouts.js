@@ -8,14 +8,15 @@ export const workoutServerUpdatedAt = '2026-12-11T12:00:00.000Z'
 const createdWorkouts = new Map()
 
 // Record the server stores for a create body (fields the body leaves out get the service defaults)
-const createdWorkout = ({ sets, ...body }) => ({
+const createdWorkout = ({ sets, exercises, ...body }) => ({
   status: 'IN_PROGRESS',
   completedAt: null,
   pausedAt: null,
   totalPausedMs: 0,
   ...body,
   updatedAt: workoutServerUpdatedAt,
-  sets: sets.map(set => ({ ...set, workoutId: body.id, updatedAt: workoutServerUpdatedAt }))
+  sets: sets.map(set => ({ ...set, workoutId: body.id, updatedAt: workoutServerUpdatedAt })),
+  exercises: exercises.map(workoutExercise => ({ ...workoutExercise, workoutId: body.id, warmupCompletedAt: null, updatedAt: workoutServerUpdatedAt }))
 })
 
 const storedWorkout = id => createdWorkouts.get(id) ?? workoutSnapshot.find(workout => workout.id === id)
@@ -43,5 +44,8 @@ export default [
     patchedRecord(storedWorkout(params.id), request, createdWorkouts.has(params.id))),
   http.delete(apiUrl('/workouts/:id'), () => new HttpResponse(null, { status: 204 })),
   http.patch(apiUrl('/workouts/:id/sets/:setId'), ({ params, request }) =>
-    patchedRecord(storedWorkout(params.id).sets.find(set => set.id === params.setId), request, createdWorkouts.has(params.id)))
+    patchedRecord(storedWorkout(params.id).sets.find(set => set.id === params.setId), request, createdWorkouts.has(params.id))),
+  http.patch(apiUrl('/workouts/:id/exercises/:workoutExerciseId'), ({ params, request }) =>
+    patchedRecord(storedWorkout(params.id).exercises.find(workoutExercise => workoutExercise.id === params.workoutExerciseId), request,
+      createdWorkouts.has(params.id)))
 ]

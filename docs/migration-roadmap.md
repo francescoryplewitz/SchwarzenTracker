@@ -1,6 +1,6 @@
 # Migrations-Roadmap
 
-Stand: 2026-12-12
+Stand: 2026-12-18
 
 Ziel: SchwarzenTracker wird eine Mobile-only-App auf Capacitor-Basis mit eigenem UI Kit. Das bestehende Web-Frontend wird nicht weiterentwickelt und am Ende gelöscht. Bestandsdaten werden einmalig am Schluss aus dem Produktiv-Backup migriert, bis dahin gibt es keine Rücksicht auf Abwärtskompatibilität.
 
@@ -11,7 +11,6 @@ Ziel: SchwarzenTracker wird eine Mobile-only-App auf Capacitor-Basis mit eigenem
 - Diese Datei ist das gemeinsame Gedächtnis: Am Ende jeder Etappe werden Status und neue Entscheidungen hier nachgetragen.
 - Jede Domänen-Etappe startet mit einer Bestandsaufnahme der Domäne: was bleibt, was fliegt raus, was wird erweitert.
 - Gebaut wird pro Feature als vollständiger Durchstich: Prisma-Modell, Route, Service, Integrationstest, Provider-Test, Fixture und MSW-Handler, lokaler Store und Sync, Komponente, Komponententest.
-- `frontend/` (alt) bleibt bis Etappe 7 als Nachschlagewerk liegen und wird nicht mehr verändert.
 
 ## Quellprojekte
 
@@ -52,7 +51,7 @@ Nicht übernehmen: BRALE-Schriften und -Farben, App-ID und Development-Team aus 
 | Offline-Konflikte | Das Gerät gewinnt: offline gemachte Änderungen überschreiben beim Sync den Serverstand (Owner 2026-12-05) |
 | App | Eigenes Paket `app/` (`com.schwarzentracker.app`, „SchwarzenTracker“), Capacitor 8 mit reinem Vite. Untere Pille: Training, Pläne, Übungen, Statistik; Profil und Abmelden im Seitenmenü (Owner 2026-12-05) |
 | Offline-Daten | Vollständige Kopie der Nutzerdaten auf dem Gerät. Pro Domäne ein Snapshot-Endpunkt, die App ersetzt ihre Tabelle bis auf Datensätze mit offenen Outbox-Einträgen. Das Gerät vergibt UUIDs, Creates sind idempotent (Owner 2026-12-05, Regeln in `crud-operations.md` und `app-guidance.md`) |
-| Vertrags-Header | Jede `/api`-Anfrage außer den öffentlichen und `/api/dev/*` sendet `X-App-Contract: 1`; fehlend 400, veraltet 426. Das alte `frontend/` läuft gegen diesen Server nicht mehr |
+| Vertrags-Header | Jede `/api`-Anfrage außer den öffentlichen und `/api/dev/*` sendet `X-App-Contract: 1`; fehlend 400, veraltet 426. |
 | Sichtbarkeit Übungen | Ein Nutzer sieht nur System-Übungen und seine eigenen; der Snapshot liefert genau diese (Owner 2026-12-07) |
 | Übungs-Varianten und -Bilder | Entfernt samt Modellen, Endpunkten und UI; die Video-URL bleibt (Owner 2026-12-07) |
 | Löschen verwendeter Übungen | Steckt eine eigene Übung in einem Plan oder im Workout-Verlauf, lehnt der Server das Löschen mit `409 EXERCISE_IN_USE` ab; die App zeigt den Eintrag als „Nicht übertragen“ mit Grund. Seit Etappe 4 verhindert die App das Löschen einer Übung aus einem eigenen Plan schon lokal (Owner 2026-12-07, Etappe 4 #15) |
@@ -68,7 +67,10 @@ Nicht übernehmen: BRALE-Schriften und -Farben, App-ID und Development-Team aus 
 | Notizen | Eine Tabelle `ExerciseNote` (frühere Historie) in der Übungs-Domäne, Kind-Datensätze unter `/api/exercises/:id/notes`, im Übungs-Snapshot eingebettet; die Kopie der neuesten Notiz ist entfernt (Owner 2026-12-11, Etappe 5 #3) |
 | Ausführungs-Feedback | Ein Wert je Nutzer und Übung in der Übungs-Domäne (`executionFeedback` im Snapshot, `PUT /api/exercises/:id/execution-feedback`) (Owner 2026-12-11, Etappe 5 #4, #26) |
 | Bestleistungen | Je Übung gegen alle früheren abgeschlossenen Workouts (bestes Gewicht, bei gleichem Gewicht mehr Wdh.), auf dem Gerät gerechnet (Owner 2026-12-11, Etappe 5 #5, #29) |
-| Pausentimer | Lokale Benachrichtigung (`@capacitor/local-notifications`) und Vibration (`@capacitor/haptics`) beim Ablauf; Android ungefähr geplant (Owner 2026-12-12, ND-1) (Owner 2026-12-11, Etappe 5 #6) |
+| Pausentimer | Lokale Benachrichtigung (`@capacitor/local-notifications`) und Vibration (`@capacitor/haptics`) beim Ablauf (Owner 2026-12-11, Etappe 5 #6). Seit dem Feature Pausentimer (Owner 2026-12-18, `.ai/features/pausentimer.md` #4): Benachrichtigung mit Ton auch bei offener App und auch nach der Aufwärm-Pause; Android sekundengenau, sofern „Wecker & Erinnerungen“ erlaubt ist (die App fragt einmal, sonst ungefähr). Das löst „Android ungefähr“ (ND-1, Owner 2026-12-12) ab |
+| Timer-Anzeige | Laufzeit und Pause stehen dauerhaft in einer schwebenden Leiste unten (`UiTimerBar`); `UiRestTimer` und `UiDurationDisplay` sind entfernt (Owner 2026-12-18, Pausentimer UI-01 V1) |
+| Aufwärmen | Je Übung eines Workouts ein Datensatz `WorkoutExercise` (Geräte-UUID, `warmupRestSeconds` als Kopie aus dem Plan, `warmupCompletedAt`), synchronisiert wie Sätze; `PlanExercise.warmupRestSeconds` optional, ohne Wert gilt die Satzpause. Sichtbar nur im laufenden Workout, nicht in Zusammenfassung und Statistik; kein Backfill für alte Workouts (Owner 2026-12-18, Pausentimer #2, #3, #11, #21) |
+| Live Activity | iOS zeigt das laufende Workout in Dynamic Island und auf dem Sperrbildschirm (nur Anzeige, keine Knöpfe): eigenes Capacitor-Plugin `WorkoutActivity` im App-Target und Widget-Target `WorkoutActivityWidget`; Deployment-Target iOS 16.2. Kein Android-Gegenstück (Owner 2026-12-18, Pausentimer #5, #8, #15, UI-03 V1) |
 | Anmeldung | Zustandslos wie der Dev-Weg der Sanierung-App: kein Session-Cookie, kein CSRF, kein Web-OIDC, keine Dev-Login-Seite. In development/test läuft jede Anfrage als Mock-Nutzer `devUserId` (Tests: Header `x-dev-user-id`), Produktion antwortet `401` bis zur Entscheidung über den IdP (Hydra/Kratos oder Cognito). Danach folgt der Gerätelogin mit Bearer-Token nach Sanierung. Echte Geräte: gebündelter Build gegen einen Tunnel auf das Backend (Owner 2026-12-13, `.ai/features/mobile-login.md`) |
 | Statistiken | Auf dem Gerät aus dem lokalen Verlauf gerechnet, die Endpunkte `/api/stats/*` sind entfernt. Bereiche Training (Ø pro Woche, Workouts, Volumen pro Woche), Übungen (Top-Satz und e1RM je Workout) und Muskelgruppen (abgeschlossene Sätze pro Woche; der frühere Muskelgruppen-Index ist entfernt); Einstieg „Fortschritt“ aus der Übungsdetailseite (Owner 2026-12-12, Etappe 6 #2–#4) |
 | Entwicklungs-DB Etappe 5 | Für das neue Schema (Notizen, ohne `PlanExerciseProgressSet`, `startedAt` ohne Default, Indizes) wird die Entwicklungs-DB zurückgesetzt statt befüllt (Owner 2026-12-11, Etappe 5 #21) |
@@ -174,7 +176,7 @@ Bestand: Start mit A/B-Vorschlag, Sätze mit Vorbelegung, Gewichts- und Wiederho
 Ergebnis (2026-12-11): Backend mit Snapshot `GET /api/workouts/snapshot` (nur eigene, Sätze eingebettet), idempotentem Create mit Geräte-UUID samt allen Sätzen, Feld-PATCHes für Workout (`status`, `pausedAt`, `totalPausedMs`, `completedAt`) und Satz (`weight`, `reps`, `completedAt`) mit Geräte-Zeitstempeln (Validierungstyp `TIMESTAMP`), `DELETE`; fremdes Workout `404`, gelöschter Plan bzw. entfernte Plan-Übung → `null` (#27). Listen-, Detail-, Active-, Start-Options-, Aktions-, `/complete`- und Feedback-Endpunkte der Workouts sowie die alten Notiz-Endpunkte sind entfernt; `srv/services/workouts.js` braucht keine `max-lines`-Ausnahme mehr (es gibt keine mehr). Übungs-Domäne mit Notizen (`/api/exercises/:id/notes`) und Feedback (`PUT …/execution-feedback`) im Snapshot. Schema: `PlanExerciseProgressSet` und die alte `ExerciseNote` entfernt, `ExerciseNoteHistory` heißt `ExerciseNote`, Indizes auf `Workout.userId`, `WorkoutSet.workoutId` und `WorkoutSet.exerciseId`. Kit mit `UiSetRow`, `UiSetLegend`, `UiWorkoutStatusCard`, `UiDurationDisplay`, `UiStatTile`, `UiStatGrid` und Erweiterungen (`UiCard highlight`, `UiStatusBadge` Ton `accent` und `icon`, `UiListRow iconTone`, `UiConfirmDialog` Slot und `stacked`, `UiIconButton tone`, `UiNumberPickerSheet format="duration"` (R-05), Tracker-Icons). App mit SQLite-Migration v4 (`workouts`, `workoutSets`, `exerciseNotes`, `exercises.executionFeedback`), Domänen-Modul `app/src/workouts/workoutStore.js` mit Gerätelogik in `workoutMetrics.js`, Pausentimer `restTimer.js` mit lokaler Benachrichtigung und Vibration, Notizen und Feedback in `exerciseStore.js`, Seiten Training (`/training`: laufendes Workout, Schnellstart, Verlauf mit Filter, Start-Sheet mit Tag-Vorschlag, Start auch aus dem Plan-Detail), aktives Workout und Zusammenfassung/Detail (`/training/workouts/:id`) sowie Notizen und erweiterter Lösch-Sperre in der Übungsdetailseite. Regeln in `app-guidance.md` und `crud-operations.md`, Stand und Abweichungen im Etappen-Plan unter „Umsetzungsstand“. Für den Owner:
 - Entwicklungs-DB zurücksetzen (#21): `npm run db:reset`; danach legt der Server-Start die Dev-Nutzer, System-Übungen und -Pläne neu an.
 - Neue Capacitor-Plugins: `npm ci` in `app/`.
-- ND-1 entschieden (Owner 2026-12-12): Android-Benachrichtigung des Pausentimers bleibt ungefähr. ND-2 entschieden: „eingetragen“ gilt je Seitenbesuch.
+- ND-1 entschieden (Owner 2026-12-12): Android-Benachrichtigung des Pausentimers bleibt ungefähr. Abgelöst durch die Owner-Entscheidung vom 2026-12-18 (Benachrichtigung auch bei offener App, Android sekundengenau), siehe „Pausentimer“ unter „Features nach den Etappen“. ND-2 entschieden: „eingetragen“ gilt je Seitenbesuch.
 - Verifikation, Simulator-Durchlauf und Reviews folgen.
 
 Hinweise für Etappe 6:
@@ -190,7 +192,7 @@ Bestand: Workouts pro Woche, Übungs-Trend mit Top-Satz und e1RM, Muskelgruppen-
 Ergebnis (2026-12-12): Statistik rechnet das Gerät aus `workouts` und `workoutSets` (`app/src/statistics/statisticsMetrics.js`, Abfragen `completedSetsSince`, `completedWorkoutsSince`, `trainedExerciseIds` in `workoutStore.js`); `srv/services/stats.js` und `srv/routes/stats.js` sind entfernt. Seite `/statistics` mit den Bereichen Training, Übungen und Muskelgruppen und Zeitraum 8/12/24 Wochen (lokale Wochen ab Montag); Zeile „Fortschritt“ in der Übungsdetailseite öffnet `/statistics?exercise=<id>`. Platzhalter-Seite entfernt. Kit: `UiBarChart` passt Balkenbreite und Beschriftung an viele Balken an. Kein Schema-Schritt, kein Datenbank-Reset. Stand und Annahmen im Etappen-Plan.
 
 Hinweise für Etappe 7:
-- Kit-Backlog unverändert: Auto-Scroll in `UiSortableList` (P-10), schwebender Slot für `UiTimerPill`, Badges in der Kopfzeile.
+- Kit-Backlog unverändert: Auto-Scroll in `UiSortableList` (P-10), schwebender Slot für `UiTimerPill`, Badges in der Kopfzeile. Nachtrag 2026-12-18: Slot (`floating`) und Badges (`badges`) gibt es in `UiAppPage`, `UiTimerPill` ist entfernt; offen bleibt P-10.
 - Der Workout-Snapshot hat keine Grenze und wächst mit dem Verlauf; Statistiken lesen nur den gewählten Zeitraum.
 
 ### 7 Abschluss
@@ -198,4 +200,28 @@ Hinweise für Etappe 7:
 - Bestandsdatenmigration aus dem Produktiv-Backup, das der Owner bereitstellt. Etappe 4: `WorkoutSet.exerciseId` (Pflicht) zweistufig befüllen (Spalte optional anlegen, aus `planExercise.exerciseId` füllen, dann Pflicht), `PlanExerciseSet` erst danach entfernen.
   Stand (2026-12-12): `npm run db:restore:dev -- <dump> <quell-schema>` (aus Sanierung übernommen) spielt einen Dump in das konfigurierte Schema; `npm run db:migrate:legacy -- <dump> <quell-schema> [--url …]` spielt den Dump der alten App in ein Hilfsschema `legacy`, überträgt die Daten per `scripts/legacy-migration.sql` in das Zielschema (Inhalt wird ersetzt, Struktur muss bereits neu sein) und löscht `legacy` wieder. Produktivdaten liegen auf dem Pi (`milei`) im Container `database-db-1`, Datenbank `cory`, Schema `schwarzentracker-dev` (App v0.1.5). Dump vom 2026-12-12 gegen `base-test` migriert: alle Zeilenzahlen stimmen (Notizen = 12 Historie + 5 ohne Historie). `PlanExerciseSet` war identisch mit `PlanExercise`, es gehen nur die 34 `PlanExerciseProgressSet`-Zeilen (wie entschieden) verloren; Varianten und Bilder waren leer.
 - Altes `frontend/` und alle verbliebenen Altlasten löschen.
+  Stand (2026-12-18): `frontend/` ist gelöscht, ebenso die Auslieferung der Web-App (`srv/server/production.js`), die CSP, `/api/device` mit `express-useragent`, die Skripte `start:frontend`, `app:build` und `commit`, ungenutzte Abhängigkeiten, `test/static/`, die alten Modul- und Anmelde-Dokumente, `SchwarzenTracker.md` und `CHANGELOG.md`. Offen bis zur Deployment-Strategie: `Dockerfile` (baut noch `frontend/` und läuft deshalb nicht), `docker-compose.pi.yml`, die `docker:*`- und `ecr:login`-Skripte, `scripts/build-image.sh` und `commands.txt`.
 - Deployment-Strategie.
+
+## Features nach den Etappen
+
+Features, die nicht zu einer Etappe gehören. Jedes hat seinen Plan in `.ai/features/`.
+
+### Pausentimer
+
+Plan und Entscheidungen: `.ai/features/pausentimer.md` (Scope, Mockups UI-01 bis UI-03 je Version 1, Contract, Annahmen, Umsetzungsstand).
+
+Status (2026-12-18): umgesetzt im Worktree `pausentimer` (Branch `pausentimer`), nicht committet. Lint und alle Tests grün, im iOS-Simulator geprüft. Der Owner muss das Schema noch auf die Entwicklungs-DB anwenden.
+
+Ergebnis:
+- Backend: `PlanExercise.warmupRestSeconds` (optional), neues Modell `WorkoutExercise`; `POST /api/workouts` verlangt zusätzlich `exercises`, neu `PATCH /api/workouts/:id/exercises/:workoutExerciseId { warmupCompletedAt }`, der Workout-Record bettet `exercises` ein; `409 EXERCISE_IN_USE` zählt auch Workout-Übungen.
+- Kit: `UiTimerBar` ersetzt `UiRestTimer` und `UiDurationDisplay`.
+- App: SQLite-Migration v5 (`workoutExercises`, `planExercises.warmupRestSeconds`), Outbox-Art `workoutExercisePatch`, Aufwärm-Zeile über Satz 1 (`workoutWarmupRow.vue`), Leiste `workoutTimerBar.vue` im `floating`-Slot der Workout-Seite, Zeile „Aufwärm-Pause“ im Plan-Editor. `restTimer.js` kennt Satz- und Aufwärm-Pause und den Satz, zu dem die Pause führt; Benachrichtigung mit Ton auch bei offener App.
+- iOS: Live Activity über `app/src/workouts/workoutActivity.js`, das Plugin `WorkoutActivity` (`app/ios/App/App/WorkoutActivityPlugin.swift`) und das Widget-Target `WorkoutActivityWidget`; Deployment-Target 16.2.
+- Regeln in `app-guidance.md` (Abschnitte 6 „Workouts“ und 9) und `crud-operations.md`.
+
+Für den Owner:
+- Entwicklungs-DB: `npm run db:plan` prüfen, dann `npm run db:apply` (neue Spalte `PlanExercise.warmupRestSeconds`, neue Tabelle `WorkoutExercise`; kein Reset, kein Backfill).
+- Die App braucht Server und Schema dieses Stands: ohne `exercises` lehnt der Server das Anlegen eines Workouts mit `422` ab. Der Vertrags-Header bleibt bei Version 1 (keine veröffentlichte App).
+- Im Simulator geprüft (iPhone 18 Pro): Leiste, Aufwärm-Zeile, Panel, kompakte und erweiterte Insel, Karte und Benachrichtigung auf dem Sperrbildschirm, Ende der Activity mit dem Workout. Nicht geprüft: echtes Gerät, Signierung der Widget-Bundle-ID `com.schwarzentracker.app.WorkoutActivityWidget`, Ton der Benachrichtigung bei offener App, Android.
+- Bekannte Grenze: Am Ende einer Pause zeigt der Sperrbildschirm 0:00 und einen vollen Balken, die Überschrift wechselt erst beim Öffnen der App auf „Pause vorbei“; die Benachrichtigung meldet das Ende (Plan #16).

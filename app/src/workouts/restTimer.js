@@ -1,25 +1,32 @@
-// Rest timer between sets (#11): one rest at a time, stored in kv so it continues after an app restart. A local
-// notification announces the end in the background (#6, #30), a vibration when the rest ends while the app is open.
+// Rest timer (#11): the rest after a set or after the warm-up of an exercise; one rest at a time, stored in kv so it
+// continues after an app restart. A local notification with sound announces the end, also while the app is open
+// (#6, #30); a vibration is added when the rest ends while the app is open.
 //
-// restState                ref: { workoutId, setId, endsAt (ISO, while running), totalSeconds, pausedRemaining (seconds,
-//                          null while running), notification: { title, body } } or null without rest
+// restState                ref: { workoutId, kind: 'set' | 'warmup', setId, workoutExerciseId,
+//                          next: { setNumber, exerciseName } | null (the set the rest leads to),
+//                          startedAt, endsAt (ISO, null while paused; endsAt − startedAt = totalSeconds, the Live Activity
+//                          draws its progress from them), totalSeconds, pausedRemaining (seconds, null while running),
+//                          notification: { title, body } } or null without rest
 // remainingSeconds         ref: seconds left, 0 without rest
 // running                  computed: the rest counts down
-// startRest({ workoutId, setId, seconds, title, body })
+// startRest({ workoutId, kind, setId = null, workoutExerciseId = null, next, seconds, title, body })
 //                          starts (or replaces) the rest; title and body are the texts of the notification at the end;
 //                          the first rest asks for the notification permission, denied → no notification, only vibration;
 //                          a rest of 0 seconds does not start
 // adjustRest(delta)        adds delta seconds (e.g. ±15) to the rest and its total; reaching 0 left ends the rest (clearRest)
 // pauseRest()              stops the countdown and cancels the notification
 // resumeRest()             continues the countdown and schedules the notification again
-// skipRest(), clearRest()  end the rest without vibration
+// skipRest(), clearRest()  end the rest without vibration and cancel the notification
 // restoreRest()            app start: continues the stored rest; one that ended meanwhile ends without vibration
+// A rest that runs out keeps its notification: it is due at that moment and shows while the app is open.
 import { computed, ref } from 'vue'
+import { Capacitor } from '@capacitor/core'
 import { Haptics } from '@capacitor/haptics'
 import { LocalNotifications } from '@capacitor/local-notifications'
 import { getValue, setValue } from '../offline/kvStore.js'
 
 const storageKey = 'restTimer'
+const exactAlarmAskedKey = 'exactAlarmAsked'
 const notificationId = 1
 const tickMs = 250
 // A rest that ended longer ago (the app was in the background or closed) ends without vibration
@@ -32,16 +39,39 @@ export const running = computed(() => restState.value != null && restState.value
 let ticker = null
 
 const secondsLeft = state => Math.max(0, Math.ceil((Date.parse(state.endsAt) - Date.now()) / 1000))
-const endsAtIn = seconds => new Date(Date.now() + seconds * 1000).toISOString()
+
+// The countdown ends in the given seconds; its start lies totalSeconds before the end
+function countDown (state, seconds) {
+  const endsAtMs = Date.now() + seconds * 1000
+  state.endsAt = new Date(endsAtMs).toISOString()
+  state.startedAt = new Date(endsAtMs - state.totalSeconds * 1000).toISOString()
+}
 
 async function store (state) {
   restState.value = state
   await setValue(storageKey, state)
 }
 
+// Android: the plugin opens the system screen "Alarms & reminders" on every schedule that wants an exact alarm (its
+// default) while the app is not allowed to set one. So only the first schedule goes out with the default and asks
+// once; later ones are exact only while the user allows it, else inexact. Other platforms get no option
+async function exactOption () {
+  if (Capacitor.getPlatform() !== 'android') {
+    return {}
+  }
+  if (await getValue(exactAlarmAskedKey) == null) {
+    await setValue(exactAlarmAskedKey, true)
+    return {}
+  }
+  return { isExactNotification: (await LocalNotifications.checkExactNotificationSetting()).exact_alarm === 'granted' }
+}
+
 const cancelNotification = () => LocalNotifications.cancel({ notifications: [{ id: notificationId }] })
 
-// iOS shows it only in the background (foreground: false); inexact on Android, so it never opens the exact-alarm settings
+// foreground: true shows it while the app is open too. Sound: the iOS plugin sets a sound only for a non-empty name
+// (LocalNotificationsPlugin.swift; without it the notification is silent, an empty string too, unlike the typings say)
+// and a name without a bundled file plays the default system sound; Android finds no file either and keeps its default
+// channel with the default sound.
 async function scheduleNotification (state) {
   let { display } = await LocalNotifications.checkPermissions()
   if (display.startsWith('prompt')) {
@@ -53,8 +83,9 @@ async function scheduleNotification (state) {
         id: notificationId,
         ...state.notification,
         schedule: { at: new Date(state.endsAt), allowWhileIdle: true },
-        foreground: false,
-        isExactNotification: false
+        foreground: true,
+        sound: 'default',
+        ...await exactOption()
       }]
     })
   }
@@ -65,6 +96,14 @@ function stopTicker () {
   ticker = null
 }
 
+// Ends the rest and leaves its notification as it is
+async function endRest () {
+  stopTicker()
+  restState.value = null
+  remainingSeconds.value = 0
+  await setValue(storageKey, null)
+}
+
 function tick () {
   const endedMs = Date.now() - Date.parse(restState.value.endsAt)
   remainingSeconds.value = secondsLeft(restState.value)
@@ -72,7 +111,7 @@ function tick () {
     if (endedMs < vibrationWindowMs) {
       Haptics.vibrate({ duration: 500 })
     }
-    clearRest()
+    endRest()
   }
 }
 
@@ -82,11 +121,12 @@ function startTicker () {
   tick()
 }
 
-export async function startRest ({ workoutId, setId, seconds, title, body }) {
+export async function startRest ({ workoutId, kind, setId = null, workoutExerciseId = null, next, seconds, title, body }) {
   if (seconds <= 0) {
     return
   }
-  const state = { workoutId, setId, endsAt: endsAtIn(seconds), totalSeconds: seconds, pausedRemaining: null, notification: { title, body } }
+  const state = { workoutId, kind, setId, workoutExerciseId, next, totalSeconds: seconds, pausedRemaining: null, notification: { title, body } }
+  countDown(state, seconds)
   await store(state)
   startTicker()
   await scheduleNotification(state)
@@ -106,7 +146,7 @@ export async function adjustRest (delta) {
     await store(state)
     return
   }
-  state.endsAt = endsAtIn(left)
+  countDown(state, left)
   await store(state)
   await scheduleNotification(state)
 }
@@ -115,6 +155,7 @@ export async function pauseRest () {
   const state = restState.value
   stopTicker()
   state.pausedRemaining = secondsLeft(state)
+  state.startedAt = null
   state.endsAt = null
   remainingSeconds.value = state.pausedRemaining
   await store(state)
@@ -123,7 +164,7 @@ export async function pauseRest () {
 
 export async function resumeRest () {
   const state = restState.value
-  state.endsAt = endsAtIn(state.pausedRemaining)
+  countDown(state, state.pausedRemaining)
   state.pausedRemaining = null
   await store(state)
   startTicker()
@@ -131,10 +172,7 @@ export async function resumeRest () {
 }
 
 export async function clearRest () {
-  stopTicker()
-  restState.value = null
-  remainingSeconds.value = 0
-  await setValue(storageKey, null)
+  await endRest()
   await cancelNotification()
 }
 

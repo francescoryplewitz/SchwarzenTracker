@@ -49,8 +49,8 @@ async function syncWithoutPull () {
 }
 
 // Body fields of a plan exercise create (POST /plans/:id/exercises and the exercises of POST /plans)
-const createBody = ({ id, exerciseId, dayType, sortOrder, sets, minReps, maxReps, targetWeight, restSeconds, notes }) =>
-  ({ id, exerciseId, dayType, sortOrder, sets, minReps, maxReps, targetWeight, restSeconds, notes })
+const createBody = ({ id, exerciseId, dayType, sortOrder, sets, minReps, maxReps, targetWeight, restSeconds, warmupRestSeconds, notes }) =>
+  ({ id, exerciseId, dayType, sortOrder, sets, minReps, maxReps, targetWeight, restSeconds, warmupRestSeconds, notes })
 
 const outboxEntries = async () => (await listEntries()).map(({ kind, entityId, parentId, payload, state }) => ({ kind, entityId, parentId, payload, state }))
 // Plan exercise of the stored plan, undefined when it is not stored
@@ -154,6 +154,8 @@ describe('Plan store', () => {
       await syncWithoutPull()
 
       expect(requests[0].body.exercises.map(planExercise => planExercise.exerciseId)).toEqual([benchPress.id, curls.id, benchPress.id])
+      expect(requests[0].body.exercises.map(planExercise => planExercise.warmupRestSeconds)).toEqual([60, null, null])
+      expect((await getPlan(copy.id)).exercises.map(planExercise => planExercise.warmupRestSeconds)).toEqual([60, null, null])
       expect((await getPlan(copy.id)).exercises.map(planExercise => planExercise.updatedAt)).toEqual([serverUpdatedAt, serverUpdatedAt, serverUpdatedAt])
     })
   })
@@ -318,6 +320,7 @@ describe('Plan store', () => {
         maxReps: 12,
         targetWeight: null,
         restSeconds: null,
+        warmupRestSeconds: null,
         notes: null,
         updatedAt: planExercise.updatedAt,
         exercise: curls
@@ -365,6 +368,22 @@ describe('Plan store', () => {
 
       expect(requests).toEqual([{ params: { id: ownPlan.id, planExerciseId: ownCurls.id }, body: { restSeconds: 60 } }])
       expect(await findPlanExercise(ownPlan.id, ownCurls.id)).toEqual({ ...ownCurls, restSeconds: 60, updatedAt: serverUpdatedAt, exercise: curls })
+    })
+
+    it('stores and sends an own warm-up rest and its reset to the rest between two sets', async () => {
+      const requests = recordRequests('patch', '/plans/:id/exercises/:planExerciseId')
+      const planExercise = await findPlanExercise(ownPlan.id, ownCurls.id)
+
+      await patchPlanExercise(planExercise, { warmupRestSeconds: 45 })
+
+      expect((await findPlanExercise(ownPlan.id, ownCurls.id)).warmupRestSeconds).toBe(45)
+
+      await syncWithoutPull()
+      await patchPlanExercise(planExercise, { warmupRestSeconds: null })
+      await syncWithoutPull()
+
+      expect(requests.map(request => request.body)).toEqual([{ warmupRestSeconds: 45 }, { warmupRestSeconds: null }])
+      expect(await findPlanExercise(ownPlan.id, ownCurls.id)).toEqual({ ...ownCurls, updatedAt: serverUpdatedAt, exercise: curls })
     })
 
     it('marks the plan as failed when the server rejects a plan exercise write', async () => {
