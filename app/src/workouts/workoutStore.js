@@ -8,7 +8,8 @@
 //                record of exerciseStore, null when it is not stored)
 // WorkoutExercise = { id, workoutId, exerciseId, warmupRestSeconds, warmupCompletedAt, updatedAt } (server WorkoutExerciseRecord):
 //                   the warm-up of one exercise of the workout; workouts started before the warm-up was stored have none
-// listWorkouts()                              all workouts without sets, with setsDone and setsTotal, newest start first
+// listWorkouts()                              all workouts without sets, with setsDone, setsTotal and muscleSets (muscle group →
+//                                             completed sets), newest start first
 // getWorkout(id)                              one workout with its sets in sortOrder (sets of an exercise that share one by
 //                                             setNumber) and its exercises (in no particular order, exerciseGroups finds them
 //                                             by exerciseId and orders exercises and sets), null when it is not stored
@@ -61,7 +62,9 @@ import { placeholders, queryRows, runStatements } from '../offline/database.js'
 import { enqueue, listEntries, registerSender } from '../offline/outbox.js'
 import { registerPull } from '../offline/sync.js'
 import { registerEntryLabel } from '../outbox/entryLabels.js'
-import { buildAddedExercise, buildAddedSet, buildWorkoutExercises, buildWorkoutSets, renumberSets, reorderSets } from './workoutMetrics.js'
+import {
+  buildAddedExercise, buildAddedSet, buildWorkoutExercises, buildWorkoutSets, completedSetsPerMuscleGroup, renumberSets, reorderSets
+} from './workoutMetrics.js'
 import { WORKOUT_STATUSES } from './workoutOptions.js'
 
 // Outbox kinds with the icon of their entry in the "Nicht übertragen" list; entity of the workout kinds is the workout,
@@ -112,8 +115,14 @@ const workoutStatements = workout => [
 ]
 
 export async function listWorkouts () {
-  return queryRows(`SELECT workouts.*, COUNT(workoutSets.id) AS setsTotal, COUNT(workoutSets.completedAt) AS setsDone
+  const workouts = await queryRows(`SELECT workouts.*, COUNT(workoutSets.id) AS setsTotal, COUNT(workoutSets.completedAt) AS setsDone
     FROM workouts LEFT JOIN workoutSets ON workoutSets.workoutId = workouts.id GROUP BY workouts.id ORDER BY workouts.startedAt DESC`)
+  const exercises = new Map((await listExercises()).map(exercise => [exercise.id, exercise]))
+  const setsOfWorkout = new Map(workouts.map(workout => [workout.id, []]))
+  for (const set of await queryRows('SELECT workoutId, exerciseId, completedAt FROM workoutSets')) {
+    setsOfWorkout.get(set.workoutId).push({ ...set, exercise: exercises.get(set.exerciseId) })
+  }
+  return workouts.map(workout => ({ ...workout, muscleSets: completedSetsPerMuscleGroup(setsOfWorkout.get(workout.id)) }))
 }
 
 export async function getWorkout (id) {

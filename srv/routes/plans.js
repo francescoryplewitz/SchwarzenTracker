@@ -45,8 +45,9 @@ module.exports = (app) => {
     isFavorite: { type: 'BOOLEAN', required: true }
   }), service.setFavorite)
 
+  // STRING: plan exercises from before the device ids still have a cuid
   app.put('/api/plans/:id/exercise-order', authorize([USER_ROLES.USER]), validate({
-    ids: Object.assign([{ type: 'UUID' }], { required: true })
+    ids: Object.assign([{ type: 'STRING' }], { required: true })
   }), service.setExerciseOrder)
 
   app.post('/api/plans/:id/exercises', authorize([USER_ROLES.USER]), validate(planExerciseCreateFields), service.createPlanExercise)

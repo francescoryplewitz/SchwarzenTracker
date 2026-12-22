@@ -5,6 +5,9 @@
       subtitle="128 Übungen · 2 Filter aktiv"
       eyebrow="Bibliothek"
     >
+      <template #search>
+        <ui-search-bar placeholder="Suchen" />
+      </template>
       <template #end>
         <ui-icon-button
           label="Übung hinzufügen"
@@ -58,6 +61,7 @@
     <ui-list-group
       class="surfaces-section__group"
       caption="Bibliothek"
+      cards
     >
       <ui-list-row
         v-for="exercise in library"
@@ -123,6 +127,7 @@
 import { defineComponent, reactive, ref } from 'vue'
 import { icons } from '../../src/constants/icons.js'
 import { UiActionButton, UiIconButton, UiStatusBadge } from '../../src/components/actions/index.js'
+import { UiSearchBar } from '../../src/components/navigation/index.js'
 import { UiCard, UiConfirmDialog, UiListGroup, UiListRow, UiPageHeader } from '../../src/components/surfaces/index.js'
 import SurfacesMuscleSheet from '../surfaces/surfacesMuscleSheet.vue'
 
@@ -145,6 +150,7 @@ export default defineComponent({
     UiListGroup,
     UiListRow,
     UiPageHeader,
+    UiSearchBar,
     UiStatusBadge
   },
   setup () {

@@ -10,7 +10,10 @@
     >
       {{ caption }}
     </div>
-    <div class="ui-list-group__rows ui-group">
+    <div
+      class="ui-list-group__rows"
+      :class="cards ? 'ui-list-group__rows--cards' : 'ui-group'"
+    >
       <slot />
     </div>
   </section>
@@ -24,6 +27,8 @@ export default defineComponent({
 
   props: {
     caption: { type: String, default: undefined },
+    // Every row is its own surface with a gap instead of rows on one surface
+    cards: { type: Boolean, default: false },
     testId: { type: String, default: 'ui-list-group' }
   }
 })
@@ -54,5 +59,23 @@ export default defineComponent({
 
 .ui-list-group__rows > .ui-list-row + .ui-list-row--icon::before {
   left: calc(2 * var(--ui-space-large) + 24px);
+}
+
+// Each row takes the look of .ui-group, without the hairline between rows
+.ui-list-group__rows--cards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ui-space-small);
+  overflow: visible;
+
+  > .ui-list-row {
+    border-radius: var(--ui-radius-large);
+    background: var(--ui-group);
+    box-shadow: inset 0 0 0 0.5px var(--ui-group-edge);
+  }
+
+  > .ui-list-row + .ui-list-row::before {
+    display: none;
+  }
 }
 </style>

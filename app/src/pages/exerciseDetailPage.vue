@@ -133,6 +133,9 @@
       v-model="notesOpen"
       :exercise="exercise"
     />
+    <template #floating>
+      <ui-action-bar />
+    </template>
   </ui-app-page>
   <ui-app-page
     v-else-if="exercise === null"
@@ -160,7 +163,7 @@
 import { computed, defineComponent, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import { UiActionButton, UiActionMenu, UiAppPage, UiCard, UiConfirmDialog, UiEmptyState, UiIcon, UiIconButton, UiListGroup, UiListRow, UiNoticeBanner, UiStatusBadge, icons } from '@schwarzentracker/ui-kit'
+import { UiActionBar, UiActionButton, UiActionMenu, UiAppPage, UiCard, UiConfirmDialog, UiEmptyState, UiIcon, UiIconButton, UiListGroup, UiListRow, UiNoticeBanner, UiStatusBadge, icons } from '@schwarzentracker/ui-kit'
 import { copyExercise, deleteExercise, getExercise, setFavorite } from '../exercises/exerciseStore.js'
 import { lastSyncedAt } from '../offline/sync.js'
 import { planIdsUsingExercise } from '../plans/planStore.js'
@@ -176,6 +179,7 @@ export default defineComponent({
   name: 'ExerciseDetailPage',
 
   components: {
+    UiActionBar,
     UiActionButton,
     UiActionMenu,
     UiAppPage,

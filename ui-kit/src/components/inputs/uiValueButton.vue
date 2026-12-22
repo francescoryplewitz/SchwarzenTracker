@@ -2,7 +2,9 @@
   <span
     v-if="$props.static"
     class="ui-value-button ui-value-button--static ui-num"
-    :class="{ 'ui-value-button--prefilled': prefilled, 'ui-value-button--large': size === 'large' }"
+    :class="{ 'ui-value-button--prefilled': prefilled, 'ui-value-button--large': size === 'large', 'ui-value-button--plain': plain }"
+    :role="label && 'img'"
+    :aria-label="label && `${label} ${value} ${unit}`"
     :data-test="testId"
   >
     {{ value }}<small>{{ unit }}</small>
@@ -30,7 +32,7 @@ export default defineComponent({
     // Formatted by the app, e.g. "82,5" or "–" while empty
     value: { type: String, required: true },
     unit: { type: String, required: true },
-    // Accessible name before value and unit, e.g. "Gewicht". Required unless static
+    // Accessible name before value and unit, e.g. "Gewicht". Required unless static, where it names the value for screen readers
     label: { type: String, default: undefined },
     // Suggested value (e.g. from the last workout): outlined and muted instead of filled
     prefilled: { type: Boolean, default: false },
@@ -103,6 +105,11 @@ export default defineComponent({
 
 .ui-value-button--static {
   cursor: default;
+
+  // Not tappable, so no line
+  &.ui-value-button--plain {
+    box-shadow: none;
+  }
 }
 
 .ui-value-button:focus-visible {

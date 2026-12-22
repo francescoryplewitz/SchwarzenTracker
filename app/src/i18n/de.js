@@ -3,7 +3,7 @@ import statisticsTexts from './statisticsDe.js'
 
 export default {
   nav: {
-    training: 'Training',
+    training: 'Workouts',
     plans: 'Pläne',
     exercises: 'Übungen',
     statistics: 'Statistik',
@@ -50,7 +50,7 @@ export default {
     domains: {
       exercises: 'Übungen',
       plans: 'Pläne',
-      workouts: 'Training'
+      workouts: 'Workouts'
     },
     actions: {
       exerciseCreate: 'Übung angelegt',
@@ -93,9 +93,9 @@ export default {
     }
   },
   training: {
-    title: 'Training',
-    count: '{n} Training | {n} Trainings',
-    start: 'Training starten',
+    title: 'Workouts',
+    count: '{n} Workout | {n} Workouts',
+    start: 'Workout starten',
     startPlan: '{name} starten',
     startFromPlan: 'Workout starten',
     quickStart: 'Schnellstart',
@@ -111,34 +111,29 @@ export default {
       resume: 'Fortsetzen'
     },
     history: {
-      title: 'Verlauf',
-      all: 'Alle',
-      completed: 'Abgeschlossen',
       abandoned: 'Abgebrochen',
       unsent: 'Nicht übertragen',
       thisWeek: 'Diese Woche',
       lastWeek: 'Letzte Woche',
-      month: '{month} · {n} Training | {month} · {n} Trainings',
+      month: '{month} · {n} Workout | {month} · {n} Workouts',
       today: 'Heute',
       yesterday: 'Gestern',
       minutes: '{n} min',
       hours: '{time} h',
-      sets: '{done}/{total} Sätze',
-      noResultsTitle: 'Keine Trainings',
-      noResultsDescription: 'Für diesen Filter gibt es noch keine Trainings.'
+      sets: '{done}/{total} Sätze'
     },
     empty: {
-      title: 'Noch keine Trainings',
-      description: 'Starte Dein erstes Training mit einem Plan. Danach findest Du hier Deinen Verlauf.'
+      title: 'Noch keine Workouts',
+      description: 'Starte Dein erstes Workout mit einem Plan. Danach findest Du hier Deinen Verlauf.'
     },
     startSheet: {
-      title: 'Training starten',
+      title: 'Workout starten',
       close: 'Schließen',
       plans: 'Plan',
       day: 'Tag',
       suggested: '{day} · Vorschlag',
       submit: 'Starten',
-      runningTitle: 'Es läuft schon ein Training',
+      runningTitle: 'Es läuft schon ein Workout',
       runningDescription: '„{name}“ läuft noch. Setze es fort oder beende es, bevor Du ein neues startest.',
       resume: 'Fortsetzen'
     }
@@ -222,7 +217,6 @@ export default {
   },
   plans: {
     title: 'Pläne',
-    count: '{shown} von {total} Plänen',
     search: 'Pläne suchen',
     close: 'Schließen',
     done: 'Fertig',
@@ -231,9 +225,7 @@ export default {
     unsent: 'Nicht übertragen',
     favorite: 'Als Favorit markieren',
     unfavorite: 'Favorit entfernen',
-    noOptions: 'Keine Einträge',
     exerciseCount: 'Keine Übungen | Eine Übung | {count} Übungen',
-    duration: 'ca. {minutes} min',
     emptyTitle: 'Noch keine Pläne',
     emptyDescription: 'Lege Deinen ersten Plan an.',
     noResultsTitle: 'Keine Treffer',
@@ -259,10 +251,10 @@ export default {
     detail: {
       back: 'Zurück',
       more: 'Weitere Aktionen',
+      rename: 'Umbenennen',
       copy: 'Kopieren',
       copySystem: 'Eigene Kopie erstellen',
       copyName: '{name} (Kopie)',
-      sort: 'Sortieren',
       delete: 'Löschen',
       deleteTitle: 'Plan löschen?',
       deleteMessage: '„{name}“ wird gelöscht. Der Trainingsverlauf bleibt erhalten.',
@@ -275,12 +267,7 @@ export default {
       setsPerMuscle: 'Sätze je Muskelgruppe',
       setsUnit: 'Sätze',
       untrained: 'Nicht trainiert',
-      general: 'Allgemein',
       name: 'Name',
-      description: 'Beschreibung',
-      notSet: '–',
-      duration: 'Geschätzte Dauer',
-      durationFormula: '{count} Sätze × 45 s + Pausen',
       exercises: 'Übungen · keine Einträge | Übungen · ein Eintrag | Übungen · {count} Einträge',
       addExercise: 'Übung hinzufügen',
       note: 'Mit Notiz',
@@ -294,14 +281,14 @@ export default {
       rest: '{time} Pause'
     },
     order: {
-      title: 'Reihenfolge',
-      caption: 'Keine Übungen | Eine Übung | {count} Übungen',
       handle: 'Ziehen zum Sortieren',
       moved: '{name} auf Platz {position}'
     },
     exercise: {
-      targets: 'Ziele',
-      sets: 'Sätze',
+      more: 'Aktionen zur Übung',
+      setsUnit: 'Satz | Sätze',
+      addSet: 'Satz hinzufügen',
+      removeSet: 'Satz entfernen',
       reps: 'Wiederholungen',
       repsUnit: 'Wdh.',
       repsHint: 'Min liegt nie über Max. Für eine feste Zahl stellst Du beide gleich ein.',
@@ -314,21 +301,23 @@ export default {
       rest: 'Pause',
       restUnit: 'min',
       restDefault: 'Standard',
-      restDefaultValue: 'Standard · {time}',
       warmupRest: 'Aufwärm-Pause',
-      day: 'Trainingstag',
+      afterWarmup: 'nach Aufwärmen',
+      days: {
+        BOTH: 'An beiden Tagen',
+        A: 'Nur an Tag A',
+        B: 'Nur an Tag B'
+      },
       note: 'Notiz',
+      addNote: 'Notiz hinzufügen',
       view: 'Übung ansehen',
-      remove: 'Aus Plan entfernen',
+      remove: 'Übung entfernen',
       removeTitle: 'Übung entfernen?',
       removeMessage: '„{name}“ wird aus dem Plan entfernt.',
       cancel: 'Abbrechen',
       directInput: 'Wert direkt eingeben',
       integer: 'Ganze Zahl',
-      fraction: 'Nachkommastelle',
-      missingTitle: 'Übung nicht gefunden',
-      missingDescription: 'Die Übung ist nicht mehr in diesem Plan.',
-      backToPlan: 'Zum Plan'
+      fraction: 'Nachkommastelle'
     }
   },
   summary: {
@@ -374,7 +363,6 @@ export default {
     }
   },
   dayTypes: {
-    BOTH: 'Beide Tage',
     A: 'Tag A',
     B: 'Tag B'
   },
@@ -416,9 +404,9 @@ export default {
     notificationBody: 'Zeit für Satz {number} · {exercise}'
   },
   workoutActivity: {
-    running: 'Training läuft',
-    paused: 'Training pausiert',
-    elapsed: 'Training',
+    running: 'Workout läuft',
+    paused: 'Workout pausiert',
+    elapsed: 'Workout',
     sets: '{done}/{total} Sätze',
     next: 'Nächster Satz',
     nextSet: 'Satz {number} · {exercise}',

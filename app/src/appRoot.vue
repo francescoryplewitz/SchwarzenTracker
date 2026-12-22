@@ -35,7 +35,7 @@
       #bottom
     >
       <ui-nav-pill
-        :model-value="route.meta.section ?? route.name"
+        :model-value="route.name"
         :items="navItems"
       />
     </template>

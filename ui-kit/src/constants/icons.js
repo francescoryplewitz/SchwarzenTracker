@@ -1,6 +1,7 @@
 export const icons = {
   action: {
     add: 'mdi-plus',
+    remove: 'mdi-minus',
     edit: 'mdi-pencil-outline',
     delete: 'mdi-trash-can-outline',
     copy: 'mdi-content-copy',

@@ -38,6 +38,12 @@ describe('UiListRow', () => {
     expect(wrapper.find('[data-test="bench-chevron"]').classes()).toContain(icons.navigation.chevronRight)
   })
 
+  it('renders the start slot before the text', () => {
+    const wrapper = mountRow({ label: 'Push Day' }, { slots: { start: '<i data-test="figure" />' } })
+
+    expect(wrapper.find('[data-test="figure"]').element.nextElementSibling.classList).toContain('ui-list-row__text')
+  })
+
   it('shows the number in the icon field instead of an icon', () => {
     const wrapper = mountRow({ number: 2, icon: icons.tracker.exercise, testId: 'plan-exercise' })
 

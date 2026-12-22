@@ -18,7 +18,7 @@ describe('planOptions', () => {
     expect(targetsSummary(t, format, planExercise)).toBe('5 × 5 · 1:30 Pause')
   })
 
-  it('summarizes a plan with its muscle groups in list order', () => {
-    expect(planSummary(t, plan)).toBe('Eine Übung · ca. 10 min · Quadrizeps, Gesäß')
+  it('summarizes a plan with its exercises and sets', () => {
+    expect(planSummary(t, plan)).toBe('Eine Übung · 5 Sätze')
   })
 })

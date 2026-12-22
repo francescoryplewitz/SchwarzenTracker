@@ -10,77 +10,49 @@
     @remove="$emit('remove-exercise', groups.find(group => group.exerciseId === $event))"
   >
     <template #default="{ item, index }">
-      <div class="workout-overview__row">
-        <button
-          type="button"
-          class="workout-overview__main"
-          :class="{ 'workout-overview__main--done': isDone(item.group) }"
-          :data-test="`workout-exercise-${item.id}`"
-          @click="$emit('update:expandedId', expandedId === item.id ? null : item.id)"
-        >
-          <span class="workout-overview__position ui-num">
-            <ui-icon
-              v-if="isDone(item.group)"
-              class="workout-overview__check"
-              :name="icons.status.positive"
-              :data-test="`workout-exercise-${item.id}-icon`"
-            />
-            <span
-              v-else
-              :data-test="`workout-exercise-${item.id}-number`"
-            >{{ index + 1 }}</span>
-          </span>
-          <span class="workout-overview__figure">
-            <muscle-map
-              v-if="item.group.exercise"
-              mini
-              :labels="muscleLabels(t)"
-              :aria-label="t('exercises.detail.muscleMap')"
-              :front-label="t('exercises.detail.front')"
-              :back-label="t('exercises.detail.backSide')"
-              :values="muscleValues(item.group.exercise)"
-              :test-id="`workout-exercise-${item.id}-muscles`"
-            />
-          </span>
-          <span class="workout-overview__text">
-            <span class="workout-overview__name">
-              <span :data-test="`workout-exercise-${item.id}-label`">{{ groupName(t, item.group) }}</span>
-              <ui-status-badge
-                v-if="item.id === currentExerciseId"
-                tone="accent"
-                :label="t('workout.overview.current')"
-                :data-test="`workout-exercise-${item.id}-current`"
-              />
-            </span>
-            <span
-              class="workout-overview__meta"
-              :data-test="`workout-exercise-${item.id}-description`"
-            >
-              <ui-step-dots
-                :items="item.group.sets.map(set => (set.completedAt == null ? 'open' : 'done'))"
-                :label="progressText(item.group)"
-                :test-id="`workout-exercise-${item.id}-dots`"
-              />
-              {{ t('workout.overview.rest', { rest: format.formatDuration(item.group.sets[0].restSeconds) }) }}
-              <ui-icon
-                v-if="item.group.exercise?.executionFeedback"
-                :class="`workout-feedback--${item.group.exercise.executionFeedback}`"
-                :name="feedbackIcons[item.group.exercise.executionFeedback]"
-                :label="t('workout.feedback.last', { feedback: t(`workout.feedback.${item.group.exercise.executionFeedback}`) })"
-                :data-test="`workout-exercise-${item.id}-feedback`"
-              />
-            </span>
-          </span>
-        </button>
-        <ui-action-menu
-          v-if="expandedId === item.id"
-          variant="plain"
-          :label="t('workout.actions.more')"
-          :actions="menuActions(item.group)"
-          :test-id="`workout-exercise-${item.id}-menu`"
-          @select="$emit($event, item.group)"
-        />
-      </div>
+      <exercise-card-head
+        :position="index + 1"
+        :name="groupName(t, item.group)"
+        :exercise="item.group.exercise"
+        :done="isDone(item.group)"
+        :expanded="expandedId === item.id"
+        :test-id="`workout-exercise-${item.id}`"
+        @toggle="$emit('update:expandedId', expandedId === item.id ? null : item.id)"
+      >
+        <template #badge>
+          <ui-status-badge
+            v-if="item.id === currentExerciseId"
+            tone="accent"
+            :label="t('workout.overview.current')"
+            :data-test="`workout-exercise-${item.id}-current`"
+          />
+        </template>
+        <template #meta>
+          <ui-step-dots
+            :items="item.group.sets.map(set => (set.completedAt == null ? 'open' : 'done'))"
+            :label="progressText(item.group)"
+            :test-id="`workout-exercise-${item.id}-dots`"
+          />
+          {{ t('workout.overview.rest', { rest: format.formatDuration(item.group.sets[0].restSeconds) }) }}
+          <ui-icon
+            v-if="item.group.exercise?.executionFeedback"
+            :class="`workout-feedback--${item.group.exercise.executionFeedback}`"
+            :name="feedbackIcons[item.group.exercise.executionFeedback]"
+            :label="t('workout.feedback.last', { feedback: t(`workout.feedback.${item.group.exercise.executionFeedback}`) })"
+            :data-test="`workout-exercise-${item.id}-feedback`"
+          />
+        </template>
+        <template #menu>
+          <ui-action-menu
+            v-if="expandedId === item.id"
+            variant="plain"
+            :label="t('workout.actions.more')"
+            :actions="menuActions(item.group)"
+            :test-id="`workout-exercise-${item.id}-menu`"
+            @select="$emit($event, item.group)"
+          />
+        </template>
+      </exercise-card-head>
     </template>
     <template #expanded="{ item }">
       <workout-overview-sets
@@ -113,8 +85,7 @@ import {
   UiActionButton, UiActionMenu, UiIcon, UiSortableList, UiStatusBadge, UiStepDots, icons, useUiFormat
 } from '@schwarzentracker/ui-kit'
 import { canAddSet, setProgress } from '../../workouts/workoutMetrics.js'
-import MuscleMap from '../display/muscleMap.vue'
-import { muscleLabels } from '../exercises/exerciseOptions.js'
+import ExerciseCardHead from '../exercises/exerciseCardHead.vue'
 import { feedbackIcons, groupName } from './workoutFormat.js'
 import WorkoutOverviewSets from './workoutOverviewSets.vue'
 
@@ -129,7 +100,7 @@ import WorkoutOverviewSets from './workoutOverviewSets.vue'
 export default defineComponent({
   name: 'WorkoutOverview',
 
-  components: { UiActionButton, UiActionMenu, UiIcon, UiSortableList, UiStatusBadge, UiStepDots, MuscleMap, WorkoutOverviewSets },
+  components: { UiActionButton, UiActionMenu, UiIcon, UiSortableList, UiStatusBadge, UiStepDots, ExerciseCardHead, WorkoutOverviewSets },
 
   props: {
     // exerciseGroups and workoutSteps of the workout
@@ -160,8 +131,6 @@ export default defineComponent({
     // A finished exercise is a card without fill
     const items = computed(() => props.groups.map(group => ({ id: group.exerciseId, group, muted: isDone(group) })))
 
-    const muscleValues = exercise => Object.fromEntries(exercise.muscleGroups.map(key => [key, 1]))
-
     // Read out for the dots: "1/3 Sätze"
     const progressText = group => t('workout.overview.progress', {
       done: setProgress(group.sets).done
@@ -182,71 +151,7 @@ export default defineComponent({
         : [])
     ]
 
-    return { t, icons, format, items, isDone, muscleValues, progressText, menuActions, canAddSet, feedbackIcons, groupName, muscleLabels }
+    return { t, icons, format, items, isDone, progressText, menuActions, canAddSet, feedbackIcons, groupName }
   }
 })
 </script>
-
-<style lang="scss">
-.workout-overview__row {
-  display: flex;
-  align-items: center;
-  min-width: 0;
-}
-
-.workout-overview__main {
-  display: flex;
-  flex: 1;
-  align-items: center;
-  gap: var(--ui-space-small);
-  min-width: 0;
-  padding: var(--ui-space-small) 0 var(--ui-space-small) var(--ui-space-large);
-  border: 0;
-  background: none;
-  color: var(--ui-text);
-  font-family: var(--ui-font-family);
-  font-size: var(--ui-font-text);
-  text-align: left;
-  cursor: pointer;
-}
-
-.workout-overview__main--done {
-  color: var(--ui-text-muted);
-}
-
-.workout-overview__position {
-  flex: none;
-  width: 24px;
-  text-align: center;
-}
-
-.workout-overview__check {
-  color: var(--ui-positive);
-  font-size: 22px;
-}
-
-// Keeps its place for an exercise that is gone, so the names stay in one line
-.workout-overview__figure {
-  flex: none;
-  width: 44px;
-}
-
-.workout-overview__text {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  min-width: 0;
-}
-
-.workout-overview__name,
-.workout-overview__meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0 var(--ui-space-small);
-}
-
-.workout-overview__meta {
-  color: var(--ui-text-muted);
-}
-</style>

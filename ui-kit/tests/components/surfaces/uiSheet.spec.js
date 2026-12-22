@@ -16,13 +16,14 @@ const Host = defineComponent({
     withHeaderActions: { type: Boolean, default: false },
     beforeClose: { type: Function, default: undefined }
   },
+  emits: ['hide'],
   setup () {
     return { open: ref(false) }
   },
   template: `
     <button data-test="host-open" @click="open = true">Öffnen</button>
     <span data-test="host-state">{{ open }}</span>
-    <ui-sheet v-model="open" title="Muskelgruppe wählen" :subtitle="subtitle" close-label="Schließen" test-id="host-sheet" :before-close="beforeClose">
+    <ui-sheet v-model="open" title="Muskelgruppe wählen" :subtitle="subtitle" close-label="Schließen" test-id="host-sheet" :before-close="beforeClose" @hide="$emit('hide')">
       <p data-test="host-body">Inhalt</p>
       <template v-if="withFooter" #footer><button data-test="host-apply">Übernehmen</button></template>
       <template v-if="withHeaderActions" #header-actions><button data-test="host-done" @click="open = false">Fertig</button></template>
@@ -55,6 +56,16 @@ const drag = (target, distanceX, distanceY, endEvent = 'touchend') => {
 }
 
 describe('UiSheet', () => {
+  it('emits hide once after it closed', async () => {
+    const wrapper = await openSheet()
+
+    query('[data-test="host-sheet-close"]').click()
+    await flushPromises()
+    expect(wrapper.emitted('hide')).toBeUndefined()
+
+    await vi.waitFor(() => expect(wrapper.emitted('hide')).toHaveLength(1))
+  })
+
   describe('Rendering', () => {
     it('opens as a solid bottom sheet with the grip as close button, title, subtitle and body', async () => {
       await openSheet({ subtitle: 'Filtert die Übungsliste' })

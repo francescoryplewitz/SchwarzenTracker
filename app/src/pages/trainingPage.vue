@@ -3,47 +3,55 @@
     :title="t('training.title')"
     :subtitle="t('training.count', history.length)"
   >
+    <template
+      v-if="!activeWorkout && workouts.length > 0"
+      #actions
+    >
+      <ui-icon-button
+        variant="tint"
+        :icon="icons.action.play"
+        :label="t('training.start')"
+        data-test="training-start"
+        @click="openStart(null)"
+      />
+    </template>
     <unsent-notice />
     <training-active-card
       v-if="activeWorkout"
       :workout="activeWorkout"
       @resume="openWorkout(activeWorkout)"
     />
-    <template v-else-if="workouts.length > 0">
-      <ui-action-button
-        block
-        :icon="icons.action.play"
-        :label="t('training.start')"
-        data-test="training-start"
-        @click="openStart(null)"
-      />
-      <ui-list-group
-        v-if="quickStarts.length > 0"
-        class="ui-mt-large"
-        :caption="t('training.quickStart')"
-        test-id="training-quick-start"
+    <ui-list-group
+      v-else-if="quickStarts.length > 0"
+      cards
+      :caption="t('training.quickStart')"
+      test-id="training-quick-start"
+    >
+      <ui-list-row
+        v-for="{ plan, lastWorkout } in quickStarts"
+        :key="plan.id"
+        :label="plan.name"
+        :description="lastUsedText(t, lastWorkout)"
+        :test-id="`training-quick-${plan.id}`"
+        @click="openStart(plan.id)"
       >
-        <ui-list-row
-          v-for="{ plan, lastWorkout } in quickStarts"
-          :key="plan.id"
-          :label="plan.name"
-          :icon="plan.isFavorite ? icons.action.favorite : icons.navigation.history"
-          :description="lastUsedText(t, lastWorkout)"
-          :test-id="`training-quick-${plan.id}`"
-          @click="openStart(plan.id)"
-        >
-          <template #end>
-            <ui-icon-button
-              variant="tint"
-              :icon="icons.action.play"
-              :label="t('training.startPlan', { name: plan.name })"
-              :data-test="`training-quick-${plan.id}-start`"
-              @click.stop="openStart(plan.id)"
-            />
-          </template>
-        </ui-list-row>
-      </ui-list-group>
-    </template>
+        <template #start>
+          <muscle-figure
+            :values="setsPerMuscleGroup(plan.exercises)"
+            :test-id="`training-quick-${plan.id}-muscles`"
+          />
+        </template>
+        <template #end>
+          <ui-icon-button
+            variant="tint"
+            :icon="icons.action.play"
+            :label="t('training.startPlan', { name: plan.name })"
+            :data-test="`training-quick-${plan.id}-start`"
+            @click.stop="openStart(plan.id)"
+          />
+        </template>
+      </ui-list-row>
+    </ui-list-group>
     <training-history
       v-if="history.length > 0"
       :workouts="history"
@@ -79,9 +87,11 @@ import { useI18n } from 'vue-i18n'
 import { UiActionButton, UiAppPage, UiEmptyState, UiIconButton, UiListGroup, UiListRow, icons } from '@schwarzentracker/ui-kit'
 import { failedWorkoutIds, getActiveWorkout, listWorkouts } from '../workouts/workoutStore.js'
 import { WORKOUT_STATUSES } from '../workouts/workoutOptions.js'
+import { setsPerMuscleGroup } from '../plans/planMetrics.js'
 import { listPlans } from '../plans/planStore.js'
 import { lastSyncedAt } from '../offline/sync.js'
 import { failedCount } from '../outbox/unsentEntries.js'
+import MuscleFigure from '../components/display/muscleFigure.vue'
 import UnsentNotice from '../components/unsentNotice.vue'
 import TrainingActiveCard from '../components/workouts/trainingActiveCard.vue'
 import TrainingHistory from '../components/workouts/trainingHistory.vue'
@@ -95,6 +105,7 @@ export default defineComponent({
   name: 'TrainingPage',
 
   components: {
+    MuscleFigure,
     UiActionButton,
     UiAppPage,
     UiEmptyState,
@@ -162,6 +173,7 @@ export default defineComponent({
       quickStarts,
       openStart,
       openWorkout,
+      setsPerMuscleGroup,
       lastUsedText
     }
   }

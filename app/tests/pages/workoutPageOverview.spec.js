@@ -69,7 +69,7 @@ describe('WorkoutPage overview', () => {
 
       expect(rowNames()).toEqual([curls.name, benchPress.name])
       expect(query(`[data-test="workout-exercise-${curls.id}-number"]`)).toBe(null)
-      expect(query(`[data-test="workout-exercise-${curls.id}-icon"]`).classList).toContain('workout-overview__check')
+      expect(query(`[data-test="workout-exercise-${curls.id}-icon"]`).classList).toContain('exercise-card-head__check')
       expect(query(`[data-test="workout-exercise-${curls.id}-dots"]`).getAttribute('aria-label')).toBe('3/3 Sätze')
       expect(text(`[data-test="workout-exercise-${curls.id}-description"]`)).toBe('Pause 1:30')
       expect(text(`[data-test="workout-exercise-${benchPress.id}-number"]`)).toBe('2')

@@ -11,15 +11,11 @@ import WorkoutSummary from '../../../src/components/workouts/workoutSummary.vue'
 import { mountWithQuasar } from '../../setup/mountWithQuasar.js'
 
 const [abandonedPush, completedUpperA, completedWithoutPlan] = workoutSnapshot
-const [benchPress, curls, legExtension] = exerciseSnapshot
+const [benchPress, curls] = exerciseSnapshot
 
 const query = selector => document.querySelector(selector)
 const text = selector => query(selector).textContent.trim()
 const outboxEntries = async () => (await listEntries()).map(({ kind, entityId, payload }) => ({ kind, entityId, payload }))
-
-const startedText = workout => new Intl.DateTimeFormat('de', {
-  weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'
-}).format(new Date(workout.startedAt))
 
 // The page holds the workout in a ref, so it is reactive like here
 const mountSummary = async (workout, props = {}) => {
@@ -40,13 +36,12 @@ afterEach(async () => {
 
 describe('WorkoutSummary', () => {
   describe('Completed workout with a record', () => {
-    it('shows status, plan, day and start time in the head', async () => {
-      await mountSummary(await loadWorkout(completedUpperA.id))
+    it('shows the completed sets per muscle group on top', async () => {
+      const wrapper = await mountSummary(await loadWorkout(completedUpperA.id))
 
-      expect(text('[data-test="summary-head-title"]')).toBe('Oberkörper A/B')
-      expect(text('[data-test="summary-status"]')).toBe('Abgeschlossen')
-      expect(text('[data-test="summary-day"]')).toBe('Tag A')
-      expect(text('[data-test="summary-date"]')).toBe(startedText(completedUpperA))
+      expect(wrapper.element.parentElement.querySelector('[data-test]').dataset.test).toBe('summary-muscles')
+      expect(text('[data-test="summary-muscles-title"]')).toBe('3 Sätze')
+      expect(text('[data-test="summary-muscles-map-legend-CHEST"]')).toMatch(/^Brust\s*3/)
       expect(query('[data-test="summary-abandoned"]')).toBe(null)
     })
 
@@ -72,25 +67,6 @@ describe('WorkoutSummary', () => {
       expect(query('[data-test="summary-record-count"]').classList).toContain('stat-tile--accent')
     })
 
-    it('shows the sets of the exercise with the record set, the open set, feedback and the newest note', async () => {
-      const [firstSet, recordSet, , openSet] = completedUpperA.sets
-      await mountSummary(await loadWorkout(completedUpperA.id))
-      const card = `summary-exercise-${benchPress.id}`
-
-      expect(text('[data-test="summary-exercises-caption"]')).toBe('Übungen · 1')
-      expect(text(`[data-test="${card}-title"]`)).toBe(benchPress.name)
-      expect(text(`[data-test="${card}-progress"]`)).toBe('3/4')
-      expect(text(`[data-test="${card}-set-${firstSet.id}-main"]`)).toBe('80 kg × 8')
-      expect(query(`[data-test="${card}-set-${firstSet.id}-end"]`)).toBe(null)
-      expect(text(`[data-test="${card}-set-${recordSet.id}-end"]`)).toBe('Bestleistung')
-      expect(query(`[data-test="${card}-set-${recordSet.id}"]`).classList).toContain('workout-set-row--record')
-      expect(text(`[data-test="${card}-set-${openSet.id}-number"]`)).toBe('4.')
-      expect(text(`[data-test="${card}-set-${openSet.id}-end"]`)).toBe('nicht erledigt')
-      expect(query(`[data-test="${card}-set-${openSet.id}"]`).classList).toContain('workout-set-row--missed')
-      expect(query(`[data-test="${card}-feedback"]`).getAttribute('aria-label')).toBe('Feedback Sauber, auf Problematisch ändern')
-      expect(text(`[data-test="${card}-note"]`)).toBe(benchPress.notes[0].note)
-    })
-
     it('names a record by reps at the same weight', async () => {
       const workout = await loadWorkout(completedUpperA.id)
       // Best set 77.5 kg × 10 against the earlier 77.5 kg × 9
@@ -106,47 +82,30 @@ describe('WorkoutSummary', () => {
   })
 
   describe('Completed workout without a record', () => {
-    it('leaves out the record card and the day badge and shows one card per exercise', async () => {
+    it('leaves out the record card and shows one card per exercise', async () => {
       await mountSummary(await loadWorkout(completedWithoutPlan.id))
 
-      expect(text('[data-test="summary-head-title"]')).toBe('Arme alt')
-      expect(query('[data-test="summary-day"]')).toBe(null)
       expect(query('[data-test="summary-records"]')).toBe(null)
       expect(text('[data-test="summary-record-count-value"]')).toBe('0')
       expect(query('[data-test="summary-record-count"]').classList).not.toContain('stat-tile--accent')
       expect(text('[data-test="summary-sets-value"]')).toBe('2/2')
       expect(text('[data-test="summary-volume-value"]')).toBe('823kg')
       expect(text('[data-test="summary-duration-value"]')).toBe('30:00')
-      expect(text('[data-test="summary-exercises-caption"]')).toBe('Übungen · 2')
-      expect(text(`[data-test="summary-exercise-${curls.id}-title"]`)).toBe(curls.name)
-      expect(query(`[data-test="summary-exercise-${curls.id}-feedback"]`)).toBe(null)
-      expect(query(`[data-test="summary-exercise-${curls.id}-note"]`)).toBe(null)
+      expect(text('[data-test="summary-exercise-list-caption"]')).toBe('Übungen · 2')
+      expect(text(`[data-test="summary-exercise-${curls.id}-label"]`)).toBe(curls.name)
     })
   })
 
   describe('Abandoned workout', () => {
-    it('shows the abandoned status with its hint and no records', async () => {
-      const [doneSet, openSet] = abandonedPush.sets
+    it('shows the hint and no records', async () => {
       await mountSummary(await loadWorkout(abandonedPush.id))
 
-      expect(text('[data-test="summary-status"]')).toBe('Abgebrochen')
       expect(text('[data-test="summary-abandoned"]')).toBe('Erledigte Sätze bleiben gespeichert, offene zählen nicht.')
       // 90 kg beats every earlier bench press, but an abandoned workout sets no record
       expect(query('[data-test="summary-records"]')).toBe(null)
-      expect(text(`[data-test="summary-exercise-${benchPress.id}-set-${doneSet.id}-main"]`)).toBe('90 kg × 12')
-      expect(text(`[data-test="summary-exercise-${legExtension.id}-set-${openSet.id}-end"]`)).toBe('nicht erledigt')
       expect(text('[data-test="summary-sets-value"]')).toBe('1/2')
       expect(text('[data-test="summary-volume-value"]')).toBe('1.080kg')
     })
-  })
-
-  it('names a set without a stored exercise "Unbekannte Übung"', async () => {
-    const workout = await loadWorkout(abandonedPush.id)
-    workout.sets[1].exercise = null
-    await mountSummary(workout)
-
-    expect(text(`[data-test="summary-exercise-${legExtension.id}-title"]`)).toBe('Unbekannte Übung')
-    expect(query(`[data-test="summary-exercise-${legExtension.id}-feedback"]`)).toBe(null)
   })
 
   describe('Done', () => {

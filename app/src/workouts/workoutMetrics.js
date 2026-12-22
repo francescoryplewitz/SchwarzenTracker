@@ -44,8 +44,10 @@
 // setProgress(sets)                                  { done, total }
 // isBetter(set, best)                                true when the set beats the best one: higher weight, at the same weight
 //                                                    more reps (records #29, statistics top set)
+// topSet(sets)                                       best completed set by isBetter, undefined without one
+// completedSetsPerMuscleGroup(sets)                  muscle group → number of completed sets, sets without stored exercise left out
 // personalRecords(sets, history)                     [{ exerciseId, setId, type: 'WEIGHT' | 'REPS', weight, reps, delta }] (#5, #29)
-import { restSecondsOf, warmupRestSecondsOf } from '../plans/planMetrics.js'
+import { restSecondsOf, setsPerMuscleGroup, warmupRestSecondsOf } from '../plans/planMetrics.js'
 import { WORKOUT_EXERCISE_LIMITS, WORKOUT_SET_LIMITS } from './workoutOptions.js'
 
 export const hasSplitDays = planExercises => planExercises.some(planExercise => planExercise.dayType !== 'BOTH')
@@ -225,6 +227,12 @@ function bestSetsByExercise (sets) {
   }
   return best
 }
+
+export const topSet = sets => [...bestSetsByExercise(sets).values()][0]
+
+export const completedSetsPerMuscleGroup = sets => setsPerMuscleGroup(completedSets(sets)
+  .filter(set => set.exercise != null)
+  .map(set => ({ sets: 1, exercise: set.exercise })))
 
 function recordOf (set, previous) {
   if (set.weight > previous.weight) {

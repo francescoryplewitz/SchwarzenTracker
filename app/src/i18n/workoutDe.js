@@ -32,7 +32,7 @@ export default {
     openSets: 'Satz {numbers} | Sätze {numbers}',
     missingTitle: 'Workout nicht gefunden',
     missingDescription: 'Das Workout wurde gelöscht oder ist nicht mehr vorhanden.',
-    backToTraining: 'Zum Training',
+    backToTraining: 'Zu den Workouts',
     more: 'Weitere Aktionen',
     delete: 'Löschen',
     picker: {

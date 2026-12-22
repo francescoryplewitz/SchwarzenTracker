@@ -5,6 +5,7 @@
     :close-label="t('exercises.close')"
     test-id="exercise-picker-sheet"
     @update:model-value="$emit('update:modelValue', $event)"
+    @hide="$emit('hide')"
   >
     <ui-search-bar
       v-model="search"
@@ -55,7 +56,7 @@ export default defineComponent({
     excludedIds: { type: Array, default: () => [] }
   },
 
-  emits: ['update:modelValue', 'pick'],
+  emits: ['update:modelValue', 'pick', 'hide'],
 
   setup (props, { emit }) {
     const { t } = useI18n()

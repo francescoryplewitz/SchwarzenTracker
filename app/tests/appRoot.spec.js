@@ -96,7 +96,7 @@ describe('AppRoot', () => {
     it('presses back with a swipe from the left edge on a sub page', async () => {
       await syncNow()
       const { wrapper, router } = await mountApp(`/exercises/${exerciseSnapshot[0].id}`)
-      expect(wrapper.find('[data-test="ui-nav-pill-start"] [data-test="exercise-back"]').exists()).toBe(true)
+      expect(wrapper.find('[data-test="ui-action-bar-start"] [data-test="exercise-back"]').exists()).toBe(true)
 
       await edgeSwipe(wrapper)
 
@@ -107,7 +107,7 @@ describe('AppRoot', () => {
     it('shows the page in the frame with the nav pill bound to the route', async () => {
       const { wrapper } = await mountApp('/training')
 
-      expect(wrapper.find('[data-test="ui-app-frame-page"]').text()).toContain('Training')
+      expect(wrapper.find('[data-test="ui-app-frame-page"]').text()).toContain('Workouts')
       expect(wrapper.find('[data-test="ui-nav-pill"]').text()).toContain('Pläne')
       expect(wrapper.find('[data-test="ui-nav-pill-training"]').attributes('aria-current')).toBe('page')
     })
@@ -123,11 +123,10 @@ describe('AppRoot', () => {
       expect(wrapper.find('[data-test="ui-nav-pill-exercises"]').attributes('aria-current')).toBe('page')
     })
 
-    it('keeps the exercises section active on the exercise detail', async () => {
+    it('hides the nav pill on a detail page', async () => {
       const { wrapper } = await mountApp(`/exercises/${exerciseSnapshot[0].id}`)
 
-      expect(wrapper.find('[data-test="ui-nav-pill-exercises"]').attributes('aria-current')).toBe('page')
-      expect(wrapper.find('[data-test="ui-nav-pill-training"]').attributes('aria-current')).toBeUndefined()
+      expect(wrapper.find('[data-test="ui-nav-pill"]').exists()).toBe(false)
     })
   })
 
@@ -171,7 +170,7 @@ describe('AppRoot', () => {
 
       expect(syncBlocked.value).toBe('auth')
       expect(router.currentRoute.value.path).toBe('/training')
-      expect(wrapper.find('[data-test="ui-app-page-header-title"]').text()).toBe('Training')
+      expect(wrapper.find('[data-test="ui-app-page-header-title"]').text()).toBe('Workouts')
       await openMenu(wrapper)
       expect(find('ui-side-menu-profile')).not.toBe(null)
     })

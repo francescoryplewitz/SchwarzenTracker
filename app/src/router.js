@@ -5,7 +5,6 @@ import ExerciseDetailPage from './pages/exerciseDetailPage.vue'
 import UnsentEntriesPage from './pages/unsentEntriesPage.vue'
 import PlansPage from './pages/plansPage.vue'
 import PlanDetailPage from './pages/planDetailPage.vue'
-import PlanExercisePage from './pages/planExercisePage.vue'
 import TrainingPage from './pages/trainingPage.vue'
 import WorkoutPage from './pages/workoutPage.vue'
 import StatisticsPage from './pages/statisticsPage.vue'
@@ -13,22 +12,13 @@ import StatisticsPage from './pages/statisticsPage.vue'
 export const routes = [
   { path: '/', redirect: '/training' },
   { path: '/training', name: 'training', component: TrainingPage },
-  // Running workout or its summary, without the nav pill (UI-17, UI-19)
-  { path: '/training/workouts/:id', name: 'workout', component: WorkoutPage, props: true, meta: { section: 'training', hideNav: true } },
+  // Detail pages hide the nav pill and have their own bar
+  { path: '/training/workouts/:id', name: 'workout', component: WorkoutPage, props: true, meta: { hideNav: true } },
   { path: '/profile', name: 'profile', component: ProfilePage },
-  { path: '/exercises', name: 'exercises', component: ExercisesPage, meta: { section: 'exercises' } },
-  { path: '/exercises/:id', name: 'exercise', component: ExerciseDetailPage, props: true, meta: { section: 'exercises' } },
-  { path: '/plans', name: 'plans', component: PlansPage, meta: { section: 'plans' } },
-  { path: '/plans/:id', name: 'plan', component: PlanDetailPage, props: true, meta: { section: 'plans' } },
-  // Sort mode of the plan detail (UI-13) without the nav pill
-  {
-    path: '/plans/:id/order',
-    name: 'planOrder',
-    component: PlanDetailPage,
-    props: route => ({ id: route.params.id, sorting: true }),
-    meta: { section: 'plans', hideNav: true }
-  },
-  { path: '/plans/:planId/exercises/:planExerciseId', name: 'planExercise', component: PlanExercisePage, props: true, meta: { section: 'plans' } },
+  { path: '/exercises', name: 'exercises', component: ExercisesPage },
+  { path: '/exercises/:id', name: 'exercise', component: ExerciseDetailPage, props: true, meta: { hideNav: true } },
+  { path: '/plans', name: 'plans', component: PlansPage },
+  { path: '/plans/:id', name: 'plan', component: PlanDetailPage, props: true, meta: { hideNav: true } },
   { path: '/unsent', name: 'unsent', component: UnsentEntriesPage, meta: { hideNav: true } },
   { path: '/statistics', name: 'statistics', component: StatisticsPage }
 ]

@@ -58,6 +58,18 @@ describe('UiAppPage', () => {
     expect(wrapper.find('[data-test="plans-header-end"] [data-test="add"]').exists()).toBe(true)
   })
 
+  it('places the search between title and actions in the title row', () => {
+    const wrapper = mountPage({ testId: 'plans' }, {
+      search: '<input data-test="find">',
+      actions: '<button data-test="add">Neu</button>'
+    })
+
+    const search = wrapper.find('[data-test="plans-header-search"]')
+    expect(search.find('[data-test="find"]').exists()).toBe(true)
+    expect(search.element.previousElementSibling).toBe(wrapper.find('[data-test="plans-header-title"]').element)
+    expect(search.element.nextElementSibling).toBe(wrapper.find('[data-test="plans-header-end"]').element)
+  })
+
   it('places the start slot at the header start', () => {
     const wrapper = mountPage({}, { start: '<button data-test="back">Zurück</button>' })
 

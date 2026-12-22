@@ -18,6 +18,12 @@
         </div>
       </template>
       <template
+        v-if="$slots.search"
+        #search
+      >
+        <slot name="search" />
+      </template>
+      <template
         v-if="$slots.actions"
         #end
       >
@@ -89,7 +95,7 @@ export default defineComponent({
 
   // The floating slot sticks above the bottom edge (frame inset: safe area and nav pill) and keeps
   // its own height in the flow, so it never covers the last entry.
-  // Title row: start (back), title and actions in one line. Inside UiAppFrame the start slot goes into
+  // Title row: start (back), title, search and actions in one line. Inside UiAppFrame the start slot goes into
   // the nav capsule while the frame shows one; the frame's edge swipe presses it
   setup (props, { slots }) {
     const frame = inject('uiAppFrame', null)

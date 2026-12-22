@@ -15,7 +15,7 @@
 // reorderPlanExercises(plan, ids)          sorts plan.exercises by the ids and sends the order
 // addPlanExercise(plan, exercise)          appends the exercise with the default targets to plan.exercises, returns the plan exercise
 // patchPlanExercise(planExercise, fields)  changes the given targets of the plan exercise (mutated) and sends only them
-// removePlanExercise(planExercise)         removes the stored plan exercise; a loaded plan keeps it in plan.exercises
+// removePlanExercise(plan, planExercise)   removes the plan exercise from plan.exercises
 //
 // Plan exercise entries carry their plan as outbox parentId: the flush holds them behind the writes of the plan, and a plan is
 // held while it or one of its plan exercises has outbox entries (#16): the pull keeps its device state and the senders store
@@ -212,7 +212,8 @@ export async function patchPlanExercise (planExercise, fields) {
   await enqueue({ kind: 'planExercisePatch', entityId: planExercise.id, parentId: planExercise.planId, payload: fields })
 }
 
-export async function removePlanExercise (planExercise) {
+export async function removePlanExercise (plan, planExercise) {
+  plan.exercises.splice(plan.exercises.indexOf(planExercise), 1)
   await runStatement('DELETE FROM planExercises WHERE id = ?', [planExercise.id])
   await enqueue({
     kind: 'planExerciseDelete',

@@ -8,6 +8,7 @@
     :data-test="testId"
     @click="$emit('click', $event)"
   >
+    <slot name="start" />
     <span
       v-if="number !== undefined"
       class="ui-list-row__icon ui-list-row__number ui-num"

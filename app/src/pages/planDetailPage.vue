@@ -1,25 +1,8 @@
 <template>
   <ui-app-page
-    v-if="plan && sorting && !plan.isSystem"
-    :title="t('plans.order.title')"
-    :subtitle="plan.name"
-  >
-    <!-- An empty start keeps the edge swipe from opening the menu: the sort mode ends only with "Fertig" -->
-    <template #start />
-    <template #actions>
-      <ui-action-button
-        pill
-        :label="t('plans.done')"
-        data-test="plan-order-done"
-        @click="endSorting"
-      />
-    </template>
-    <plan-order-list :plan="plan" />
-  </ui-app-page>
-  <ui-app-page
-    v-else-if="plan"
+    v-if="plan"
     :title="plan.name"
-    :subtitle="planOverview(t, plan)"
+    :subtitle="t('plans.exerciseCount', plan.exercises.length)"
   >
     <template #start>
       <ui-icon-button
@@ -52,28 +35,25 @@
         @select="selectAction"
       />
     </template>
-    <ui-action-button
-      block
-      :icon="icons.action.play"
-      :label="t('training.startFromPlan')"
-      data-test="plan-start-workout"
-      @click="startOpen = true"
-    />
     <plan-muscle-card :plan="plan" />
-    <!-- New field states per plan, e.g. after opening a copy -->
-    <plan-general
-      :key="`general-${plan.id}`"
+    <!-- New state per plan, e.g. after opening a copy -->
+    <plan-overview
+      :key="`overview-${plan.id}`"
+      v-model:expanded-id="expandedId"
       :plan="plan"
-    />
-    <plan-exercise-list
-      :plan="plan"
-      @add="pickerOpen = true"
     />
     <exercise-picker-sheet
       v-if="!plan.isSystem"
       v-model="pickerOpen"
       :title="t('plans.detail.addExercise')"
       @pick="addExercise"
+      @hide="revealAdded"
+    />
+    <plan-name-sheet
+      v-if="!plan.isSystem"
+      :key="`name-${plan.id}`"
+      v-model="renameOpen"
+      :plan="plan"
     />
     <start-workout-sheet
       v-model="startOpen"
@@ -88,6 +68,28 @@
       :icon="icons.action.delete"
       @confirm="remove"
     />
+    <template #floating>
+      <ui-action-bar>
+        <ui-action-button
+          pill
+          :icon="icons.action.play"
+          :label="t('training.startFromPlan')"
+          data-test="plan-start-workout"
+          @click="startOpen = true"
+        />
+        <template
+          v-if="!plan.isSystem"
+          #action
+        >
+          <ui-icon-button
+            :label="t('plans.detail.addExercise')"
+            :icon="icons.action.add"
+            data-test="plan-exercise-add"
+            @click="pickerOpen = true"
+          />
+        </template>
+      </ui-action-bar>
+    </template>
   </ui-app-page>
   <ui-app-page
     v-else-if="plan === null"
@@ -112,24 +114,23 @@
 </template>
 
 <script>
-import { computed, defineComponent, ref, watch } from 'vue'
+import { computed, defineComponent, nextTick, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import { UiActionButton, UiActionMenu, UiAppPage, UiConfirmDialog, UiEmptyState, UiIconButton, icons } from '@schwarzentracker/ui-kit'
+import { UiActionBar, UiActionButton, UiActionMenu, UiAppPage, UiConfirmDialog, UiEmptyState, UiIconButton, icons } from '@schwarzentracker/ui-kit'
 import { addPlanExercise, copyPlan, deletePlan, getPlan, setPlanFavorite } from '../plans/planStore.js'
 import { lastSyncedAt } from '../offline/sync.js'
 import PlanMuscleCard from '../components/plans/planMuscleCard.vue'
-import PlanGeneral from '../components/plans/planGeneral.vue'
-import PlanExerciseList from '../components/plans/planExerciseList.vue'
+import PlanNameSheet from '../components/plans/planNameSheet.vue'
+import PlanOverview from '../components/plans/planOverview.vue'
 import ExercisePickerSheet from '../components/exercises/exercisePickerSheet.vue'
-import PlanOrderList from '../components/plans/planOrderList.vue'
-import { planOverview } from '../components/plans/planOptions.js'
 import StartWorkoutSheet from '../components/workouts/startWorkoutSheet.vue'
 
 export default defineComponent({
   name: 'PlanDetailPage',
 
   components: {
+    UiActionBar,
     UiActionButton,
     UiActionMenu,
     UiAppPage,
@@ -137,17 +138,14 @@ export default defineComponent({
     UiEmptyState,
     UiIconButton,
     PlanMuscleCard,
-    PlanGeneral,
-    PlanExerciseList,
+    PlanNameSheet,
+    PlanOverview,
     ExercisePickerSheet,
-    PlanOrderList,
     StartWorkoutSheet
   },
 
   props: {
-    id: { type: String, required: true },
-    // Sort mode (UI-13): own route, so the frame hides the nav pill
-    sorting: { type: Boolean, default: false }
+    id: { type: String, required: true }
   },
 
   setup (props) {
@@ -158,8 +156,14 @@ export default defineComponent({
     const confirmOpen = ref(false)
     const pickerOpen = ref(false)
     const startOpen = ref(false)
+    const renameOpen = ref(false)
+
+    // Plan exercise with the open card
+    const expandedId = ref(null)
 
     let copying = false
+    // Running or finished add of the open picker, null while nothing was picked
+    let adding = null
 
     const load = async () => {
       plan.value = await getPlan(props.id)
@@ -175,8 +179,8 @@ export default defineComponent({
     })
 
     const menuActions = computed(() => [
+      { key: 'rename', label: t('plans.detail.rename'), icon: icons.action.edit },
       { key: 'copy', label: t('plans.detail.copy'), icon: icons.action.copy },
-      { key: 'sort', label: t('plans.detail.sort'), icon: icons.action.reorder },
       { key: 'delete', label: t('plans.detail.delete'), icon: icons.action.delete, tone: 'negative' }
     ])
 
@@ -201,24 +205,34 @@ export default defineComponent({
       backToList()
     }
 
-    // The sort mode replaces the detail in the history and back again, so "back" leaves the plan
-    const startSorting = () => router.replace(`/plans/${props.id}/order`)
-    const endSorting = () => router.replace(`/plans/${props.id}`)
-
     const selectAction = (key) => {
-      if (key === 'copy') {
+      if (key === 'rename') {
+        renameOpen.value = true
+      } else if (key === 'copy') {
         copy()
-      } else if (key === 'sort') {
-        startSorting()
       } else {
         confirmOpen.value = true
       }
     }
 
-    // Adds with the default targets (#19) and opens the plan exercise
-    const addExercise = async (exercise) => {
+    // Adds with the default targets (#19) and opens the card
+    const addAndExpand = async (exercise) => {
       const planExercise = await addPlanExercise(plan.value, exercise)
-      router.push(`/plans/${props.id}/exercises/${planExercise.id}`)
+      expandedId.value = planExercise.id
+    }
+
+    const addExercise = (exercise) => {
+      adding = addAndExpand(exercise)
+    }
+
+    // The page scrolls again only once the picker is closed
+    const revealAdded = async () => {
+      if (adding) {
+        await adding
+        adding = null
+        await nextTick()
+        document.querySelector('.plan-overview-targets').scrollIntoView({ block: 'center', behavior: 'smooth' })
+      }
     }
 
     return {
@@ -228,15 +242,16 @@ export default defineComponent({
       confirmOpen,
       pickerOpen,
       startOpen,
+      renameOpen,
+      expandedId,
       menuActions,
-      planOverview,
       back,
       backToList,
       copy,
       remove,
-      endSorting,
       selectAction,
       addExercise,
+      revealAdded,
       setPlanFavorite
     }
   }

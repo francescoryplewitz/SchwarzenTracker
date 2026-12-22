@@ -52,6 +52,7 @@
           />
         </div>
         <button
+          v-if="!locked"
           type="button"
           class="ui-sortable-list__handle"
           :aria-label="handleLabel"
@@ -111,6 +112,8 @@ export default defineComponent({
     expandedId: { type: [String, Number], default: null },
     // Entries can be swiped to the left to remove them
     removable: { type: Boolean, default: false },
+    // Fixed order without handles, e.g. a read-only list with the same entries
+    locked: { type: Boolean, default: false },
     testId: { type: String, default: 'ui-sortable-list' }
   },
 
@@ -394,6 +397,11 @@ export default defineComponent({
 // The expanded part takes its own line under the row, across the full width of the entry
 .ui-sortable-list__item--expanded {
   flex-wrap: wrap;
+
+  // Leaves room only for the handle, so the expanded part also wraps in a locked list
+  .ui-sortable-list__content {
+    flex-basis: calc(100% - var(--ui-touch-min));
+  }
 }
 
 .ui-sortable-list__expanded {

@@ -59,4 +59,9 @@ describe('UiValueButton', () => {
 
     expect(wrapper.emitted('click')).toBeUndefined()
   })
+
+  it('shows a static value without capsule', () => {
+    expect(mountButton({ static: true, plain: true }).classes()).toEqual(
+      expect.arrayContaining(['ui-value-button--static', 'ui-value-button--plain']))
+  })
 })

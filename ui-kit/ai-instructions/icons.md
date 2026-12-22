@@ -10,7 +10,7 @@ import { icons } from '@schwarzentracker/ui-kit'
 
 | Group | Use | Names |
 | --- | --- | --- |
-| `icons.action` | Buttons, menus | add, edit, delete, copy, favorite, favoriteOutline, external, retry, discard, share, more, close, play, pause, skip, tap, reorder (drag handle), undo, view |
+| `icons.action` | Buttons, menus | add, remove (minus, one less), edit, delete, copy, favorite, favoriteOutline, external, retry, discard, share, more, close, play, pause, skip, tap, reorder (drag handle), undo, view |
 | `icons.navigation` | Header, nav pill, side menu, chevrons | back, chevronLeft/Right/Up, menu, logout, training, plans, history, statistics, calendar, profile, profileOutline |
 | `icons.status` | Badges, banners, confirm dialogs | positive, warning, warningOutline, negative, error, exclamation, info, infoOutline, finished |
 | `icons.data` | Tables, empty states, metrics | trend, list, target, duration, sort, sortAscending, sortDescending, note, description |

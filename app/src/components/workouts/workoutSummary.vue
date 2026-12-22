@@ -1,29 +1,16 @@
 <template>
-  <ui-card
-    :title="workout.planName"
-    test-id="summary-head"
+  <muscle-card
+    :set-count="progress.done"
+    :values="completedSetsPerMuscleGroup(workout.sets)"
+    test-id="summary-muscles"
   >
-    <template #badge>
-      <ui-status-badge
-        :tone="completed ? 'positive' : 'warning'"
-        :label="t(`summary.status.${workout.status}`)"
-        data-test="summary-status"
-      />
-      <ui-status-badge
-        v-if="workout.dayType"
-        tone="info"
-        :label="t(`dayTypes.${workout.dayType}`)"
-        data-test="summary-day"
-      />
+    <template
+      v-if="!completed"
+      #meta
+    >
+      <span data-test="summary-abandoned">{{ t('summary.abandonedHint') }}</span>
     </template>
-    <template #meta>
-      <span data-test="summary-date">{{ startedText }}</span>
-      <span
-        v-if="!completed"
-        data-test="summary-abandoned"
-      >{{ t('summary.abandonedHint') }}</span>
-    </template>
-  </ui-card>
+  </muscle-card>
   <ui-card
     v-if="records.length"
     :title="t('summary.records.title', records.length)"
@@ -93,19 +80,9 @@
       test-id="summary-record-count"
     />
   </stat-grid>
-  <div
-    class="ui-eyebrow"
-    data-test="summary-exercises-caption"
-  >
-    {{ t('summary.exercises', { count: groups.length }) }}
-  </div>
-  <workout-summary-exercise
-    v-for="group in groups"
-    :key="group.exerciseId"
-    :exercise="group.exercise"
-    :sets="group.sets"
-    :record-set-id="recordSetIds[group.exerciseId]"
-    :test-id="`summary-exercise-${group.exerciseId}`"
+  <workout-summary-exercises
+    :groups="groups"
+    :record-set-ids="recordSetIds"
   />
   <ui-action-button
     v-if="justFinished"
@@ -133,19 +110,22 @@ import { useI18n } from 'vue-i18n'
 import { UiActionButton, UiCard, UiConfirmDialog, UiListRow, UiStatusBadge, icons, useUiFormat } from '@schwarzentracker/ui-kit'
 import { completedSetsOfExercises, deleteWorkout } from '../../workouts/workoutStore.js'
 import {
-  exerciseGroups, formatDuration, personalRecords, setProgress, workoutDurationMs, workoutVolume
+  completedSetsPerMuscleGroup, exerciseGroups, formatDuration, personalRecords, setProgress, workoutDurationMs, workoutVolume
 } from '../../workouts/workoutMetrics.js'
 import { WORKOUT_STATUSES } from '../../workouts/workoutOptions.js'
-import WorkoutSummaryExercise from './workoutSummaryExercise.vue'
+import MuscleCard from '../display/muscleCard.vue'
+import WorkoutSummaryExercises from './workoutSummaryExercises.vue'
 import StatGrid from '../display/statGrid.vue'
 import StatTile from '../display/statTile.vue'
 
-// Summary of a completed or abandoned workout (UI-19 V1). The page places it in UiAppPage and owns back and the menu;
+// Summary of a completed or abandoned workout (UI-19 V1). The page places it in UiAppPage and owns date,
+// badges, back and the menu; on top the muscle graphic of the completed sets like on the plan page.
 // "Löschen" in the menu sets v-model:confirmDelete, the component confirms, deletes and emits "deleted".
 export default defineComponent({
   name: 'WorkoutSummary',
 
   components: {
+    MuscleCard,
     UiActionButton,
     UiCard,
     UiConfirmDialog,
@@ -153,7 +133,7 @@ export default defineComponent({
     StatGrid,
     StatTile,
     UiStatusBadge,
-    WorkoutSummaryExercise
+    WorkoutSummaryExercises
   },
 
   props: {
@@ -168,7 +148,7 @@ export default defineComponent({
   emits: ['done', 'deleted', 'update:confirmDelete'],
 
   setup (props, { emit }) {
-    const { t, locale } = useI18n()
+    const { t } = useI18n()
     const format = useUiFormat()
     const records = ref([])
 
@@ -177,9 +157,6 @@ export default defineComponent({
     const progress = computed(() => setProgress(props.workout.sets))
     const recordSetIds = computed(() => Object.fromEntries(records.value.map(record => [record.exerciseId, record.setId])))
     const durationText = computed(() => formatDuration(workoutDurationMs(props.workout)))
-    const startedText = computed(() => new Intl.DateTimeFormat(locale.value, {
-      weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'
-    }).format(new Date(props.workout.startedAt)))
 
     const loadRecords = async (exerciseIds) => {
       records.value = personalRecords(props.workout.sets, await completedSetsOfExercises(exerciseIds, props.workout.startedAt))
@@ -216,7 +193,7 @@ export default defineComponent({
       progress,
       recordSetIds,
       durationText,
-      startedText,
+      completedSetsPerMuscleGroup,
       workoutVolume,
       exerciseName,
       recordText,

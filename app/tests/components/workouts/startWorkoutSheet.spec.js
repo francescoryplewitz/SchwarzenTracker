@@ -55,7 +55,7 @@ describe('StartWorkoutSheet', () => {
       await syncNow()
       await mountSheet()
 
-      expect(text('start-workout-sheet-title')).toBe('Training starten')
+      expect(text('start-workout-sheet-title')).toBe('Workout starten')
       expect(planLabels()).toEqual([emptyPlan.name, ownPlan.name, systemPlan.name])
       expect(query('start-workout-submit').disabled).toBe(true)
       expect(query('start-workout-days')).toBe(null)
@@ -122,7 +122,7 @@ describe('StartWorkoutSheet', () => {
       const running = await startWorkout(await getPlan(systemPlan.id), null)
       const { wrapper, router } = await mountSheet({ planId: ownPlan.id })
 
-      expect(text('start-workout-running')).toContain('Es läuft schon ein Training')
+      expect(text('start-workout-running')).toContain('Es läuft schon ein Workout')
       expect(text('start-workout-running')).toContain(`„${systemPlan.name}“ läuft noch.`)
       expect(query('start-workout-plans')).toBe(null)
       expect(query('start-workout-submit')).toBe(null)

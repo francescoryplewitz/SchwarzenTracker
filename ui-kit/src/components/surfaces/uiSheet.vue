@@ -5,6 +5,7 @@
     class="ui-sheet-dialog"
     @update:model-value="requestClose"
     @before-show="offset = 0"
+    @hide="$emit('hide')"
   >
     <!-- Quasar enables pointer events only for a div as direct child of the dialog -->
     <div
@@ -85,7 +86,8 @@ export default defineComponent({
     testId: { type: String, default: 'ui-sheet' }
   },
 
-  emits: ['update:modelValue'],
+  // hide: closed after its transition, the page behind it scrolls again
+  emits: ['update:modelValue', 'hide'],
 
   setup (props, { emit }) {
     const body = useTemplateRef('body')

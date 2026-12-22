@@ -49,7 +49,7 @@ Nicht übernehmen: BRALE-Schriften und -Farben, App-ID und Development-Team aus 
 | Speichern | Kit-Eingaben senden Commit-Events, `useFieldPatch` patcht einzelne Felder über ein injiziertes `patch` und kennt weder API noch Store |
 | Login auf dem Gerät | Vorerst nur die bestehende Dev-Auth. Der echte Login mit neuem IDP (Ausgangspunkt PKCE, Tokens im sicheren Gerätespeicher, zentrale 401-Behandlung) kommt später (Owner 2026-12-05) |
 | Offline-Konflikte | Das Gerät gewinnt: offline gemachte Änderungen überschreiben beim Sync den Serverstand (Owner 2026-12-05) |
-| App | Eigenes Paket `app/` (`com.schwarzentracker.app`, „SchwarzenTracker“), Capacitor 8 mit reinem Vite. Untere Pille: Training, Pläne, Übungen, Statistik; Profil und Abmelden im Seitenmenü (Owner 2026-12-05) |
+| App | Eigenes Paket `app/` (`com.schwarzentracker.app`, „SchwarzenTracker“), Capacitor 8 mit reinem Vite. Untere Pille: Workouts (bis 2026-12-22 „Training“), Pläne, Übungen, Statistik; Profil und Abmelden im Seitenmenü (Owner 2026-12-05) |
 | Offline-Daten | Vollständige Kopie der Nutzerdaten auf dem Gerät. Pro Domäne ein Snapshot-Endpunkt, die App ersetzt ihre Tabelle bis auf Datensätze mit offenen Outbox-Einträgen. Das Gerät vergibt UUIDs, Creates sind idempotent (Owner 2026-12-05, Regeln in `crud-operations.md` und `app-guidance.md`) |
 | Vertrags-Header | Jede `/api`-Anfrage außer den öffentlichen und `/api/dev/*` sendet `X-App-Contract: 1`; fehlend 400, veraltet 426. |
 | Sichtbarkeit Übungen | Ein Nutzer sieht nur System-Übungen und seine eigenen; der Snapshot liefert genau diese (Owner 2026-12-07) |
@@ -60,7 +60,8 @@ Nicht übernehmen: BRALE-Schriften und -Farben, App-ID und Development-Team aus 
 | Satz-Ziele | Nur gleichförmig in `PlanExercise` (Sätze, Wiederholungsbereich, Zielgewicht, Pause); `PlanExerciseSet` ist entfernt (Owner 2026-12-07, Etappe 4 #2) |
 | Workouts und Pläne | Workouts sind vom Bestand eines Plans entkoppelt: `Workout.planId` und `WorkoutSet.planExerciseId` sind optional mit `onDelete: SetNull`, `WorkoutSet.exerciseId` zeigt direkt auf die Übung. Plan und Plan-Übung lassen sich löschen, Verlauf und Statistik bleiben (Owner 2026-12-07, Etappe 4 #3) |
 | Plan-Übungen | Eigene Geräte-UUID statt Adressierung über `exerciseId`; dieselbe Übung darf mehrfach in einem Plan stehen (Owner 2026-12-07, Etappe 4 #4) |
-| Sortieren | Sortiermodus mit Griff (`UiSortableList`, Ziehen im Kit), Reihenfolge als Zustand `PUT /api/plans/:id/exercise-order` (Owner 2026-12-07, Etappe 4 #8, #9) |
+| Sortieren | Griff an jeder Karte (`UiSortableList`, Ziehen im Kit), Reihenfolge als Zustand `PUT /api/plans/:id/exercise-order` (Owner 2026-12-07, Etappe 4 #8, #9); der eigene Sortiermodus ist entfallen (Owner 2026-12-22, Plan-Bearbeitung) |
+| Detailseiten | Ohne Hauptnavigation, mit eigener Leiste `UiActionBar` aus Zurück und Seiten-Aktionen (Owner 2026-12-22) |
 | Entwicklungs-DB Etappe 4 | Für das neue Schema (`WorkoutSet.exerciseId` Pflicht, `PlanExerciseSet` entfernt) wird die Entwicklungs-DB zurückgesetzt statt befüllt (Owner 2026-12-07, ND-1) |
 | Workouts offline | Das Gerät rechnet den ganzen Ablauf (Sätze, Vorbelegung, Zeitstempel, Pausenzeit, Bestleistungen) und vergibt alle IDs; der Server speichert Zustand und Geräte-Zeitstempel als Feld-PATCHes und prüft nur Form, Besitz und Sichtbarkeit. Keine Aktions-Endpunkte mehr (Owner 2026-12-11, Etappe 5 #1) |
 | Vorbelegung | Auf dem Gerät aus dem Verlauf: gleicher Satz der gleichen Plan-Übung im letzten abgeschlossenen Workout, sonst der gleichen Übung, sonst das Ziel; `PlanExerciseProgressSet` ist entfernt (Owner 2026-12-11, Etappe 5 #2) |
@@ -238,3 +239,17 @@ Ergebnis:
 - Backend: `srv/services/workout-structure.js` mit `POST|DELETE /api/workouts/:id/sets`, `POST|DELETE /api/workouts/:id/exercises` und `PUT /api/workouts/:id/exercise-order`; keine Schemaänderung, die Reihenfolge steht in `WorkoutSet.sortOrder`.
 - Kit: `UiStepDots`, Erweiterungen an `UiSortableList` und `UiValueButton`.
 - Regeln in `app-guidance.md` (Abschnitte 6 „Workouts“ und 9) und `crud-operations.md`.
+
+### Plan-Bearbeitung
+
+Plan und Entscheidungen: `.ai/features/plan-bearbeitung.md` (Scope, Mockup UI-01 Runde 2 Version 1, Contract, Annahmen).
+
+Status (2026-12-22): umgesetzt im Branch `plan_bearbeitung`. Lint, App- und Kit-Tests grün, im iOS-Simulator geprüft. Das Schema ist unverändert, im Backend nimmt nur `PUT /api/plans/:id/exercise-order` jetzt auch alte IDs (cuid) übernommener Plan-Übungen an; vorher lehnte der Server das Sortieren solcher Pläne mit 422 ab.
+
+Ergebnis:
+- Planliste (Owner 2026-12-22): Suche in der Titelzeile zwischen Überschrift und Plus, jeder Plan eine eigene Karte mit Muskel-Figur, Name, Zahl der Übungen und Sätze (`planList.vue`).
+- Workouts-Tab (vorher „Training“, Owner 2026-12-22): Start als Symbol in der Titelzeile, Schnellstart und Verlauf als Karten mit Muskel-Figur (Verlauf: erledigte Sätze), Statusfilter entfallen. Route und Code heißen weiter `training`.
+- Abgeschlossenes Workout (Owner 2026-12-22): Muskelgrafik oben (`muscleCard.vue`, auch auf der Plan-Seite), Datum und Status unter dem Titel, Übungen als dieselben Karten wie im Plan und im laufenden Workout (`workoutSummaryExercises.vue`), Zurück in der unteren Leiste.
+- App: Die Plan-Seite bearbeitet alle Übungen direkt in aufklappbaren Karten wie die Workout-Übersicht (`planOverview.vue`, `planOverviewTargets.vue`): Wiederholungen, Gewicht, Sätze, Pausen und Notiz, Tag im Karten-Menü, Sortieren am Griff mit „Rückgängig“, Entfernen per Menü oder Wischen mit Rückfrage. Die Muskel-Karte steht über den Übungen. „Allgemein“ ist entfallen: Der Name wird über „Umbenennen“ im Seiten-Menü geändert, die Beschreibung zeigt die App nicht mehr (Feld in Datenbank und API bleibt; Owner 2026-12-22). Die geschätzte Dauer ist überall entfernt (Owner 2026-12-22). Plan-Karte und Workout-Karte teilen sich den Kopf `exerciseCardHead.vue`. System-Pläne zeigen dieselben Karten nur lesend. Unterseite der Plan-Übung und Sortiermodus sind entfernt.
+- Grundregel: Detailseiten ohne Hauptnavigation, mit eigener Leiste (`app-guidance.md`, Abschnitt 3).
+- Kit: `UiAppPage`/`UiPageHeader` Slot `search`, `UiListGroup cards`, `UiListRow` Slot `start`, `UiActionBar`, `UiSortableList locked`, `UiSheet` Ereignis `hide`, `UiValueButton plain` auch mit `static`; `UiActionMenu` schließt auch, wenn die Auswahl die gewählte Aktion entfernt.

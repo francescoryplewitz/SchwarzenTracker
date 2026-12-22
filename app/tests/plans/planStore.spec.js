@@ -397,8 +397,10 @@ describe('Plan store', () => {
     })
 
     it('removes the plan exercise and enqueues the delete with the plan as parent and the exercise name', async () => {
-      await removePlanExercise(await findPlanExercise(ownPlan.id, ownCurls.id))
+      const plan = await getPlan(ownPlan.id)
+      await removePlanExercise(plan, plan.exercises[1])
 
+      expect(plan.exercises.map(({ id }) => id)).toEqual([firstBench.id, secondBench.id])
       expect(await findPlanExercise(ownPlan.id, ownCurls.id)).toBe(undefined)
       expect(await outboxEntries()).toEqual([
         { kind: 'planExerciseDelete', entityId: ownCurls.id, parentId: ownPlan.id, payload: { name: curls.name }, state: 'pending' }
@@ -410,7 +412,8 @@ describe('Plan store', () => {
       ['404, the plan exercise is gone already', () => HttpResponse.json(apiErrors.planExerciseNotFound, { status: 404 })]
     ])('treats %s of a removal as done', async (label, response) => {
       const requests = recordRequests('delete', '/plans/:id/exercises/:planExerciseId', response)
-      await removePlanExercise(await findPlanExercise(ownPlan.id, ownCurls.id))
+      const plan = await getPlan(ownPlan.id)
+      await removePlanExercise(plan, plan.exercises[1])
 
       await syncNow()
 
@@ -505,8 +508,7 @@ describe('Plan store', () => {
         return plan
       }],
       ['a pending removal of a plan exercise', 'delete', '/plans/:id/exercises/:planExerciseId', 503, async (plan) => {
-        await removePlanExercise(plan.exercises[1])
-        plan.exercises.splice(1, 1)
+        await removePlanExercise(plan, plan.exercises[1])
         return plan
       }],
       ['a pending delete of the plan', 'delete', '/plans/:id', 503, async (plan) => {
@@ -574,7 +576,7 @@ describe('Plan store', () => {
     it('labels the entries of deleted records with the name of their delete', async () => {
       const plan = await getPlan(ownPlan.id)
       await patchPlanExercise(plan.exercises[1], { sets: 4 })
-      await removePlanExercise(plan.exercises[1])
+      await removePlanExercise(plan, plan.exercises[1])
       const otherPlan = await getPlan(emptyPlan.id)
       await setPlanFavorite(otherPlan, false)
       await deletePlan(otherPlan)

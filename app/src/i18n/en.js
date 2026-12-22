@@ -3,7 +3,7 @@ import statisticsTexts from './statisticsEn.js'
 
 export default {
   nav: {
-    training: 'Training',
+    training: 'Workouts',
     plans: 'Plans',
     exercises: 'Exercises',
     statistics: 'Statistics',
@@ -50,7 +50,7 @@ export default {
     domains: {
       exercises: 'Exercises',
       plans: 'Plans',
-      workouts: 'Training'
+      workouts: 'Workouts'
     },
     actions: {
       exerciseCreate: 'Exercise created',
@@ -93,7 +93,7 @@ export default {
     }
   },
   training: {
-    title: 'Training',
+    title: 'Workouts',
     count: '{n} workout | {n} workouts',
     start: 'Start workout',
     startPlan: 'Start {name}',
@@ -111,9 +111,6 @@ export default {
       resume: 'Resume'
     },
     history: {
-      title: 'History',
-      all: 'All',
-      completed: 'Completed',
       abandoned: 'Abandoned',
       unsent: 'Not sent',
       thisWeek: 'This week',
@@ -123,9 +120,7 @@ export default {
       yesterday: 'Yesterday',
       minutes: '{n} min',
       hours: '{time} h',
-      sets: '{done}/{total} sets',
-      noResultsTitle: 'No workouts',
-      noResultsDescription: 'There are no workouts for this filter yet.'
+      sets: '{done}/{total} sets'
     },
     empty: {
       title: 'No workouts yet',
@@ -222,7 +217,6 @@ export default {
   },
   plans: {
     title: 'Plans',
-    count: '{shown} of {total} plans',
     search: 'Search plans',
     close: 'Close',
     done: 'Done',
@@ -231,9 +225,7 @@ export default {
     unsent: 'Not sent',
     favorite: 'Mark as favorite',
     unfavorite: 'Remove favorite',
-    noOptions: 'No entries',
     exerciseCount: 'No exercises | One exercise | {count} exercises',
-    duration: 'approx. {minutes} min',
     emptyTitle: 'No plans yet',
     emptyDescription: 'Create your first plan.',
     noResultsTitle: 'No matches',
@@ -259,10 +251,10 @@ export default {
     detail: {
       back: 'Back',
       more: 'More actions',
+      rename: 'Rename',
       copy: 'Copy',
       copySystem: 'Create own copy',
       copyName: '{name} (Copy)',
-      sort: 'Reorder',
       delete: 'Delete',
       deleteTitle: 'Delete plan?',
       deleteMessage: '“{name}” will be deleted. Your training history is kept.',
@@ -275,12 +267,7 @@ export default {
       setsPerMuscle: 'Sets per muscle group',
       setsUnit: 'sets',
       untrained: 'Not trained',
-      general: 'General',
       name: 'Name',
-      description: 'Description',
-      notSet: '–',
-      duration: 'Estimated duration',
-      durationFormula: '{count} sets × 45 s + rests',
       exercises: 'Exercises · no entries | Exercises · one entry | Exercises · {count} entries',
       addExercise: 'Add exercise',
       note: 'With note',
@@ -294,14 +281,14 @@ export default {
       rest: '{time} rest'
     },
     order: {
-      title: 'Order',
-      caption: 'No exercises | One exercise | {count} exercises',
       handle: 'Drag to reorder',
       moved: '{name} moved to position {position}'
     },
     exercise: {
-      targets: 'Targets',
-      sets: 'Sets',
+      more: 'Exercise actions',
+      setsUnit: 'set | sets',
+      addSet: 'Add set',
+      removeSet: 'Remove set',
       reps: 'Repetitions',
       repsUnit: 'reps',
       repsHint: 'Min never exceeds max. For a fixed number set both to the same value.',
@@ -314,21 +301,23 @@ export default {
       rest: 'Rest',
       restUnit: 'min',
       restDefault: 'Default',
-      restDefaultValue: 'Default · {time}',
       warmupRest: 'Warm-up rest',
-      day: 'Training day',
+      afterWarmup: 'after warm-up',
+      days: {
+        BOTH: 'On both days',
+        A: 'Only on day A',
+        B: 'Only on day B'
+      },
       note: 'Note',
+      addNote: 'Add note',
       view: 'View exercise',
-      remove: 'Remove from plan',
+      remove: 'Remove exercise',
       removeTitle: 'Remove exercise?',
       removeMessage: '“{name}” will be removed from the plan.',
       cancel: 'Cancel',
       directInput: 'Enter a value directly',
       integer: 'Whole number',
-      fraction: 'Decimal place',
-      missingTitle: 'Exercise not found',
-      missingDescription: 'The exercise is no longer part of this plan.',
-      backToPlan: 'To the plan'
+      fraction: 'Decimal place'
     }
   },
   summary: {
@@ -374,7 +363,6 @@ export default {
     }
   },
   dayTypes: {
-    BOTH: 'Both days',
     A: 'Day A',
     B: 'Day B'
   },

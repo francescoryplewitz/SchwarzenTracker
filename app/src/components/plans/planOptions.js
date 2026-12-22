@@ -1,6 +1,6 @@
 // Day types and target limits of the plan exercises (#12, srv/constants/plan-options.js) and the plan texts of lists and rows
-import { muscleGroups, toOptions } from '../exercises/exerciseOptions.js'
-import { planDurationMinutes, restSecondsOf } from '../../plans/planMetrics.js'
+import { muscleGroups } from '../exercises/exerciseOptions.js'
+import { restSecondsOf } from '../../plans/planMetrics.js'
 
 export const dayTypes = ['BOTH', 'A', 'B']
 
@@ -12,24 +12,16 @@ export const planExerciseLimits = {
   warmupRestSeconds: { min: 0, max: 600, step: 15 }
 }
 
-export const dayTypeOptions = t => toOptions(t, 'dayTypes', dayTypes)
-
 // Muscle groups of all exercises of the plan in the order of the muscle group list
 export const planMuscleGroups = plan =>
   muscleGroups.filter(key => plan.exercises.some(planExercise => planExercise.exercise.muscleGroups.includes(key)))
 
 export const totalSets = plan => plan.exercises.reduce((sum, planExercise) => sum + planExercise.sets, 0)
 
-// "N Übungen · ca. X min"
-export const planOverview = (t, plan) => [
-  t('plans.exerciseCount', plan.exercises.length),
-  t('plans.duration', { minutes: planDurationMinutes(plan.exercises) })
-].join(' · ')
-
-// "N Übungen · ca. X min · Muskelgruppen" for the plan list
+// "N Übungen · M Sätze" for the plan list, a plan without exercises only "Keine Übungen"
 export const planSummary = (t, plan) => [
-  planOverview(t, plan),
-  planMuscleGroups(plan).map(key => t(`muscleGroups.${key}`)).join(', ')
+  t('plans.exerciseCount', plan.exercises.length),
+  plan.exercises.length > 0 && t('plans.detail.totalSets', totalSets(plan))
 ].filter(Boolean).join(' · ')
 
 // "8–12", a fixed number without range

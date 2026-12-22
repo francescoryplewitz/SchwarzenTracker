@@ -388,8 +388,8 @@ describe('Plan endpoints', () => {
       expect(plan.exercises.map(planExercise => planExercise.sortOrder)).to.deep.equal([0, 1, 2])
     })
 
-    it('should ignore unknown ids and append unlisted plan exercises in their order', async () => {
-      const result = await PUT(`/plans/${planId}/exercise-order`, { ids: [randomUUID(), ids[1]] })
+    it('should ignore unknown ids of any format and append unlisted plan exercises in their order', async () => {
+      const result = await PUT(`/plans/${planId}/exercise-order`, { ids: [randomUUID(), 'cml3z6uza0003t01eu4weyu1i', ids[1]] })
       expect(result.status).to.equal(200)
       expect(result.data.ids).to.deep.equal([ids[1], ids[2], ids[0]])
       expect((await findPlan(planId)).exercises.map(planExercise => planExercise.id)).to.deep.equal([ids[1], ids[2], ids[0]])
@@ -406,7 +406,7 @@ describe('Plan endpoints', () => {
     })
 
     it('should return 422 for invalid ids', async () => {
-      const result = await PUT(`/plans/${planId}/exercise-order`, { ids: ['not-a-uuid'] })
+      const result = await PUT(`/plans/${planId}/exercise-order`, { ids: [1] })
       expectFieldErrors(result, { 'ids[0]': 'INVALID_TYPE' })
     })
   })
