@@ -2,6 +2,7 @@
 export const muscleGroups = ['CHEST', 'BACK', 'SHOULDERS', 'BICEPS', 'TRICEPS', 'FOREARMS', 'ABS', 'OBLIQUES', 'QUADS', 'HAMSTRINGS', 'GLUTES', 'CALVES']
 export const equipments = ['BARBELL', 'DUMBBELL', 'MACHINE', 'CABLE', 'BODYWEIGHT', 'KETTLEBELL', 'BAND', 'OTHER']
 export const categories = ['COMPOUND', 'ISOLATION', 'CARDIO', 'STRETCHING']
+export const lateralities = ['BILATERAL', 'UNILATERAL', 'EITHER']
 
 export const toOptions = (t, section, values) => values.map(value => ({ value, label: t(`${section}.${value}`) }))
 

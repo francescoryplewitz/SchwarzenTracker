@@ -41,6 +41,7 @@
         :workout="workout"
         :guided="view === 'guided' && active != null"
         :step="active?.currentStep"
+        :side="active?.actionSide"
         :addable="view === 'overview' && active?.editable"
         @toggle="togglePause"
         @leave="back"

@@ -254,3 +254,20 @@ Ergebnis:
 - App: Die Plan-Seite bearbeitet alle Übungen direkt in aufklappbaren Karten wie die Workout-Übersicht (`planOverview.vue`, `planOverviewTargets.vue`): Wiederholungen, Gewicht, Sätze, Pausen und Notiz, Tag im Karten-Menü, Sortieren am Griff mit „Rückgängig“, Entfernen per Menü oder Wischen mit Rückfrage. Die Muskel-Karte steht über den Übungen. „Allgemein“ ist entfallen: Der Name wird über „Umbenennen“ im Seiten-Menü geändert, die Beschreibung zeigt die App nicht mehr (Feld in Datenbank und API bleibt; Owner 2026-12-22). Die geschätzte Dauer ist überall entfernt (Owner 2026-12-22). Plan-Karte und Workout-Karte teilen sich den Kopf `exerciseCardHead.vue`. System-Pläne zeigen dieselben Karten nur lesend. Unterseite der Plan-Übung und Sortiermodus sind entfernt.
 - Grundregel: Detailseiten ohne Hauptnavigation, mit eigener Leiste (`app-guidance.md`, Abschnitt 3).
 - Kit: `UiAppPage`/`UiPageHeader` Slot `search`, `UiListGroup cards`, `UiListRow` Slot `start`, `UiActionBar`, `UiSortableList locked`, `UiSheet` Ereignis `hide`, `UiValueButton plain` auch mit `static`; `UiActionMenu` schließt auch, wenn die Auswahl die gewählte Aktion entfernt.
+
+### Einseitiges Training
+
+Plan und Entscheidungen: `.ai/features/unilateral.md` (Scope, Mockups UI-01 Version 1 und UI-02, Contract, Annahmen).
+
+Status (2026-12-22): umgesetzt im Branch `plan_bearbeitung`.
+
+Ergebnis:
+- Eine Übung ist nur beidseitig, nur einseitig oder beides (`Exercise.laterality`, Feld „Seiten“ auf der Übungsseite). Bei „beides“ wählt der Plan (`PlanExercise.unilateral`), im laufenden Workout ist umschaltbar.
+- Links + rechts sind ein Satz mit eigenen Werten und Haken je Seite, die Pause beginnt nach der zweiten Seite. Volumen zählt beide Seiten, Bestleistung und Verlaufskurve die schwächere (Owner 2026-12-22); verglichen wird nur gleiche Art.
+- Backend: neue optionale Felder an Übung, Plan-Übung und Satz, Vertrags-Header bleibt Version 1. App: SQLite-Migration v6. Kit: `UiStepDots` mit Zustand `half`, `UiValueButton` mit `compact`.
+- Regeln in `app-guidance.md` (Abschnitt 6 „Workouts“) und `crud-operations.md`.
+
+Für den Owner:
+- Datenbank: `npm run db:plan` prüfen, dann `npm run db:apply` (neuer Enum und neue Spalten mit Defaults, kein Reset, kein Backfill). In Produktion danach `npm run db:seed` für die Systemübungen.
+- Server und Schema vor der App ausliefern: Ein älterer Server verwirft die neuen Felder.
+- Bestehende eigene Übungen stehen auf „beides“.

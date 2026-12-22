@@ -19,7 +19,7 @@
       >
         <template #badge>
           <ui-status-badge
-            v-if="recordSetIds[item.id]"
+            v-if="item.group.sets.some(set => recordSetIds.includes(set.id))"
             tone="positive"
             :icon="icons.tracker.record"
             :label="t('summary.record')"
@@ -28,14 +28,14 @@
         </template>
         <template #meta>
           <ui-step-dots
-            :items="item.group.sets.map(set => (set.completedAt == null ? 'open' : 'done'))"
+            :items="item.group.sets.map(setDot)"
             :label="progressText(item.group)"
             :test-id="`summary-exercise-${item.id}-dots`"
           />
           <span
             v-if="item.topSet"
             :data-test="`summary-exercise-${item.id}-top`"
-          >{{ setText(item.topSet) }}</span>
+          >{{ setText(t, format, item.topSet) }}</span>
           <ui-icon
             v-if="item.group.exercise?.executionFeedback && expandedId !== item.id"
             :class="`workout-feedback--${item.group.exercise.executionFeedback}`"
@@ -64,18 +64,14 @@
     </template>
     <template #expanded="{ item }">
       <div class="workout-summary-exercises__sets">
-        <workout-set-row
+        <workout-summary-set
           v-for="(set, index) in item.group.sets"
           :key="set.id"
-          readonly
           :number="index + 1"
-          :weight-text="weightText(format, set)"
-          :weight-unit="t('summary.units.kg')"
-          :reps-text="repsText(set)"
-          :reps-unit="t('summary.units.reps')"
+          :value-text="setText(t, format, set)"
           :missed="set.completedAt == null"
           :missed-label="t('summary.missed')"
-          :record="set.id === recordSetIds[item.id]"
+          :record="recordSetIds.includes(set.id)"
           :record-label="t('summary.record')"
           :test-id="`summary-exercise-${item.id}-set-${set.id}`"
         />
@@ -98,8 +94,8 @@ import { UiIcon, UiIconButton, UiSortableList, UiStatusBadge, UiStepDots, icons,
 import { setExecutionFeedback } from '../../exercises/exerciseStore.js'
 import { setProgress, topSet } from '../../workouts/workoutMetrics.js'
 import ExerciseCardHead from '../exercises/exerciseCardHead.vue'
-import { feedbackIcons, groupName, repsText, weightText } from './workoutFormat.js'
-import WorkoutSetRow from './workoutSetRow.vue'
+import { dotsLabel, feedbackIcons, groupName, setDot, setText } from './workoutFormat.js'
+import WorkoutSummarySet from './workoutSummarySet.vue'
 
 const feedbackTones = { POSITIVE: 'positive', NEGATIVE: 'warning' }
 
@@ -109,13 +105,13 @@ const feedbackTones = { POSITIVE: 'positive', NEGATIVE: 'warning' }
 export default defineComponent({
   name: 'WorkoutSummaryExercises',
 
-  components: { ExerciseCardHead, UiIcon, UiIconButton, UiSortableList, UiStatusBadge, UiStepDots, WorkoutSetRow },
+  components: { ExerciseCardHead, UiIcon, UiIconButton, UiSortableList, UiStatusBadge, UiStepDots, WorkoutSummarySet },
 
   props: {
     // exerciseGroups of the workout
     groups: { type: Array, required: true },
-    // Exercise id → id of its record set
-    recordSetIds: { type: Object, required: true }
+    // Ids of the sets with a record; an exercise trained in both modes may have two
+    recordSetIds: { type: Array, required: true }
   },
 
   setup (props) {
@@ -127,15 +123,13 @@ export default defineComponent({
       id: group.exerciseId, group, topSet: topSet(group.sets), note: group.exercise?.notes[0]?.note
     })))
 
-    const progressText = group => t('workout.overview.progress', { done: setProgress(group.sets).done }, group.sets.length)
-
-    const setText = set => `${weightText(format, set)} ${t('summary.units.kg')} × ${repsText(set)}`
+    const progressText = ({ sets }) => dotsLabel(t, t('workout.overview.progress', { done: setProgress(sets).done }, sets.length), sets)
 
     const toggleFeedback = exercise =>
       setExecutionFeedback(exercise, exercise.executionFeedback === 'POSITIVE' ? 'NEGATIVE' : 'POSITIVE')
 
     return {
-      t, icons, format, expandedId, items, progressText, setText, toggleFeedback, feedbackIcons, feedbackTones, groupName, repsText, weightText
+      t, icons, format, expandedId, items, progressText, toggleFeedback, feedbackIcons, feedbackTones, groupName, setDot, setText
     }
   }
 })

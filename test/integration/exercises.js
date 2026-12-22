@@ -3,7 +3,7 @@ const { systemExercises } = require('../../srv/data/seed/exercises')
 const { GET, POST, PATCH, PUT, DELETE } = server.httpOperations()
 
 const RECORD_KEYS = [
-  'id', 'name', 'description', 'muscleGroups', 'category', 'equipment', 'videoUrl',
+  'id', 'name', 'description', 'muscleGroups', 'category', 'equipment', 'laterality', 'videoUrl',
   'recommendedRestSeconds', 'isSystem', 'forkedFromId', 'createdById', 'isFavorite', 'executionFeedback', 'notes', 'updatedAt'
 ]
 
@@ -73,7 +73,7 @@ describe('Exercise endpoints', () => {
       const result = await POST('/exercises', body)
       expect(result.status).to.equal(201)
       expect(result.data).to.have.all.keys(RECORD_KEYS)
-      expect(result.data).to.include({ id: body.id, name: 'Test Exercise', isSystem: false, isFavorite: false, forkedFromId: null, createdById: 2 })
+      expect(result.data).to.include({ id: body.id, name: 'Test Exercise', isSystem: false, isFavorite: false, forkedFromId: null, createdById: 2, laterality: 'EITHER' })
       expect(result.data.muscleGroups).to.deep.equal(['CHEST', 'TRICEPS'])
       createdExerciseId = result.data.id
     })
@@ -140,6 +140,18 @@ describe('Exercise endpoints', () => {
       expect(result.data.fieldErrors).to.deep.equal({ description: 'INVALID_TYPE', muscleGroups: 'INVALID_TYPE' })
     })
 
+    it('should store the laterality and reject null and unknown values', async () => {
+      const result = await POST('/exercises', exerciseBody({ laterality: 'UNILATERAL' }))
+      expect(result.status).to.equal(201)
+      expect(result.data.laterality).to.equal('UNILATERAL')
+      const nulls = await POST('/exercises', exerciseBody({ laterality: null }))
+      expectApiError(nulls, 422, 'VALIDATION_FAILED')
+      expect(nulls.data.fieldErrors).to.deep.equal({ laterality: 'INVALID_TYPE' })
+      const unknown = await POST('/exercises', exerciseBody({ laterality: 'LEFT' }))
+      expectApiError(unknown, 422, 'VALIDATION_FAILED')
+      expect(unknown.data.fieldErrors).to.deep.equal({ laterality: 'INVALID_OPTION' })
+    })
+
     it('should store duplicate muscle groups once', async () => {
       const result = await POST('/exercises', exerciseBody({ muscleGroups: ['CHEST', 'CHEST', 'TRICEPS'] }))
       expect(result.status).to.equal(201)
@@ -162,6 +174,13 @@ describe('Exercise endpoints', () => {
         expect(exercise.isSystem || exercise.createdById === 2).to.equal(true)
       })
       expect(snapshot.filter(exercise => exercise.isSystem)).to.have.length(systemExercises.length)
+    })
+
+    it('should return the seeded laterality of the system exercises', async () => {
+      const snapshot = await loadSnapshot()
+      const lateralityOf = name => snapshot.find(exercise => exercise.name === name).laterality
+      expect(lateralityOf('Hack squat')).to.equal('BILATERAL')
+      expect(lateralityOf('Pec deck machine')).to.equal('EITHER')
     })
 
     it('should return system exercises in English for an English user', async () => {
@@ -188,6 +207,13 @@ describe('Exercise endpoints', () => {
       expect(result.data.muscleGroups).to.deep.equal(['BACK'])
     })
 
+    it('should update the laterality', async () => {
+      const result = await PATCH(`/exercises/${createdExerciseId}`, { laterality: 'BILATERAL' })
+      expect(result.status).to.equal(200)
+      expect(result.data.laterality).to.equal('BILATERAL')
+      expect((await loadSnapshot()).find(exercise => exercise.id === createdExerciseId).laterality).to.equal('BILATERAL')
+    })
+
     it('should store duplicate muscle groups once', async () => {
       const result = await PATCH(`/exercises/${createdExerciseId}`, { muscleGroups: ['BACK', 'BACK'] })
       expect(result.status).to.equal(200)
@@ -195,10 +221,10 @@ describe('Exercise endpoints', () => {
     })
 
     it('should reject null for not nullable fields', async () => {
-      const result = await PATCH(`/exercises/${createdExerciseId}`, { name: null, description: null, category: null, muscleGroups: null })
+      const result = await PATCH(`/exercises/${createdExerciseId}`, { name: null, description: null, category: null, laterality: null, muscleGroups: null })
       expectApiError(result, 422, 'VALIDATION_FAILED')
       expect(result.data.fieldErrors).to.deep.equal({
-        name: 'INVALID_TYPE', description: 'INVALID_TYPE', category: 'INVALID_TYPE', muscleGroups: 'INVALID_TYPE'
+        name: 'INVALID_TYPE', description: 'INVALID_TYPE', category: 'INVALID_TYPE', laterality: 'INVALID_TYPE', muscleGroups: 'INVALID_TYPE'
       })
     })
 

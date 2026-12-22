@@ -310,6 +310,15 @@ describe('PlanDetailPage', () => {
       expect(query(`[data-test="plan-exercise-${ownCurls.id}-note"]`)).toBe(null)
     })
 
+    it('names an exercise switched to one side at a time in its closed card', async () => {
+      await mountPage(`/plans/${ownPlan.id}`)
+      await click(card(ownCurls.id))
+      await click('[data-test="plan-exercise-sides-UNILATERAL"]')
+      await click(card(ownCurls.id))
+
+      expect(text(`[data-test="plan-exercise-${ownCurls.id}-description"]`)).toBe('Einseitig · 3 × 10–12')
+    })
+
     it('opens one card at a time, also for the same exercise twice', async () => {
       await mountPage(`/plans/${ownPlan.id}`)
 

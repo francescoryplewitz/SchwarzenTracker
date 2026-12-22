@@ -1,8 +1,9 @@
 // Exercise domain: reads the local tables, writes locally and through the outbox, sends the writes and pulls the snapshot.
 //
-// Record = { id, name, description, muscleGroups: string[], category, equipment, videoUrl, recommendedRestSeconds,
+// Record = { id, name, description, muscleGroups: string[], category, equipment, laterality, videoUrl, recommendedRestSeconds,
 //            isSystem, isFavorite, forkedFromId, createdById, executionFeedback, notes: Note[], updatedAt }
-//            (shape of the server ExerciseRecord; executionFeedback 'POSITIVE' | 'NEGATIVE' | null of the user)
+//            (shape of the server ExerciseRecord; executionFeedback 'POSITIVE' | 'NEGATIVE' | null of the user;
+//            laterality 'BILATERAL' | 'UNILATERAL' | 'EITHER', a new exercise is 'EITHER')
 // Note = { id, exerciseId, note, createdAt, updatedAt } (server ExerciseNoteRecord), notes newest first
 // listExercises()                  all records, sorted by name in the app language
 // getExercise(id)                  one record, null when it is not stored (e.g. deleted)
@@ -43,7 +44,8 @@ const kindIcons = {
 }
 const kinds = Object.keys(kindIcons)
 const noteColumns = ['id', 'exerciseId', 'note', 'createdAt', 'updatedAt']
-const createFields = ['id', 'name', 'description', 'muscleGroups', 'category', 'equipment', 'videoUrl', 'recommendedRestSeconds', 'forkedFromId']
+const createFields = ['id', 'name', 'description', 'muscleGroups', 'category', 'equipment', 'laterality', 'videoUrl',
+  'recommendedRestSeconds', 'forkedFromId']
 
 const newestFirst = 'ORDER BY createdAt DESC, id'
 
@@ -68,9 +70,9 @@ async function loadRecords (where, values) {
 function recordStatements (record) {
   return [
     {
-      statement: `INSERT OR REPLACE INTO exercises (id, name, description, category, equipment, videoUrl, recommendedRestSeconds,
-        isSystem, isFavorite, forkedFromId, createdById, executionFeedback, updatedAt) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-      values: [record.id, record.name, record.description, record.category, record.equipment, record.videoUrl, record.recommendedRestSeconds,
+      statement: `INSERT OR REPLACE INTO exercises (id, name, description, category, equipment, laterality, videoUrl, recommendedRestSeconds,
+        isSystem, isFavorite, forkedFromId, createdById, executionFeedback, updatedAt) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      values: [record.id, record.name, record.description, record.category, record.equipment, record.laterality, record.videoUrl, record.recommendedRestSeconds,
         Number(record.isSystem), Number(record.isFavorite), record.forkedFromId, record.createdById, record.executionFeedback, record.updatedAt]
     },
     { statement: 'DELETE FROM exerciseMuscleGroups WHERE exerciseId = ?', values: [record.id] },
@@ -110,6 +112,7 @@ export async function createExercise (fields) {
     description: '',
     muscleGroups: [],
     equipment: null,
+    laterality: 'EITHER',
     videoUrl: null,
     recommendedRestSeconds: null,
     forkedFromId: null,

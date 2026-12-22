@@ -23,6 +23,14 @@
         @update:model-value="$emit('update:exerciseId', $event)"
       />
     </ui-list-group>
+    <ui-tab-pill
+      v-if="modes.length > 1"
+      class="ui-mt-large"
+      :model-value="mode"
+      :items="modeItems"
+      test-id="statistics-exercise-mode"
+      @update:model-value="selectedMode = $event"
+    />
     <ui-card
       class="ui-mt-large"
       :title="t('statistics.exercises.chart')"
@@ -30,6 +38,10 @@
     >
       <template #meta>
         {{ t('statistics.exercises.description') }}
+        <span
+          v-if="mode === 'unilateral'"
+          data-test="statistics-exercise-weaker-side"
+        >{{ t('statistics.exercises.weakerSide') }}</span>
       </template>
       <line-chart
         v-model:selected-index="selectedIndex"
@@ -47,15 +59,15 @@
 <script>
 import { computed, defineComponent, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { UiCard, UiEmptyState, UiListGroup, UiSelectField, icons, useUiFormat } from '@schwarzentracker/ui-kit'
-import { exerciseTrend } from '../../statistics/statisticsMetrics.js'
+import { UiCard, UiEmptyState, UiListGroup, UiSelectField, UiTabPill, icons, useUiFormat } from '@schwarzentracker/ui-kit'
+import { exerciseTrend, trainedModes } from '../../statistics/statisticsMetrics.js'
 import { dayLabel } from './statisticsFormat.js'
 import LineChart from '../display/lineChart.vue'
 
 export default defineComponent({
   name: 'StatisticsExercise',
 
-  components: { UiCard, UiEmptyState, LineChart, UiListGroup, UiSelectField },
+  components: { UiCard, UiEmptyState, LineChart, UiListGroup, UiSelectField, UiTabPill },
 
   props: {
     exerciseId: { type: String, default: null },
@@ -80,17 +92,23 @@ export default defineComponent({
     const selectedId = computed(() => (options.value.some(option => option.value === props.exerciseId)
       ? props.exerciseId
       : props.trainedIds.find(id => props.exercises.has(id))))
-    const trend = computed(() => exerciseTrend(props.sets, selectedId.value))
+    // Modes in the period, latest trained first; the choice lasts while the exercise stays and the period has the mode
+    const selectedMode = ref(null)
+    const modes = computed(() => trainedModes(props.sets, selectedId.value).map(unilateral => (unilateral ? 'unilateral' : 'bilateral')))
+    const mode = computed(() => (modes.value.includes(selectedMode.value) ? selectedMode.value : modes.value[0]))
+    const modeItems = computed(() => ['bilateral', 'unilateral'].map(value => ({ value, label: t(`modes.${value}`) })))
+    const trend = computed(() => exerciseTrend(props.sets, selectedId.value, mode.value === 'unilateral'))
 
     const series = computed(() => [
       { key: 'topSet', label: t('statistics.exercises.topSet'), style: 'solid', points: trend.value.map((point, x) => ({ x, y: point.topSetWeight })) },
       { key: 'e1rm', label: t('statistics.exercises.e1rm'), style: 'dashed', points: trend.value.map((point, x) => ({ x, y: point.e1rm })) }
     ])
 
+    watch(selectedId, () => { selectedMode.value = null })
     // A new trend has other points
     watch(trend, () => { selectedIndex.value = null })
 
-    return { t, icons, formatNumber, selectedIndex, options, selectedId, trend, series, dayLabel }
+    return { t, icons, formatNumber, selectedIndex, options, selectedId, selectedMode, modes, mode, modeItems, trend, series, dayLabel }
   }
 })
 </script>

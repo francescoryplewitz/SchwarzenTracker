@@ -17,6 +17,12 @@
       test-id="exercise-field-equipment"
     />
     <ui-field-row
+      :label="t('exercises.detail.laterality')"
+      :icon="icons.tracker.exercise"
+      :description="t(`laterality.${exercise.laterality}`)"
+      test-id="exercise-field-laterality"
+    />
+    <ui-field-row
       :label="t('exercises.detail.rest')"
       :icon="icons.tracker.rest"
       :description="restLabel"
@@ -81,6 +87,17 @@
       :empty-text="t('exercises.noOptions')"
       test-id="exercise-field-equipment"
     />
+    <ui-select-field
+      v-bind="fieldPatch.bind('laterality')"
+      appearance="row"
+      :icon="icons.tracker.exercise"
+      :label="t('exercises.detail.laterality')"
+      :options="lateralityOptions"
+      :sheet-title="t('exercises.detail.laterality')"
+      :close-label="t('exercises.close')"
+      :empty-text="t('exercises.noOptions')"
+      test-id="exercise-field-laterality"
+    />
     <ui-list-row
       :label="t('exercises.detail.rest')"
       :icon="icons.tracker.rest"
@@ -138,7 +155,7 @@ import {
 } from '@schwarzentracker/ui-kit'
 import { rules } from '@schwarzentracker/ui-kit/validation'
 import { patchExercise } from '../../exercises/exerciseStore.js'
-import { categories, equipments, muscleGroups, toOptions } from './exerciseOptions.js'
+import { categories, equipments, lateralities, muscleGroups, toOptions } from './exerciseOptions.js'
 
 export default defineComponent({
   name: 'ExerciseFields',
@@ -176,13 +193,14 @@ export default defineComponent({
       : t(`equipment.${exercise.value.equipment}`)))
 
     const categoryOptions = computed(() => toOptions(t, 'categories', categories))
+    const lateralityOptions = computed(() => toOptions(t, 'laterality', lateralities))
     const muscleOptions = computed(() => toOptions(t, 'muscleGroups', muscleGroups))
     const equipmentOptions = computed(() => [
       { value: null, label: t('exercises.detail.noEquipment') },
       ...toOptions(t, 'equipment', equipments)
     ])
 
-    return { t, icons, fieldPatch, dirtyGuard, rest, restOpen, restLabel, equipmentLabel, categoryOptions, muscleOptions, equipmentOptions }
+    return { t, icons, fieldPatch, dirtyGuard, rest, restOpen, restLabel, equipmentLabel, categoryOptions, lateralityOptions, muscleOptions, equipmentOptions }
   }
 })
 </script>

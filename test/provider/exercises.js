@@ -59,6 +59,7 @@ describe('Exercise API Contract Tests', () => {
         category: 'COMPOUND',
         muscleGroups: ['CHEST', 'TRICEPS'],
         equipment: 'BARBELL',
+        laterality: 'UNILATERAL',
         recommendedRestSeconds: 90,
         forkedFromId: systemExerciseId
       })

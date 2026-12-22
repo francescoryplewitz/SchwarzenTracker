@@ -25,6 +25,11 @@
         "targetMaxReps": 15,
         "restSeconds": 180,
         "completedAt": "2026-12-09T07:05:00.000Z",
+        "unilateral": false,
+        "rightWeight": null,
+        "rightReps": null,
+        "leftCompletedAt": null,
+        "rightCompletedAt": null,
         "updatedAt": "2026-12-09T07:05:00.812Z"
       },
       {
@@ -41,6 +46,11 @@
         "targetMaxReps": 8,
         "restSeconds": 120,
         "completedAt": null,
+        "unilateral": false,
+        "rightWeight": null,
+        "rightReps": null,
+        "leftCompletedAt": null,
+        "rightCompletedAt": null,
         "updatedAt": "2026-12-09T07:00:00.433Z"
       }
     ],
@@ -89,6 +99,11 @@
         "targetMaxReps": 8,
         "restSeconds": 150,
         "completedAt": "2026-12-08T17:05:00.000Z",
+        "unilateral": false,
+        "rightWeight": null,
+        "rightReps": null,
+        "leftCompletedAt": null,
+        "rightCompletedAt": null,
         "updatedAt": "2026-12-08T17:05:00.311Z"
       },
       {
@@ -105,6 +120,11 @@
         "targetMaxReps": 8,
         "restSeconds": 150,
         "completedAt": "2026-12-08T17:10:00.000Z",
+        "unilateral": false,
+        "rightWeight": null,
+        "rightReps": null,
+        "leftCompletedAt": null,
+        "rightCompletedAt": null,
         "updatedAt": "2026-12-08T17:10:00.140Z"
       },
       {
@@ -121,6 +141,11 @@
         "targetMaxReps": 8,
         "restSeconds": 150,
         "completedAt": "2026-12-08T17:15:00.000Z",
+        "unilateral": false,
+        "rightWeight": null,
+        "rightReps": null,
+        "leftCompletedAt": null,
+        "rightCompletedAt": null,
         "updatedAt": "2026-12-08T17:15:00.902Z"
       },
       {
@@ -137,6 +162,11 @@
         "targetMaxReps": 8,
         "restSeconds": 150,
         "completedAt": null,
+        "unilateral": false,
+        "rightWeight": null,
+        "rightReps": null,
+        "leftCompletedAt": null,
+        "rightCompletedAt": null,
         "updatedAt": "2026-12-08T17:00:00.725Z"
       }
     ],
@@ -168,6 +198,11 @@
         "targetMaxReps": 12,
         "restSeconds": 90,
         "completedAt": "2026-12-01T16:05:00.000Z",
+        "unilateral": false,
+        "rightWeight": null,
+        "rightReps": null,
+        "leftCompletedAt": null,
+        "rightCompletedAt": null,
         "updatedAt": "2026-12-01T16:05:00.067Z"
       },
       {
@@ -184,6 +219,11 @@
         "targetMaxReps": 8,
         "restSeconds": 150,
         "completedAt": "2026-12-01T16:10:00.000Z",
+        "unilateral": false,
+        "rightWeight": null,
+        "rightReps": null,
+        "leftCompletedAt": null,
+        "rightCompletedAt": null,
         "updatedAt": "2026-12-01T16:10:00.590Z"
       }
     ],

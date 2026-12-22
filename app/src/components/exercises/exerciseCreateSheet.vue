@@ -26,6 +26,16 @@
         test-id="exercise-create-category"
         @update:model-value="categoryError = ''"
       />
+      <ui-select-field
+        v-model="laterality"
+        :icon="icons.tracker.exercise"
+        :label="t('exercises.create.laterality')"
+        :options="lateralityOptions"
+        :sheet-title="t('exercises.create.laterality')"
+        :close-label="t('exercises.close')"
+        :empty-text="t('exercises.noOptions')"
+        test-id="exercise-create-laterality"
+      />
     </ui-list-group>
     <template #footer>
       <ui-action-button
@@ -45,7 +55,7 @@ import { useI18n } from 'vue-i18n'
 import { UiActionButton, UiListGroup, UiSelectField, UiSheet, UiTextInput, icons } from '@schwarzentracker/ui-kit'
 import { rules, validate } from '@schwarzentracker/ui-kit/validation'
 import { createExercise } from '../../exercises/exerciseStore.js'
-import { categories, toOptions } from './exerciseOptions.js'
+import { categories, lateralities, toOptions } from './exerciseOptions.js'
 
 const message = result => (result === true ? '' : result)
 
@@ -64,10 +74,12 @@ export default defineComponent({
     const { t } = useI18n()
     const name = ref('')
     const category = ref(null)
+    const laterality = ref('EITHER')
     const nameError = ref('')
     const categoryError = ref('')
     const saving = ref(false)
     const categoryOptions = computed(() => toOptions(t, 'categories', categories))
+    const lateralityOptions = computed(() => toOptions(t, 'laterality', lateralities))
 
     const create = async () => {
       nameError.value = message(validate(name.value, [rules.required(t('exercises.create.nameRequired'))]))
@@ -76,15 +88,16 @@ export default defineComponent({
         return
       }
       saving.value = true
-      const exercise = await createExercise({ name: name.value.trim(), category: category.value })
+      const exercise = await createExercise({ name: name.value.trim(), category: category.value, laterality: laterality.value })
       saving.value = false
       name.value = ''
       category.value = null
+      laterality.value = 'EITHER'
       emit('update:modelValue', false)
       emit('created', exercise)
     }
 
-    return { t, icons, name, category, nameError, categoryError, saving, categoryOptions, create }
+    return { t, icons, name, category, laterality, nameError, categoryError, saving, categoryOptions, lateralityOptions, create }
   }
 })
 </script>

@@ -49,8 +49,8 @@ async function syncWithoutPull () {
 }
 
 // Body fields of a plan exercise create (POST /plans/:id/exercises and the exercises of POST /plans)
-const createBody = ({ id, exerciseId, dayType, sortOrder, sets, minReps, maxReps, targetWeight, restSeconds, warmupRestSeconds, notes }) =>
-  ({ id, exerciseId, dayType, sortOrder, sets, minReps, maxReps, targetWeight, restSeconds, warmupRestSeconds, notes })
+const createBody = ({ id, exerciseId, dayType, sortOrder, sets, minReps, maxReps, targetWeight, restSeconds, warmupRestSeconds, notes, unilateral }) =>
+  ({ id, exerciseId, dayType, sortOrder, sets, minReps, maxReps, targetWeight, restSeconds, warmupRestSeconds, notes, unilateral })
 
 const outboxEntries = async () => (await listEntries()).map(({ kind, entityId, parentId, payload, state }) => ({ kind, entityId, parentId, payload, state }))
 // Plan exercise of the stored plan, undefined when it is not stored
@@ -157,6 +157,15 @@ describe('Plan store', () => {
       expect(requests[0].body.exercises.map(planExercise => planExercise.warmupRestSeconds)).toEqual([60, null, null])
       expect((await getPlan(copy.id)).exercises.map(planExercise => planExercise.warmupRestSeconds)).toEqual([60, null, null])
       expect((await getPlan(copy.id)).exercises.map(planExercise => planExercise.updatedAt)).toEqual([serverUpdatedAt, serverUpdatedAt, serverUpdatedAt])
+    })
+
+    it('copies the mode of the plan exercises', async () => {
+      const plan = await getPlan(ownPlan.id)
+      await patchPlanExercise(plan.exercises[1], { unilateral: true })
+      const copy = await copyPlan(plan, 'Oberkörper A/B (Kopie)')
+
+      expect((await getPlan(copy.id)).exercises.map(planExercise => planExercise.unilateral)).toEqual([false, true, false])
+      expect((await listEntries()).at(-1).payload.exercises.map(planExercise => planExercise.unilateral)).toEqual([false, true, false])
     })
   })
 
@@ -322,6 +331,7 @@ describe('Plan store', () => {
         restSeconds: null,
         warmupRestSeconds: null,
         notes: null,
+        unilateral: false,
         updatedAt: planExercise.updatedAt,
         exercise: curls
       })
@@ -384,6 +394,19 @@ describe('Plan store', () => {
 
       expect(requests.map(request => request.body)).toEqual([{ warmupRestSeconds: 45 }, { warmupRestSeconds: null }])
       expect(await findPlanExercise(ownPlan.id, ownCurls.id)).toEqual({ ...ownCurls, updatedAt: serverUpdatedAt, exercise: curls })
+    })
+
+    it('stores and sends the mode as true or false', async () => {
+      const requests = recordRequests('patch', '/plans/:id/exercises/:planExerciseId')
+      await patchPlanExercise(await findPlanExercise(ownPlan.id, ownCurls.id), { unilateral: true })
+
+      expect((await findPlanExercise(ownPlan.id, ownCurls.id)).unilateral).toBe(true)
+      expect((await outboxEntries())[0].payload).toEqual({ unilateral: true })
+
+      await syncWithoutPull()
+
+      expect(requests.map(request => request.body)).toEqual([{ unilateral: true }])
+      expect(await findPlanExercise(ownPlan.id, ownCurls.id)).toEqual({ ...ownCurls, unilateral: true, updatedAt: serverUpdatedAt, exercise: curls })
     })
 
     it('marks the plan as failed when the server rejects a plan exercise write', async () => {

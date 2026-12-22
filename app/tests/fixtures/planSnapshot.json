@@ -21,6 +21,7 @@
         "restSeconds": 180,
         "warmupRestSeconds": null,
         "notes": null,
+        "unilateral": false,
         "updatedAt": "2026-12-07T08:12:40.118Z"
       },
       {
@@ -36,6 +37,7 @@
         "restSeconds": 120,
         "warmupRestSeconds": null,
         "notes": null,
+        "unilateral": false,
         "updatedAt": "2026-12-07T08:12:40.118Z"
       }
     ]
@@ -62,6 +64,7 @@
         "restSeconds": 150,
         "warmupRestSeconds": 60,
         "notes": "Schulterblätter zusammenziehen",
+        "unilateral": false,
         "updatedAt": "2026-12-07T09:41:17.302Z"
       },
       {
@@ -77,6 +80,7 @@
         "restSeconds": null,
         "warmupRestSeconds": null,
         "notes": null,
+        "unilateral": false,
         "updatedAt": "2026-12-07T09:41:17.302Z"
       },
       {
@@ -92,6 +96,7 @@
         "restSeconds": null,
         "warmupRestSeconds": null,
         "notes": null,
+        "unilateral": false,
         "updatedAt": "2026-12-07T09:41:17.302Z"
       }
     ]

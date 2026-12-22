@@ -17,7 +17,7 @@ const storedWarmup = async (workout, exercise) => (await getWorkout(workout.id))
 const warmupOf = exercise => `[data-test="workout-exercise-${exercise.id}-warmup"]`
 const warmupToggleOf = exercise => `[data-test="workout-exercise-${exercise.id}-warmup-toggle"]`
 const toggleOf = set => `[data-test="workout-set-${set.id}-toggle"]`
-// Read out of the dots, then the rest as text
+// Read out of the dots, then mode, progress and rest as text
 const progressOf = exercise => `${query(`[data-test="workout-exercise-${exercise.id}-dots"]`).getAttribute('aria-label')} · ${text(`[data-test="workout-exercise-${exercise.id}-description"]`)}`
 const expand = exercise => click(`[data-test="workout-exercise-${exercise.id}"]`)
 
@@ -62,7 +62,7 @@ describe('WorkoutPage overview: sets of the expanded exercise', () => {
 
       expect(await payloadsOf('workoutSetPatch')).toEqual([{ completedAt: startTime.toISOString() }])
       expect(pressed(toggleOf(firstCurl))).toBe('true')
-      expect(progressOf(curls)).toBe('1/3 Sätze · Pause 1:30')
+      expect(progressOf(curls)).toBe('1/3 Sätze · Beidseitig · 1/3 Sätze Pause 1:30')
       expect(text('[data-test="ui-app-page-floating"] [data-test="ui-timer-bar-value"]')).toBe('01:30')
       expect(text('[data-test="ui-timer-bar-total"]')).toBe('von 1:30')
       expect(text('[data-test="ui-timer-bar-next"]')).toBe(`Pause · danach Satz ${secondCurl.setNumber} · ${curls.name}`)
@@ -155,7 +155,7 @@ describe('WorkoutPage overview: sets of the expanded exercise', () => {
       expect(pressed(warmupToggleOf(curls))).toBe('false')
       expect(query(warmupToggleOf(curls)).getAttribute('aria-label')).toBe('Aufwärmen abhaken')
       expect(query(warmupOf(curls)).nextElementSibling).toBe(query(`[data-test="workout-set-${workout.sets[0].id}"]`))
-      expect(progressOf(curls)).toBe('0/3 Sätze · Pause 1:30')
+      expect(progressOf(curls)).toBe('0/3 Sätze · Beidseitig · 0/3 Sätze Pause 1:30')
     })
 
     it('stores the warm-up and starts the expanded warm-up rest to the first set, removing the check ends it', async () => {
@@ -167,7 +167,7 @@ describe('WorkoutPage overview: sets of the expanded exercise', () => {
 
       expect(await payloadsOf('workoutExercisePatch')).toEqual([{ warmupCompletedAt: startTime.toISOString() }])
       expect(pressed(warmupToggleOf(curls))).toBe('true')
-      expect(progressOf(curls)).toBe('0/3 Sätze · Pause 1:30')
+      expect(progressOf(curls)).toBe('0/3 Sätze · Beidseitig · 0/3 Sätze Pause 1:30')
       expect(restState.value).toMatchObject({
         kind: 'warmup', workoutExerciseId: curlsExercise.id, setId: null, totalSeconds: 90, next: { setNumber: 1, exerciseName: curls.name }
       })

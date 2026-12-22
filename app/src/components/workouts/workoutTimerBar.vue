@@ -57,6 +57,7 @@ import {
 } from '../../workouts/restTimer.js'
 import { formatDuration, isStepDone, workoutDurationMs } from '../../workouts/workoutMetrics.js'
 import { WORKOUT_STATUSES } from '../../workouts/workoutOptions.js'
+import { withSide } from './workoutFormat.js'
 
 const tickMs = 1000
 
@@ -80,6 +81,8 @@ export default defineComponent({
     // Guided view: the action is the main action of `step` (null when every set is done)
     guided: { type: Boolean, default: false },
     step: { type: Object, default: null },
+    // Side the action checks or unchecks, null without sides
+    side: { type: String, default: null },
     // Overview of an editable workout: the bar holds "Übung hinzufügen"
     addable: { type: Boolean, default: false }
   },
@@ -108,14 +111,14 @@ export default defineComponent({
         return { event: 'finish', testId: 'workout-guided-finish', variant: 'solid', icon: icons.tracker.finish, label: t('workout.guided.finish') }
       }
       if (isStepDone(props.step)) {
-        return { event: 'check', testId: 'workout-guided-uncheck', variant: 'outline', icon: icons.action.undo, label: t('workout.guided.uncheck') }
+        return { event: 'check', testId: 'workout-guided-uncheck', variant: 'outline', icon: icons.action.undo, label: withSide(t, t('workout.guided.uncheck'), props.side) }
       }
       return {
         event: 'check',
         testId: 'workout-guided-check',
         variant: 'solid',
         icon: icons.form.check,
-        label: props.step.kind === 'warmup' ? t('workout.warmup.complete') : t('workout.complete')
+        label: props.step.kind === 'warmup' ? t('workout.warmup.complete') : withSide(t, t('workout.complete'), props.side)
       }
     })
 

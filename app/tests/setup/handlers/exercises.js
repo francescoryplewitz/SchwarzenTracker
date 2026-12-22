@@ -10,6 +10,7 @@ const createdRecord = body => ({
   description: '',
   muscleGroups: [],
   equipment: null,
+  laterality: 'EITHER',
   videoUrl: null,
   recommendedRestSeconds: null,
   forkedFromId: null,

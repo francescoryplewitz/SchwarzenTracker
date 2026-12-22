@@ -171,6 +171,7 @@ export default {
       title: 'Create exercise',
       name: 'Name',
       category: 'Category',
+      laterality: 'Sides',
       submit: 'Create',
       nameRequired: 'Please enter a name.',
       categoryRequired: 'Please choose a category.'
@@ -195,6 +196,7 @@ export default {
       muscleGroups: 'Muscle groups',
       equipment: 'Equipment',
       noEquipment: 'None',
+      laterality: 'Sides',
       rest: 'Recommended rest',
       restValue: '{time} min',
       seconds: 'Seconds',
@@ -303,6 +305,10 @@ export default {
       restDefault: 'Default',
       warmupRest: 'Warm-up rest',
       afterWarmup: 'after warm-up',
+      perSide: 'per side',
+      repsPerSide: 'Repetitions per side',
+      weightPerSide: 'Target weight per side',
+      afterBothSides: 'after both sides',
       days: {
         BOTH: 'On both days',
         A: 'Only on day A',
@@ -344,8 +350,7 @@ export default {
       records: 'Records'
     },
     units: {
-      kg: 'kg',
-      reps: 'reps'
+      kg: 'kg'
     },
     exercises: 'Exercises · {count}',
     missed: 'not done',
@@ -395,6 +400,15 @@ export default {
     ISOLATION: 'Isolation',
     CARDIO: 'Cardio',
     STRETCHING: 'Stretching'
+  },
+  modes: {
+    bilateral: 'Bilateral',
+    unilateral: 'Unilateral'
+  },
+  laterality: {
+    BILATERAL: 'Bilateral only',
+    UNILATERAL: 'Unilateral only',
+    EITHER: 'Bilateral or unilateral'
   },
   ...workoutTexts,
   ...statisticsTexts,

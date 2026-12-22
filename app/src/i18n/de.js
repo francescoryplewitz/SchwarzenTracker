@@ -171,6 +171,7 @@ export default {
       title: 'Übung anlegen',
       name: 'Name',
       category: 'Kategorie',
+      laterality: 'Seiten',
       submit: 'Anlegen',
       nameRequired: 'Bitte gib einen Namen ein.',
       categoryRequired: 'Bitte wähle eine Kategorie.'
@@ -195,6 +196,7 @@ export default {
       muscleGroups: 'Muskelgruppen',
       equipment: 'Ausrüstung',
       noEquipment: 'Keine',
+      laterality: 'Seiten',
       rest: 'Empfohlene Pause',
       restValue: '{time} min',
       seconds: 'Sekunden',
@@ -303,6 +305,10 @@ export default {
       restDefault: 'Standard',
       warmupRest: 'Aufwärm-Pause',
       afterWarmup: 'nach Aufwärmen',
+      perSide: 'je Seite',
+      repsPerSide: 'Wiederholungen je Seite',
+      weightPerSide: 'Zielgewicht je Seite',
+      afterBothSides: 'nach beiden Seiten',
       days: {
         BOTH: 'An beiden Tagen',
         A: 'Nur an Tag A',
@@ -344,8 +350,7 @@ export default {
       records: 'Bestleistungen'
     },
     units: {
-      kg: 'kg',
-      reps: 'Wdh.'
+      kg: 'kg'
     },
     exercises: 'Übungen · {count}',
     missed: 'nicht erledigt',
@@ -395,6 +400,15 @@ export default {
     ISOLATION: 'Isolation',
     CARDIO: 'Cardio',
     STRETCHING: 'Dehnen'
+  },
+  modes: {
+    bilateral: 'Beidseitig',
+    unilateral: 'Einseitig'
+  },
+  laterality: {
+    BILATERAL: 'Nur beidseitig',
+    UNILATERAL: 'Nur einseitig',
+    EITHER: 'Beidseitig oder einseitig'
   },
   ...workoutTexts,
   ...statisticsTexts,

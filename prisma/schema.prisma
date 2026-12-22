@@ -47,6 +47,7 @@ model Exercise {
   muscleGroups  MuscleGroup[]
   category      ExerciseCategory
   equipment     Equipment?
+  laterality    ExerciseLaterality @default(EITHER)
 
   // Medien
   videoUrl      String?
@@ -160,6 +161,12 @@ enum Equipment {
   OTHER
 }
 
+enum ExerciseLaterality {
+  BILATERAL
+  UNILATERAL
+  EITHER
+}
+
 enum ExerciseExecutionFeedback {
   POSITIVE
   NEGATIVE
@@ -214,6 +221,8 @@ model PlanExercise {
   restSeconds  Int?
   // Pause nach dem Aufwärmen (in Sekunden), null = die Satzpause gilt
   warmupRestSeconds Int?
+  // Gilt nur bei Übungen mit laterality EITHER
+  unilateral   Boolean  @default(false)
   notes        String?  @db.Text
 
   workoutSets  WorkoutSet[]
@@ -296,6 +305,13 @@ model WorkoutSet {
   // Vom Nutzer eingetragen
   weight          Float?
   reps            Int?
+
+  // Einseitig: weight und reps gelten für links, completedAt für den ganzen Satz
+  unilateral       Boolean     @default(false)
+  rightWeight      Float?
+  rightReps        Int?
+  leftCompletedAt  DateTime?
+  rightCompletedAt DateTime?
 
   // Zielwerte (Snapshot aus Plan)
   targetWeight    Float?

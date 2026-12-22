@@ -96,12 +96,13 @@ import { computed, defineComponent, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { UiCard, UiIcon, UiListGroup, UiListRow, UiSheet, UiStatusBadge, icons, useUiFormat } from '@schwarzentracker/ui-kit'
 import { remainingSeconds, restState } from '../../workouts/restTimer.js'
+import { sidesOf } from '../../workouts/workoutMetrics.js'
 import { completedSetsOfExercises } from '../../workouts/workoutStore.js'
 import MuscleMap from '../display/muscleMap.vue'
 import ExerciseExecution from '../exercises/exerciseExecution.vue'
 import { noteDateText } from '../exercises/exerciseNoteDate.js'
 import { muscleLabels } from '../exercises/exerciseOptions.js'
-import { repsText, weightText } from './workoutFormat.js'
+import { repsText, sideText, weightText } from './workoutFormat.js'
 
 // Sets with the same weight in a row share it: [{ weight, reps: [10, 10, 9] }, ...]
 function weightRuns (sets) {
@@ -144,11 +145,19 @@ export default defineComponent({
       lastSets.value = history.filter(set => set.workoutId === history[0].workoutId)
     }, { immediate: true })
 
-    // "80 kg × 10, 10, 9 · vor 4 Tagen"; another weight starts a new part: "80 kg × 8 / 82,5 kg × 6, 5"
+    // Bilateral sets, then each side of the unilateral ones
+    const sideParts = computed(() => [null, 'left', 'right']
+      .map(side => ({ side, sets: lastSets.value.flatMap(sidesOf).filter(values => values.side === side) }))
+      .filter(({ sets }) => sets.length > 0))
+
+    const runsText = sets => weightRuns(sets)
+      .map(run => t('workout.details.lastSets', { weight: weightText(format, run.sets[0]), reps: run.sets.map(repsText).join(', ') }))
+      .join(' / ')
+
+    // "80 kg × 10, 10, 9 · vor 4 Tagen"; another weight starts a new part: "80 kg × 8 / 82,5 kg × 6, 5"; unilateral sets
+    // per side: "L 16 kg × 8, 8 · R 16 kg × 6, 7 · vor 4 Tagen"
     const lastText = computed(() => t('workout.details.lastText', {
-      sets: weightRuns(lastSets.value)
-        .map(run => t('workout.details.lastSets', { weight: weightText(format, run.sets[0]), reps: run.sets.map(repsText).join(', ') }))
-        .join(' / '),
+      sets: sideParts.value.map(({ side, sets }) => sideText(t, runsText(sets), side)).join(' · '),
       date: noteDateText(lastSets.value[0].completedAt)
     }))
 

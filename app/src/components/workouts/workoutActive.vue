@@ -30,7 +30,11 @@
     :entered="entered"
     :editable="editable"
     :can-later="laterTarget != null"
+    :side="actionSide"
     @edit="openPicker"
+    @activate="activate"
+    @toggle-side="toggleSet(currentStep.set, $event)"
+    @switch-mode="switchMode(currentStep.group)"
     @back="back"
     @forward="forward"
     @details="detailsExercise = currentStep.group.exercise"
@@ -51,6 +55,7 @@
     @toggle="toggleSet"
     @warmup="toggleWarmup"
     @add-set="addSet"
+    @switch-mode="switchMode"
     @remove-last-set="removeSet($event.sets.at(-1))"
     @remove-exercise="removeExercise"
     @continue="continueAt"
@@ -63,8 +68,8 @@
   <ui-number-picker-sheet
     v-if="editing"
     :open="pickerOpen"
-    :model-value="editing.set[editing.field] ?? 0"
-    :title="t(`workout.picker.${editing.field}Title`, { number: editing.set.setNumber })"
+    :model-value="editing.set[sideField(editing.side, editing.field)] ?? 0"
+    :title="withSide(t, t(`workout.picker.${editing.field}Title`, { number: editing.set.setNumber }), editing.side)"
     :unit-label="unitLabels[editing.field]"
     :hint="t('workout.picker.hint', { exercise: setExerciseName(t, editing.set), ...limits[editing.field], unit: unitLabels[editing.field] })"
     v-bind="limits[editing.field]"
@@ -124,13 +129,17 @@ import {
   UiActionButton, UiConfirmDialog, UiInlineGroup, UiNoticeBanner, UiNumberPickerSheet, icons, useUiToast
 } from '@schwarzentracker/ui-kit'
 import { clearRest, restState, retargetRest, startRest } from '../../workouts/restTimer.js'
-import { exerciseGroups, isStepDone, nextOpenSet, nextOpenStep, setExerciseName, workoutSteps } from '../../workouts/workoutMetrics.js'
+import {
+  exerciseGroups, isStepDone, leftWeightFields, nextOpenSet, nextOpenStep, setExerciseName, workoutSteps
+} from '../../workouts/workoutMetrics.js'
 import { WORKOUT_SET_LIMITS, WORKOUT_STATUSES } from '../../workouts/workoutOptions.js'
-import { patchWorkoutExercise, patchWorkoutSet } from '../../workouts/workoutStore.js'
+import { patchWorkoutExercise, patchWorkoutSet, toggleSetSide } from '../../workouts/workoutStore.js'
 import ExerciseNotesSheet from '../exercises/exerciseNotesSheet.vue'
 import ExercisePickerSheet from '../exercises/exercisePickerSheet.vue'
+import { useActionSide } from './workoutActionSide.js'
 import WorkoutExerciseSheet from './workoutExerciseSheet.vue'
 import WorkoutFeedbackSheet from './workoutFeedbackSheet.vue'
+import { isHalfDone, sideField, withSide } from './workoutFormat.js'
 import WorkoutGuided from './workoutGuided.vue'
 import WorkoutOverview from './workoutOverview.vue'
 import { useWorkoutStructure } from './workoutStructure.js'
@@ -139,7 +148,8 @@ import { useWorkoutStructure } from './workoutStructure.js'
 // the overview (UI-02 V1, all exercises, always editable); the page keeps the view in the route (`view`).
 // A step is the warm-up of an exercise or one set (workoutSteps). The guided view shows the step of currentKey; without
 // such a step (behind the last step, after its step was removed) it shows the first open step, and once every set is
-// done that the workout can be finished (`finish`, #20). A check moves on to the next open step.
+// done that the workout can be finished (`finish`, #20). A check moves on to the next open step, the check of the first
+// side of a unilateral set stays on it; the main action takes the sides one by one (workoutActionSide.js).
 // Weight and reps save on "Fertig" of the picker, the checks save completedAt (#13) and warmupCompletedAt and start
 // the rest. Structure changes (sets, exercises, order, "Später machen") live in workoutStructure.js; after a change of
 // the order a running set rest leads to the set that is next now (followRest).
@@ -186,9 +196,13 @@ export default defineComponent({
     const paused = computed(() => props.workout.status === WORKOUT_STATUSES.paused)
     const groups = computed(() => exerciseGroups(props.workout.sets, props.workout.exercises))
     const steps = computed(() => workoutSteps(groups.value))
-    // Starts on the first open step and stays on its step when the order changes
-    const currentKey = ref(nextOpenStep(steps.value, null)?.key ?? null)
+    // Starts on the first open step, within its exercise on the set with only one side done, and stays on its step when
+    // the order changes
+    const firstOpen = nextOpenStep(steps.value, null)
+    const startStep = steps.value.find(step => step.group === firstOpen?.group && step.kind === 'set' && isHalfDone(step.set)) ?? firstOpen
+    const currentKey = ref(startStep?.key ?? null)
     const currentStep = computed(() => steps.value.find(step => step.key === currentKey.value) ?? nextOpenStep(steps.value, null))
+    const { actionSide, activate } = useActionSide(currentStep)
     // Exercise that shows its sets in the overview: the current one whenever the overview opens
     const expandedId = ref(currentStep.value?.group.exerciseId ?? null)
     const unitLabels = { weight: t('workout.kg'), reps: t('workout.repsUnit') }
@@ -213,7 +227,7 @@ export default defineComponent({
       }
     }
 
-    const structure = useWorkoutStructure({ props, groups, steps, currentStep, currentKey, expandedId, onOrderChange: followRest })
+    const structure = useWorkoutStructure({ props, groups, steps, currentStep, currentKey, expandedId, entered, onOrderChange: followRest })
 
     // The undo toasts belong to this workout page
     onBeforeUnmount(useUiToast().hide)
@@ -243,17 +257,19 @@ export default defineComponent({
       emit('update:view', 'guided')
     }
 
-    const openPicker = (set, field) => {
-      editing.value = { set, field }
-      pickedValue.value = set[field] ?? 0
+    // field: 'weight' | 'reps' of the side ('left' | 'right', null for a bilateral set)
+    const openPicker = (set, field, side) => {
+      editing.value = { set, field, side }
+      pickedValue.value = set[sideField(side, field)] ?? 0
       pickerOpen.value = true
     }
     // "Fertig" confirms the shown value, so it counts as entered also when it stays the prefilled one
     const savePicked = async () => {
-      const { set, field } = editing.value
+      const { set, side } = editing.value
+      const field = sideField(side, editing.value.field)
       entered.add(`${set.id}-${field}`)
       if (pickedValue.value !== set[field]) {
-        await patchWorkoutSet(set, { [field]: pickedValue.value })
+        await patchWorkoutSet(set, field === 'weight' ? leftWeightFields(set, pickedValue.value) : { [field]: pickedValue.value })
       }
     }
 
@@ -282,7 +298,7 @@ export default defineComponent({
       }
     }
 
-    // The warm-up shows only while no set of the exercise is completed or the warm-up is done, so a check always
+    // The warm-up shows only while no set of the exercise is started or the warm-up is done, so a check always
     // has a first open set to lead to. The check stores the warm-up and, unless the workout is paused, starts the
     // warm-up rest and expands it (a rest of 0 s does not start and leaves the bar as it is); removing it ends that
     // rest (#12). The bar expands only in the overview: in the guided view the panel would cover the step
@@ -312,14 +328,9 @@ export default defineComponent({
       }
     }
 
-    // After the last set of an exercise the feedback sheet opens (#16), the rest keeps running in the timer bar
-    const toggleSet = async (set) => {
-      if (set.completedAt != null) {
-        await patchWorkoutSet(set, { completedAt: null })
-        return
-      }
-      const wasCurrent = currentStep.value?.key === set.id
-      await patchWorkoutSet(set, { completedAt: new Date().toISOString() })
+    // A completed set moves on and starts the rest. After the last set of an exercise the feedback sheet opens (#16),
+    // the rest keeps running in the timer bar
+    const afterCompleted = async (set, wasCurrent) => {
       moveOn(wasCurrent, set.id)
       await startRestAfter(set)
       const group = groups.value.find(item => item.exerciseId === set.exerciseId)
@@ -330,10 +341,26 @@ export default defineComponent({
       emit('rest', props.view === 'overview' && !exerciseDone)
     }
 
+    // Checks or unchecks a set or one side of it (null for a bilateral set). The first side ends a rest that still
+    // runs, it would report its end in the middle of the set; the second side completes the set. Taking back one side of
+    // a completed set ends only the rest of this set
+    const toggleSet = async (set, side) => {
+      const wasCurrent = currentStep.value?.key === set.id
+      const wasCompleted = set.completedAt != null
+      await (side == null
+        ? patchWorkoutSet(set, { completedAt: wasCompleted ? null : new Date().toISOString() })
+        : toggleSetSide(set, side))
+      if (set.completedAt != null) {
+        await afterCompleted(set, wasCurrent)
+      } else if (isHalfDone(set) && (!wasCompleted || restState.value?.setId === set.id)) {
+        await clearRest()
+      }
+    }
+
     // Main action of the guided view, in the timer bar of the page: checks the current step off or removes its check (#21)
     const checkStep = () => {
       const step = currentStep.value
-      return step.kind === 'warmup' ? toggleWarmup(step.group) : toggleSet(step.set)
+      return step.kind === 'warmup' ? toggleWarmup(step.group) : toggleSet(step.set, actionSide.value)
     }
 
     // "Übung hinzufügen" of the timer bar of the page
@@ -357,6 +384,8 @@ export default defineComponent({
       groups,
       steps,
       currentStep,
+      actionSide,
+      activate,
       expandedId,
       unitLabels,
       limits: WORKOUT_SET_LIMITS,
@@ -370,7 +399,9 @@ export default defineComponent({
       savePicked,
       toggleSet,
       toggleWarmup,
-      setExerciseName
+      setExerciseName,
+      sideField,
+      withSide
     }
   }
 })

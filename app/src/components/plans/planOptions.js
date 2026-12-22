@@ -1,6 +1,6 @@
 // Day types and target limits of the plan exercises (#12, srv/constants/plan-options.js) and the plan texts of lists and rows
 import { muscleGroups } from '../exercises/exerciseOptions.js'
-import { restSecondsOf } from '../../plans/planMetrics.js'
+import { isUnilateral, restSecondsOf } from '../../plans/planMetrics.js'
 
 export const dayTypes = ['BOTH', 'A', 'B']
 
@@ -29,9 +29,10 @@ export const repsLabel = planExercise => (planExercise.minReps === planExercise.
   ? String(planExercise.minReps)
   : `${planExercise.minReps}–${planExercise.maxReps}`)
 
-// "4 × 6–8 · 80 kg · 2:30 Pause"; format comes from useUiFormat()
+// "4 × 6–8 · 80 kg · 2:30 Pause", one side at a time "Einseitig · 3 × 8–10 · 16 kg"; format comes from useUiFormat()
 export const targetsSummary = (t, format, planExercise) => [
+  isUnilateral(planExercise) && t('modes.unilateral'),
   t('plans.targets.reps', { sets: planExercise.sets, reps: repsLabel(planExercise) }),
   planExercise.targetWeight != null && t('plans.targets.weight', { weight: format.formatNumber(planExercise.targetWeight) }),
-  t('plans.targets.rest', { time: format.formatDuration(restSecondsOf(planExercise)) })
+  !isUnilateral(planExercise) && t('plans.targets.rest', { time: format.formatDuration(restSecondsOf(planExercise)) })
 ].filter(Boolean).join(' · ')

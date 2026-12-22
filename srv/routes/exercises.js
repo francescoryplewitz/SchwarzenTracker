@@ -1,7 +1,7 @@
 const { validate } = require('../server/input-validation')
 const { authorize } = require('../server/authentication/authorization')
 const { USER_ROLES } = require('../constants/user-roles')
-const { MUSCLE_GROUPS, EXERCISE_CATEGORIES, EQUIPMENT, EXECUTION_FEEDBACKS } = require('../constants/exercise-options')
+const { MUSCLE_GROUPS, EXERCISE_CATEGORIES, EQUIPMENT, EXERCISE_LATERALITIES, EXECUTION_FEEDBACKS } = require('../constants/exercise-options')
 const service = require('../services/exercises')
 
 const exerciseFields = {
@@ -10,6 +10,7 @@ const exerciseFields = {
   muscleGroups: Object.assign([{ type: 'STRING', values: MUSCLE_GROUPS }], { notNull: true }),
   category: { type: 'STRING', notNull: true, values: EXERCISE_CATEGORIES },
   equipment: { type: 'STRING', values: EQUIPMENT },
+  laterality: { type: 'STRING', notNull: true, values: EXERCISE_LATERALITIES },
   videoUrl: { type: 'STRING' },
   recommendedRestSeconds: { type: 'NUMBER' }
 }

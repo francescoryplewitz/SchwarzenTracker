@@ -28,7 +28,11 @@
       :entered="entered"
       :editable="editable"
       :can-later="canLater"
-      @edit="(set, field) => $emit('edit', set, field)"
+      :side="side"
+      @edit="(set, field, side) => $emit('edit', set, field, side)"
+      @activate="$emit('activate', $event)"
+      @toggle-side="$emit('toggle-side', $event)"
+      @switch-mode="$emit('switch-mode')"
       @details="$emit('details')"
       @notes="$emit('notes')"
       @later="$emit('later')"
@@ -69,15 +73,17 @@ export default defineComponent({
     steps: { type: Array, required: true },
     // Current step, null when every set is done
     step: { type: Object, default: null },
-    // Set of "<setId>-weight" / "<setId>-reps" saved in this page session
+    // Set of "<setId>-<field>" saved in this page session (isPrefilled)
     entered: { type: Set, required: true },
     // Sets can be added and removed (useWorkoutStructure)
     editable: { type: Boolean, required: true },
     // Another exercise still has open sets
-    canLater: { type: Boolean, required: true }
+    canLater: { type: Boolean, required: true },
+    // Side the main action checks or unchecks, null without sides
+    side: { type: String, default: null }
   },
 
-  emits: ['edit', 'back', 'forward', 'details', 'notes', 'later', 'add-set', 'remove-set'],
+  emits: ['edit', 'activate', 'toggle-side', 'switch-mode', 'back', 'forward', 'details', 'notes', 'later', 'add-set', 'remove-set'],
 
   setup (props, { emit }) {
     const { t } = useI18n()

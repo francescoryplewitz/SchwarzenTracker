@@ -4,6 +4,8 @@ const WORKOUT_SET_LIMITS = {
   sortOrder: { min: 0, max: 10000, step: 1 },
   weight: { min: 0, max: 500, step: 0.5 },
   reps: { min: 0, max: 100, step: 1 },
+  rightWeight: { min: 0, max: 500, step: 0.5 },
+  rightReps: { min: 0, max: 100, step: 1 },
   targetWeight: { min: 0, max: 500, step: 0.5 },
   targetMinReps: { min: 0, max: 100, step: 1 },
   targetMaxReps: { min: 0, max: 100, step: 1 },

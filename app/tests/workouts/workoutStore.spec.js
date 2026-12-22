@@ -59,7 +59,7 @@ const withoutSets = workout => pick(workout, ['id', 'planId', 'planName', 'dayTy
 // Body fields of POST /workouts, of its sets and of its exercises
 const workoutCreateFields = ['id', 'planId', 'planName', 'dayType', 'status', 'startedAt', 'completedAt', 'pausedAt', 'totalPausedMs']
 const setCreateFields = ['id', 'planExerciseId', 'exerciseId', 'setNumber', 'sortOrder', 'weight', 'reps', 'targetWeight', 'targetMinReps',
-  'targetMaxReps', 'restSeconds', 'completedAt']
+  'targetMaxReps', 'restSeconds', 'completedAt', 'unilateral', 'rightWeight', 'rightReps', 'leftCompletedAt', 'rightCompletedAt']
 const workoutExerciseCreateFields = ['id', 'exerciseId', 'warmupRestSeconds']
 const createBody = workout => ({
   ...pick(workout, workoutCreateFields),
@@ -205,6 +205,11 @@ describe('Workout store', () => {
         targetMaxReps: 8,
         restSeconds: 150,
         completedAt: null,
+        unilateral: false,
+        rightWeight: null,
+        rightReps: null,
+        leftCompletedAt: null,
+        rightCompletedAt: null,
         updatedAt: startTime,
         exercise: await getExercise(benchPress.id)
       })

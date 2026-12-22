@@ -25,6 +25,16 @@ describe('UiStepDots', () => {
     expect(wrapper.find('[data-test="ui-step-dots-icon"]').exists()).toBe(false)
   })
 
+  it('shows a partly done step as half', () => {
+    const wrapper = mountDots({ items: ['done', 'half', 'open'] })
+
+    expect(dotClasses(wrapper)).toEqual([
+      'ui-step-dots__dot--done',
+      'ui-step-dots__dot--half',
+      'ui-step-dots__dot--open'
+    ])
+  })
+
   it('shows a leading icon as an open step by default', () => {
     const wrapper = mountDots({ icon: icons.tracker.rest })
 

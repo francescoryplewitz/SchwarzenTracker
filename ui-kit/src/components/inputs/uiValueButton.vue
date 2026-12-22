@@ -2,7 +2,7 @@
   <span
     v-if="$props.static"
     class="ui-value-button ui-value-button--static ui-num"
-    :class="{ 'ui-value-button--prefilled': prefilled, 'ui-value-button--large': size === 'large', 'ui-value-button--plain': plain }"
+    :class="{ 'ui-value-button--prefilled': prefilled, 'ui-value-button--large': size === 'large', 'ui-value-button--plain': plain, 'ui-value-button--compact': compact }"
     :role="label && 'img'"
     :aria-label="label && `${label} ${value} ${unit}`"
     :data-test="testId"
@@ -13,7 +13,7 @@
     v-else
     type="button"
     class="ui-value-button ui-num"
-    :class="{ 'ui-value-button--prefilled': prefilled, 'ui-value-button--large': size === 'large', 'ui-value-button--plain': plain }"
+    :class="{ 'ui-value-button--prefilled': prefilled, 'ui-value-button--large': size === 'large', 'ui-value-button--plain': plain, 'ui-value-button--compact': compact }"
     :aria-label="`${label} ${value} ${unit}`"
     :data-test="testId"
     @click="$emit('click')"
@@ -43,6 +43,8 @@ export default defineComponent({
     size: { type: String, default: 'default' },
     // No capsule: the value stands on the page, a thin line below it marks it as tappable
     plain: { type: Boolean, default: false },
+    // No minimum width and no inner padding, for several values in one narrow line
+    compact: { type: Boolean, default: false },
     testId: { type: String, default: 'ui-value-button' }
   },
 
@@ -101,6 +103,11 @@ export default defineComponent({
   min-width: 104px;
   height: 52px;
   line-height: 52px;
+}
+
+.ui-value-button.ui-value-button--compact {
+  min-width: 0;
+  padding: 0;
 }
 
 .ui-value-button--static {

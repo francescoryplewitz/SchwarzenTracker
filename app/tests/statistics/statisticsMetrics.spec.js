@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
-  e1rm, exerciseTrend, isoWeekNumber, setsPerMuscleGroup, setsPerWeekOfMuscleGroup, volumePerWeek, weekOf, weekStarts, workoutsPerWeek
+  e1rm, exerciseTrend, isoWeekNumber, setsPerMuscleGroup, setsPerWeekOfMuscleGroup, trainedModes, volumePerWeek, weekOf, weekStarts, workoutsPerWeek
 } from '../../src/statistics/statisticsMetrics.js'
 
 // Weeks are local to the device: a zone with a DST change makes the local/UTC difference visible (vitest isolates the file)
@@ -12,7 +12,7 @@ const exercises = new Map([
 ])
 
 const set = fields => ({
-  id: 'set', workoutId: 'w1', exerciseId: 'bench', weight: 80, reps: 8, completedAt: '2026-12-08T17:05:00.000Z',
+  id: 'set', workoutId: 'w1', exerciseId: 'bench', weight: 80, reps: 8, completedAt: '2026-12-08T17:05:00.000Z', unilateral: false,
   workoutCompletedAt: '2026-12-08T18:00:00.000Z', ...fields
 })
 
@@ -79,6 +79,10 @@ describe('Statistics metrics', () => {
       expect(volumePerWeek(sets, weeks)).toEqual([{ weekStart: '2026-11-30', value: 1135 }, { weekStart: '2026-12-07', value: 0 }])
     })
 
+    it('sums both sides of a unilateral set', () => {
+      expect(volumePerWeek([set({ unilateral: true, weight: 16, reps: 8, rightWeight: 14, rightReps: 6 })], weeks)[1].value).toBe(212)
+    })
+
     it('counts a set for every muscle group of its exercise and sets of unknown exercises nowhere', () => {
       const sets = [
         set({ exerciseId: 'bench' }),
@@ -112,7 +116,7 @@ describe('Statistics metrics', () => {
         set({ workoutId: 'old', workoutCompletedAt: '2026-12-01T18:00:00.000Z', weight: 77.5, reps: 9 })
       ]
 
-      expect(exerciseTrend(sets, 'bench')).toEqual([
+      expect(exerciseTrend(sets, 'bench', false)).toEqual([
         { workoutId: 'old', date: '2026-12-01T18:00:00.000Z', topSetWeight: 77.5, topSetReps: 9, e1rm: 100.8 },
         { workoutId: 'new', date: '2026-12-08T18:00:00.000Z', topSetWeight: 82.5, topSetReps: 6, e1rm: 99 }
       ])
@@ -126,11 +130,35 @@ describe('Statistics metrics', () => {
         set({ workoutId: 'd', exerciseId: 'curls', weight: 12.5, reps: 10 })
       ]
 
-      expect(exerciseTrend(sets, 'bench')).toEqual([])
+      expect(exerciseTrend(sets, 'bench', false)).toEqual([])
+    })
+
+    describe('of an exercise trained in both modes', () => {
+      const sets = [
+        set({ workoutId: 'old', workoutCompletedAt: '2026-12-01T18:00:00.000Z' }),
+        set({ workoutId: 'new', unilateral: true, weight: 30, reps: 10, rightWeight: 20, rightReps: 10 }),
+        // The better left side does not count, the weaker sides are compared
+        set({ workoutId: 'new', unilateral: true, weight: 24, reps: 10, rightWeight: 24, rightReps: 5 }),
+        set({ workoutId: 'new', unilateral: true, weight: 40, reps: 10, rightWeight: null, rightReps: 10 }),
+        set({ workoutId: 'new', exerciseId: 'curls' })
+      ]
+      const bilateral = [{ workoutId: 'old', date: '2026-12-01T18:00:00.000Z', topSetWeight: 80, topSetReps: 8, e1rm: 101.3 }]
+      const unilateral = [{ workoutId: 'new', date: '2026-12-08T18:00:00.000Z', topSetWeight: 24, topSetReps: 5, e1rm: 28 }]
+
+      it('lists the modes, latest trained first', () => {
+        expect(trainedModes(sets, 'bench')).toEqual([true, false])
+        expect(trainedModes(sets, 'curls')).toEqual([false])
+        expect(trainedModes(sets, 'unknown')).toEqual([])
+      })
+
+      it('shows the weaker sides of one mode', () => {
+        expect(exerciseTrend(sets, 'bench', false)).toEqual(bilateral)
+        expect(exerciseTrend(sets, 'bench', true)).toEqual(unilateral)
+      })
     })
 
     it('counts a weight of 0 as a top set', () => {
-      expect(exerciseTrend([set({ weight: 0, reps: 10 })], 'bench')).toEqual([
+      expect(exerciseTrend([set({ weight: 0, reps: 10 })], 'bench', false)).toEqual([
         { workoutId: 'w1', date: '2026-12-08T18:00:00.000Z', topSetWeight: 0, topSetReps: 10, e1rm: 0 }
       ])
     })

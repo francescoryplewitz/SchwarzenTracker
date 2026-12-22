@@ -2,7 +2,8 @@
 //
 // Plan = { id, name, description, isSystem, createdById, isFavorite, updatedAt, exercises: PlanExercise[] } (server PlanRecord)
 // PlanExercise = { id, planId, exerciseId, dayType, sortOrder, sets, minReps, maxReps, targetWeight, restSeconds, warmupRestSeconds, notes,
-//                  updatedAt, exercise } (server PlanExerciseRecord plus the local exercise record of exerciseStore)
+//                  unilateral, updatedAt, exercise } (server PlanExerciseRecord plus the local exercise record of exerciseStore;
+//                  unilateral true/false counts only for an exercise with laterality 'EITHER', isUnilateral of planMetrics)
 // listPlans()                              all plans with their exercises, sorted by name in the app language
 // getPlan(id)                              one plan with its exercises in sortOrder, null when it is not stored
 // failedPlanIds()                          Set of the plan ids with a failed entry of the plan or one of its plan exercises
@@ -48,26 +49,25 @@ const planKinds = Object.keys(planKindIcons)
 const planExerciseKinds = Object.keys(planExerciseKindIcons)
 const planColumns = ['id', 'name', 'description', 'isSystem', 'isFavorite', 'createdById', 'updatedAt']
 const planExerciseColumns = ['id', 'planId', 'exerciseId', 'dayType', 'sortOrder', 'sets', 'minReps', 'maxReps', 'targetWeight',
-  'restSeconds', 'warmupRestSeconds', 'notes', 'updatedAt']
+  'restSeconds', 'warmupRestSeconds', 'notes', 'unilateral', 'updatedAt']
 const planExerciseCreateFields = ['id', 'exerciseId', 'dayType', 'sortOrder', 'sets', 'minReps', 'maxReps', 'targetWeight',
-  'restSeconds', 'warmupRestSeconds', 'notes']
+  'restSeconds', 'warmupRestSeconds', 'notes', 'unilateral']
 // Targets of an added exercise (#19); restSeconds null uses the rest of the exercise, warmupRestSeconds null the rest between two sets
 const planExerciseDefaults = {
-  dayType: 'BOTH', sets: 3, minReps: 8, maxReps: 12, targetWeight: null, restSeconds: null, warmupRestSeconds: null, notes: null
+  dayType: 'BOTH', sets: 3, minReps: 8, maxReps: 12, targetWeight: null, restSeconds: null, warmupRestSeconds: null, notes: null, unilateral: false
 }
 
 const pick = (record, fields) => Object.fromEntries(fields.map(field => [field, record[field]]))
 
-const insertStatement = (table, columns, values) => ({
+// SQLite holds true and false as 1 and 0
+const insertStatement = (table, columns, record) => ({
   statement: `INSERT OR REPLACE INTO ${table} (${columns.join(', ')}) VALUES (${placeholders(columns)})`,
-  values
+  values: columns.map(column => (typeof record[column] === 'boolean' ? Number(record[column]) : record[column]))
 })
 
-const planRowStatement = plan => insertStatement('plans', planColumns,
-  planColumns.map(column => (typeof plan[column] === 'boolean' ? Number(plan[column]) : plan[column])))
+const planRowStatement = plan => insertStatement('plans', planColumns, plan)
 
-const planExerciseStatement = planExercise => insertStatement('planExercises', planExerciseColumns,
-  planExerciseColumns.map(column => planExercise[column]))
+const planExerciseStatement = planExercise => insertStatement('planExercises', planExerciseColumns, planExercise)
 
 // Plan row and plan exercises, replaced as a whole
 const planStatements = plan => [
@@ -85,7 +85,7 @@ async function loadPlans (where, values) {
     isSystem: row.isSystem === 1,
     isFavorite: row.isFavorite === 1,
     exercises: planExercises.filter(planExercise => planExercise.planId === row.id)
-      .map(planExercise => ({ ...planExercise, exercise: exercises.get(planExercise.exerciseId) }))
+      .map(planExercise => ({ ...planExercise, unilateral: planExercise.unilateral === 1, exercise: exercises.get(planExercise.exerciseId) }))
   }))
 }
 

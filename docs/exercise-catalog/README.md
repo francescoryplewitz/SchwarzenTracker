@@ -1,6 +1,6 @@
 # Übungskatalog
 
-Sammlung aller Kraftübungen für die System-Übungen der App. Der Katalog ist noch nicht an `prisma/schema.prisma` gekoppelt; er wird später über den Seed (`srv/data/seed/exercises.js`) eingespielt, sobald Schema und Unilateral-Feature nachgezogen sind.
+Sammlung aller Kraftübungen für die System-Übungen der App. Der Katalog ist noch nicht eingespielt; das geschieht später über den Seed (`srv/data/seed/exercises.js`). `laterality` gibt es im Schema bereits (`Exercise.laterality`, gleiche Werte), die übrigen neuen Felder und Werte fehlen dort noch.
 
 ## Entscheidungen (Owner 2026-12-13)
 

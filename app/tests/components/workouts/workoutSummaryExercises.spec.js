@@ -24,7 +24,7 @@ const click = async (selector) => {
   await flushPromises()
 }
 
-const mountExercises = async ({ exercise, sets = completedUpperA.sets, recordSetIds = {} }) => {
+const mountExercises = async ({ exercise, sets = completedUpperA.sets, recordSetIds = [] }) => {
   mountWithQuasar(WorkoutSummaryExercises, {
     props: { groups: reactive([{ exerciseId: benchPress.id, exercise, sets }]), recordSetIds },
     attachTo: document.body
@@ -42,7 +42,7 @@ afterEach(async () => {
 
 describe('WorkoutSummaryExercises', () => {
   it('shows a closed card with one dot per set, the best set, the record, feedback and note', async () => {
-    await mountExercises({ exercise: await getExercise(benchPress.id), recordSetIds: { [benchPress.id]: recordSet.id } })
+    await mountExercises({ exercise: await getExercise(benchPress.id), recordSetIds: [recordSet.id] })
 
     expect(text(`${card}-label`)).toBe(benchPress.name)
     expect(text(`${card}-number`)).toBe('1')
@@ -58,7 +58,7 @@ describe('WorkoutSummaryExercises', () => {
   it('opens the sets with the record, the open set and the newest note and closes them again', async () => {
     const exercise = await getExercise(benchPress.id)
     exercise.notes.unshift({ ...exercise.notes[0], id: 'note-new', note: 'Griff enger' })
-    await mountExercises({ exercise, recordSetIds: { [benchPress.id]: recordSet.id } })
+    await mountExercises({ exercise, recordSetIds: [recordSet.id] })
 
     await click(card)
 
@@ -97,5 +97,42 @@ describe('WorkoutSummaryExercises', () => {
     expect(query(`${card}-feedback`)).toBe(null)
     expect(query(`${card}-note`)).toBe(null)
     expect(text(`${card}-set-${firstSet.id}-main`)).toBe('– kg × –')
+  })
+  describe('Unilateral sets', () => {
+    const unilateral = fields => ({
+      ...firstSet, unilateral: true, weight: 16, reps: 8, rightWeight: 16, rightReps: 6, leftCompletedAt: 'done', rightCompletedAt: 'done', ...fields
+    })
+    // No-break spaces hold each side together
+    const plainText = selector => text(selector).replaceAll('\u00a0', ' ')
+
+    it('shows both sides of the best set and of every set, a half done one as half dot and missed', async () => {
+      const done = unilateral({ id: 'done' })
+      const half = unilateral({ id: 'half', setNumber: 2, weight: 18, completedAt: null, rightCompletedAt: null })
+      await mountExercises({ exercise: await getExercise(benchPress.id), sets: [done, half] })
+
+      expect(plainText(`${card}-top`)).toBe('L 16 kg × 8 · R 16 kg × 6')
+      expect(query(`${card}-dots-dot-0`).classList).toContain('ui-step-dots__dot--done')
+      expect(query(`${card}-dots-dot-1`).classList).toContain('ui-step-dots__dot--half')
+      expect(query(`${card}-dots`).getAttribute('aria-label')).toBe('1/2 Sätze · ein Satz zur Hälfte')
+
+      await click(card)
+
+      expect(plainText(`${card}-set-done-main`)).toBe('L 16 kg × 8 · R 16 kg × 6')
+      expect(query(`${card}-set-done-end`)).toBe(null)
+      expect(plainText(`${card}-set-half-main`)).toBe('L 18 kg × 8 · R 16 kg × 6')
+      expect(text(`${card}-set-half-end`)).toBe('nicht erledigt')
+    })
+
+    it('marks the record sets of both modes', async () => {
+      const sets = [firstSet, unilateral({ id: 'one', setNumber: 2 }), unilateral({ id: 'two', setNumber: 3 })]
+      await mountExercises({ exercise: await getExercise(benchPress.id), sets, recordSetIds: [firstSet.id, 'two'] })
+      expect(text(`${card}-record`)).toBe('Bestleistung')
+
+      await click(card)
+
+      expect(text(`${card}-set-${firstSet.id}-end`)).toBe('Bestleistung')
+      expect(query(`${card}-set-one-end`)).toBe(null)
+      expect(text(`${card}-set-two-end`)).toBe('Bestleistung')
+    })
   })
 })

@@ -130,6 +130,40 @@ describe('StatisticsPage', () => {
       expect(texts(wrapper, 'line-chart-x-label')).toEqual(['01.12.'])
     })
 
+    it('shows no switch for an exercise trained in one mode', async () => {
+      const { wrapper } = await mountPage(`/statistics?exercise=${benchPress.id}`)
+
+      expect(find(wrapper, 'statistics-exercise-mode').exists()).toBe(false)
+      expect(find(wrapper, 'statistics-exercise-weaker-side').exists()).toBe(false)
+    })
+
+    it('switches between the modes of an exercise, starts with the latest trained and resets with the exercise', async () => {
+      const [abandoned, latest, earlier] = workoutSnapshot
+      const unilateralSets = latest.sets.map(set => ({ ...set, unilateral: true, rightWeight: 60, rightReps: 5 }))
+      server.use(http.get(apiUrl('/workouts/snapshot'), () => HttpResponse.json([abandoned, { ...latest, sets: unilateralSets }, earlier])))
+      await syncNow()
+      const { wrapper } = await mountPage(`/statistics?exercise=${benchPress.id}`)
+
+      expect(find(wrapper, 'statistics-exercise-mode-bilateral').text()).toBe('Beidseitig')
+      expect(find(wrapper, 'statistics-exercise-mode-unilateral').text()).toBe('Einseitig')
+      expect(find(wrapper, 'statistics-exercise-mode-unilateral').attributes('aria-selected')).toBe('true')
+      expect(texts(wrapper, 'line-chart-x-label')).toEqual(['08.12.'])
+      expect(find(wrapper, 'statistics-exercise-weaker-side').text()).toBe('Bei einseitigen Sätzen zählt Deine schwächere Seite.')
+
+      await click(wrapper, 'statistics-exercise-mode-bilateral')
+
+      expect(texts(wrapper, 'line-chart-x-label')).toEqual(['01.12.'])
+      expect(find(wrapper, 'statistics-exercise-weaker-side').exists()).toBe(false)
+
+      for (const { id } of [curls, benchPress]) {
+        await click(wrapper, 'statistics-exercise')
+        document.querySelector(`[data-test="statistics-exercise-option-${id}"]`).click()
+        await flushPromises()
+      }
+
+      expect(find(wrapper, 'statistics-exercise-mode-unilateral').attributes('aria-selected')).toBe('true')
+    })
+
     it('opens the trend of the exercise of the link', async () => {
       const { wrapper } = await mountPage(`/statistics?exercise=${curls.id}`)
 

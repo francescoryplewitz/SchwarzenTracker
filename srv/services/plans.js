@@ -37,6 +37,7 @@ const toPlanExerciseRecord = (planExercise) => ({
   targetWeight: planExercise.targetWeight,
   restSeconds: planExercise.restSeconds,
   warmupRestSeconds: planExercise.warmupRestSeconds,
+  unilateral: planExercise.unilateral,
   notes: planExercise.notes,
   updatedAt: planExercise.updatedAt
 })

@@ -49,6 +49,7 @@ const toExerciseRecord = (exercise) => {
     muscleGroups: exercise.muscleGroups,
     category: exercise.category,
     equipment: exercise.equipment,
+    laterality: exercise.laterality,
     videoUrl: exercise.videoUrl,
     recommendedRestSeconds: exercise.recommendedRestSeconds,
     isSystem: exercise.isSystem,

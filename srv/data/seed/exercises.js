@@ -15,6 +15,7 @@ const systemExercises = [
     muscleGroups: ['CHEST', 'SHOULDERS', 'TRICEPS'],
     category: 'COMPOUND',
     equipment: 'BARBELL',
+    laterality: 'BILATERAL',
     recommendedRestSeconds: 180,
     isSystem: true
   },
@@ -31,6 +32,7 @@ const systemExercises = [
     muscleGroups: ['CHEST'],
     category: 'ISOLATION',
     equipment: 'MACHINE',
+    laterality: 'EITHER',
     recommendedRestSeconds: 120,
     isSystem: true
   },
@@ -47,6 +49,7 @@ const systemExercises = [
     muscleGroups: ['QUADS', 'GLUTES', 'HAMSTRINGS'],
     category: 'COMPOUND',
     equipment: 'MACHINE',
+    laterality: 'BILATERAL',
     recommendedRestSeconds: 180,
     isSystem: true
   },
@@ -63,6 +66,7 @@ const systemExercises = [
     muscleGroups: ['QUADS'],
     category: 'ISOLATION',
     equipment: 'MACHINE',
+    laterality: 'EITHER',
     recommendedRestSeconds: 120,
     isSystem: true
   },
@@ -79,6 +83,7 @@ const systemExercises = [
     muscleGroups: ['TRICEPS'],
     category: 'ISOLATION',
     equipment: 'CABLE',
+    laterality: 'EITHER',
     recommendedRestSeconds: 120,
     isSystem: true
   },
@@ -95,6 +100,7 @@ const systemExercises = [
     muscleGroups: ['SHOULDERS'],
     category: 'ISOLATION',
     equipment: 'MACHINE',
+    laterality: 'EITHER',
     recommendedRestSeconds: 120,
     isSystem: true
   },
@@ -111,6 +117,7 @@ const systemExercises = [
     muscleGroups: ['BACK', 'BICEPS'],
     category: 'COMPOUND',
     equipment: 'CABLE',
+    laterality: 'BILATERAL',
     recommendedRestSeconds: 180,
     isSystem: true
   },
@@ -127,6 +134,7 @@ const systemExercises = [
     muscleGroups: ['BACK', 'BICEPS'],
     category: 'COMPOUND',
     equipment: 'CABLE',
+    laterality: 'EITHER',
     recommendedRestSeconds: 120,
     isSystem: true
   },
@@ -143,6 +151,7 @@ const systemExercises = [
     muscleGroups: ['BACK', 'BICEPS'],
     category: 'COMPOUND',
     equipment: 'CABLE',
+    laterality: 'BILATERAL',
     recommendedRestSeconds: 180,
     isSystem: true
   },
@@ -159,6 +168,7 @@ const systemExercises = [
     muscleGroups: ['BICEPS'],
     category: 'ISOLATION',
     equipment: 'MACHINE',
+    laterality: 'EITHER',
     recommendedRestSeconds: 180,
     isSystem: true
   },
@@ -175,6 +185,7 @@ const systemExercises = [
     muscleGroups: ['ABS'],
     category: 'ISOLATION',
     equipment: 'MACHINE',
+    laterality: 'BILATERAL',
     recommendedRestSeconds: 120,
     isSystem: true
   },
@@ -191,6 +202,7 @@ const systemExercises = [
     muscleGroups: ['HAMSTRINGS', 'GLUTES', 'BACK'],
     category: 'COMPOUND',
     equipment: 'BARBELL',
+    laterality: 'BILATERAL',
     recommendedRestSeconds: 180,
     isSystem: true
   },
@@ -207,6 +219,7 @@ const systemExercises = [
     muscleGroups: ['HAMSTRINGS'],
     category: 'ISOLATION',
     equipment: 'MACHINE',
+    laterality: 'EITHER',
     recommendedRestSeconds: 180,
     isSystem: true
   },
@@ -223,6 +236,7 @@ const systemExercises = [
     muscleGroups: ['SHOULDERS', 'BACK'],
     category: 'ISOLATION',
     equipment: 'MACHINE',
+    laterality: 'EITHER',
     recommendedRestSeconds: 120,
     isSystem: true
   }

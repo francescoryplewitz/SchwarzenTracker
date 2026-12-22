@@ -5,7 +5,7 @@ const { GET, POST, PATCH, PUT, DELETE } = server.httpOperations()
 const RECORD_KEYS = ['id', 'name', 'description', 'isSystem', 'createdById', 'isFavorite', 'updatedAt', 'exercises']
 const EXERCISE_RECORD_KEYS = [
   'id', 'planId', 'exerciseId', 'dayType', 'sortOrder', 'sets', 'minReps', 'maxReps',
-  'targetWeight', 'restSeconds', 'warmupRestSeconds', 'notes', 'updatedAt'
+  'targetWeight', 'restSeconds', 'warmupRestSeconds', 'unilateral', 'notes', 'updatedAt'
 ]
 
 const expectApiError = (result, status, code) => {
@@ -73,7 +73,7 @@ describe('Plan endpoints', () => {
       expect(push.exercises).to.have.length(6)
       push.exercises.forEach(planExercise => expect(planExercise).to.have.all.keys(EXERCISE_RECORD_KEYS))
       expect(push.exercises.map(planExercise => planExercise.sortOrder)).to.deep.equal([0, 1, 2, 3, 4, 5])
-      expect(push.exercises[0]).to.include({ planId: push.id, dayType: 'BOTH', sets: 3, minReps: 12, maxReps: 15, targetWeight: 59, restSeconds: 180, warmupRestSeconds: null, notes: null })
+      expect(push.exercises[0]).to.include({ planId: push.id, dayType: 'BOTH', sets: 3, minReps: 12, maxReps: 15, targetWeight: 59, restSeconds: 180, warmupRestSeconds: null, unilateral: false, notes: null })
     })
 
     it('should translate system plans into the user locale', async () => {
@@ -103,7 +103,7 @@ describe('Plan endpoints', () => {
 
     it('should create a copy with all plan exercises in one request', async () => {
       const exercises = systemPlan.exercises.map(({ exerciseId, dayType, sortOrder, sets, minReps, maxReps, targetWeight, restSeconds, notes }) => ({
-        id: randomUUID(), exerciseId, dayType, sortOrder, sets, minReps, maxReps, targetWeight, restSeconds, warmupRestSeconds: 240, notes
+        id: randomUUID(), exerciseId, dayType, sortOrder, sets, minReps, maxReps, targetWeight, restSeconds, warmupRestSeconds: 240, unilateral: true, notes
       }))
       const result = await POST('/plans', planBody({ name: `${systemPlan.name} (Copy)`, exercises: [...exercises].reverse() }))
       expect(result.status).to.equal(201)
@@ -115,7 +115,7 @@ describe('Plan endpoints', () => {
     it('should fill the default targets of copied plan exercises', async () => {
       const result = await POST('/plans', planBody({ exercises: [planExerciseBody(ownExerciseId)] }))
       expect(result.status).to.equal(201)
-      expect(result.data.exercises[0]).to.include({ dayType: 'BOTH', sets: 3, minReps: 8, maxReps: 12, targetWeight: null, restSeconds: null, warmupRestSeconds: null })
+      expect(result.data.exercises[0]).to.include({ dayType: 'BOTH', sets: 3, minReps: 8, maxReps: 12, targetWeight: null, restSeconds: null, warmupRestSeconds: null, unilateral: false })
     })
 
     it('should return 422 for a warmup rest of a plan exercise out of range or off step', async () => {
@@ -123,6 +123,11 @@ describe('Plan endpoints', () => {
       expectFieldErrors(range, { 'exercises[0].warmupRestSeconds': 'OUT_OF_RANGE' })
       const step = await POST('/plans', planBody({ exercises: [planExerciseBody(ownExerciseId, { warmupRestSeconds: 20 })] }))
       expectFieldErrors(step, { 'exercises[0].warmupRestSeconds': 'OUT_OF_RANGE' })
+    })
+
+    it('should return 422 for a null unilateral of a plan exercise', async () => {
+      const result = await POST('/plans', planBody({ exercises: [planExerciseBody(ownExerciseId, { unilateral: null })] }))
+      expectFieldErrors(result, { 'exercises[0].unilateral': 'INVALID_TYPE' })
     })
 
     it('should return 409 CONFLICT for the id of a foreign plan', async () => {
@@ -244,7 +249,7 @@ describe('Plan endpoints', () => {
       const result = await POST(`/plans/${createdPlanId}/exercises`, body)
       expect(result.status).to.equal(201)
       expect(result.data).to.have.all.keys(EXERCISE_RECORD_KEYS)
-      expect(result.data).to.include({ id: body.id, planId: createdPlanId, exerciseId: systemExerciseId, dayType: 'BOTH', sets: 3, minReps: 8, maxReps: 12, warmupRestSeconds: null })
+      expect(result.data).to.include({ id: body.id, planId: createdPlanId, exerciseId: systemExerciseId, dayType: 'BOTH', sets: 3, minReps: 8, maxReps: 12, warmupRestSeconds: null, unilateral: false })
       planExerciseId = body.id
     })
 
@@ -256,10 +261,10 @@ describe('Plan endpoints', () => {
 
     it('should add the same exercise twice with other targets', async () => {
       const result = await POST(`/plans/${createdPlanId}/exercises`, planExerciseBody(systemExerciseId, {
-        sortOrder: 1, dayType: 'B', sets: 4, minReps: 6, maxReps: 6, targetWeight: 82.5, restSeconds: 150, warmupRestSeconds: 0, notes: 'Heavy'
+        sortOrder: 1, dayType: 'B', sets: 4, minReps: 6, maxReps: 6, targetWeight: 82.5, restSeconds: 150, warmupRestSeconds: 0, unilateral: true, notes: 'Heavy'
       }))
       expect(result.status).to.equal(201)
-      expect(result.data).to.include({ dayType: 'B', sets: 4, minReps: 6, maxReps: 6, targetWeight: 82.5, restSeconds: 150, warmupRestSeconds: 0, notes: 'Heavy' })
+      expect(result.data).to.include({ dayType: 'B', sets: 4, minReps: 6, maxReps: 6, targetWeight: 82.5, restSeconds: 150, warmupRestSeconds: 0, unilateral: true, notes: 'Heavy' })
     })
 
     it('should return 409 CONFLICT for an id of another plan', async () => {
@@ -341,6 +346,18 @@ describe('Plan endpoints', () => {
       const valid = await PATCH(`/plans/${createdPlanId}/exercises/${planExerciseId}`, { minReps: 13, maxReps: 15 })
       expect(valid.status).to.equal(200)
       expect(valid.data).to.include({ minReps: 13, maxReps: 15 })
+    })
+
+    it('should switch a plan exercise to unilateral and back', async () => {
+      const path = `/plans/${createdPlanId}/exercises/${planExerciseId}`
+      const unilateral = await PATCH(path, { unilateral: true })
+      expect(unilateral.status).to.equal(200)
+      expect(unilateral.data.unilateral).to.equal(true)
+      expect((await findPlan(createdPlanId)).exercises.find(planExercise => planExercise.id === planExerciseId).unilateral).to.equal(true)
+      const bilateral = await PATCH(path, { unilateral: false })
+      expect(bilateral.status).to.equal(200)
+      expect(bilateral.data.unilateral).to.equal(false)
+      expectFieldErrors(await PATCH(path, { unilateral: null }), { unilateral: 'INVALID_TYPE' })
     })
 
     it('should return 422 for a null set count', async () => {

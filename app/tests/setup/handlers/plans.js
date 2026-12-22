@@ -15,6 +15,7 @@ const planExerciseRecord = (planId, body) => ({
   restSeconds: null,
   warmupRestSeconds: null,
   notes: null,
+  unilateral: false,
   ...body,
   planId,
   updatedAt: serverUpdatedAt

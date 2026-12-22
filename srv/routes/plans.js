@@ -14,6 +14,7 @@ const planExerciseFields = {
   targetWeight: { type: 'NUMBER', ...targetWeight },
   restSeconds: { type: 'NUMBER', ...restSeconds },
   warmupRestSeconds: { type: 'NUMBER', ...warmupRestSeconds },
+  unilateral: { type: 'BOOLEAN', notNull: true },
   notes: { type: 'STRING' }
 }
 

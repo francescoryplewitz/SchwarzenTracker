@@ -158,6 +158,8 @@ describe('WorkoutPage', () => {
       expect(stepTitle()).toBe(`${curls.name} · Satz 2 von 3`)
       expect(query('[data-test="workout-step-dots-icon"]')).toBe(null)
       expect(dots()).toEqual(['done', 'current', 'open'])
+      expect(query('[data-test="workout-step-sides"]')).toBe(null)
+      expect(text('[data-test="workout-step-target"]')).toBe('Ziel 10–12 Wdh.')
 
       await click('[data-test="workout-guided-check"]')
 
@@ -215,6 +217,7 @@ describe('WorkoutPage', () => {
 
       await click('[data-test="workout-step-weight"]')
       expect(text('[data-test="workout-picker-title"]')).toBe('Gewicht · Satz 2')
+      expect(document.body.textContent).toContain(`${curls.name} · 0 bis 500 kg · Gespeichert wird mit „Fertig“`)
       await click('[data-test="workout-picker-display"]')
       const input = query('[data-test="workout-picker-input"]')
       input.value = '22,5'

@@ -71,7 +71,7 @@ describe('WorkoutPage overview', () => {
       expect(query(`[data-test="workout-exercise-${curls.id}-number"]`)).toBe(null)
       expect(query(`[data-test="workout-exercise-${curls.id}-icon"]`).classList).toContain('exercise-card-head__check')
       expect(query(`[data-test="workout-exercise-${curls.id}-dots"]`).getAttribute('aria-label')).toBe('3/3 Sätze')
-      expect(text(`[data-test="workout-exercise-${curls.id}-description"]`)).toBe('Pause 1:30')
+      expect(text(`[data-test="workout-exercise-${curls.id}-description"]`)).toBe('Beidseitig · 3/3 Sätze Pause 1:30')
       expect(text(`[data-test="workout-exercise-${benchPress.id}-number"]`)).toBe('2')
       expect(query(`[data-test="workout-exercise-${benchPress.id}-dots"]`).getAttribute('aria-label')).toBe('0/3 Sätze')
       expect(text(`[data-test="workout-exercise-${benchPress.id}-description"]`)).toBe('Pause 3:00')
@@ -112,7 +112,7 @@ describe('WorkoutPage overview', () => {
 
       expect(query(`[data-test="${menuOf(benchPress)}-trigger"]`)).toBe(null)
       expect(query(`[data-test="${menuOf(curls)}-trigger"]`).classList).toContain('ui-icon-button--plain')
-      expect(await menuKeys(menuOf(curls))).toEqual(['continue', 'notes', 'details', 'remove-last-set', 'remove-exercise'])
+      expect(await menuKeys(menuOf(curls))).toEqual(['continue', 'notes', 'details', 'switch-mode', 'remove-last-set', 'remove-exercise'])
       expect(expandedOf(curls)).not.toBe(null)
     })
 
@@ -155,7 +155,7 @@ describe('WorkoutPage overview', () => {
 
       expect(setNumbers(curls)).toEqual(['Satz 1', 'Satz 2', 'Satz 3', 'Satz 4'])
       expect(query(`[data-test="workout-exercise-${curls.id}-dots"]`).getAttribute('aria-label')).toBe('0/4 Sätze')
-      expect(text(`[data-test="workout-exercise-${curls.id}-description"]`)).toBe('Pause 1:30')
+      expect(text(`[data-test="workout-exercise-${curls.id}-description"]`)).toBe('Beidseitig · 0/4 Sätze Pause 1:30')
       expect(await payloadsOf('workoutSetCreate')).toHaveLength(1)
 
       await selectMenu(curls, 'remove-last-set')
@@ -177,7 +177,7 @@ describe('WorkoutPage overview', () => {
 
       expect(await storedStructure(workout)).toEqual([[curls.id, [1]], [benchPress.id, [1, 2, 3]]])
       expect(query(`[data-test="workout-exercise-${curls.id}-dots"]`).getAttribute('aria-label')).toBe('1/1 Satz')
-      expect(text(`[data-test="workout-exercise-${curls.id}-description"]`)).toBe('Pause 1:30')
+      expect(text(`[data-test="workout-exercise-${curls.id}-description"]`)).toBe('Beidseitig · 1/1 Satz Pause 1:30')
       expect(await cardMenuKeys(curls)).toEqual(['continue', 'notes', 'details', 'remove-exercise'])
     })
   })
@@ -261,7 +261,7 @@ describe('WorkoutPage overview', () => {
 
       expect(rowNames()).toEqual([curls.name, benchPress.name, legExtension.name])
       expect(query(`[data-test="workout-exercise-${legExtension.id}-dots"]`).getAttribute('aria-label')).toBe('0/3 Sätze')
-      expect(text(`[data-test="workout-exercise-${legExtension.id}-description"]`)).toBe('Pause 2:00')
+      expect(text(`[data-test="workout-exercise-${legExtension.id}-description"]`)).toBe('Beidseitig · 0/3 Sätze Pause 2:00')
       expect(setNumbers(legExtension)).toEqual(['Satz 1', 'Satz 2', 'Satz 3'])
       expect(query(`[data-test="workout-exercise-${legExtension.id}-warmup"]`)).not.toBe(null)
       expect(text('[data-test="ui-toast-message"]')).toBe(`${legExtension.name} hinzugefügt`)
@@ -289,7 +289,7 @@ describe('WorkoutPage overview', () => {
       expect((await entriesOf('workoutExerciseDelete')).map(entry => entry.entityId)).toEqual([workoutExerciseOf(workout, benchPress).id])
       expect((await getPlan(ownPlan.id)).exercises).toHaveLength(ownPlan.exercises.length)
       // The only exercise stays
-      expect(await cardMenuKeys(curls)).toEqual(['continue', 'notes', 'details', 'remove-last-set'])
+      expect(await cardMenuKeys(curls)).toEqual(['continue', 'notes', 'details', 'switch-mode', 'remove-last-set'])
     })
 
     it('removes an exercise by swiping its card to the left, not the only one', async () => {
@@ -319,7 +319,7 @@ describe('WorkoutPage overview', () => {
       await selectMenu(curls, 'remove-exercise')
 
       expect(text('[data-test="workout-remove-dialog-title"]')).toBe(`${curls.name} entfernen?`)
-      expect(text('[data-test="workout-remove-dialog-message"]')).toBe('2 abgehakte Sätze gehen verloren. Dein Trainingsplan bleibt unverändert.')
+      expect(text('[data-test="workout-remove-dialog-message"]')).toBe('2 begonnene Sätze gehen verloren. Dein Trainingsplan bleibt unverändert.')
       await click('[data-test="workout-remove-dialog-cancel"]')
       expect(rowNames()).toEqual([curls.name, benchPress.name])
 
@@ -338,7 +338,7 @@ describe('WorkoutPage overview', () => {
       expect(restState.value).toMatchObject({ setId: workout.sets[0].id })
 
       await selectMenu(curls, 'remove-exercise')
-      expect(text('[data-test="workout-remove-dialog-message"]')).toBe('Ein abgehakter Satz geht verloren. Dein Trainingsplan bleibt unverändert.')
+      expect(text('[data-test="workout-remove-dialog-message"]')).toBe('Ein begonnener Satz geht verloren. Dein Trainingsplan bleibt unverändert.')
       await click('[data-test="workout-remove-dialog-confirm"]')
 
       expect(restState.value).toBe(null)

@@ -1,37 +1,21 @@
 <template>
   <div
-    v-if="readonly"
-    class="workout-set-row workout-set-row--readonly"
-    :class="{ 'workout-set-row--missed': missed, 'workout-set-row--record': record }"
-    :data-test="testId"
-  >
-    <span
-      class="workout-set-row__index ui-num"
-      :data-test="`${testId}-number`"
-    >{{ number }}.</span>
-    <span
-      class="workout-set-row__main ui-num"
-      :data-test="`${testId}-main`"
-    >{{ weightText }} {{ weightUnit }} × {{ repsText }}</span>
-    <span
-      v-if="missed || record"
-      class="workout-set-row__end"
-      :data-test="`${testId}-end`"
-    >
-      <ui-icon
-        v-if="!missed"
-        :name="icons.tracker.record"
-      />{{ missed ? missedLabel : recordLabel }}
-    </span>
-  </div>
-  <div
-    v-else
     class="workout-set-row workout-set-row--edit"
-    :class="{ 'workout-set-row--missed': missed }"
+    :class="{ 'workout-set-row--first-side': side && label }"
     :data-test="testId"
   >
     <span class="workout-set-row__label">
-      <span :data-test="`${testId}-number`">{{ label }}</span>
+      <span class="workout-set-row__name">
+        <span
+          v-if="label"
+          :data-test="`${testId}-number`"
+        >{{ label }}</span>
+        <span
+          v-if="side"
+          class="workout-set-row__side"
+          :data-test="`${testId}-side`"
+        >{{ side }}</span>
+      </span>
       <span
         v-if="targetText"
         class="workout-set-row__target"
@@ -71,44 +55,36 @@
 
 <script>
 import { defineComponent } from 'vue'
-import { UiCheckButton, UiIcon, UiValueButton, icons } from '@schwarzentracker/ui-kit'
+import { UiCheckButton, UiValueButton } from '@schwarzentracker/ui-kit'
 
-// One set of an exercise: in the running workout its label ("Satz 1"; below it the target while the sets of the
-// exercise differ in it), weight and reps as kit value buttons without frame and the kit check;
-// readonly as summary line "1. 80 kg × 8" with record or missed note
+// One set of an exercise in the running workout: its label ("Satz 1"; below it the target while the sets of the
+// exercise differ in it), weight and reps as kit value buttons without frame and the kit check; one side
+// of a unilateral set is such a row with "L" or "R", the label only on the first side
 export default defineComponent({
   name: 'WorkoutSetRow',
 
-  components: { UiCheckButton, UiIcon, UiValueButton },
+  components: { UiCheckButton, UiValueButton },
 
   props: {
-    number: { type: Number, required: true },
     weightText: { type: String, required: true },
     weightUnit: { type: String, required: true },
     repsText: { type: String, required: true },
     repsUnit: { type: String, required: true },
-    weightPrefilled: { type: Boolean, default: false },
-    repsPrefilled: { type: Boolean, default: false },
-    complete: { type: Boolean, default: false },
-    // "Satz 1", in the running workout
+    weightPrefilled: { type: Boolean, required: true },
+    repsPrefilled: { type: Boolean, required: true },
+    complete: { type: Boolean, required: true },
+    // "Satz 1"
     label: { type: String, default: undefined },
+    // "L" or "R"; without label it is the second side of the set above
+    side: { type: String, default: undefined },
     targetText: { type: String, default: undefined },
-    weightLabel: { type: String, default: undefined },
-    repsLabel: { type: String, default: undefined },
-    completeLabel: { type: String, default: undefined },
-    readonly: { type: Boolean, default: false },
-    missed: { type: Boolean, default: false },
-    missedLabel: { type: String, default: undefined },
-    record: { type: Boolean, default: false },
-    recordLabel: { type: String, default: undefined },
+    weightLabel: { type: String, required: true },
+    repsLabel: { type: String, required: true },
+    completeLabel: { type: String, required: true },
     testId: { type: String, required: true }
   },
 
-  emits: ['edit-weight', 'edit-reps', 'toggle'],
-
-  setup () {
-    return { icons }
-  }
+  emits: ['edit-weight', 'edit-reps', 'toggle']
 })
 </script>
 
@@ -133,8 +109,23 @@ export default defineComponent({
   min-width: 0;
 }
 
-.workout-set-row__target {
+.workout-set-row__name {
+  display: flex;
+}
+
+// L and R below each other, next to the values
+.workout-set-row__side {
+  margin-left: auto;
+}
+
+.workout-set-row__target,
+.workout-set-row__side {
   color: var(--ui-text-muted);
+}
+
+// Hairline above both sides of a set
+.workout-set-row--first-side {
+  border-top: 1px solid var(--ui-line);
 }
 
 // Icon of the warm-up row
@@ -146,39 +137,8 @@ export default defineComponent({
   font-size: 20px;
 }
 
-.workout-set-row__times,
-.workout-set-row__index,
-.workout-set-row__end {
-  color: var(--ui-text-muted);
-}
-
 .workout-set-row__times {
-  text-align: center;
-}
-
-.workout-set-row--readonly {
-  display: grid;
-  grid-template-columns: 24px minmax(0, 1fr) auto;
-  align-items: center;
-  min-height: 32px;
-}
-
-.workout-set-row__end {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--ui-space-small);
-}
-
-.workout-set-row--readonly.workout-set-row--missed .workout-set-row__main {
   color: var(--ui-text-muted);
-  text-decoration: line-through;
-}
-
-// New record: positive green like every gain
-.workout-set-row--record:not(.workout-set-row--missed) {
-  .workout-set-row__main,
-  .workout-set-row__end {
-    color: var(--ui-positive);
-  }
+  text-align: center;
 }
 </style>

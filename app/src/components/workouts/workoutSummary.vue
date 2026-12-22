@@ -31,14 +31,15 @@
       :key="record.setId"
       :label="exerciseName(record.exerciseId)"
       :description="recordText(record)"
+      :wrap="isUnilateralRecord(record)"
       :clickable="false"
-      :test-id="`summary-record-${record.exerciseId}`"
+      :test-id="`summary-record-${record.setId}`"
     >
       <template #end>
         <ui-status-badge
           tone="positive"
           :label="deltaText(record)"
-          :data-test="`summary-record-${record.exerciseId}-delta`"
+          :data-test="`summary-record-${record.setId}-delta`"
         />
       </template>
     </ui-list-row>
@@ -155,7 +156,7 @@ export default defineComponent({
     const completed = computed(() => props.workout.status === WORKOUT_STATUSES.completed)
     const groups = computed(() => exerciseGroups(props.workout.sets))
     const progress = computed(() => setProgress(props.workout.sets))
-    const recordSetIds = computed(() => Object.fromEntries(records.value.map(record => [record.exerciseId, record.setId])))
+    const recordSetIds = computed(() => records.value.map(record => record.setId))
     const durationText = computed(() => formatDuration(workoutDurationMs(props.workout)))
 
     const loadRecords = async (exerciseIds) => {
@@ -170,9 +171,14 @@ export default defineComponent({
 
     const exerciseName = id => groups.value.find(group => group.exerciseId === id).exercise?.name ?? t('workout.unknownExercise')
 
-    const recordText = record => record.type === 'WEIGHT'
+    const isUnilateralRecord = record => props.workout.sets.find(set => set.id === record.setId).unilateral
+
+    const gainText = record => record.type === 'WEIGHT'
       ? t('summary.records.weight', { weight: format.formatNumber(record.weight), previous: format.formatNumber(record.weight - record.delta) })
       : t('summary.records.reps', { reps: record.reps, weight: format.formatNumber(record.weight), previous: record.reps - record.delta })
+
+    // Records of unilateral sets hold the values of the weaker side
+    const recordText = record => isUnilateralRecord(record) ? `${gainText(record)} · ${t('workout.weakerSide')}` : gainText(record)
 
     const deltaText = record => record.type === 'WEIGHT'
       ? t('summary.records.weightDelta', { delta: format.formatNumber(record.delta) })
@@ -196,6 +202,7 @@ export default defineComponent({
       completedSetsPerMuscleGroup,
       workoutVolume,
       exerciseName,
+      isUnilateralRecord,
       recordText,
       deltaText,
       remove

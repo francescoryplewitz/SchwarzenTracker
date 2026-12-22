@@ -19,6 +19,8 @@ const [systemBench] = systemPlan.exercises
 const query = selector => document.querySelector(selector)
 const text = selector => query(selector).textContent.trim()
 const bars = () => document.querySelectorAll('.plan-overview-targets__bar').length
+const halvedBars = () => document.querySelectorAll('.plan-overview-targets__bar--sides').length
+const restText = () => query('[data-test="plan-exercise-rest"]').parentElement.textContent.replace(/\s+/g, ' ').trim()
 const isMuted = testId => query(`[data-test="${testId}"]`).classList.contains('ui-value-button--prefilled')
 const patches = async () => (await listEntries())
   .filter(entry => entry.kind === 'planExercisePatch')
@@ -85,6 +87,66 @@ describe('PlanOverviewTargets', () => {
       expect(query('[data-test="plan-exercise-reps"]').getAttribute('aria-label')).toContain('Wiederholungen')
       expect(document.querySelectorAll('button')).toHaveLength(0)
       expect(query('[data-test="plan-exercise-note"]')).toBe(null)
+    })
+  })
+
+  describe('Sides', () => {
+    it('switches an exercise that allows both to one side at a time and back', async () => {
+      const planExercise = await mountTargets(ownPlan.id, ownCurls.id)
+      expect(text('[data-test="plan-exercise-sides"]')).toBe('BeidseitigEinseitig')
+      expect(query('[data-test="plan-exercise-per-side"]')).toBe(null)
+      expect(restText()).toBe('Pause 1:30')
+      expect(halvedBars()).toBe(0)
+
+      await click('[data-test="plan-exercise-sides-UNILATERAL"]')
+
+      expect(planExercise.unilateral).toBe(true)
+      expect(await patches()).toEqual([{ parentId: ownPlan.id, payload: { unilateral: true } }])
+      expect(query('[data-test="plan-exercise-sides-UNILATERAL"]').getAttribute('aria-selected')).toBe('true')
+      expect(text('[data-test="plan-exercise-per-side"]')).toBe('je Seite')
+      expect(query('[data-test="plan-exercise-reps"]').getAttribute('aria-label')).toContain('Wiederholungen je Seite')
+      expect(query('[data-test="plan-exercise-weight"]').getAttribute('aria-label')).toContain('Zielgewicht je Seite')
+      expect(restText()).toBe('Pause 1:30 nach beiden Seiten')
+      expect(text('[data-test="plan-exercise-sets"]')).toBe('3 Sätze')
+      expect(halvedBars()).toBe(3)
+
+      await click('[data-test="plan-exercise-sides-BILATERAL"]')
+
+      expect(await patches()).toEqual([{ parentId: ownPlan.id, payload: { unilateral: false } }])
+      expect(query('[data-test="plan-exercise-per-side"]')).toBe(null)
+      expect(halvedBars()).toBe(0)
+    })
+
+    it('saves nothing when the active side is tapped again', async () => {
+      await mountTargets(ownPlan.id, ownCurls.id)
+
+      await click('[data-test="plan-exercise-sides-BILATERAL"]')
+
+      expect(await patches()).toEqual([])
+    })
+
+    it('has no switch and no side texts for an exercise with both sides only', async () => {
+      await mountTargets(ownPlan.id, firstBench.id)
+
+      expect(query('[data-test="plan-exercise-sides"]')).toBe(null)
+      expect(query('[data-test="plan-exercise-per-side"]')).toBe(null)
+      expect(halvedBars()).toBe(0)
+    })
+
+    it('shows the values per side without a switch for an exercise with one side only', async () => {
+      const planExercise = await mountTargets(ownPlan.id, ownCurls.id)
+      planExercise.exercise.laterality = 'UNILATERAL'
+      await flushPromises()
+
+      expect(query('[data-test="plan-exercise-sides"]')).toBe(null)
+      expect(text('[data-test="plan-exercise-per-side"]')).toBe('je Seite')
+      expect(halvedBars()).toBe(3)
+    })
+
+    it('has no switch when not editable', async () => {
+      await mountTargets(ownPlan.id, ownCurls.id, false)
+
+      expect(query('[data-test="plan-exercise-sides"]')).toBe(null)
     })
   })
 
