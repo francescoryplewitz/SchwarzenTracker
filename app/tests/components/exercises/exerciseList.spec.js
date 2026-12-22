@@ -17,17 +17,18 @@ import { mountWithQuasar } from '../../setup/mountWithQuasar.js'
 
 const [systemExercise, ownExercise] = exerciseSnapshot
 
-const mountList = async (failedIds = new Set()) => {
+const mountList = async (failedIds = new Set(), muscleFilter = []) => {
   const router = createAppRouter(createMemoryHistory())
   router.push('/exercises')
   await router.isReady()
   // The page holds the list reactive, so the star follows the mutated record
   const exercises = reactive(await listExercises())
-  const { wrapper } = mountWithQuasar(ExerciseList, { router, props: { exercises, failedIds } })
+  const { wrapper } = mountWithQuasar(ExerciseList, { router, props: { exercises, failedIds, muscleFilter } })
   return { wrapper, router, exercises }
 }
 
 const row = (wrapper, exercise, part = '') => wrapper.find(`[data-test="exercise-row-${exercise.id}${part}"]`)
+const captions = wrapper => wrapper.findAll('.ui-list-group__caption').map(caption => caption.text())
 
 beforeEach(async () => {
   await syncNow()
@@ -42,9 +43,33 @@ describe('ExerciseList', () => {
     const { wrapper } = await mountList()
 
     expect(row(wrapper, systemExercise, '-label').text()).toBe('Schrägbankdrücken (Langhantel)')
-    expect(row(wrapper, systemExercise, '-description').text()).toBe('Brust, Schultern, Trizeps · Langhantel · Grundübung')
+    expect(row(wrapper, systemExercise, '-description').text()).toBe('Langhantel · Grundübung')
+    expect(row(wrapper, systemExercise, '-muscles-figures').attributes('aria-label')).toBe('Brust, Schultern, Trizeps')
     expect(row(wrapper, systemExercise, '-own').exists()).toBe(false)
     expect(row(wrapper, ownExercise, '-own').text()).toBe('Eigene')
+  })
+
+  it('groups the exercises by their main muscle in a fixed order with the count', async () => {
+    const { wrapper } = await mountList()
+
+    expect(captions(wrapper)).toEqual(['Brust · 1', 'Bizeps · 1', 'Quadrizeps · 1'])
+    expect(wrapper.find(`[data-test="exercise-group-BICEPS"] [data-test="exercise-row-${ownExercise.id}"]`).exists()).toBe(true)
+  })
+
+  it('groups an exercise with several muscles under the filtered muscle', async () => {
+    const { wrapper } = await mountList(new Set(), ['TRICEPS'])
+
+    expect(wrapper.find(`[data-test="exercise-group-TRICEPS"] [data-test="exercise-row-${systemExercise.id}"]`).exists()).toBe(true)
+    expect(wrapper.find('[data-test="exercise-group-CHEST"]').exists()).toBe(false)
+  })
+
+  it('puts exercises without muscle group last', async () => {
+    const { wrapper, exercises } = await mountList()
+
+    exercises.find(exercise => exercise.id === systemExercise.id).muscleGroups = []
+    await flushPromises()
+
+    expect(captions(wrapper)).toEqual(['Bizeps · 1', 'Quadrizeps · 1', 'Ohne Muskelgruppe · 1'])
   })
 
   it('marks exercises with a failed outbox entry', async () => {

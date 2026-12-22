@@ -6,6 +6,17 @@
     test-id="exercise-filter-sheet"
     @update:model-value="$emit('update:modelValue', $event)"
   >
+    <muscle-map
+      class="ui-mb-large"
+      :labels="muscleLabels(t)"
+      :aria-label="t('exercises.filters.muscleGroups')"
+      :front-label="t('exercises.detail.front')"
+      :back-label="t('exercises.detail.backSide')"
+      :selected="state.muscleGroups"
+      interactive
+      test-id="exercise-filter-map"
+      @select="toggleValue(state.muscleGroups, $event)"
+    />
     <ui-inline-group
       v-for="group in groups"
       :key="group.section"
@@ -48,13 +59,15 @@
 import { computed, defineComponent, toRef } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { UiActionButton, UiChoiceChip, UiInlineGroup, UiSheet, UiToggleInput } from '@schwarzentracker/ui-kit'
-import { categories, equipments, muscleGroups } from './exerciseOptions.js'
+import MuscleMap from '../display/muscleMap.vue'
+import { categories, equipments, muscleGroups, muscleLabels } from './exerciseOptions.js'
 import { resetFilters, toggleValue } from './exerciseFilters.js'
 
+// The muscle groups are chosen on the figure or with the chips, both show the same state
 export default defineComponent({
   name: 'ExerciseFilterSheet',
 
-  components: { UiActionButton, UiChoiceChip, UiInlineGroup, UiSheet, UiToggleInput },
+  components: { MuscleMap, UiActionButton, UiChoiceChip, UiInlineGroup, UiSheet, UiToggleInput },
 
   props: {
     modelValue: { type: Boolean, default: false },
@@ -74,7 +87,7 @@ export default defineComponent({
       { section: 'categories', title: t('exercises.filters.category'), values: categories, selected: state.value.categories }
     ])
 
-    return { t, state, groups, toggleValue, resetFilters }
+    return { t, state, groups, muscleLabels, toggleValue, resetFilters }
   }
 })
 </script>

@@ -19,21 +19,14 @@ export const matchesFilters = (exercise, filters, search) =>
   (!filters.onlyFavorites || exercise.isFavorite) &&
   (!filters.onlyOwn || !exercise.isSystem)
 
-// One chip per active filter value; remove() takes it out of the filters
-export function activeFilterChips (t, filters) {
-  const valueChips = (list, section) => list.map(value => ({
-    key: `${section}-${value}`,
-    label: t(`${section}.${value}`),
-    remove: () => list.splice(list.indexOf(value), 1)
-  }))
-  return [
-    ...valueChips(filters.muscleGroups, 'muscleGroups'),
-    ...valueChips(filters.equipment, 'equipment'),
-    ...valueChips(filters.categories, 'categories'),
-    ...(filters.onlyFavorites ? [{ key: 'favorites', label: t('exercises.filters.favoritesChip'), remove: () => { filters.onlyFavorites = false } }] : []),
-    ...(filters.onlyOwn ? [{ key: 'own', label: t('exercises.filters.ownChip'), remove: () => { filters.onlyOwn = false } }] : [])
-  ]
-}
+// Texts of the active filter values, e.g. for the count and the filter line above the list
+export const activeFilterLabels = (t, filters) => [
+  ...filters.muscleGroups.map(value => t(`muscleGroups.${value}`)),
+  ...filters.equipment.map(value => t(`equipment.${value}`)),
+  ...filters.categories.map(value => t(`categories.${value}`)),
+  ...(filters.onlyFavorites ? [t('exercises.filters.favoritesChip')] : []),
+  ...(filters.onlyOwn ? [t('exercises.filters.ownChip')] : [])
+]
 
 export function toggleValue (list, value) {
   if (list.includes(value)) {

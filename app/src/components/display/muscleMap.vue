@@ -140,7 +140,8 @@ export default defineComponent({
     backLabel: { type: String, required: true },
     // Muscle key → number; the largest value is full intensity, 0 or missing is dimmed
     values: { type: Object, default: () => ({}) },
-    selected: { type: String, default: null },
+    // Muscle key or, with several choices, list of keys
+    selected: { type: [String, Array], default: null },
     interactive: { type: Boolean, default: false },
     showLegend: { type: Boolean, default: false },
     // Preview: figures in 56 x 160 without captions
@@ -179,9 +180,11 @@ export default defineComponent({
 
     const untrainedKeys = computed(() => Object.keys(props.labels).filter(key => valueOf(key) === 0))
 
+    const isSelected = key => [props.selected].flat().includes(key)
+
     const muscleClasses = key => ({
       'muscle-map__muscle--active': valueOf(key) > 0,
-      'muscle-map__muscle--selected': props.selected === key
+      'muscle-map__muscle--selected': isSelected(key)
     })
 
     const muscleAttributes = (view, key) => {
@@ -194,7 +197,7 @@ export default defineComponent({
         tabindex: duplicate ? -1 : 0,
         'aria-hidden': duplicate ? 'true' : undefined,
         'aria-label': props.labels[key],
-        'aria-pressed': props.selected === key ? 'true' : 'false'
+        'aria-pressed': isSelected(key) ? 'true' : 'false'
       }
     }
 

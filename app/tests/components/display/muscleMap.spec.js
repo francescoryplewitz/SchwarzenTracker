@@ -150,6 +150,14 @@ describe('MuscleMap', () => {
       expect(wrapper.findAll('.muscle-map__muscle--selected')).toHaveLength(1)
     })
 
+    it('marks several selected muscles', () => {
+      const wrapper = mountMap({ interactive: true, selected: ['BACK', 'CHEST'] })
+
+      expect(wrapper.findAll('.muscle-map__muscle--selected')).toHaveLength(2)
+      expect(muscle(wrapper, 'front', 'CHEST').attributes('aria-pressed')).toBe('true')
+      expect(muscle(wrapper, 'front', 'ABS').attributes('aria-pressed')).toBe('false')
+    })
+
     it('ignores taps when not interactive', async () => {
       const wrapper = mountMap()
 

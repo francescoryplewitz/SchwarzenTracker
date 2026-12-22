@@ -140,7 +140,7 @@ export default {
   },
   exercises: {
     title: 'Übungen',
-    count: '{shown} von {total} Übungen',
+    noMuscleGroup: 'Ohne Muskelgruppe',
     search: 'Übungen suchen',
     close: 'Schließen',
     own: 'Eigene',
