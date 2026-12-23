@@ -2048,6 +2048,65 @@
     }
   },
   {
+    "key": "wide-grip-seated-cable-row",
+    "name": {
+      "de": "Rudern sitzend breit (Kabelzug)",
+      "en": "Wide-grip seated cable row"
+    },
+    "searchTerms": {
+      "de": [
+        "Rudern breit",
+        "Breites Kabelrudern",
+        "Rudern am Kabelzug mit breitem Griff",
+        "Wide Grip Cable Row",
+        "Wide Grip Seated Row"
+      ],
+      "en": [
+        "Wide-grip cable row",
+        "Wide grip seated row",
+        "Wide cable row"
+      ]
+    },
+    "summary": {
+      "de": "Rudern im Sitzen am unteren Kabelzug mit breitem Griff, das vor allem den oberen Rücken kräftigt, unterstützt von hinterer Schulter und Bizeps.",
+      "en": "Seated row on the low cable with a wide grip that mainly strengthens the upper back, assisted by the rear delts and biceps."
+    },
+    "instructions": {
+      "de": [
+        "Hänge eine breite Stange ein, setze dich auf die Bank, stelle die Füße auf die Plattform und beuge die Knie leicht.",
+        "Greife die Stange im Obergriff etwas weiter als schulterbreit, setze dich mit geradem Rücken aufrecht hin und lass die Arme gestreckt nach vorn ziehen.",
+        "Ziehe die Stange zum unteren Brustbereich, indem du die Ellbogen seitlich nach hinten führst und die Schulterblätter zusammenziehst; atme dabei aus.",
+        "Halte kurz an und lass die Schultern dabei tief.",
+        "Lass die Stange kontrolliert nach vorn, bis die Arme gestreckt sind und die Schulterblätter auseinandergehen; atme dabei ein.",
+        "Lehne dich nicht nach hinten, um Schwung zu holen; der Oberkörper bleibt während der ganzen Bewegung ruhig."
+      ],
+      "en": [
+        "Attach a wide bar, sit on the bench, place your feet on the platform and bend your knees slightly.",
+        "Grip the bar overhand slightly wider than shoulder width, sit up tall with a flat back and let your arms be drawn forward straight.",
+        "Pull the bar to your lower chest by driving your elbows out and back and squeezing your shoulder blades, breathing out.",
+        "Pause briefly and keep your shoulders down.",
+        "Let the bar travel forward under control until your arms are straight and your shoulder blades spread, breathing in.",
+        "Do not lean back to gain momentum; your torso stays still throughout the movement."
+      ]
+    },
+    "primaryMuscles": [
+      "UPPER_BACK",
+      "LATS"
+    ],
+    "secondaryMuscles": [
+      "REAR_DELTS",
+      "BICEPS"
+    ],
+    "category": "COMPOUND",
+    "equipment": "CABLE",
+    "laterality": "BILATERAL",
+    "recommendedRestSeconds": 240,
+    "sources": {
+      "wger": [],
+      "freeExerciseDb": []
+    }
+  },
+  {
     "key": "cable-high-row",
     "name": {
       "de": "Hohes Rudern (Kabelzug)",

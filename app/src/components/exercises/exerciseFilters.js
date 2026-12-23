@@ -11,8 +11,14 @@ export function resetFilters (filters) {
 
 const matchesAny = (selected, values) => selected.length === 0 || values.some(value => selected.includes(value))
 
+// Every typed word stands in the name or in a search term ("bankdrücken kurzhantel", "RDL")
+export function matchesSearch (exercise, search) {
+  const text = [exercise.name, ...exercise.searchTerms].join(' ').toLowerCase()
+  return search.trim().toLowerCase().split(/\s+/).every(word => text.includes(word))
+}
+
 export const matchesFilters = (exercise, filters, search) =>
-  exercise.name.toLowerCase().includes(search.trim().toLowerCase()) &&
+  matchesSearch(exercise, search) &&
   matchesAny(filters.muscleGroups, exercise.muscleGroups) &&
   matchesAny(filters.equipment, [exercise.equipment]) &&
   matchesAny(filters.categories, [exercise.category]) &&

@@ -68,6 +68,21 @@ describe('ExerciseFields', () => {
       expect(query('[data-test="exercise-field-laterality-chevron"]')).toBe(null)
       expect(query('[data-test="exercise-field-name"]')).toBe(null)
     })
+
+    it('shows the summary and the exact muscles of the catalog', async () => {
+      await mountFields(systemExercise.id)
+
+      expect(text('[data-test="exercise-field-summary-description"]')).toBe(systemExercise.summary)
+      expect(text('[data-test="exercise-field-primary-muscles-description"]')).toBe('Brust')
+      expect(text('[data-test="exercise-field-secondary-muscles-description"]')).toBe('Vordere Schulter, Trizeps')
+    })
+
+    it('hides the supporting muscles of an exercise without any', async () => {
+      await mountFields(exerciseSnapshot[2].id)
+
+      expect(text('[data-test="exercise-field-primary-muscles-description"]')).toBe('Quadrizeps')
+      expect(query('[data-test="exercise-field-secondary-muscles"]')).toBe(null)
+    })
   })
 
   describe('Own exercise', () => {

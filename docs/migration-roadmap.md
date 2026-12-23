@@ -38,7 +38,7 @@ Nicht übernehmen: BRALE-Schriften und -Farben, App-ID und Development-Team aus 
 | Deployment | Wird später entschieden |
 | Secrets | Bleiben, wo sie sind (`.secrets.json` im Git, Kopie ins Docker-Image). Owner-Entscheidung 2026-12-05. Session- und CSRF-Secret entfallen mit der zustandslosen Anmeldung (2026-12-13) |
 | API | Alle JSON-Routen unter `/api`, nur `/login`, `/callback`, `/logout` an der Wurzel. Fehler immer als `{ code, message, fieldErrors? }` mit englischer `message`, der Client übersetzt die Codes. Validierung antwortet mit 422 |
-| Seed | Beim Start nur in Entwicklung und Test. Produktion: `npm run db:seed` von Hand nach dem Deployment (nur System-Übungen und -Pläne) |
+| Seed | Nie beim Serverstart, in keiner Umgebung. Nur `npm run db:seed` von Hand (System-Übungen und -Pläne; ein Standardnutzer nur, wenn es noch keinen Nutzer gibt; Owner 2026-12-23) |
 | Prisma | Version 7 mit `@prisma/adapter-pg` und `prisma.config.js`. Override für `effect` nötig, bis Prisma eine sichere Version mitbringt |
 | Lizenzen | EPL-2.0 ist erlaubt (Owner 2026-12-05) |
 | CI | GitHub Actions `pull-request-qa.yaml`. Der Frontend-Job testet seit Etappe 2 die neue App `app/` und blockiert. Web-Build bei jedem PR. Keine nativen Builds in CI (macOS-Runner zu teuer), iOS und Android werden lokal gebaut |
@@ -271,3 +271,20 @@ Für den Owner:
 - Datenbank: `npm run db:plan` prüfen, dann `npm run db:apply` (neuer Enum und neue Spalten mit Defaults, kein Reset, kein Backfill). In Produktion danach `npm run db:seed` für die Systemübungen.
 - Server und Schema vor der App ausliefern: Ein älterer Server verwirft die neuen Felder.
 - Bestehende eigene Übungen stehen auf „beides“.
+
+### Übungskatalog eingespielt
+
+Status (2026-12-22): umgesetzt im Branch `plan_bearbeitung`.
+
+Ergebnis:
+- Alle 359 Katalog-Übungen sind Systemübungen. Der Katalog liegt jetzt in `srv/data/exercise-catalog` (vorher `docs/exercise-catalog`), damit ihn auch das Produktions-Image enthält; neu darin ist `wide-grip-seated-cable-row`, weil der System-Plan „Pull“ die Übung nutzt.
+- Schema: `Exercise.catalogKey` (Seed-Identität), `summary`, `searchTerms`, `primaryMuscles`, `secondaryMuscles` (Enum `Muscle`), sieben neue `Equipment`-Werte; `summary` und `searchTerms` auch je Übersetzung.
+- `muscleGroups` bleibt für Figur, Filter und Statistik und wird aus den genauen Muskeln abgeleitet (Zuordnung in der Katalog-README; ohne eigene Region: Rotatorenmanschette → Schultern, Hüftbeuger → Bauch, Ab-/Adduktoren → Gesäß, Nacken → Rücken).
+- Die 14 bisherigen Systemübungen werden beim Seed über ihren alten Namen in ihren Katalog-Eintrag überführt; ID, Pläne, Workouts und Notizen bleiben.
+- Ebenso die eigenen Übungen aus dem Produktiv-Backup (Owner 2026-12-23, feste IDs im Seed): „Brustpresse“ → `machine-chest-press`, „Shoulder Press“ → `machine-shoulder-press`, „Triceps press“ → `machine-seated-dip`. Die unbenutzte „Rückenmaschine“ übernimmt der Import nicht. Reihenfolge: `npm run db:migrate:legacy`, danach `npm run db:seed`; mit dem Dump vom 2026-12-12 geprüft (122 Workouts, 1769 Sätze, 17 Notizen, 359 Übungen, keine doppelt).
+- App: SQLite-Migration v7, Kurzbeschreibung und genaue Muskeln auf der Übungsseite, Suche auch über Suchbegriffe und einzelne Wörter. Kopien übernehmen die Katalog-Felder nicht.
+- Kit: `UiListRow wrap` bricht auch den Titel um; Übungsliste und Übungsauswahl zeigen lange Namen vollständig.
+
+Für den Owner:
+- Datenbank: `npm run db:plan` prüfen, dann `npm run db:apply` (nur neue Spalten und Enum-Werte). Danach `npm run db:seed`, in jeder Umgebung von Hand.
+- Server und Schema vor der App ausliefern: Die App erwartet die neuen Felder in `/exercises/snapshot`.

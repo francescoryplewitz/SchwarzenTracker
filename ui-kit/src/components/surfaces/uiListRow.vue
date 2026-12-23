@@ -3,7 +3,7 @@
     :clickable="clickable"
     :to="to"
     class="ui-list-row"
-    :class="{ 'ui-list-row--icon': icon || number !== undefined, 'ui-list-row--selected': selected }"
+    :class="{ 'ui-list-row--icon': icon || number !== undefined, 'ui-list-row--selected': selected, 'ui-list-row--wrap': wrap }"
     :aria-current="selected ? 'true' : undefined"
     :data-test="testId"
     @click="$emit('click', $event)"
@@ -33,7 +33,6 @@
       <span
         v-if="description"
         class="ui-list-row__description"
-        :class="{ 'ui-list-row__description--wrap': wrap }"
         :data-test="`${testId}-description`"
       >{{ description }}</span>
       <span
@@ -78,7 +77,7 @@ export default defineComponent({
     number: { type: Number, default: undefined },
     // Second, muted text line below the label, cut off with an ellipsis
     description: { type: String, default: undefined },
-    // Description wraps over several lines instead of the ellipsis, e.g. a plan description
+    // Label and description wrap over several lines instead of the ellipsis, e.g. an exercise name
     wrap: { type: Boolean, default: false },
     // Third line in the negative tone that wraps, e.g. why an entry failed
     note: { type: String, default: undefined },
@@ -162,9 +161,12 @@ export default defineComponent({
   font-size: var(--ui-font-text);
 }
 
-.ui-list-row__description--wrap {
-  overflow-wrap: anywhere;
-  white-space: pre-line;
+.ui-list-row--wrap {
+  .ui-list-row__label,
+  .ui-list-row__description {
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+  }
 }
 
 .ui-list-row__note {

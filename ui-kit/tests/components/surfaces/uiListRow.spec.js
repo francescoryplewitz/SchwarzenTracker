@@ -62,14 +62,14 @@ describe('UiListRow', () => {
     expect(wrapper.find('.ui-list-row__heading [data-test="own"]').exists()).toBe(true)
   })
 
-  it('cuts the description off by default and wraps it with wrap', () => {
+  it('cuts label and description off by default and wraps them with wrap', () => {
     const description = 'Zwei Oberkörper-Tage im Wechsel: A schwer, B mit mehr Wiederholungen.'
 
-    expect(mountRow({ description }).find('[data-test="ui-list-row-description"]').classes()).not.toContain('ui-list-row__description--wrap')
+    expect(mountRow({ description }).classes()).not.toContain('ui-list-row--wrap')
 
     const wrapper = mountRow({ label: 'Beschreibung', description, wrap: true })
 
-    expect(wrapper.find('[data-test="ui-list-row-description"]').classes()).toContain('ui-list-row__description--wrap')
+    expect(wrapper.classes()).toContain('ui-list-row--wrap')
     expect(wrapper.find('[data-test="ui-list-row-description"]').text()).toBe(description)
   })
 

@@ -1,6 +1,7 @@
 // Enum values of the exercise fields (prisma/schema.prisma) and their option lists for the kit selects
 export const muscleGroups = ['CHEST', 'BACK', 'SHOULDERS', 'BICEPS', 'TRICEPS', 'FOREARMS', 'ABS', 'OBLIQUES', 'QUADS', 'HAMSTRINGS', 'GLUTES', 'CALVES']
-export const equipments = ['BARBELL', 'DUMBBELL', 'MACHINE', 'CABLE', 'BODYWEIGHT', 'KETTLEBELL', 'BAND', 'OTHER']
+export const equipments = ['BARBELL', 'DUMBBELL', 'MACHINE', 'CABLE', 'BODYWEIGHT', 'KETTLEBELL', 'BAND', 'EZ_BAR', 'TRAP_BAR', 'SMITH_MACHINE',
+  'LANDMINE', 'SUSPENSION', 'PLATE', 'STABILITY_BALL', 'OTHER']
 export const categories = ['COMPOUND', 'ISOLATION', 'CARDIO', 'STRETCHING']
 export const lateralities = ['BILATERAL', 'UNILATERAL', 'EITHER']
 

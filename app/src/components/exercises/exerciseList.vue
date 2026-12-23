@@ -13,6 +13,7 @@
         :key="exercise.id"
         :label="exercise.name"
         :description="exerciseSummary(t, exercise)"
+        wrap
         :to="`/exercises/${exercise.id}`"
         :test-id="`exercise-row-${exercise.id}`"
       >

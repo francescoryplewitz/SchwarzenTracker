@@ -14,7 +14,7 @@ const systemPlans = [
     ],
     exercises: [
       {
-        name: 'Incline barbell bench press',
+        catalogKey: 'barbell-incline-bench-press',
         sets: 3,
         minReps: 12,
         maxReps: 15,
@@ -22,7 +22,7 @@ const systemPlans = [
         targetWeight: 59
       },
       {
-        name: 'Pec deck machine',
+        catalogKey: 'pec-deck',
         sets: 2,
         minReps: 8,
         maxReps: 12,
@@ -30,7 +30,7 @@ const systemPlans = [
         targetWeight: 75
       },
       {
-        name: 'Hack squat',
+        catalogKey: 'hack-squat',
         sets: 2,
         minReps: 6,
         maxReps: 8,
@@ -38,7 +38,7 @@ const systemPlans = [
         targetWeight: 100
       },
       {
-        name: 'Leg extension machine',
+        catalogKey: 'leg-extension',
         sets: 2,
         minReps: 6,
         maxReps: 8,
@@ -46,7 +46,7 @@ const systemPlans = [
         targetWeight: 100
       },
       {
-        name: 'Cable triceps pushdown',
+        catalogKey: 'cable-rope-pushdown',
         sets: 3,
         minReps: 6,
         maxReps: 8,
@@ -54,7 +54,7 @@ const systemPlans = [
         targetWeight: 35
       },
       {
-        name: 'Machine lateral raise',
+        catalogKey: 'machine-lateral-raise',
         sets: 2,
         minReps: 12,
         maxReps: 15,
@@ -75,7 +75,7 @@ const systemPlans = [
     ],
     exercises: [
       {
-        name: 'Wide-grip lat pulldown',
+        catalogKey: 'wide-grip-lat-pulldown',
         sets: 2,
         minReps: 6,
         maxReps: 10,
@@ -83,7 +83,7 @@ const systemPlans = [
         targetWeight: 65
       },
       {
-        name: 'Close-grip cable row',
+        catalogKey: 'seated-cable-row',
         sets: 2,
         minReps: 6,
         maxReps: 10,
@@ -91,7 +91,7 @@ const systemPlans = [
         targetWeight: 70
       },
       {
-        name: 'Wide-grip cable row',
+        catalogKey: 'wide-grip-seated-cable-row',
         sets: 1,
         minReps: 6,
         maxReps: 10,
@@ -99,7 +99,7 @@ const systemPlans = [
         targetWeight: 60
       },
       {
-        name: 'Biceps curl machine',
+        catalogKey: 'machine-biceps-curl',
         sets: 3,
         minReps: 6,
         maxReps: 8,
@@ -107,7 +107,7 @@ const systemPlans = [
         targetWeight: 45
       },
       {
-        name: 'Ab crunch machine',
+        catalogKey: 'machine-crunch',
         sets: 2,
         minReps: 8,
         maxReps: 10,
@@ -115,7 +115,7 @@ const systemPlans = [
         targetWeight: 59
       },
       {
-        name: 'Romanian deadlift (barbell)',
+        catalogKey: 'barbell-romanian-deadlift',
         sets: 2,
         minReps: 6,
         maxReps: 8,
@@ -123,7 +123,7 @@ const systemPlans = [
         targetWeight: 50
       },
       {
-        name: 'Leg curl machine',
+        catalogKey: 'lying-leg-curl',
         sets: 2,
         minReps: 6,
         maxReps: 8,
@@ -131,7 +131,7 @@ const systemPlans = [
         targetWeight: 45
       },
       {
-        name: 'Reverse pec deck machine',
+        catalogKey: 'reverse-pec-deck',
         sets: 1,
         minReps: 6,
         maxReps: 8,
@@ -177,7 +177,7 @@ const updatePlan = async (existing, planData) => {
 const findPlanExercises = async (planData) => {
   const exerciseRecords = await Promise.all(
     planData.exercises.map(ex =>
-      prisma.exercise.findFirst({ where: { name: ex.name, isSystem: true } })
+      prisma.exercise.findUnique({ where: { catalogKey: ex.catalogKey } })
     )
   )
 

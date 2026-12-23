@@ -24,7 +24,7 @@ describe('ExerciseFilterSheet', () => {
   it('offers all muscle groups, equipment and categories', async () => {
     await mountSheet()
 
-    expect(document.querySelectorAll('[data-test="exercise-filter-sheet"] .ui-choice-chip')).toHaveLength(24)
+    expect(document.querySelectorAll('[data-test="exercise-filter-sheet"] .ui-choice-chip')).toHaveLength(31)
     expect(query('[data-test="exercise-filter-sheet-title"]').textContent).toBe('Filter')
     expect(['muscleGroups', 'equipment', 'categories'].map(section => query(`[data-test="exercise-filter-group-${section}-caption"]`).textContent.trim()))
       .toEqual(['Muskelgruppe', 'Ausrüstung', 'Kategorie'])

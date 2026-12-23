@@ -158,5 +158,15 @@ export const migrations = [
       'ALTER TABLE workoutSets ADD COLUMN leftCompletedAt TEXT',
       'ALTER TABLE workoutSets ADD COLUMN rightCompletedAt TEXT'
     ]
+  },
+  {
+    toVersion: 7,
+    statements: [
+      // Texts and exact muscles of the system exercises (exercise catalog), empty for own exercises; the lists are JSON
+      "ALTER TABLE exercises ADD COLUMN summary TEXT NOT NULL DEFAULT ''",
+      "ALTER TABLE exercises ADD COLUMN searchTerms TEXT NOT NULL DEFAULT '[]'",
+      "ALTER TABLE exercises ADD COLUMN primaryMuscles TEXT NOT NULL DEFAULT '[]'",
+      "ALTER TABLE exercises ADD COLUMN secondaryMuscles TEXT NOT NULL DEFAULT '[]'"
+    ]
   }
 ]

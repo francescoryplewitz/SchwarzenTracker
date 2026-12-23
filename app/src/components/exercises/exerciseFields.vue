@@ -4,6 +4,31 @@
     :caption="t('exercises.detail.details')"
     test-id="exercise-fields"
   >
+    <ui-list-row
+      :label="t('exercises.detail.summary')"
+      :icon="icons.data.note"
+      :description="exercise.summary"
+      wrap
+      :clickable="false"
+      test-id="exercise-field-summary"
+    />
+    <ui-list-row
+      :label="t('exercises.detail.primaryMuscles')"
+      :icon="icons.tracker.muscle"
+      :description="muscleText(exercise.primaryMuscles)"
+      wrap
+      :clickable="false"
+      test-id="exercise-field-primary-muscles"
+    />
+    <ui-list-row
+      v-if="exercise.secondaryMuscles.length > 0"
+      :label="t('exercises.detail.secondaryMuscles')"
+      :icon="icons.tracker.muscle"
+      :description="muscleText(exercise.secondaryMuscles)"
+      wrap
+      :clickable="false"
+      test-id="exercise-field-secondary-muscles"
+    />
     <ui-field-row
       :label="t('exercises.detail.category')"
       :icon="icons.tracker.category"
@@ -192,6 +217,8 @@ export default defineComponent({
       ? t('exercises.detail.noEquipment')
       : t(`equipment.${exercise.value.equipment}`)))
 
+    const muscleText = muscles => muscles.map(key => t(`muscles.${key}`)).join(', ')
+
     const categoryOptions = computed(() => toOptions(t, 'categories', categories))
     const lateralityOptions = computed(() => toOptions(t, 'laterality', lateralities))
     const muscleOptions = computed(() => toOptions(t, 'muscleGroups', muscleGroups))
@@ -200,7 +227,7 @@ export default defineComponent({
       ...toOptions(t, 'equipment', equipments)
     ])
 
-    return { t, icons, fieldPatch, dirtyGuard, rest, restOpen, restLabel, equipmentLabel, categoryOptions, lateralityOptions, muscleOptions, equipmentOptions }
+    return { t, icons, fieldPatch, dirtyGuard, rest, restOpen, restLabel, equipmentLabel, muscleText, categoryOptions, lateralityOptions, muscleOptions, equipmentOptions }
   }
 })
 </script>

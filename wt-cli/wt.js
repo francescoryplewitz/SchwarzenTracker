@@ -26,7 +26,7 @@ function printHelp () {
   console.log('  new, init, list, remove')
   console.log('  pick (öffnet ein neues VS-Code-Fenster), print, run')
   console.log('  start:local, start:mobile, start:ui-kit, mobile:ios, mobile:android')
-  console.log('  db:plan, db:apply, db:reset, db:prepare:test, db:prepare:dev, db:refresh:template, db:restore:dev')
+  console.log('  db:plan, db:apply, db:reset, db:seed, db:prepare:test, db:prepare:dev, db:refresh:template, db:restore:dev')
   console.log('  test:ci, test:provider')
   console.log('')
   console.log('Details: wt-cli/worktree-commands.md')
@@ -48,6 +48,7 @@ const commands = {
   'db:plan': () => runWrapped(dev, 'node custom-prisma-handler/db-schema.js plan --url "$DATABASE_URL"'),
   'db:apply': rest => runWrapped(dev, `node custom-prisma-handler/db-schema.js apply --url "$DATABASE_URL" ${rest.join(' ')}`.trim()),
   'db:reset': () => runWrapped(dev, 'node custom-prisma-handler/db-schema.js reset --url "$DATABASE_URL"'),
+  'db:seed': () => runWrapped(dev, 'npm run db:seed'),
   'db:prepare:test': () => runNodeScript('wt-db.js', ['prepare-test']),
   'db:prepare:dev': () => runNodeScript('wt-db.js', ['prepare-dev']),
   'db:refresh:template': () => runNodeScript('wt-db.js', ['refresh-template']),

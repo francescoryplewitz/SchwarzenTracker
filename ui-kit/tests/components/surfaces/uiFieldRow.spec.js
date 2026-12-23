@@ -62,7 +62,7 @@ describe('UiFieldRow', () => {
 
       expect(wrapper.find('[data-test="ui-field-row-label"]').text()).toBe('Beschreibung')
       expect(wrapper.find('[data-test="ui-field-row-description"]').text()).toBe(description)
-      expect(wrapper.find('[data-test="ui-field-row-description"]').classes()).toContain('ui-list-row__description--wrap')
+      expect(wrapper.find('.ui-list-row').classes()).toContain('ui-list-row--wrap')
       expect(wrapper.find('[data-test="ui-field-row-chevron"]').exists()).toBe(true)
     })
 

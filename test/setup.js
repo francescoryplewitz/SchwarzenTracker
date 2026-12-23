@@ -16,8 +16,9 @@ global.expect = chai.expect
 global.server = server
 global.DateTime = DateTime
 
-before(() => {
-  return server.checkConnection()
+before(async () => {
+  await server.checkConnection()
+  await server.reset()
 })
 after( async () => {
   await new Promise(resolve => setTimeout(resolve, 1000))

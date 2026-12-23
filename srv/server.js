@@ -15,9 +15,6 @@ const registerAuthentication = require('./server/authentication/index')
 const registerAppContract = require('./server/app-contract')
 const { apiLimiter } = require('./server/rate-limit')
 const { handleUnexpectedError, sendNotFoundError } = require('./server/api-errors')
-const dg = require('./data/data-generator')
-
-const isDevOrTest = ['development', 'test'].includes(process.env.NODE_ENV)
 
 const registerTestShutdown = (server) => {
   if (process.env.NODE_ENV !== 'test') return
@@ -27,7 +24,7 @@ const registerTestShutdown = (server) => {
   })
 }
 
-const startServer = async () => {
+const startServer = () => {
   app.use(bodyParser.json({ limit: '50mb' }))
   app.use((req, _res, next) => {
     LOG.http(req)
@@ -40,7 +37,6 @@ const startServer = async () => {
   registerAuthentication(app)
 
   registerRoutes(app)
-  if (isDevOrTest) await dg.init()
 
   const server = app.listen(PORT, () => {
     LOG.info(`App listening on port ${PORT}`)

@@ -48,6 +48,16 @@ describe('ExercisePickerSheet', () => {
     expect(rowLabels()).toEqual([legExtension.name])
   })
 
+  it('finds exercises by search terms and by words in any order', async () => {
+    await mountSheet()
+
+    await search('incline bench')
+    expect(rowLabels()).toEqual([benchPress.name])
+
+    await search('langhantel schräg')
+    expect(rowLabels()).toEqual([benchPress.name])
+  })
+
   it('finds exercises by name and shows no matches', async () => {
     await mountSheet()
 

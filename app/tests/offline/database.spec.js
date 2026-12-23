@@ -40,15 +40,16 @@ describe('Offline database', () => {
     expect(await openDatabase()).toBe(await openDatabase())
   })
 
-  it('applies the migrations up to version 6', async () => {
+  it('applies the migrations up to version 7', async () => {
     const [{ user_version: version }] = await queryRows('PRAGMA user_version')
 
-    expect(version).toBe(6)
+    expect(version).toBe(7)
     expect(await columnsOf('outbox')).toEqual(['id', 'seq', 'kind', 'entityId', 'payload', 'state', 'errorStatus', 'createdAt', 'errorCode', 'parentId'])
     expect(await columnsOf('kv')).toEqual(['key', 'value', 'updatedAt'])
     expect(await columnsOf('exercises')).toEqual([
       'id', 'name', 'description', 'category', 'equipment', 'videoUrl', 'recommendedRestSeconds',
-      'isSystem', 'isFavorite', 'forkedFromId', 'createdById', 'updatedAt', 'executionFeedback', 'laterality'
+      'isSystem', 'isFavorite', 'forkedFromId', 'createdById', 'updatedAt', 'executionFeedback', 'laterality',
+      'summary', 'searchTerms', 'primaryMuscles', 'secondaryMuscles'
     ])
     expect(await columnsOf('exerciseMuscleGroups')).toEqual(['exerciseId', 'muscleGroup'])
     expect(await columnsOf('plans')).toEqual(['id', 'name', 'description', 'isSystem', 'isFavorite', 'createdById', 'updatedAt'])
@@ -98,6 +99,20 @@ describe('Offline database', () => {
     expect((await migrated.query('SELECT * FROM planExercises')).values).toEqual([{ ...storedPlanExercise, unilateral: 0 }])
     expect((await migrated.query('SELECT * FROM workoutSets')).values).toEqual([
       { ...completedSet, unilateral: 0, rightWeight: null, rightReps: null, leftCompletedAt: null, rightCompletedAt: null }
+    ])
+  })
+
+  it('keeps the exercises of version 6 without catalog data when it migrates to version 7', async () => {
+    const exercise = {
+      id: 'bench', name: 'Bankdrücken', description: '', category: 'COMPOUND', equipment: 'BARBELL', videoUrl: null, recommendedRestSeconds: 180, isSystem: 0, isFavorite: 1, forkedFromId: null, createdById: 1, updatedAt: 'now', executionFeedback: null, laterality: 'BILATERAL'
+    }
+    const old = await openAtVersion('migrationToVersion7', 6)
+    await old.run(...insert('exercises', exercise))
+
+    const migrated = await openAtVersion('migrationToVersion7', 7)
+
+    expect((await migrated.query('SELECT * FROM exercises')).values).toEqual([
+      { ...exercise, summary: '', searchTerms: '[]', primaryMuscles: '[]', secondaryMuscles: '[]' }
     ])
   })
 

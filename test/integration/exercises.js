@@ -1,9 +1,10 @@
 const { randomUUID } = require('crypto')
-const { systemExercises } = require('../../srv/data/seed/exercises')
+const prisma = require('../../srv/data/prisma')
+const { catalog, seedExercises, systemExercises } = require('../../srv/data/seed/exercises')
 const { GET, POST, PATCH, PUT, DELETE } = server.httpOperations()
 
 const RECORD_KEYS = [
-  'id', 'name', 'description', 'muscleGroups', 'category', 'equipment', 'laterality', 'videoUrl',
+  'id', 'name', 'description', 'summary', 'searchTerms', 'muscleGroups', 'primaryMuscles', 'secondaryMuscles', 'category', 'equipment', 'laterality', 'videoUrl',
   'recommendedRestSeconds', 'isSystem', 'forkedFromId', 'createdById', 'isFavorite', 'executionFeedback', 'notes', 'updatedAt'
 ]
 
@@ -176,24 +177,54 @@ describe('Exercise endpoints', () => {
       expect(snapshot.filter(exercise => exercise.isSystem)).to.have.length(systemExercises.length)
     })
 
-    it('should return the seeded laterality of the system exercises', async () => {
-      const snapshot = await loadSnapshot()
-      const lateralityOf = name => snapshot.find(exercise => exercise.name === name).laterality
-      expect(lateralityOf('Hack squat')).to.equal('BILATERAL')
-      expect(lateralityOf('Pec deck machine')).to.equal('EITHER')
+    it('should return a system exercise with all details of its catalog entry', async () => {
+      const exercise = (await loadSnapshot()).find(({ name }) => name === 'Barbell Romanian deadlift')
+      const entry = catalog.find(({ key }) => key === 'barbell-romanian-deadlift')
+      expect(exercise).to.deep.include({
+        summary: entry.summary.en,
+        searchTerms: entry.searchTerms.en,
+        muscleGroups: ['HAMSTRINGS', 'GLUTES', 'BACK', 'FOREARMS'],
+        primaryMuscles: ['HAMSTRINGS', 'GLUTES'],
+        secondaryMuscles: ['LOWER_BACK', 'FOREARMS'],
+        category: 'COMPOUND',
+        equipment: 'BARBELL',
+        laterality: 'BILATERAL',
+        recommendedRestSeconds: 240
+      })
+      expect(exercise.description.split('\n')).to.have.length(entry.instructions.en.length)
     })
 
-    it('should return system exercises in English for an English user', async () => {
-      const snapshot = await loadSnapshot()
-      const names = snapshot.map(exercise => exercise.name)
-      expect(names).to.include('Incline barbell bench press')
+    it('should turn a system exercise from before the catalog into its entry when seeding again', async () => {
+      const { id } = await prisma.exercise.update({ where: { catalogKey: 'hack-squat' }, data: { catalogKey: null, name: 'Hack squat', summary: '' } })
+      await seedExercises()
+      const exercises = await prisma.exercise.findMany({ where: { isSystem: true } })
+      expect(exercises).to.have.length(systemExercises.length)
+      expect(exercises.find(exercise => exercise.id === id)).to.include({
+        catalogKey: 'hack-squat', summary: catalog.find(({ key }) => key === 'hack-squat').summary.en
+      })
+    })
+
+    it('should turn an own exercise of the old web app into its catalog entry when seeding again', async () => {
+      const id = 'cmnefvb3v0093md1e0l5wnp7q'
+      await prisma.exercise.delete({ where: { catalogKey: 'machine-chest-press' } })
+      await prisma.exercise.create({
+        data: { id, name: 'Brustpresse', muscleGroups: ['CHEST'], category: 'ISOLATION', equipment: 'MACHINE', createdById: env.devUserId }
+      })
+      await seedExercises()
+      const entry = catalog.find(({ key }) => key === 'machine-chest-press')
+      expect(await prisma.exercise.findUnique({ where: { id } })).to.include({
+        catalogKey: 'machine-chest-press', name: entry.name.en, isSystem: true, createdById: null
+      })
+      expect(await prisma.exercise.count({ where: { isSystem: true } })).to.equal(systemExercises.length)
     })
 
     it('should translate system exercises but not own exercises for a German user', async () => {
       await PATCH('/user/locale', { locale: 'de' })
       const snapshot = await loadSnapshot()
       const incline = snapshot.find(exercise => exercise.name === 'Schrägbankdrücken (Langhantel)')
-      expect(incline.description).to.match(/^1\. Lege die Hantel/)
+      const entry = catalog.find(({ key }) => key === 'barbell-incline-bench-press')
+      expect(incline.description).to.match(/^1\. /).and.to.include(entry.instructions.de[0])
+      expect(incline).to.deep.include({ summary: entry.summary.de, searchTerms: entry.searchTerms.de })
       expect(snapshot.find(exercise => exercise.id === createdExerciseId).name).to.equal('Test Exercise')
     })
   })

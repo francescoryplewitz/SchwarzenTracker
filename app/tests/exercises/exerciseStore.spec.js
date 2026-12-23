@@ -82,7 +82,11 @@ describe('Exercise store', () => {
         id: exercise.id,
         name: 'Ausfallschritte',
         description: '',
+        summary: '',
+        searchTerms: [],
         muscleGroups: ['QUADS', 'GLUTES'],
+        primaryMuscles: [],
+        secondaryMuscles: [],
         category: 'COMPOUND',
         equipment: null,
         laterality: 'EITHER',
@@ -126,12 +130,16 @@ describe('Exercise store', () => {
       expect(await listEntries()).toEqual([])
     })
 
-    it('copies an exercise with all fields and the source as forkedFromId', async () => {
+    it('copies the editable fields without the catalog data and keeps the source as forkedFromId', async () => {
       const copy = await copyExercise(systemExercise)
 
       expect(copy.id).not.toBe(systemExercise.id)
       expect(await getExercise(copy.id)).toEqual({
         ...systemExercise,
+        summary: '',
+        searchTerms: [],
+        primaryMuscles: [],
+        secondaryMuscles: [],
         id: copy.id,
         isSystem: false,
         isFavorite: false,

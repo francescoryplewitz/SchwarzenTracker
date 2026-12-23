@@ -115,7 +115,7 @@ The whole app works offline. The device holds a full copy of the user's data per
 ### Database and migrations
 
 - `openDatabase()`, `queryRows`, `runStatement(sql, params)`, `runStatements(list)`, `clearAll()` in `src/offline/database.js`.
-- Migrations in `src/offline/migrations.js` are an append-only list `{ toVersion, statements }`. Never edit or reorder a released migration; add a new version. v1 creates `outbox` and `kv`; v2 creates `exercises` and `exerciseMuscleGroups` and adds `outbox.errorCode`; v3 creates `plans` and `planExercises` and adds `outbox.parentId`; v4 creates `workouts`, `workoutSets` and `exerciseNotes` and adds `exercises.executionFeedback`; v5 creates `workoutExercises` and adds `planExercises.warmupRestSeconds`; v6 adds `exercises.laterality`, `planExercises.unilateral` and the side fields of `workoutSets`.
+- Migrations in `src/offline/migrations.js` are an append-only list `{ toVersion, statements }`. Never edit or reorder a released migration; add a new version. v1 creates `outbox` and `kv`; v2 creates `exercises` and `exerciseMuscleGroups` and adds `outbox.errorCode`; v3 creates `plans` and `planExercises` and adds `outbox.parentId`; v4 creates `workouts`, `workoutSets` and `exerciseNotes` and adds `exercises.executionFeedback`; v5 creates `workoutExercises` and adds `planExercises.warmupRestSeconds`; v6 adds `exercises.laterality`, `planExercises.unilateral` and the side fields of `workoutSets`; v7 adds the catalog fields of `exercises`.
 - Domain tables arrive with their domain stage (Etappe 3 onwards); model fields as columns, not as JSON blobs. Lists of a record get their own table (e.g. `exerciseMuscleGroups`).
 
 ### Domain module
@@ -150,6 +150,7 @@ Since Etappe 5 exercises are a domain with child records as well (`src/exercises
 
 - Notes are child records of the exercise (table `exerciseNotes`, embedded as `notes` in the snapshot, newest first): `exerciseNoteCreate`, `exerciseNotePatch`, `exerciseNoteDelete` with the note as entity and the exercise as `parentId` → `/api/exercises/:id/notes[/:noteId]`. `addExerciseNote` sets `createdAt` on the device (ISO), so "vor 3 Tagen" reads the same offline and online.
 - Execution feedback is a state of the exercise per user (`exercises.executionFeedback`, `'POSITIVE' | 'NEGATIVE' | null`): `setExecutionFeedback` → `exerciseFeedbackPatch { feedback }` → `PUT /api/exercises/:id/execution-feedback`.
+- System exercises come from the exercise catalog (`srv/data/exercise-catalog/README.md`) and carry `summary`, `searchTerms`, `primaryMuscles` and `secondaryMuscles` (read-only, the lists are JSON columns); own exercises and copies have them empty. Figure, filters and statistics use `muscleGroups`. Search exercises with `matchesSearch` (`exerciseFilters.js`), never with the name alone.
 - Held exercise, sender and delete rules follow "Domains with child records": an exercise is held while it or one of its notes has an open entry; `deleteExercise` deletes its notes and drops their open entries.
 
 ### Workouts

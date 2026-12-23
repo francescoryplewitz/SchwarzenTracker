@@ -9,7 +9,7 @@ import MuscleMap from '../../../src/components/display/muscleMap.vue'
 describe('exerciseOptions', () => {
   it.each([
     ['muscleGroups', muscleGroups, 12],
-    ['equipment', equipments, 8],
+    ['equipment', equipments, 15],
     ['categories', categories, 4],
     ['laterality', lateralities, 3]
   ])('has a German and an English text for every value of %s', (section, values, count) => {
