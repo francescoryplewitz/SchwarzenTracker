@@ -59,7 +59,7 @@ const withoutSets = workout => pick(workout, ['id', 'planId', 'planName', 'dayTy
 // Body fields of POST /workouts, of its sets and of its exercises
 const workoutCreateFields = ['id', 'planId', 'planName', 'dayType', 'status', 'startedAt', 'completedAt', 'pausedAt', 'totalPausedMs']
 const setCreateFields = ['id', 'planExerciseId', 'exerciseId', 'setNumber', 'sortOrder', 'weight', 'reps', 'targetWeight', 'targetMinReps',
-  'targetMaxReps', 'restSeconds', 'completedAt']
+  'targetMaxReps', 'restSeconds', 'completedAt', 'unilateral', 'rightWeight', 'rightReps', 'leftCompletedAt', 'rightCompletedAt']
 const workoutExerciseCreateFields = ['id', 'exerciseId', 'warmupRestSeconds']
 const createBody = workout => ({
   ...pick(workout, workoutCreateFields),
@@ -90,10 +90,14 @@ afterEach(async () => {
 
 describe('Workout store', () => {
   describe('Reading', () => {
-    it('lists the workouts newest first without sets and with their progress', async () => {
-      const summary = (workout, setsDone) => ({ ...withoutSets(workout), setsDone, setsTotal: workout.sets.length })
+    it('lists the workouts newest first without sets, with their progress and completed sets per muscle group', async () => {
+      const summary = (workout, setsDone, muscleSets) => ({ ...withoutSets(workout), setsDone, setsTotal: workout.sets.length, muscleSets })
 
-      expect(await listWorkouts()).toEqual([summary(abandonedPush, 1), summary(completedUpperA, 3), summary(completedWithoutPlan, 2)])
+      expect(await listWorkouts()).toEqual([
+        summary(abandonedPush, 1, { CHEST: 1, SHOULDERS: 1, TRICEPS: 1 }),
+        summary(completedUpperA, 3, { CHEST: 3, SHOULDERS: 3, TRICEPS: 3 }),
+        summary(completedWithoutPlan, 2, { BICEPS: 1, FOREARMS: 1, CHEST: 1, SHOULDERS: 1, TRICEPS: 1 })
+      ])
     })
 
     it('reads one workout with its sets in order and the local exercise and null for a missing one', async () => {
@@ -201,6 +205,11 @@ describe('Workout store', () => {
         targetMaxReps: 8,
         restSeconds: 150,
         completedAt: null,
+        unilateral: false,
+        rightWeight: null,
+        rightReps: null,
+        leftCompletedAt: null,
+        rightCompletedAt: null,
         updatedAt: startTime,
         exercise: await getExercise(benchPress.id)
       })

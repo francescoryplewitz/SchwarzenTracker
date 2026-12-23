@@ -1,9 +1,10 @@
 const { randomUUID } = require('crypto')
-const { systemExercises } = require('../../srv/data/seed/exercises')
+const prisma = require('../../srv/data/prisma')
+const { catalog, seedExercises, systemExercises } = require('../../srv/data/seed/exercises')
 const { GET, POST, PATCH, PUT, DELETE } = server.httpOperations()
 
 const RECORD_KEYS = [
-  'id', 'name', 'description', 'muscleGroups', 'category', 'equipment', 'videoUrl',
+  'id', 'name', 'description', 'summary', 'searchTerms', 'muscleGroups', 'primaryMuscles', 'secondaryMuscles', 'category', 'equipment', 'laterality', 'videoUrl',
   'recommendedRestSeconds', 'isSystem', 'forkedFromId', 'createdById', 'isFavorite', 'executionFeedback', 'notes', 'updatedAt'
 ]
 
@@ -73,7 +74,7 @@ describe('Exercise endpoints', () => {
       const result = await POST('/exercises', body)
       expect(result.status).to.equal(201)
       expect(result.data).to.have.all.keys(RECORD_KEYS)
-      expect(result.data).to.include({ id: body.id, name: 'Test Exercise', isSystem: false, isFavorite: false, forkedFromId: null, createdById: 2 })
+      expect(result.data).to.include({ id: body.id, name: 'Test Exercise', isSystem: false, isFavorite: false, forkedFromId: null, createdById: 2, laterality: 'EITHER' })
       expect(result.data.muscleGroups).to.deep.equal(['CHEST', 'TRICEPS'])
       createdExerciseId = result.data.id
     })
@@ -140,6 +141,18 @@ describe('Exercise endpoints', () => {
       expect(result.data.fieldErrors).to.deep.equal({ description: 'INVALID_TYPE', muscleGroups: 'INVALID_TYPE' })
     })
 
+    it('should store the laterality and reject null and unknown values', async () => {
+      const result = await POST('/exercises', exerciseBody({ laterality: 'UNILATERAL' }))
+      expect(result.status).to.equal(201)
+      expect(result.data.laterality).to.equal('UNILATERAL')
+      const nulls = await POST('/exercises', exerciseBody({ laterality: null }))
+      expectApiError(nulls, 422, 'VALIDATION_FAILED')
+      expect(nulls.data.fieldErrors).to.deep.equal({ laterality: 'INVALID_TYPE' })
+      const unknown = await POST('/exercises', exerciseBody({ laterality: 'LEFT' }))
+      expectApiError(unknown, 422, 'VALIDATION_FAILED')
+      expect(unknown.data.fieldErrors).to.deep.equal({ laterality: 'INVALID_OPTION' })
+    })
+
     it('should store duplicate muscle groups once', async () => {
       const result = await POST('/exercises', exerciseBody({ muscleGroups: ['CHEST', 'CHEST', 'TRICEPS'] }))
       expect(result.status).to.equal(201)
@@ -164,17 +177,54 @@ describe('Exercise endpoints', () => {
       expect(snapshot.filter(exercise => exercise.isSystem)).to.have.length(systemExercises.length)
     })
 
-    it('should return system exercises in English for an English user', async () => {
-      const snapshot = await loadSnapshot()
-      const names = snapshot.map(exercise => exercise.name)
-      expect(names).to.include('Incline barbell bench press')
+    it('should return a system exercise with all details of its catalog entry', async () => {
+      const exercise = (await loadSnapshot()).find(({ name }) => name === 'Barbell Romanian deadlift')
+      const entry = catalog.find(({ key }) => key === 'barbell-romanian-deadlift')
+      expect(exercise).to.deep.include({
+        summary: entry.summary.en,
+        searchTerms: entry.searchTerms.en,
+        muscleGroups: ['HAMSTRINGS', 'GLUTES', 'BACK', 'FOREARMS'],
+        primaryMuscles: ['HAMSTRINGS', 'GLUTES'],
+        secondaryMuscles: ['LOWER_BACK', 'FOREARMS'],
+        category: 'COMPOUND',
+        equipment: 'BARBELL',
+        laterality: 'BILATERAL',
+        recommendedRestSeconds: 240
+      })
+      expect(exercise.description.split('\n')).to.have.length(entry.instructions.en.length)
+    })
+
+    it('should turn a system exercise from before the catalog into its entry when seeding again', async () => {
+      const { id } = await prisma.exercise.update({ where: { catalogKey: 'hack-squat' }, data: { catalogKey: null, name: 'Hack squat', summary: '' } })
+      await seedExercises()
+      const exercises = await prisma.exercise.findMany({ where: { isSystem: true } })
+      expect(exercises).to.have.length(systemExercises.length)
+      expect(exercises.find(exercise => exercise.id === id)).to.include({
+        catalogKey: 'hack-squat', summary: catalog.find(({ key }) => key === 'hack-squat').summary.en
+      })
+    })
+
+    it('should turn an own exercise of the old web app into its catalog entry when seeding again', async () => {
+      const id = 'cmnefvb3v0093md1e0l5wnp7q'
+      await prisma.exercise.delete({ where: { catalogKey: 'machine-chest-press' } })
+      await prisma.exercise.create({
+        data: { id, name: 'Brustpresse', muscleGroups: ['CHEST'], category: 'ISOLATION', equipment: 'MACHINE', createdById: env.devUserId }
+      })
+      await seedExercises()
+      const entry = catalog.find(({ key }) => key === 'machine-chest-press')
+      expect(await prisma.exercise.findUnique({ where: { id } })).to.include({
+        catalogKey: 'machine-chest-press', name: entry.name.en, isSystem: true, createdById: null
+      })
+      expect(await prisma.exercise.count({ where: { isSystem: true } })).to.equal(systemExercises.length)
     })
 
     it('should translate system exercises but not own exercises for a German user', async () => {
       await PATCH('/user/locale', { locale: 'de' })
       const snapshot = await loadSnapshot()
       const incline = snapshot.find(exercise => exercise.name === 'Schrägbankdrücken (Langhantel)')
-      expect(incline.description).to.match(/^1\. Lege die Hantel/)
+      const entry = catalog.find(({ key }) => key === 'barbell-incline-bench-press')
+      expect(incline.description).to.match(/^1\. /).and.to.include(entry.instructions.de[0])
+      expect(incline).to.deep.include({ summary: entry.summary.de, searchTerms: entry.searchTerms.de })
       expect(snapshot.find(exercise => exercise.id === createdExerciseId).name).to.equal('Test Exercise')
     })
   })
@@ -188,6 +238,13 @@ describe('Exercise endpoints', () => {
       expect(result.data.muscleGroups).to.deep.equal(['BACK'])
     })
 
+    it('should update the laterality', async () => {
+      const result = await PATCH(`/exercises/${createdExerciseId}`, { laterality: 'BILATERAL' })
+      expect(result.status).to.equal(200)
+      expect(result.data.laterality).to.equal('BILATERAL')
+      expect((await loadSnapshot()).find(exercise => exercise.id === createdExerciseId).laterality).to.equal('BILATERAL')
+    })
+
     it('should store duplicate muscle groups once', async () => {
       const result = await PATCH(`/exercises/${createdExerciseId}`, { muscleGroups: ['BACK', 'BACK'] })
       expect(result.status).to.equal(200)
@@ -195,10 +252,10 @@ describe('Exercise endpoints', () => {
     })
 
     it('should reject null for not nullable fields', async () => {
-      const result = await PATCH(`/exercises/${createdExerciseId}`, { name: null, description: null, category: null, muscleGroups: null })
+      const result = await PATCH(`/exercises/${createdExerciseId}`, { name: null, description: null, category: null, laterality: null, muscleGroups: null })
       expectApiError(result, 422, 'VALIDATION_FAILED')
       expect(result.data.fieldErrors).to.deep.equal({
-        name: 'INVALID_TYPE', description: 'INVALID_TYPE', category: 'INVALID_TYPE', muscleGroups: 'INVALID_TYPE'
+        name: 'INVALID_TYPE', description: 'INVALID_TYPE', category: 'INVALID_TYPE', laterality: 'INVALID_TYPE', muscleGroups: 'INVALID_TYPE'
       })
     })
 

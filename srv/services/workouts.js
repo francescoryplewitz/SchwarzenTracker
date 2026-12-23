@@ -9,7 +9,7 @@ const {
   sendConflictError
 } = require('../server/api-errors')
 
-const DATE_FIELDS = ['startedAt', 'completedAt', 'pausedAt', 'warmupCompletedAt']
+const DATE_FIELDS = ['startedAt', 'completedAt', 'pausedAt', 'warmupCompletedAt', 'leftCompletedAt', 'rightCompletedAt']
 
 // Workout exercises of one create share their createdAt, so their stable order is the id
 const recordInclude = {
@@ -31,6 +31,11 @@ const toWorkoutSetRecord = (set) => ({
   targetMaxReps: set.targetMaxReps,
   restSeconds: set.restSeconds,
   completedAt: set.completedAt,
+  unilateral: set.unilateral,
+  rightWeight: set.rightWeight,
+  rightReps: set.rightReps,
+  leftCompletedAt: set.leftCompletedAt,
+  rightCompletedAt: set.rightCompletedAt,
   updatedAt: set.updatedAt
 })
 

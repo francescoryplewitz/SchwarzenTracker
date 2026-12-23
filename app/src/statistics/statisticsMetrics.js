@@ -6,14 +6,17 @@
 // weekOf(timestamp)                                              local Monday of the ISO timestamp
 // isoWeekNumber(weekStart)                                       ISO calendar week of the Monday
 // workoutsPerWeek(workouts, weeks)                               [{ weekStart, value }] completed workouts by completedAt
-// volumePerWeek(sets, weeks)                                     [{ weekStart, value }] Σ weight × reps, without weight 0 (#12)
+// volumePerWeek(sets, weeks)                                     [{ weekStart, value }] Σ weight × reps of all sides, without weight 0 (#12)
 // setsPerWeekOfMuscleGroup(sets, exercises, muscleGroup, weeks)  [{ weekStart, value }] sets of exercises with the muscle group (#11)
 // setsPerMuscleGroup(sets, exercises)                            { CHEST: 12, … } only groups with sets; a set counts for every
 //                                                                muscle group of its exercise, sets of unknown exercises nowhere (#11)
-// exerciseTrend(sets, exerciseId)                                [{ workoutId, date, topSetWeight, topSetReps, e1rm }] per workout,
-//                                                                oldest first; sets without weight or reps do not count (#9)
+// trainedModes(sets, exerciseId)                                 unilateral values (true, false) of the sets of the exercise, latest
+//                                                                trained first (sets oldest first like from completedSetsSince)
+// exerciseTrend(sets, exerciseId, unilateral)                    [{ workoutId, date, topSetWeight, topSetReps, e1rm }] per workout,
+//                                                                oldest first, of the weaker sides of the sets of one mode; sets without weight or
+//                                                                reps do not count (#9)
 // e1rm(weight, reps)                                             Epley: weight × (1 + reps / 30)
-import { isBetter } from '../workouts/workoutMetrics.js'
+import { isBetter, setVolume, weakerSide } from '../workouts/workoutMetrics.js'
 
 const pad = value => String(value).padStart(2, '0')
 
@@ -51,7 +54,7 @@ function perWeek (items, weeks, timestampOf, valueOf) {
 
 export const workoutsPerWeek = (workouts, weeks) => perWeek(workouts, weeks, workout => workout.completedAt, () => 1)
 
-export const volumePerWeek = (sets, weeks) => perWeek(sets, weeks, set => set.workoutCompletedAt, set => (set.weight ?? 0) * (set.reps ?? 0))
+export const volumePerWeek = (sets, weeks) => perWeek(sets, weeks, set => set.workoutCompletedAt, setVolume)
 
 const muscleGroupsOf = (set, exercises) => exercises.get(set.exerciseId)?.muscleGroups ?? []
 
@@ -68,11 +71,15 @@ export function setsPerMuscleGroup (sets, exercises) {
 
 export const e1rm = (weight, reps) => weight * (1 + reps / 30)
 
-export function exerciseTrend (sets, exerciseId) {
+export const trainedModes = (sets, exerciseId) =>
+  [...new Set(sets.filter(set => set.exerciseId === exerciseId).map(set => set.unilateral).reverse())]
+
+export function exerciseTrend (sets, exerciseId, unilateral) {
   const topSets = new Map()
-  for (const set of sets.filter(set => set.exerciseId === exerciseId && set.weight != null && set.reps > 0)) {
-    if (isBetter(set, topSets.get(set.workoutId))) {
-      topSets.set(set.workoutId, set)
+  for (const set of sets.filter(set => set.exerciseId === exerciseId && set.unilateral === unilateral)) {
+    const side = weakerSide(set)
+    if (side != null && isBetter(side, topSets.get(set.workoutId))) {
+      topSets.set(set.workoutId, { workoutId: set.workoutId, workoutCompletedAt: set.workoutCompletedAt, ...side })
     }
   }
   return [...topSets.values()]

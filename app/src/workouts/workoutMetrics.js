@@ -5,7 +5,13 @@
 // suggestedDayType(planExercises, lastWorkout)       'A' | 'B' for a plan with split days (opposite of the last completed
 //                                                    workout of the plan, else 'A', #18), null without split days
 // buildWorkoutSets(planExercises, dayType, history)  new sets of the day in plan order without id, workoutId and updatedAt,
-//                                                    prefilled from the history (#2)
+//                                                    prefilled from the history (#2); unilateral by isUnilateral
+// prefillSet(set, unilateral, history, fallback)     { weight, reps, rightWeight, rightReps } for the mode: values of the last set of
+//                                                    the same mode with the same number (plan exercise first, else exercise),
+//                                                    else of the fallback set (optional), else weight and reps of the given set
+//                                                    for both sides; right* null when bilateral
+// lastSetOfMode(history, unilateral)                 last set of the mode in the latest workout that has one, undefined without one;
+//                                                    history of one exercise
 // buildWorkoutExercises(planExercises, dayType)      [{ exerciseId, warmupRestSeconds }] of the day in plan order, one per
 //                                                    exercise with the warm-up rest of its first plan exercise
 // workoutDurationMs(workout, now)                    started → completed (or now) without the pauses, a running pause included (#14)
@@ -16,8 +22,9 @@
 //                                                    exercise, null without one (workouts started before the warm-up was stored)
 // workoutSteps(groups)                               steps of the guided view in workout order: per group the warm-up
 //                                                    { key: 'warmup-<workoutExerciseId>', kind: 'warmup', group } (only with a
-//                                                    workout exercise and while no set of the exercise is completed or the
-//                                                    warm-up is done), then per set { key: <setId>, kind: 'set', group, set }
+//                                                    workout exercise and while no set of the exercise is started or the
+//                                                    warm-up is done), then per set { key: <setId>, kind: 'set', group, set },
+//                                                    both sides of a unilateral set are one step
 // isStepDone(step)                                   warm-up: warmupCompletedAt is set, set: completedAt is set
 // canStepBack(steps, step)                           false on the first step; true without a step (all done: back to the last)
 // nextOpenStep(steps, afterKey)                      next step that is not done after the step with the key, then the earlier ones
@@ -25,27 +32,40 @@
 //                                                    all are done
 // canAddSet(group)                                   false once the exercise has the highest set number (WORKOUT_SET_LIMITS)
 // buildAddedSet(group)                               new set of the exercise of the group without id, workoutId and updatedAt:
-//                                                    next set number, sortOrder, targets, rest, weight and reps of its last set
+//                                                    next set number, sortOrder, targets, rest, mode and values of its last set
 //                                                    (sets of one exercise may share a sortOrder: exercises are ordered by
 //                                                    their smallest sortOrder, the sets of an exercise by setNumber)
 // buildAddedExercise(exercise, history, sortOrder)   { workoutExercise: { exerciseId, warmupRestSeconds }, sets } of an exercise added
 //                                                    during the workout: 3 sets of 8–12 reps without target weight and plan exercise,
 //                                                    rest and warm-up rest of the exercise (else 90 s), prefilled from the history,
-//                                                    sortOrder counted from the given value
+//                                                    sortOrder counted from the given value; unilateral only for 'UNILATERAL'
 // renumberSets(sets)                                 numbers the sets of one exercise 1…n in the given order (mutated)
 // reorderSets(sets, workoutExercises, ids)           sorts the sets by the exercise order (ids of the workout exercises, one
 //                                                    that is not listed follows the listed ones like on the server), then by
 //                                                    setNumber, and sets sortOrder 0…N (list and sets mutated)
-// workoutVolume(sets)                                Σ weight × reps of the completed sets
+// sidesOf(set)                                       [{ side, weight, reps, completedAt }]: one side (null) of a bilateral set,
+//                                                    'left' and 'right' of a unilateral one
+// weakerSide(set)                                    { weight, reps } of the weaker side by isBetter (the values of a bilateral set);
+//                                                    null when a side has no weight or no reps: the set does not count
+// isSetStarted(set)                                  true once the set or one of its sides is done
+// leftWeightFields(set, weight)                      fields to patch for a new (left) weight, called before the set is changed:
+//                                                    rightWeight follows while the right side is open and had the same weight
+// setVolume(set)                                     Σ weight × reps of the sides
+// workoutVolume(sets)                                Σ setVolume of the completed sets
 // setExerciseName(t, set)                            name of the exercise of a set; "Unbekannte Übung" (t = i18n translate)
 //                                                    for a set whose exercise is not stored
 // openSets(sets)                                     sets without completedAt in the order of exerciseGroups
 // nextOpenSet(sets)                                  first open set in that order, null when all are done
 // setProgress(sets)                                  { done, total }
-// isBetter(set, best)                                true when the set beats the best one: higher weight, at the same weight
+// isBetter(side, best)                               true when { weight, reps } beat the best ones: higher weight, at the same weight
 //                                                    more reps (records #29, statistics top set)
-// personalRecords(sets, history)                     [{ exerciseId, setId, type: 'WEIGHT' | 'REPS', weight, reps, delta }] (#5, #29)
-import { restSecondsOf, warmupRestSecondsOf } from '../plans/planMetrics.js'
+// topSet(sets)                                       completed set of an exercise with the best weaker side, undefined without one; with
+//                                                    both modes the best one of the mode of its first completed set
+// completedSetsPerMuscleGroup(sets)                  muscle group → number of completed sets, sets without stored exercise left out
+// personalRecords(sets, history)                     [{ exerciseId, setId, type: 'WEIGHT' | 'REPS', weight, reps, delta }] (#5, #29) of the
+//                                                    weaker sides; only sets of the same mode are compared, so an exercise trained
+//                                                    in both modes may have two records
+import { isUnilateral, restSecondsOf, setsPerMuscleGroup, warmupRestSecondsOf } from '../plans/planMetrics.js'
 import { WORKOUT_EXERCISE_LIMITS, WORKOUT_SET_LIMITS } from './workoutOptions.js'
 
 export const hasSplitDays = planExercises => planExercises.some(planExercise => planExercise.dayType !== 'BOTH')
@@ -62,29 +82,42 @@ const isOfDay = (planExercise, dayType) => dayType == null || planExercise.dayTy
 const planExercisesOfDay = (planExercises, dayType) => planExercises.filter(planExercise => isOfDay(planExercise, dayType))
   .sort((a, b) => a.sortOrder - b.sortOrder)
 
-// Same set number of the same plan exercise (an added exercise has none), else of the same exercise, else the targets;
-// 0 is a value like any other
-function prefill (planExercise, setNumber, history) {
-  const sameSet = history.find(set => planExercise.id != null && set.planExerciseId === planExercise.id && set.setNumber === setNumber) ??
-    history.find(set => set.exerciseId === planExercise.exerciseId && set.setNumber === setNumber)
-  return sameSet == null
-    ? { weight: planExercise.targetWeight, reps: planExercise.maxReps }
-    : { weight: sameSet.weight, reps: sameSet.reps }
+// A set of an added exercise has no plan exercise; 0 is a value like any other
+export function prefillSet ({ planExerciseId, exerciseId, setNumber, weight, reps }, unilateral, history, fallback) {
+  const sameSets = history.filter(set => set.exerciseId === exerciseId && set.setNumber === setNumber && set.unilateral === unilateral)
+  const last = sameSets.find(set => planExerciseId != null && set.planExerciseId === planExerciseId) ?? sameSets[0] ?? fallback
+  return last == null
+    ? { weight, reps, rightWeight: unilateral ? weight : null, rightReps: unilateral ? reps : null }
+    : { weight: last.weight, reps: last.reps, rightWeight: last.rightWeight, rightReps: last.rightReps }
+}
+
+export function lastSetOfMode (history, unilateral) {
+  const sets = history.filter(set => set.unilateral === unilateral)
+  return sets.filter(set => set.workoutId === sets[0].workoutId).sort((a, b) => b.setNumber - a.setNumber)[0]
+}
+
+function buildPlannedSet (planExercise, setNumber, history) {
+  const unilateral = isUnilateral(planExercise)
+  const target = {
+    planExerciseId: planExercise.id, exerciseId: planExercise.exerciseId, setNumber, weight: planExercise.targetWeight, reps: planExercise.maxReps
+  }
+  return {
+    ...target,
+    unilateral,
+    ...prefillSet(target, unilateral, history),
+    targetWeight: planExercise.targetWeight,
+    targetMinReps: planExercise.minReps,
+    targetMaxReps: planExercise.maxReps,
+    restSeconds: Math.min(restSecondsOf(planExercise), WORKOUT_SET_LIMITS.restSeconds.max),
+    completedAt: null,
+    leftCompletedAt: null,
+    rightCompletedAt: null
+  }
 }
 
 export function buildWorkoutSets (planExercises, dayType, history) {
   const sets = planExercisesOfDay(planExercises, dayType)
-    .flatMap(planExercise => Array.from({ length: planExercise.sets }, (_, index) => ({
-      planExerciseId: planExercise.id,
-      exerciseId: planExercise.exerciseId,
-      setNumber: index + 1,
-      ...prefill(planExercise, index + 1, history),
-      targetWeight: planExercise.targetWeight,
-      targetMinReps: planExercise.minReps,
-      targetMaxReps: planExercise.maxReps,
-      restSeconds: Math.min(restSecondsOf(planExercise), WORKOUT_SET_LIMITS.restSeconds.max),
-      completedAt: null
-    })))
+    .flatMap(planExercise => Array.from({ length: planExercise.sets }, (_, index) => buildPlannedSet(planExercise, index + 1, history)))
   return sets.map((set, sortOrder) => ({ ...set, sortOrder }))
 }
 
@@ -136,8 +169,10 @@ export function exerciseGroups (sets, workoutExercises = []) {
   return list
 }
 
+export const isSetStarted = set => set.completedAt != null || set.leftCompletedAt != null || set.rightCompletedAt != null
+
 const hasWarmupStep = ({ workoutExercise, sets }) => workoutExercise != null &&
-  (workoutExercise.warmupCompletedAt != null || sets.every(set => set.completedAt == null))
+  (workoutExercise.warmupCompletedAt != null || !sets.some(isSetStarted))
 
 export function workoutSteps (groups) {
   return groups.flatMap(group => [
@@ -164,18 +199,25 @@ export function buildAddedSet (group) {
     exerciseId: last.exerciseId,
     setNumber: group.sets.length + 1,
     sortOrder: last.sortOrder,
+    unilateral: last.unilateral,
     weight: last.weight,
     reps: last.reps,
+    rightWeight: last.rightWeight,
+    rightReps: last.rightReps,
     targetWeight: last.targetWeight,
     targetMinReps: last.targetMinReps,
     targetMaxReps: last.targetMaxReps,
     restSeconds: last.restSeconds,
-    completedAt: null
+    completedAt: null,
+    leftCompletedAt: null,
+    rightCompletedAt: null
   }
 }
 
 // Targets of an exercise added during the workout, the defaults of a plan exercise (planStore); it has no plan exercise
-const addedExerciseTargets = { id: null, sets: 3, minReps: 8, maxReps: 12, targetWeight: null, restSeconds: null, warmupRestSeconds: null }
+const addedExerciseTargets = {
+  id: null, sets: 3, minReps: 8, maxReps: 12, targetWeight: null, restSeconds: null, warmupRestSeconds: null, unilateral: false
+}
 
 export function buildAddedExercise (exercise, history, sortOrder) {
   const planExercises = [{ ...addedExerciseTargets, exerciseId: exercise.id, exercise }]
@@ -209,38 +251,72 @@ export const nextOpenSet = sets => openSets(sets)[0] ?? null
 
 const completedSets = sets => sets.filter(set => set.completedAt != null)
 
-export const workoutVolume = sets => completedSets(sets).reduce((sum, set) => sum + (set.weight ?? 0) * (set.reps ?? 0), 0)
+export const sidesOf = set => set.unilateral
+  ? [
+      { side: 'left', weight: set.weight, reps: set.reps, completedAt: set.leftCompletedAt },
+      { side: 'right', weight: set.rightWeight, reps: set.rightReps, completedAt: set.rightCompletedAt }
+    ]
+  : [{ side: null, weight: set.weight, reps: set.reps, completedAt: set.completedAt }]
+
+export const leftWeightFields = (set, weight) => set.unilateral && set.rightCompletedAt == null && set.rightWeight === set.weight
+  ? { weight, rightWeight: weight }
+  : { weight }
+
+export const setVolume = set => sidesOf(set).reduce((sum, { weight, reps }) => sum + (weight ?? 0) * (reps ?? 0), 0)
+
+export const workoutVolume = sets => completedSets(sets).reduce((sum, set) => sum + setVolume(set), 0)
 
 export const setProgress = sets => ({ done: completedSets(sets).length, total: sets.length })
 
-// Highest weight, at the same weight more reps; sets without weight or reps do not count
-export const isBetter = (set, best) => best == null || set.weight > best.weight || (set.weight === best.weight && set.reps > best.reps)
+export const isBetter = (side, best) => best == null || side.weight > best.weight || (side.weight === best.weight && side.reps > best.reps)
 
-function bestSetsByExercise (sets) {
+export function weakerSide (set) {
+  const sides = sidesOf(set)
+  if (sides.some(({ weight, reps }) => weight == null || !(reps > 0))) {
+    return null
+  }
+  const { weight, reps } = sides.reduce((weaker, side) => (isBetter(weaker, side) ? side : weaker))
+  return { weight, reps }
+}
+
+// Exercise and mode → { set, weight, reps } of the set with the best weaker side
+function bestSets (sets) {
   const best = new Map()
-  for (const set of completedSets(sets).filter(set => set.weight != null && set.reps > 0)) {
-    if (isBetter(set, best.get(set.exerciseId))) {
-      best.set(set.exerciseId, set)
+  for (const set of completedSets(sets)) {
+    const key = `${set.exerciseId} ${set.unilateral}`
+    const side = weakerSide(set)
+    if (side != null && isBetter(side, best.get(key))) {
+      best.set(key, { set, ...side })
     }
   }
   return best
 }
 
-function recordOf (set, previous) {
-  if (set.weight > previous.weight) {
-    return { exerciseId: set.exerciseId, setId: set.id, type: 'WEIGHT', weight: set.weight, reps: set.reps, delta: set.weight - previous.weight }
+export function topSet (sets) {
+  const completed = completedSets(sets)
+  const [best] = bestSets(completed.filter(set => set.unilateral === completed[0].unilateral)).values()
+  return best?.set
+}
+
+export const completedSetsPerMuscleGroup = sets => setsPerMuscleGroup(completedSets(sets)
+  .filter(set => set.exercise != null)
+  .map(set => ({ sets: 1, exercise: set.exercise })))
+
+function recordOf ({ set, weight, reps }, previous) {
+  if (weight > previous.weight) {
+    return { exerciseId: set.exerciseId, setId: set.id, type: 'WEIGHT', weight, reps, delta: weight - previous.weight }
   }
-  if (set.weight === previous.weight && set.reps > previous.reps) {
-    return { exerciseId: set.exerciseId, setId: set.id, type: 'REPS', weight: set.weight, reps: set.reps, delta: set.reps - previous.reps }
+  if (weight === previous.weight && reps > previous.reps) {
+    return { exerciseId: set.exerciseId, setId: set.id, type: 'REPS', weight, reps, delta: reps - previous.reps }
   }
   return null
 }
 
-// An exercise without earlier sets has no record
+// An exercise without earlier sets of the same mode has no record
 export function personalRecords (sets, history) {
-  const previous = bestSetsByExercise(history)
-  return [...bestSetsByExercise(sets).values()]
-    .filter(set => previous.has(set.exerciseId))
-    .map(set => recordOf(set, previous.get(set.exerciseId)))
+  const previous = bestSets(history)
+  return [...bestSets(sets)]
+    .filter(([key]) => previous.has(key))
+    .map(([key, best]) => recordOf(best, previous.get(key)))
     .filter(record => record != null)
 }

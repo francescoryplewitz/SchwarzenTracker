@@ -20,25 +20,25 @@
       @toggle="$emit('warmup')"
     />
     <workout-set-row
-      v-for="set in group.sets"
-      :key="set.id"
-      :number="set.setNumber"
-      :label="t('workout.overview.set', { number: set.setNumber })"
-      :target-text="commonTarget ? undefined : targetLine(t, format, set)"
-      :weight-text="weightText(format, set)"
+      v-for="{ set, values } in rows"
+      :key="`${set.id}-${values.side}`"
+      :label="values.side === 'right' ? undefined : t('workout.overview.set', { number: set.setNumber })"
+      :side="values.side && t(`workout.sides.${values.side}Short`)"
+      :target-text="commonTarget || values.side === 'right' ? undefined : targetLine(t, format, set)"
+      :weight-text="weightText(format, values)"
       :weight-unit="t('workout.kg')"
-      :reps-text="repsText(set)"
+      :reps-text="repsText(values)"
       :reps-unit="t('workout.repsUnit')"
-      :weight-prefilled="isPrefilled(entered, set, 'weight')"
-      :reps-prefilled="isPrefilled(entered, set, 'reps')"
-      :complete="set.completedAt != null"
-      :weight-label="t('workout.weight')"
-      :reps-label="t('workout.reps')"
-      :complete-label="t('workout.complete')"
-      :test-id="`workout-set-${set.id}`"
-      @edit-weight="$emit('edit', set, 'weight')"
-      @edit-reps="$emit('edit', set, 'reps')"
-      @toggle="$emit('toggle', set)"
+      :weight-prefilled="isPrefilled(entered, set, values, 'weight')"
+      :reps-prefilled="isPrefilled(entered, set, values, 'reps')"
+      :complete="values.completedAt != null"
+      :weight-label="withSide(t, t('workout.weight'), values.side)"
+      :reps-label="withSide(t, t('workout.reps'), values.side)"
+      :complete-label="withSide(t, t('workout.complete'), values.side)"
+      :test-id="values.side ? `workout-set-${set.id}-${values.side}` : `workout-set-${set.id}`"
+      @edit-weight="$emit('edit', set, 'weight', values.side)"
+      @edit-reps="$emit('edit', set, 'reps', values.side)"
+      @toggle="$emit('toggle', set, values.side)"
     />
     <div class="workout-overview-sets__footer ui-mt-small">
       <ui-action-button
@@ -66,13 +66,14 @@
 import { computed, defineComponent } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { UiActionButton, icons, useUiFormat } from '@schwarzentracker/ui-kit'
-import { isPrefilled, repsText, targetLine, weightText } from './workoutFormat.js'
+import { sidesOf } from '../../workouts/workoutMetrics.js'
+import { isPrefilled, repsText, targetLine, weightText, withSide } from './workoutFormat.js'
 import WorkoutSetRow from './workoutSetRow.vue'
 import WorkoutWarmupRow from './workoutWarmupRow.vue'
 
 // Expanded exercise of the overview (UI-06 V1): the target of its sets once, the warm-up row above set 1 (while the warm-up is a step: no set of
-// the exercise is completed or the warm-up is done; it does not count into the progress), the set rows with values
-// and check, then behind a hairline "Satz hinzufügen" (while the workout is editable and the exercise has room for
+// the exercise is started or the warm-up is done; it does not count into the progress), the set rows with values
+// and check (a unilateral set has one row per side), then behind a hairline "Satz hinzufügen" (while the workout is editable and the exercise has room for
 // a set) and "Hier weitermachen" as text buttons
 export default defineComponent({
   name: 'WorkoutOverviewSets',
@@ -84,7 +85,7 @@ export default defineComponent({
     group: { type: Object, required: true },
     // The warm-up row shows
     warmup: { type: Boolean, required: true },
-    // Set of "<setId>-weight" / "<setId>-reps" saved in this page session
+    // Set of "<setId>-<field>" saved in this page session (isPrefilled)
     entered: { type: Set, required: true },
     // "Satz hinzufügen" is offered
     canAddSet: { type: Boolean, required: true }
@@ -96,13 +97,17 @@ export default defineComponent({
     const { t } = useI18n()
     const format = useUiFormat()
 
-    // The target stands once above the sets while all sets share it, else below the label of each set
+    const rows = computed(() => props.group.sets.flatMap(set => sidesOf(set).map(values => ({ set, values }))))
+
+    // The target stands once above the sets while all sets share it, else below the label of each set; "je Seite" only
+    // while no set is bilateral
     const commonTarget = computed(() => {
-      const targets = props.group.sets.map(set => targetLine(t, format, set))
+      const perSide = props.group.sets.every(set => set.unilateral)
+      const targets = props.group.sets.map(set => targetLine(t, format, set, perSide))
       return targets.every(target => target === targets[0]) ? targets[0] : null
     })
 
-    return { t, icons, format, commonTarget, isPrefilled, repsText, targetLine, weightText }
+    return { t, icons, format, rows, commonTarget, isPrefilled, repsText, targetLine, weightText, withSide }
   }
 })
 </script>

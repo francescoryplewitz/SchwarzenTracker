@@ -37,7 +37,31 @@
     </div>
 
     <div class="ui-eyebrow tracker-workout-section__caption">
-      Schrittpunkte · erledigt, aktuell, offen
+      Wertfeld groß, kompakt · mehrere Werte in einer Zeile
+    </div>
+    <div class="tracker-workout-section__row">
+      <ui-value-button
+        value="60"
+        unit="kg"
+        label="Gewicht"
+        size="large"
+        plain
+        compact
+        @click="log.unshift('Wertfeld kompakt Gewicht: click')"
+      />
+      <ui-value-button
+        value="11"
+        unit="Wdh."
+        label="Wiederholungen"
+        size="large"
+        plain
+        compact
+        @click="log.unshift('Wertfeld kompakt Wiederholungen: click')"
+      />
+    </div>
+
+    <div class="ui-eyebrow tracker-workout-section__caption">
+      Schrittpunkte · erledigt, aktuell, halb erledigt, offen
     </div>
     <ui-step-dots
       :items="['done', 'current', 'open', 'open']"
@@ -54,6 +78,10 @@
     <ui-step-dots
       :items="['done', 'done', 'current']"
       label="Satz 3 von 3"
+    />
+    <ui-step-dots
+      :items="['done', 'half', 'open']"
+      label="Satz 2 von 3, halb erledigt"
     />
 
     <div class="ui-eyebrow tracker-workout-section__caption">

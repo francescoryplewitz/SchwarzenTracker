@@ -4,6 +4,31 @@
     :caption="t('exercises.detail.details')"
     test-id="exercise-fields"
   >
+    <ui-list-row
+      :label="t('exercises.detail.summary')"
+      :icon="icons.data.note"
+      :description="exercise.summary"
+      wrap
+      :clickable="false"
+      test-id="exercise-field-summary"
+    />
+    <ui-list-row
+      :label="t('exercises.detail.primaryMuscles')"
+      :icon="icons.tracker.muscle"
+      :description="muscleText(exercise.primaryMuscles)"
+      wrap
+      :clickable="false"
+      test-id="exercise-field-primary-muscles"
+    />
+    <ui-list-row
+      v-if="exercise.secondaryMuscles.length > 0"
+      :label="t('exercises.detail.secondaryMuscles')"
+      :icon="icons.tracker.muscle"
+      :description="muscleText(exercise.secondaryMuscles)"
+      wrap
+      :clickable="false"
+      test-id="exercise-field-secondary-muscles"
+    />
     <ui-field-row
       :label="t('exercises.detail.category')"
       :icon="icons.tracker.category"
@@ -15,6 +40,12 @@
       :icon="icons.tracker.equipment"
       :description="equipmentLabel"
       test-id="exercise-field-equipment"
+    />
+    <ui-field-row
+      :label="t('exercises.detail.laterality')"
+      :icon="icons.tracker.exercise"
+      :description="t(`laterality.${exercise.laterality}`)"
+      test-id="exercise-field-laterality"
     />
     <ui-field-row
       :label="t('exercises.detail.rest')"
@@ -81,6 +112,17 @@
       :empty-text="t('exercises.noOptions')"
       test-id="exercise-field-equipment"
     />
+    <ui-select-field
+      v-bind="fieldPatch.bind('laterality')"
+      appearance="row"
+      :icon="icons.tracker.exercise"
+      :label="t('exercises.detail.laterality')"
+      :options="lateralityOptions"
+      :sheet-title="t('exercises.detail.laterality')"
+      :close-label="t('exercises.close')"
+      :empty-text="t('exercises.noOptions')"
+      test-id="exercise-field-laterality"
+    />
     <ui-list-row
       :label="t('exercises.detail.rest')"
       :icon="icons.tracker.rest"
@@ -138,7 +180,7 @@ import {
 } from '@schwarzentracker/ui-kit'
 import { rules } from '@schwarzentracker/ui-kit/validation'
 import { patchExercise } from '../../exercises/exerciseStore.js'
-import { categories, equipments, muscleGroups, toOptions } from './exerciseOptions.js'
+import { categories, equipments, lateralities, muscleGroups, toOptions } from './exerciseOptions.js'
 
 export default defineComponent({
   name: 'ExerciseFields',
@@ -175,14 +217,17 @@ export default defineComponent({
       ? t('exercises.detail.noEquipment')
       : t(`equipment.${exercise.value.equipment}`)))
 
+    const muscleText = muscles => muscles.map(key => t(`muscles.${key}`)).join(', ')
+
     const categoryOptions = computed(() => toOptions(t, 'categories', categories))
+    const lateralityOptions = computed(() => toOptions(t, 'laterality', lateralities))
     const muscleOptions = computed(() => toOptions(t, 'muscleGroups', muscleGroups))
     const equipmentOptions = computed(() => [
       { value: null, label: t('exercises.detail.noEquipment') },
       ...toOptions(t, 'equipment', equipments)
     ])
 
-    return { t, icons, fieldPatch, dirtyGuard, rest, restOpen, restLabel, equipmentLabel, categoryOptions, muscleOptions, equipmentOptions }
+    return { t, icons, fieldPatch, dirtyGuard, rest, restOpen, restLabel, equipmentLabel, muscleText, categoryOptions, lateralityOptions, muscleOptions, equipmentOptions }
   }
 })
 </script>

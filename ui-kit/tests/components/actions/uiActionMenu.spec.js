@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { flushPromises } from '@vue/test-utils'
 import { UiActionMenu } from '../../../src/components/actions/index.js'
 import { icons } from '../../../src/constants/icons.js'
@@ -58,6 +58,16 @@ describe('UiActionMenu', () => {
     document.body.querySelector('[data-test="plan-menu-item-delete"]').click()
 
     expect(wrapper.emitted('select')).toEqual([['delete']])
+    wrapper.unmount()
+  })
+
+  it('closes when the selection removes the tapped action', async () => {
+    const wrapper = mountMenu({ onSelect: () => wrapper.setProps({ actions: [actions[1]] }) })
+    await openMenu(wrapper)
+
+    document.body.querySelector('[data-test="ui-action-menu-item-copy"]').click()
+
+    await vi.waitFor(() => expect(document.body.querySelector('.ui-action-menu__panel')).toBe(null))
     wrapper.unmount()
   })
 })

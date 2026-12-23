@@ -433,6 +433,13 @@ describe('UiSortableList', () => {
     })
   })
 
+  it('shows no handles while locked', () => {
+    const wrapper = mountList({ locked: true })
+
+    expect(wrapper.find('.ui-sortable-list__handle').exists()).toBe(false)
+    expect(wrapper.findAll('.row-text')).toHaveLength(items.length)
+  })
+
   describe('Keyboard', () => {
     it('moves the row of the focused handle with the arrow keys', async () => {
       const wrapper = mountList()

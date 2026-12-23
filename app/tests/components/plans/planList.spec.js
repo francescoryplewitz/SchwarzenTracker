@@ -34,13 +34,15 @@ afterEach(async () => {
 })
 
 describe('PlanList', () => {
-  it('shows each plan with its summary and marks own plans', async () => {
+  it('shows each plan with its summary and muscles and marks own plans', async () => {
     await mountList()
 
     expect(query(`[data-test="plan-row-${systemPlan.id}-kind"]`)).toBe(null)
     expect(text(`[data-test="plan-row-${ownPlan.id}-kind"]`)).toBe('Eigener')
-    expect(text(`[data-test="plan-row-${ownPlan.id}-description"]`)).toBe('3 Übungen · ca. 24 min · Brust, Schultern, Bizeps, Trizeps, Unterarme')
-    expect(text(`[data-test="plan-row-${emptyPlan.id}-description"]`)).toBe('Keine Übungen · ca. 0 min')
+    expect(text(`[data-test="plan-row-${ownPlan.id}-description"]`)).toBe('3 Übungen · 10 Sätze')
+    expect(query(`[data-test="plan-row-${ownPlan.id}-muscles-figures"]`).getAttribute('aria-label')).toBe('Brust, Schultern, Bizeps, Trizeps, Unterarme')
+    expect(query(`[data-test="plan-row-${emptyPlan.id}-muscles-figures"]`).getAttribute('aria-label')).toBe('Nicht trainiert')
+    expect(text(`[data-test="plan-row-${emptyPlan.id}-description"]`)).toBe('Keine Übungen')
     expect(query(`[data-test="plan-row-${ownPlan.id}-unsent"]`)).toBe(null)
   })
 

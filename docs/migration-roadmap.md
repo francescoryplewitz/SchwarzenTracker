@@ -38,7 +38,7 @@ Nicht übernehmen: BRALE-Schriften und -Farben, App-ID und Development-Team aus 
 | Deployment | Wird später entschieden |
 | Secrets | Bleiben, wo sie sind (`.secrets.json` im Git, Kopie ins Docker-Image). Owner-Entscheidung 2026-12-05. Session- und CSRF-Secret entfallen mit der zustandslosen Anmeldung (2026-12-13) |
 | API | Alle JSON-Routen unter `/api`, nur `/login`, `/callback`, `/logout` an der Wurzel. Fehler immer als `{ code, message, fieldErrors? }` mit englischer `message`, der Client übersetzt die Codes. Validierung antwortet mit 422 |
-| Seed | Beim Start nur in Entwicklung und Test. Produktion: `npm run db:seed` von Hand nach dem Deployment (nur System-Übungen und -Pläne) |
+| Seed | Nie beim Serverstart, in keiner Umgebung. Nur `npm run db:seed` von Hand (System-Übungen und -Pläne; ein Standardnutzer nur, wenn es noch keinen Nutzer gibt; Owner 2026-12-23) |
 | Prisma | Version 7 mit `@prisma/adapter-pg` und `prisma.config.js`. Override für `effect` nötig, bis Prisma eine sichere Version mitbringt |
 | Lizenzen | EPL-2.0 ist erlaubt (Owner 2026-12-05) |
 | CI | GitHub Actions `pull-request-qa.yaml`. Der Frontend-Job testet seit Etappe 2 die neue App `app/` und blockiert. Web-Build bei jedem PR. Keine nativen Builds in CI (macOS-Runner zu teuer), iOS und Android werden lokal gebaut |
@@ -49,7 +49,7 @@ Nicht übernehmen: BRALE-Schriften und -Farben, App-ID und Development-Team aus 
 | Speichern | Kit-Eingaben senden Commit-Events, `useFieldPatch` patcht einzelne Felder über ein injiziertes `patch` und kennt weder API noch Store |
 | Login auf dem Gerät | Vorerst nur die bestehende Dev-Auth. Der echte Login mit neuem IDP (Ausgangspunkt PKCE, Tokens im sicheren Gerätespeicher, zentrale 401-Behandlung) kommt später (Owner 2026-12-05) |
 | Offline-Konflikte | Das Gerät gewinnt: offline gemachte Änderungen überschreiben beim Sync den Serverstand (Owner 2026-12-05) |
-| App | Eigenes Paket `app/` (`com.schwarzentracker.app`, „SchwarzenTracker“), Capacitor 8 mit reinem Vite. Untere Pille: Training, Pläne, Übungen, Statistik; Profil und Abmelden im Seitenmenü (Owner 2026-12-05) |
+| App | Eigenes Paket `app/` (`com.schwarzentracker.app`, „SchwarzenTracker“), Capacitor 8 mit reinem Vite. Untere Pille: Workouts (bis 2026-12-22 „Training“), Pläne, Übungen, Statistik; Profil und Abmelden im Seitenmenü (Owner 2026-12-05) |
 | Offline-Daten | Vollständige Kopie der Nutzerdaten auf dem Gerät. Pro Domäne ein Snapshot-Endpunkt, die App ersetzt ihre Tabelle bis auf Datensätze mit offenen Outbox-Einträgen. Das Gerät vergibt UUIDs, Creates sind idempotent (Owner 2026-12-05, Regeln in `crud-operations.md` und `app-guidance.md`) |
 | Vertrags-Header | Jede `/api`-Anfrage außer den öffentlichen und `/api/dev/*` sendet `X-App-Contract: 1`; fehlend 400, veraltet 426. |
 | Sichtbarkeit Übungen | Ein Nutzer sieht nur System-Übungen und seine eigenen; der Snapshot liefert genau diese (Owner 2026-12-07) |
@@ -60,7 +60,8 @@ Nicht übernehmen: BRALE-Schriften und -Farben, App-ID und Development-Team aus 
 | Satz-Ziele | Nur gleichförmig in `PlanExercise` (Sätze, Wiederholungsbereich, Zielgewicht, Pause); `PlanExerciseSet` ist entfernt (Owner 2026-12-07, Etappe 4 #2) |
 | Workouts und Pläne | Workouts sind vom Bestand eines Plans entkoppelt: `Workout.planId` und `WorkoutSet.planExerciseId` sind optional mit `onDelete: SetNull`, `WorkoutSet.exerciseId` zeigt direkt auf die Übung. Plan und Plan-Übung lassen sich löschen, Verlauf und Statistik bleiben (Owner 2026-12-07, Etappe 4 #3) |
 | Plan-Übungen | Eigene Geräte-UUID statt Adressierung über `exerciseId`; dieselbe Übung darf mehrfach in einem Plan stehen (Owner 2026-12-07, Etappe 4 #4) |
-| Sortieren | Sortiermodus mit Griff (`UiSortableList`, Ziehen im Kit), Reihenfolge als Zustand `PUT /api/plans/:id/exercise-order` (Owner 2026-12-07, Etappe 4 #8, #9) |
+| Sortieren | Griff an jeder Karte (`UiSortableList`, Ziehen im Kit), Reihenfolge als Zustand `PUT /api/plans/:id/exercise-order` (Owner 2026-12-07, Etappe 4 #8, #9); der eigene Sortiermodus ist entfallen (Owner 2026-12-22, Plan-Bearbeitung) |
+| Detailseiten | Ohne Hauptnavigation, mit eigener Leiste `UiActionBar` aus Zurück und Seiten-Aktionen (Owner 2026-12-22) |
 | Entwicklungs-DB Etappe 4 | Für das neue Schema (`WorkoutSet.exerciseId` Pflicht, `PlanExerciseSet` entfernt) wird die Entwicklungs-DB zurückgesetzt statt befüllt (Owner 2026-12-07, ND-1) |
 | Workouts offline | Das Gerät rechnet den ganzen Ablauf (Sätze, Vorbelegung, Zeitstempel, Pausenzeit, Bestleistungen) und vergibt alle IDs; der Server speichert Zustand und Geräte-Zeitstempel als Feld-PATCHes und prüft nur Form, Besitz und Sichtbarkeit. Keine Aktions-Endpunkte mehr (Owner 2026-12-11, Etappe 5 #1) |
 | Vorbelegung | Auf dem Gerät aus dem Verlauf: gleicher Satz der gleichen Plan-Übung im letzten abgeschlossenen Workout, sonst der gleichen Übung, sonst das Ziel; `PlanExerciseProgressSet` ist entfernt (Owner 2026-12-11, Etappe 5 #2) |
@@ -238,3 +239,52 @@ Ergebnis:
 - Backend: `srv/services/workout-structure.js` mit `POST|DELETE /api/workouts/:id/sets`, `POST|DELETE /api/workouts/:id/exercises` und `PUT /api/workouts/:id/exercise-order`; keine Schemaänderung, die Reihenfolge steht in `WorkoutSet.sortOrder`.
 - Kit: `UiStepDots`, Erweiterungen an `UiSortableList` und `UiValueButton`.
 - Regeln in `app-guidance.md` (Abschnitte 6 „Workouts“ und 9) und `crud-operations.md`.
+
+### Plan-Bearbeitung
+
+Plan und Entscheidungen: `.ai/features/plan-bearbeitung.md` (Scope, Mockup UI-01 Runde 2 Version 1, Contract, Annahmen).
+
+Status (2026-12-22): umgesetzt im Branch `plan_bearbeitung`. Lint, App- und Kit-Tests grün, im iOS-Simulator geprüft. Das Schema ist unverändert, im Backend nimmt nur `PUT /api/plans/:id/exercise-order` jetzt auch alte IDs (cuid) übernommener Plan-Übungen an; vorher lehnte der Server das Sortieren solcher Pläne mit 422 ab.
+
+Ergebnis:
+- Planliste (Owner 2026-12-22): Suche in der Titelzeile zwischen Überschrift und Plus, jeder Plan eine eigene Karte mit Muskel-Figur, Name, Zahl der Übungen und Sätze (`planList.vue`).
+- Workouts-Tab (vorher „Training“, Owner 2026-12-22): Start als Symbol in der Titelzeile, Schnellstart und Verlauf als Karten mit Muskel-Figur (Verlauf: erledigte Sätze), Statusfilter entfallen. Route und Code heißen weiter `training`.
+- Abgeschlossenes Workout (Owner 2026-12-22): Muskelgrafik oben (`muscleCard.vue`, auch auf der Plan-Seite), Datum und Status unter dem Titel, Übungen als dieselben Karten wie im Plan und im laufenden Workout (`workoutSummaryExercises.vue`), Zurück in der unteren Leiste.
+- Übungen-Tab (Owner 2026-12-22): Suche in der Titelzeile, Übungen als Karten mit Muskel-Figur, gruppiert nach Hauptmuskel (erste Muskelgruppe der Übung, bei Muskelfilter die gefilterte). Im Filter ist die Muskelgrafik antippbar und läuft mit den Chips mit; ein gesetzter Filter steht als eine Zeile mit Mini-Figur über der Liste.
+- App: Die Plan-Seite bearbeitet alle Übungen direkt in aufklappbaren Karten wie die Workout-Übersicht (`planOverview.vue`, `planOverviewTargets.vue`): Wiederholungen, Gewicht, Sätze, Pausen und Notiz, Tag im Karten-Menü, Sortieren am Griff mit „Rückgängig“, Entfernen per Menü oder Wischen mit Rückfrage. Die Muskel-Karte steht über den Übungen. „Allgemein“ ist entfallen: Der Name wird über „Umbenennen“ im Seiten-Menü geändert, die Beschreibung zeigt die App nicht mehr (Feld in Datenbank und API bleibt; Owner 2026-12-22). Die geschätzte Dauer ist überall entfernt (Owner 2026-12-22). Plan-Karte und Workout-Karte teilen sich den Kopf `exerciseCardHead.vue`. System-Pläne zeigen dieselben Karten nur lesend. Unterseite der Plan-Übung und Sortiermodus sind entfernt.
+- Grundregel: Detailseiten ohne Hauptnavigation, mit eigener Leiste (`app-guidance.md`, Abschnitt 3).
+- Kit: `UiAppPage`/`UiPageHeader` Slot `search`, `UiListGroup cards`, `UiListRow` Slot `start`, `UiActionBar`, `UiSortableList locked`, `UiSheet` Ereignis `hide`, `UiValueButton plain` auch mit `static`; `UiActionMenu` schließt auch, wenn die Auswahl die gewählte Aktion entfernt.
+
+### Einseitiges Training
+
+Plan und Entscheidungen: `.ai/features/unilateral.md` (Scope, Mockups UI-01 Version 1 und UI-02, Contract, Annahmen).
+
+Status (2026-12-22): umgesetzt im Branch `plan_bearbeitung`.
+
+Ergebnis:
+- Eine Übung ist nur beidseitig, nur einseitig oder beides (`Exercise.laterality`, Feld „Seiten“ auf der Übungsseite). Bei „beides“ wählt der Plan (`PlanExercise.unilateral`), im laufenden Workout ist umschaltbar.
+- Links + rechts sind ein Satz mit eigenen Werten und Haken je Seite, die Pause beginnt nach der zweiten Seite. Volumen zählt beide Seiten, Bestleistung und Verlaufskurve die schwächere (Owner 2026-12-22); verglichen wird nur gleiche Art.
+- Backend: neue optionale Felder an Übung, Plan-Übung und Satz, Vertrags-Header bleibt Version 1. App: SQLite-Migration v6. Kit: `UiStepDots` mit Zustand `half`, `UiValueButton` mit `compact`.
+- Regeln in `app-guidance.md` (Abschnitt 6 „Workouts“) und `crud-operations.md`.
+
+Für den Owner:
+- Datenbank: `npm run db:plan` prüfen, dann `npm run db:apply` (neuer Enum und neue Spalten mit Defaults, kein Reset, kein Backfill). In Produktion danach `npm run db:seed` für die Systemübungen.
+- Server und Schema vor der App ausliefern: Ein älterer Server verwirft die neuen Felder.
+- Bestehende eigene Übungen stehen auf „beides“.
+
+### Übungskatalog eingespielt
+
+Status (2026-12-22): umgesetzt im Branch `plan_bearbeitung`.
+
+Ergebnis:
+- Alle 359 Katalog-Übungen sind Systemübungen. Der Katalog liegt jetzt in `srv/data/exercise-catalog` (vorher `docs/exercise-catalog`), damit ihn auch das Produktions-Image enthält; neu darin ist `wide-grip-seated-cable-row`, weil der System-Plan „Pull“ die Übung nutzt.
+- Schema: `Exercise.catalogKey` (Seed-Identität), `summary`, `searchTerms`, `primaryMuscles`, `secondaryMuscles` (Enum `Muscle`), sieben neue `Equipment`-Werte; `summary` und `searchTerms` auch je Übersetzung.
+- `muscleGroups` bleibt für Figur, Filter und Statistik und wird aus den genauen Muskeln abgeleitet (Zuordnung in der Katalog-README; ohne eigene Region: Rotatorenmanschette → Schultern, Hüftbeuger → Bauch, Ab-/Adduktoren → Gesäß, Nacken → Rücken).
+- Die 14 bisherigen Systemübungen werden beim Seed über ihren alten Namen in ihren Katalog-Eintrag überführt; ID, Pläne, Workouts und Notizen bleiben.
+- Ebenso die eigenen Übungen aus dem Produktiv-Backup (Owner 2026-12-23, feste IDs im Seed): „Brustpresse“ → `machine-chest-press`, „Shoulder Press“ → `machine-shoulder-press`, „Triceps press“ → `machine-seated-dip`. Die unbenutzte „Rückenmaschine“ übernimmt der Import nicht. Reihenfolge: `npm run db:migrate:legacy`, danach `npm run db:seed`; mit dem Dump vom 2026-12-12 geprüft (122 Workouts, 1769 Sätze, 17 Notizen, 359 Übungen, keine doppelt).
+- App: SQLite-Migration v7, Kurzbeschreibung und genaue Muskeln auf der Übungsseite, Suche auch über Suchbegriffe und einzelne Wörter. Kopien übernehmen die Katalog-Felder nicht.
+- Kit: `UiListRow wrap` bricht auch den Titel um; Übungsliste und Übungsauswahl zeigen lange Namen vollständig.
+
+Für den Owner:
+- Datenbank: `npm run db:plan` prüfen, dann `npm run db:apply` (nur neue Spalten und Enum-Werte). Danach `npm run db:seed`, in jeder Umgebung von Hand.
+- Server und Schema vor der App ausliefern: Die App erwartet die neuen Felder in `/exercises/snapshot`.

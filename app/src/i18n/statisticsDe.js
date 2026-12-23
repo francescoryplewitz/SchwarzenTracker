@@ -28,6 +28,7 @@ export default {
       topSet: 'Top-Satz',
       e1rm: 'e1RM',
       description: 'e1RM schätzt Dein Maximum für eine Wiederholung: Gewicht × (1 + Wdh. / 30).',
+      weakerSide: 'Bei einseitigen Sätzen zählt Deine schwächere Seite.',
       chartLabel: 'Top-Satz und e1RM von {name}',
       empty: 'Keine abgeschlossenen Sätze in diesem Zeitraum',
       emptyTitle: 'Noch kein Verlauf',

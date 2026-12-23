@@ -2,6 +2,7 @@
 
 // One-time import of the data of the old web app (dump of its schema) into the new schema.
 // The target schema must already have the new structure (db:reset or db:apply); its data is replaced.
+// Run npm run db:seed afterwards for the exercise catalog.
 const path = require('node:path')
 const { parseArgs } = require('node:util')
 const { execFileSync } = require('node:child_process')

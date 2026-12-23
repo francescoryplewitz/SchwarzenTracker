@@ -4,11 +4,14 @@
 // Workout = { id, planId, planName, dayType, status, startedAt, completedAt, pausedAt, totalPausedMs, updatedAt, sets: WorkoutSet[],
 //             exercises: WorkoutExercise[] } (server WorkoutRecord)
 // WorkoutSet = { id, workoutId, planExerciseId, exerciseId, setNumber, sortOrder, weight, reps, targetWeight, targetMinReps,
-//                targetMaxReps, restSeconds, completedAt, updatedAt, exercise } (server WorkoutSetRecord plus the local exercise
-//                record of exerciseStore, null when it is not stored)
+//                targetMaxReps, restSeconds, completedAt, unilateral, rightWeight, rightReps, leftCompletedAt, rightCompletedAt,
+//                updatedAt, exercise } (server WorkoutSetRecord plus the local exercise record of exerciseStore, null when it is
+//                not stored). unilateral (true/false): weight and reps are the left side, completedAt is set once both sides are
+//                done; the four side fields of a bilateral set are null
 // WorkoutExercise = { id, workoutId, exerciseId, warmupRestSeconds, warmupCompletedAt, updatedAt } (server WorkoutExerciseRecord):
 //                   the warm-up of one exercise of the workout; workouts started before the warm-up was stored have none
-// listWorkouts()                              all workouts without sets, with setsDone and setsTotal, newest start first
+// listWorkouts()                              all workouts without sets, with setsDone, setsTotal and muscleSets (muscle group →
+//                                             completed sets), newest start first
 // getWorkout(id)                              one workout with its sets in sortOrder (sets of an exercise that share one by
 //                                             setNumber) and its exercises (in no particular order, exerciseGroups finds them
 //                                             by exerciseId and orders exercises and sets), null when it is not stored
@@ -28,7 +31,12 @@
 // pauseWorkout(workout)                       pauses the running workout (mutated)
 // resumeWorkout(workout)                      adds the pause to totalPausedMs and runs the workout again (mutated)
 // finishWorkout(workout, status)              ends the workout as 'COMPLETED' or 'ABANDONED' (mutated), a running pause counts as pause
-// patchWorkoutSet(set, fields)                changes weight, reps and/or completedAt of the set (mutated) and sends only them
+// patchWorkoutSet(set, fields)                changes values, checks and/or mode of the set (mutated) and sends only them
+// toggleSetSide(set, side)                    checks or unchecks the 'left' or 'right' side of a unilateral set (mutated): the side
+//                                             that completes the set also sets completedAt, unchecking one clears it
+// setExerciseUnilateral(group, unilateral)    switches the sets of the group that are not started and not in that mode yet (mutated),
+//                                             with the values of prefillSet, for a set number missing in the history those of
+//                                             lastSetOfMode; returns the switched sets
 // patchWorkoutExercise(workoutExercise, fields)
 //                                             changes warmupCompletedAt of the workout exercise (mutated) and sends only it
 // deleteWorkout(workout)                      removes the workout with its sets and exercises
@@ -61,7 +69,10 @@ import { placeholders, queryRows, runStatements } from '../offline/database.js'
 import { enqueue, listEntries, registerSender } from '../offline/outbox.js'
 import { registerPull } from '../offline/sync.js'
 import { registerEntryLabel } from '../outbox/entryLabels.js'
-import { buildAddedExercise, buildAddedSet, buildWorkoutExercises, buildWorkoutSets, renumberSets, reorderSets } from './workoutMetrics.js'
+import {
+  buildAddedExercise, buildAddedSet, buildWorkoutExercises, buildWorkoutSets, completedSetsPerMuscleGroup, isSetStarted, lastSetOfMode,
+  prefillSet, renumberSets, reorderSets
+} from './workoutMetrics.js'
 import { WORKOUT_STATUSES } from './workoutOptions.js'
 
 // Outbox kinds with the icon of their entry in the "Nicht übertragen" list; entity of the workout kinds is the workout,
@@ -81,19 +92,22 @@ const kindIcons = {
 const kinds = Object.keys(kindIcons)
 const workoutColumns = ['id', 'planId', 'planName', 'dayType', 'status', 'startedAt', 'completedAt', 'pausedAt', 'totalPausedMs', 'updatedAt']
 const setColumns = ['id', 'workoutId', 'planExerciseId', 'exerciseId', 'setNumber', 'sortOrder', 'weight', 'reps', 'targetWeight',
-  'targetMinReps', 'targetMaxReps', 'restSeconds', 'completedAt', 'updatedAt']
+  'targetMinReps', 'targetMaxReps', 'restSeconds', 'completedAt', 'unilateral', 'rightWeight', 'rightReps', 'leftCompletedAt',
+  'rightCompletedAt', 'updatedAt']
 const workoutExerciseColumns = ['id', 'workoutId', 'exerciseId', 'warmupRestSeconds', 'warmupCompletedAt', 'updatedAt']
 const workoutCreateFields = ['id', 'planId', 'planName', 'dayType', 'status', 'startedAt', 'completedAt', 'pausedAt', 'totalPausedMs']
 const setCreateFields = ['id', 'planExerciseId', 'exerciseId', 'setNumber', 'sortOrder', 'weight', 'reps', 'targetWeight',
-  'targetMinReps', 'targetMaxReps', 'restSeconds', 'completedAt']
+  'targetMinReps', 'targetMaxReps', 'restSeconds', 'completedAt', 'unilateral', 'rightWeight', 'rightReps', 'leftCompletedAt',
+  'rightCompletedAt']
 const workoutExerciseCreateFields = ['id', 'exerciseId', 'warmupRestSeconds']
 const runningStatuses = [WORKOUT_STATUSES.inProgress, WORKOUT_STATUSES.paused]
 
 const pick = (record, fields) => Object.fromEntries(fields.map(field => [field, record[field]]))
 
+// SQLite holds true and false as 1 and 0
 const insertStatement = (table, columns, record) => ({
   statement: `INSERT OR REPLACE INTO ${table} (${columns.join(', ')}) VALUES (${placeholders(columns)})`,
-  values: columns.map(column => record[column])
+  values: columns.map(column => (typeof record[column] === 'boolean' ? Number(record[column]) : record[column]))
 })
 
 const workoutRowStatement = workout => insertStatement('workouts', workoutColumns, workout)
@@ -111,9 +125,20 @@ const workoutStatements = workout => [
   ...workout.exercises.map(workoutExerciseStatement)
 ]
 
+// Whole set rows with unilateral as true or false
+async function querySets (statement, values) {
+  return (await queryRows(statement, values)).map(row => ({ ...row, unilateral: row.unilateral === 1 }))
+}
+
 export async function listWorkouts () {
-  return queryRows(`SELECT workouts.*, COUNT(workoutSets.id) AS setsTotal, COUNT(workoutSets.completedAt) AS setsDone
+  const workouts = await queryRows(`SELECT workouts.*, COUNT(workoutSets.id) AS setsTotal, COUNT(workoutSets.completedAt) AS setsDone
     FROM workouts LEFT JOIN workoutSets ON workoutSets.workoutId = workouts.id GROUP BY workouts.id ORDER BY workouts.startedAt DESC`)
+  const exercises = new Map((await listExercises()).map(exercise => [exercise.id, exercise]))
+  const setsOfWorkout = new Map(workouts.map(workout => [workout.id, []]))
+  for (const set of await queryRows('SELECT workoutId, exerciseId, completedAt FROM workoutSets')) {
+    setsOfWorkout.get(set.workoutId).push({ ...set, exercise: exercises.get(set.exerciseId) })
+  }
+  return workouts.map(workout => ({ ...workout, muscleSets: completedSetsPerMuscleGroup(setsOfWorkout.get(workout.id)) }))
 }
 
 export async function getWorkout (id) {
@@ -121,7 +146,7 @@ export async function getWorkout (id) {
   if (row == null) {
     return null
   }
-  const sets = await queryRows('SELECT * FROM workoutSets WHERE workoutId = ? ORDER BY sortOrder, setNumber, id', [id])
+  const sets = await querySets('SELECT * FROM workoutSets WHERE workoutId = ? ORDER BY sortOrder, setNumber, id', [id])
   const workoutExercises = await queryRows('SELECT * FROM workoutExercises WHERE workoutId = ?', [id])
   const exercises = new Map((await listExercises()).map(exercise => [exercise.id, exercise]))
   return { ...row, sets: sets.map(set => ({ ...set, exercise: exercises.get(set.exerciseId) ?? null })), exercises: workoutExercises }
@@ -140,14 +165,14 @@ export async function lastCompletedWorkoutOfPlan (planId) {
 }
 
 export function completedSetsOfExercises (exerciseIds, before) {
-  return queryRows(`SELECT workoutSets.* FROM workoutSets JOIN workouts ON workouts.id = workoutSets.workoutId
+  return querySets(`SELECT workoutSets.* FROM workoutSets JOIN workouts ON workouts.id = workoutSets.workoutId
     WHERE workouts.status = ? AND workouts.completedAt < ? AND workoutSets.completedAt IS NOT NULL
     AND workoutSets.exerciseId IN (${placeholders(exerciseIds)})
     ORDER BY workouts.completedAt DESC, workoutSets.sortOrder, workoutSets.id`, [WORKOUT_STATUSES.completed, before, ...exerciseIds])
 }
 
 export function completedSetsSince (since) {
-  return queryRows(`SELECT workoutSets.*, workouts.completedAt AS workoutCompletedAt
+  return querySets(`SELECT workoutSets.*, workouts.completedAt AS workoutCompletedAt
     FROM workoutSets JOIN workouts ON workouts.id = workoutSets.workoutId
     WHERE workouts.status = ? AND workouts.completedAt >= ? AND workoutSets.completedAt IS NOT NULL
     ORDER BY workouts.completedAt, workoutSets.sortOrder, workoutSets.id`, [WORKOUT_STATUSES.completed, since])
@@ -254,6 +279,24 @@ export async function patchWorkoutSet (set, fields) {
   applyFields(set, fields)
   await runStatements([setStatement(set)])
   await enqueue({ kind: 'workoutSetPatch', entityId: set.id, parentId: set.workoutId, payload: fields })
+}
+
+export function toggleSetSide (set, side) {
+  const field = `${side}CompletedAt`
+  const otherField = side === 'left' ? 'rightCompletedAt' : 'leftCompletedAt'
+  const sideCompletedAt = set[field] == null ? new Date().toISOString() : null
+  const completedAt = set[otherField] == null ? null : sideCompletedAt
+  return patchWorkoutSet(set, { [field]: sideCompletedAt, ...(completedAt !== set.completedAt && { completedAt }) })
+}
+
+export async function setExerciseUnilateral (group, unilateral) {
+  const history = await completedSetsOfExercises([group.exerciseId], new Date().toISOString())
+  const fallback = lastSetOfMode(history, unilateral)
+  const sets = group.sets.filter(set => !isSetStarted(set) && set.unilateral !== unilateral)
+  for (const set of sets) {
+    await patchWorkoutSet(set, { unilateral, ...prefillSet(set, unilateral, history, fallback) })
+  }
+  return sets
 }
 
 export async function patchWorkoutExercise (workoutExercise, fields) {

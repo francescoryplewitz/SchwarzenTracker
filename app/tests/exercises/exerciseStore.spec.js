@@ -82,9 +82,14 @@ describe('Exercise store', () => {
         id: exercise.id,
         name: 'Ausfallschritte',
         description: '',
+        summary: '',
+        searchTerms: [],
         muscleGroups: ['QUADS', 'GLUTES'],
+        primaryMuscles: [],
+        secondaryMuscles: [],
         category: 'COMPOUND',
         equipment: null,
+        laterality: 'EITHER',
         videoUrl: null,
         recommendedRestSeconds: null,
         isSystem: false,
@@ -106,6 +111,7 @@ describe('Exercise store', () => {
           muscleGroups: ['QUADS', 'GLUTES'],
           category: 'COMPOUND',
           equipment: null,
+          laterality: 'EITHER',
           videoUrl: null,
           recommendedRestSeconds: null,
           forkedFromId: null
@@ -124,12 +130,16 @@ describe('Exercise store', () => {
       expect(await listEntries()).toEqual([])
     })
 
-    it('copies an exercise with all fields and the source as forkedFromId', async () => {
+    it('copies the editable fields without the catalog data and keeps the source as forkedFromId', async () => {
       const copy = await copyExercise(systemExercise)
 
       expect(copy.id).not.toBe(systemExercise.id)
       expect(await getExercise(copy.id)).toEqual({
         ...systemExercise,
+        summary: '',
+        searchTerms: [],
+        primaryMuscles: [],
+        secondaryMuscles: [],
         id: copy.id,
         isSystem: false,
         isFavorite: false,
@@ -139,7 +149,7 @@ describe('Exercise store', () => {
         notes: [],
         updatedAt: copy.updatedAt
       })
-      expect((await listEntries())[0].payload).toMatchObject({ forkedFromId: systemExercise.id, name: systemExercise.name })
+      expect((await listEntries())[0].payload).toMatchObject({ forkedFromId: systemExercise.id, name: systemExercise.name, laterality: 'BILATERAL' })
     })
   })
 
@@ -167,6 +177,18 @@ describe('Exercise store', () => {
 
       expect(requests).toEqual([{ id: ownExercise.id, body: { name: 'Hammer-Curls', recommendedRestSeconds: 60 } }])
       expect(await getExercise(ownExercise.id)).toEqual({ ...ownExercise, name: 'Hammer-Curls', recommendedRestSeconds: 60, updatedAt: serverUpdatedAt })
+    })
+
+    it('stores and sends a changed laterality', async () => {
+      const requests = recordRequests('patch', '/exercises/:id')
+      await patchExercise(await getExercise(ownExercise.id), { laterality: 'UNILATERAL' })
+
+      expect((await getExercise(ownExercise.id)).laterality).toBe('UNILATERAL')
+
+      await syncWithoutPull()
+
+      expect(requests).toEqual([{ id: ownExercise.id, body: { laterality: 'UNILATERAL' } }])
+      expect((await getExercise(ownExercise.id)).laterality).toBe('UNILATERAL')
     })
 
     it('keeps the device name when a later patch of a sent create waits', async () => {

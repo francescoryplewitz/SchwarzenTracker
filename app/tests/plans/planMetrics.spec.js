@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import planSnapshot from '../fixtures/planSnapshot.json'
 import exerciseSnapshot from '../fixtures/exerciseSnapshot.json'
-import { planDurationMinutes, restSecondsOf, setsPerMuscleGroup, warmupRestSecondsOf } from '../../src/plans/planMetrics.js'
+import { isUnilateral, restSecondsOf, setsPerMuscleGroup, warmupRestSecondsOf } from '../../src/plans/planMetrics.js'
 
 const exercisesById = new Map(exerciseSnapshot.map(exercise => [exercise.id, exercise]))
 const [systemPlan, ownPlan] = planSnapshot.map(plan => plan.exercises.map(planExercise => ({ ...planExercise, exercise: exercisesById.get(planExercise.exerciseId) })))
@@ -33,16 +33,14 @@ describe('Plan metrics', () => {
     })
   })
 
-  describe('Duration', () => {
-    it('adds 45 seconds per set and the rests between the sets of all days without the warm-up rest, rounded to minutes', () => {
-      // 4 × 45 + 3 × 150 = 630, 3 × 45 + 2 × 90 = 315, 3 × 45 + 2 × 180 = 495 → 1440 s
-      expect(planDurationMinutes(ownPlan)).toBe(24)
-      // 3 × 45 + 2 × 180 = 495, 2 × 45 + 1 × 120 = 210 → 705 s
-      expect(planDurationMinutes(systemPlan)).toBe(12)
-    })
-
-    it('is 0 for a plan without exercises', () => {
-      expect(planDurationMinutes([])).toBe(0)
+  describe('Mode', () => {
+    it.each([
+      ['UNILATERAL', false, true],
+      ['BILATERAL', true, false],
+      ['EITHER', true, true],
+      ['EITHER', false, false]
+    ])('of a %s exercise with unilateral %s in the plan is unilateral: %s', (laterality, unilateral, expected) => {
+      expect(isUnilateral({ exercise: { laterality }, unilateral })).toBe(expected)
     })
   })
 

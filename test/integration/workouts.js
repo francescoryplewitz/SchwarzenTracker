@@ -7,7 +7,8 @@ const RECORD_KEYS = [
 ]
 const SET_RECORD_KEYS = [
   'id', 'workoutId', 'planExerciseId', 'exerciseId', 'setNumber', 'sortOrder', 'weight', 'reps',
-  'targetWeight', 'targetMinReps', 'targetMaxReps', 'restSeconds', 'completedAt', 'updatedAt'
+  'targetWeight', 'targetMinReps', 'targetMaxReps', 'restSeconds', 'completedAt', 'updatedAt',
+  'unilateral', 'rightWeight', 'rightReps', 'leftCompletedAt', 'rightCompletedAt'
 ]
 
 const EXERCISE_RECORD_KEYS = ['id', 'workoutId', 'exerciseId', 'warmupRestSeconds', 'warmupCompletedAt', 'updatedAt']
@@ -20,6 +21,19 @@ const expectApiError = (result, status, code) => {
 const expectFieldErrors = (result, fieldErrors) => {
   expectApiError(result, 422, 'VALIDATION_FAILED')
   expect(result.data.fieldErrors).to.deep.equal(fieldErrors)
+}
+
+const BILATERAL_FIELDS = { unilateral: false, rightWeight: null, rightReps: null, leftCompletedAt: null, rightCompletedAt: null }
+
+const UNILATERAL_FIELDS = {
+  unilateral: true,
+  weight: 16,
+  reps: 8,
+  rightWeight: 14.5,
+  rightReps: 6,
+  leftCompletedAt: '2026-12-10T08:04:00.000Z',
+  rightCompletedAt: '2026-12-10T08:05:00.000Z',
+  completedAt: '2026-12-10T08:05:00.000Z'
 }
 
 const setBody = (exerciseId, overrides = {}) => ({
@@ -102,7 +116,7 @@ describe('Workout endpoints', () => {
       })
       result.data.sets.forEach(set => expect(set).to.have.all.keys(SET_RECORD_KEYS))
       expect(result.data.sets.map(set => set.id)).to.deep.equal([body.sets[1].id, body.sets[0].id, body.sets[2].id])
-      expect(result.data.sets[0]).to.include({ workoutId: body.id, planExerciseId, targetWeight: 42.5, weight: null, reps: null, completedAt: null })
+      expect(result.data.sets[0]).to.include({ workoutId: body.id, planExerciseId, targetWeight: 42.5, weight: null, reps: null, completedAt: null, ...BILATERAL_FIELDS })
       expect(result.data.sets[1]).to.include({ weight: 0, reps: 0 })
       expect(result.data.sets[2]).to.include({ planExerciseId: null, restSeconds: 0 })
       // Workout exercises are sorted by id
@@ -137,6 +151,28 @@ describe('Workout endpoints', () => {
       expect(result.status).to.equal(201)
       expect(result.data).to.include({ status: 'COMPLETED', completedAt: body.completedAt, totalPausedMs: 60000 })
       expect(result.data.sets[0].completedAt).to.equal(body.sets[0].completedAt)
+    })
+
+    it('should store unilateral sets', async () => {
+      const result = await POST('/workouts', workoutBody([setBody(exerciseId, UNILATERAL_FIELDS)]))
+      expect(result.status).to.equal(201)
+      expect(result.data.sets[0]).to.include(UNILATERAL_FIELDS)
+      expect((await loadSnapshot()).find(item => item.id === result.data.id).sets[0]).to.include(UNILATERAL_FIELDS)
+    })
+
+    it('should reject invalid values of the right side', async () => {
+      const range = await POST('/workouts', workoutBody([setBody(exerciseId, {
+        unilateral: null, rightWeight: 500.5, rightReps: 101, leftCompletedAt: 'now', rightCompletedAt: 'now'
+      })]))
+      expectFieldErrors(range, {
+        'sets[0].unilateral': 'INVALID_TYPE',
+        'sets[0].rightWeight': 'OUT_OF_RANGE',
+        'sets[0].rightReps': 'OUT_OF_RANGE',
+        'sets[0].leftCompletedAt': 'INVALID_TYPE',
+        'sets[0].rightCompletedAt': 'INVALID_TYPE'
+      })
+      const steps = await POST('/workouts', workoutBody([setBody(exerciseId, { rightWeight: 2.25, rightReps: 1.5 })]))
+      expectFieldErrors(steps, { 'sets[0].rightWeight': 'OUT_OF_RANGE', 'sets[0].rightReps': 'OUT_OF_RANGE' })
     })
 
     it('should return 409 CONFLICT for a workout id of another user', async () => {
@@ -352,6 +388,30 @@ describe('Workout endpoints', () => {
       expectFieldErrors(steps, { weight: 'OUT_OF_RANGE', reps: 'OUT_OF_RANGE' })
     })
 
+    it('should complete a unilateral set side by side and reset it', async () => {
+      const path = `/workouts/${workout.id}/sets/${workout.sets[0].id}`
+      const { leftCompletedAt, rightCompletedAt, completedAt, ...values } = UNILATERAL_FIELDS
+      const left = await PATCH(path, { ...values, leftCompletedAt })
+      expect(left.status).to.equal(200)
+      expect(left.data).to.include({ ...values, leftCompletedAt, rightCompletedAt: null, completedAt: null })
+      const right = await PATCH(path, { rightCompletedAt, completedAt })
+      expect(right.status).to.equal(200)
+      expect(right.data).to.include(UNILATERAL_FIELDS)
+      const reset = await PATCH(path, BILATERAL_FIELDS)
+      expect(reset.status).to.equal(200)
+      expect(reset.data).to.include({ ...BILATERAL_FIELDS, weight: 16, reps: 8 })
+    })
+
+    it('should reject invalid values of the right side', async () => {
+      const path = `/workouts/${workout.id}/sets/${workout.sets[0].id}`
+      const range = await PATCH(path, { unilateral: null, rightWeight: -0.5, rightReps: 101, leftCompletedAt: 'now' })
+      expectFieldErrors(range, {
+        unilateral: 'INVALID_TYPE', rightWeight: 'OUT_OF_RANGE', rightReps: 'OUT_OF_RANGE', leftCompletedAt: 'INVALID_TYPE'
+      })
+      const steps = await PATCH(path, { rightWeight: 10.3, rightReps: 2.5 })
+      expectFieldErrors(steps, { rightWeight: 'OUT_OF_RANGE', rightReps: 'OUT_OF_RANGE' })
+    })
+
     it('should return 404 for a set of another workout', async () => {
       const other = (await loadSnapshot()).find(item => item.id !== workout.id)
       const result = await PATCH(`/workouts/${workout.id}/sets/${other.sets[0].id}`, { reps: 5 })
@@ -452,14 +512,14 @@ describe('Workout endpoints', () => {
       let body
 
       it('should add the set and return the workout record', async () => {
-        body = setBody(exerciseId, { planExerciseId, setNumber: 4, sortOrder: 4, weight: 40, reps: 8, completedAt: '2026-12-10T08:20:00.000Z' })
+        body = setBody(exerciseId, { planExerciseId, setNumber: 4, sortOrder: 4, ...UNILATERAL_FIELDS })
         const result = await POST(`/workouts/${structure.id}/sets`, body)
         expect(result.status).to.equal(201)
         expect(result.data).to.have.all.keys(RECORD_KEYS)
         expect(result.data.sets).to.have.length(5)
         expect(result.data.sets[4]).to.have.all.keys(SET_RECORD_KEYS)
         expect(result.data.sets[4]).to.include({
-          id: body.id, workoutId: structure.id, planExerciseId, exerciseId, setNumber: 4, sortOrder: 4, weight: 40, reps: 8, completedAt: body.completedAt
+          id: body.id, workoutId: structure.id, planExerciseId, exerciseId, setNumber: 4, sortOrder: 4, ...UNILATERAL_FIELDS
         })
         expect(result.data.exercises).to.deep.equal(structure.exercises)
         structure = result.data
@@ -578,7 +638,7 @@ describe('Workout endpoints', () => {
       it('should add the workout exercise with its sets and return the workout record', async () => {
         addedWorkoutExercise = exerciseBody(addedExerciseId, [
           setBody(addedExerciseId, { sortOrder: 10, planExerciseId }),
-          setBody(addedExerciseId, { setNumber: 2, sortOrder: 11, weight: 20, reps: 12 })
+          setBody(addedExerciseId, { setNumber: 2, sortOrder: 11, ...UNILATERAL_FIELDS })
         ])
         const result = await POST(`/workouts/${structure.id}/exercises`, addedWorkoutExercise)
         expect(result.status).to.equal(201)
@@ -590,8 +650,8 @@ describe('Workout endpoints', () => {
         expect(result.data.sets).to.have.length(6)
         expect(result.data.sets.slice(4).map(set => set.id)).to.deep.equal(addedWorkoutExercise.sets.map(set => set.id))
         // The plan exercise belongs to the plan of the workout, so it is kept
-        expect(result.data.sets[4]).to.include({ exerciseId: addedExerciseId, planExerciseId, sortOrder: 10 })
-        expect(result.data.sets[5]).to.include({ setNumber: 2, weight: 20, reps: 12 })
+        expect(result.data.sets[4]).to.include({ exerciseId: addedExerciseId, planExerciseId, sortOrder: 10, ...BILATERAL_FIELDS })
+        expect(result.data.sets[5]).to.include({ setNumber: 2, ...UNILATERAL_FIELDS })
         structure = result.data
       })
 

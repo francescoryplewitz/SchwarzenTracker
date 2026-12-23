@@ -1,8 +1,15 @@
 <template>
-  <ui-app-page
-    :title="t('exercises.title')"
-    :subtitle="t('exercises.count', { shown: visibleExercises.length, total: exercises.length })"
-  >
+  <ui-app-page :title="t('exercises.title')">
+    <template #search>
+      <ui-search-bar
+        v-model="search"
+        :placeholder="t('exercises.search')"
+        :filter-label="t('exercises.filters.title')"
+        :filter-count="filterLabels.length"
+        test-id="exercises-search"
+        @filter="filterOpen = true"
+      />
+    </template>
     <template #actions>
       <ui-icon-button
         :label="t('exercises.create.title')"
@@ -12,30 +19,40 @@
       />
     </template>
     <unsent-notice />
-    <ui-search-bar
-      v-model="search"
-      :placeholder="t('exercises.search')"
-      :filter-label="t('exercises.filters.title')"
-      :filter-count="chips.length"
-      test-id="exercises-search"
-      @filter="filterOpen = true"
-    />
-    <ui-inline-group
-      v-if="chips.length > 0"
-      test-id="exercises-chips"
+    <ui-list-group
+      v-if="filterLabels.length > 0"
+      class="ui-mb-large"
+      cards
+      test-id="exercises-active-filter"
     >
-      <ui-choice-chip
-        v-for="chip in chips"
-        :key="chip.key"
-        selected
-        :label="chip.label"
-        :data-test="`exercises-chip-${chip.key}`"
-        @update:selected="chip.remove"
-      />
-    </ui-inline-group>
+      <ui-list-row
+        :label="filterLabels.join(', ')"
+        test-id="exercises-filter-row"
+        @click="filterOpen = true"
+      >
+        <template
+          v-if="filters.muscleGroups.length > 0"
+          #start
+        >
+          <muscle-figure
+            :values="muscleValues(filters.muscleGroups)"
+            test-id="exercises-filter-row-muscles"
+          />
+        </template>
+        <template #end>
+          <ui-icon-button
+            :label="t('exercises.filters.resetAll')"
+            :icon="icons.action.close"
+            data-test="exercises-filter-clear"
+            @click.stop="resetFilters(filters)"
+          />
+        </template>
+      </ui-list-row>
+    </ui-list-group>
     <exercise-list
       v-if="visibleExercises.length > 0"
       :exercises="visibleExercises"
+      :muscle-filter="filters.muscleGroups"
       :failed-ids="failedIds"
     />
     <ui-empty-state
@@ -76,15 +93,17 @@
 import { computed, defineComponent, reactive, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import { UiActionButton, UiAppPage, UiEmptyState, UiChoiceChip, UiIconButton, UiInlineGroup, UiSearchBar, icons } from '@schwarzentracker/ui-kit'
+import { UiActionButton, UiAppPage, UiEmptyState, UiIconButton, UiListGroup, UiListRow, UiSearchBar, icons } from '@schwarzentracker/ui-kit'
 import { failedExerciseIds, listExercises } from '../exercises/exerciseStore.js'
 import { lastSyncedAt } from '../offline/sync.js'
 import { failedCount } from '../outbox/unsentEntries.js'
+import MuscleFigure from '../components/display/muscleFigure.vue'
 import UnsentNotice from '../components/unsentNotice.vue'
 import ExerciseList from '../components/exercises/exerciseList.vue'
 import ExerciseFilterSheet from '../components/exercises/exerciseFilterSheet.vue'
 import ExerciseCreateSheet from '../components/exercises/exerciseCreateSheet.vue'
-import { activeFilterChips, createFilters, matchesFilters, resetFilters } from '../components/exercises/exerciseFilters.js'
+import { muscleValues } from '../components/exercises/exerciseOptions.js'
+import { activeFilterLabels, createFilters, matchesFilters, resetFilters } from '../components/exercises/exerciseFilters.js'
 
 export default defineComponent({
   name: 'ExercisesPage',
@@ -93,10 +112,11 @@ export default defineComponent({
     UiActionButton,
     UiAppPage,
     UiEmptyState,
-    UiChoiceChip,
     UiIconButton,
-    UiInlineGroup,
+    UiListGroup,
+    UiListRow,
     UiSearchBar,
+    MuscleFigure,
     UnsentNotice,
     ExerciseList,
     ExerciseFilterSheet,
@@ -115,7 +135,7 @@ export default defineComponent({
     const createOpen = ref(false)
 
     const visibleExercises = computed(() => exercises.value.filter(exercise => matchesFilters(exercise, filters, search.value)))
-    const chips = computed(() => activeFilterChips(t, filters))
+    const filterLabels = computed(() => activeFilterLabels(t, filters))
 
     // A sync brings new server data, a failed or resolved outbox entry changes the badges
     watch([lastSyncedAt, failedCount], async () => {
@@ -131,7 +151,9 @@ export default defineComponent({
 
     const openExercise = exercise => router.push(`/exercises/${exercise.id}`)
 
-    return { t, icons, exercises, failedIds, loaded, search, filters, filterOpen, createOpen, visibleExercises, chips, resetAll, openExercise }
+    return {
+      t, icons, exercises, failedIds, loaded, search, filters, filterOpen, createOpen, visibleExercises, filterLabels, muscleValues, resetFilters, resetAll, openExercise
+    }
   }
 })
 </script>

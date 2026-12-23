@@ -158,6 +158,8 @@ describe('WorkoutPage', () => {
       expect(stepTitle()).toBe(`${curls.name} · Satz 2 von 3`)
       expect(query('[data-test="workout-step-dots-icon"]')).toBe(null)
       expect(dots()).toEqual(['done', 'current', 'open'])
+      expect(query('[data-test="workout-step-sides"]')).toBe(null)
+      expect(text('[data-test="workout-step-target"]')).toBe('Ziel 10–12 Wdh.')
 
       await click('[data-test="workout-guided-check"]')
 
@@ -215,6 +217,7 @@ describe('WorkoutPage', () => {
 
       await click('[data-test="workout-step-weight"]')
       expect(text('[data-test="workout-picker-title"]')).toBe('Gewicht · Satz 2')
+      expect(document.body.textContent).toContain(`${curls.name} · 0 bis 500 kg · Gespeichert wird mit „Fertig“`)
       await click('[data-test="workout-picker-display"]')
       const input = query('[data-test="workout-picker-input"]')
       input.value = '22,5'
@@ -272,7 +275,7 @@ describe('WorkoutPage', () => {
       await click('[data-test="workout-guided-check"]')
 
       expect(activityCalls().at(-1)).toMatchObject({
-        method: 'show', payload: { setsText: '2/6 Sätze', elapsedTitle: 'Training', nextText: `Satz 3 · ${curls.name}`, rest: { label: 'Pause' } }
+        method: 'show', payload: { setsText: '2/6 Sätze', elapsedTitle: 'Workout', nextText: `Satz 3 · ${curls.name}`, rest: { label: 'Pause' } }
       })
 
       await click('[data-test="workout-back"]')
@@ -391,6 +394,7 @@ describe('WorkoutPage', () => {
       expect(restState.value).toBe(null)
       expect(text('[data-test="summary-status"]')).toBe('Abgeschlossen')
       expect(query('[data-test="workout-back"]')).toBe(null)
+      expect(query('[data-test="ui-action-bar"]')).toBe(null)
 
       await click('[data-test="summary-done"]')
 
@@ -412,7 +416,13 @@ describe('WorkoutPage', () => {
     it('shows the summary with back and deletes the workout from the menu', async () => {
       const router = await mountPage(completedUpperA.id)
 
+      expect(text('[data-test="ui-app-page-header-title"]')).toBe(completedUpperA.planName)
+      expect(text('[data-test="ui-app-page-header-subtitle"]')).toBe(new Intl.DateTimeFormat('de', {
+        weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'
+      }).format(new Date(completedUpperA.startedAt)))
       expect(text('[data-test="summary-status"]')).toBe('Abgeschlossen')
+      expect(text('[data-test="summary-day"]')).toBe('Tag A')
+      expect(query('[data-test="ui-action-bar"]')).not.toBe(null)
       expect(query('[data-test="summary-done"]')).toBe(null)
 
       query('[data-test="workout-menu-trigger"]').click()

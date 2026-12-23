@@ -51,7 +51,7 @@ describe('Plan API Contract Tests', () => {
         id: randomUUID(),
         name: 'Provider Plan',
         description: null,
-        exercises: [{ id: randomUUID(), exerciseId: systemExerciseId, sortOrder: 0, targetWeight: 50, restSeconds: 90, warmupRestSeconds: 120, notes: 'Note' }]
+        exercises: [{ id: randomUUID(), exerciseId: systemExerciseId, sortOrder: 0, targetWeight: 50, restSeconds: 90, warmupRestSeconds: 120, unilateral: true, notes: 'Note' }]
       })
       expect(result.status).to.equal(201)
       expectPlanRecord(result.data)

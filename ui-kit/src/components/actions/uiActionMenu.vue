@@ -13,11 +13,14 @@
       transition-show="scale"
       transition-hide="scale"
     >
-      <div class="ui-action-menu__panel">
+      <!-- Closes on the panel: selecting may remove the tapped action from `actions` -->
+      <div
+        v-close-popup
+        class="ui-action-menu__panel"
+      >
         <button
           v-for="action in actions"
           :key="action.key"
-          v-close-popup
           type="button"
           class="ui-action-menu__item"
           :class="`ui-action-menu__item--${action.tone ?? 'default'}`"

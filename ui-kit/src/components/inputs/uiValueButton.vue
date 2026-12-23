@@ -2,7 +2,9 @@
   <span
     v-if="$props.static"
     class="ui-value-button ui-value-button--static ui-num"
-    :class="{ 'ui-value-button--prefilled': prefilled, 'ui-value-button--large': size === 'large' }"
+    :class="{ 'ui-value-button--prefilled': prefilled, 'ui-value-button--large': size === 'large', 'ui-value-button--plain': plain, 'ui-value-button--compact': compact }"
+    :role="label && 'img'"
+    :aria-label="label && `${label} ${value} ${unit}`"
     :data-test="testId"
   >
     {{ value }}<small>{{ unit }}</small>
@@ -11,7 +13,7 @@
     v-else
     type="button"
     class="ui-value-button ui-num"
-    :class="{ 'ui-value-button--prefilled': prefilled, 'ui-value-button--large': size === 'large', 'ui-value-button--plain': plain }"
+    :class="{ 'ui-value-button--prefilled': prefilled, 'ui-value-button--large': size === 'large', 'ui-value-button--plain': plain, 'ui-value-button--compact': compact }"
     :aria-label="`${label} ${value} ${unit}`"
     :data-test="testId"
     @click="$emit('click')"
@@ -30,7 +32,7 @@ export default defineComponent({
     // Formatted by the app, e.g. "82,5" or "–" while empty
     value: { type: String, required: true },
     unit: { type: String, required: true },
-    // Accessible name before value and unit, e.g. "Gewicht". Required unless static
+    // Accessible name before value and unit, e.g. "Gewicht". Required unless static, where it names the value for screen readers
     label: { type: String, default: undefined },
     // Suggested value (e.g. from the last workout): outlined and muted instead of filled
     prefilled: { type: Boolean, default: false },
@@ -41,6 +43,8 @@ export default defineComponent({
     size: { type: String, default: 'default' },
     // No capsule: the value stands on the page, a thin line below it marks it as tappable
     plain: { type: Boolean, default: false },
+    // No minimum width and no inner padding, for several values in one narrow line
+    compact: { type: Boolean, default: false },
     testId: { type: String, default: 'ui-value-button' }
   },
 
@@ -101,8 +105,18 @@ export default defineComponent({
   line-height: 52px;
 }
 
+.ui-value-button.ui-value-button--compact {
+  min-width: 0;
+  padding: 0;
+}
+
 .ui-value-button--static {
   cursor: default;
+
+  // Not tappable, so no line
+  &.ui-value-button--plain {
+    box-shadow: none;
+  }
 }
 
 .ui-value-button:focus-visible {

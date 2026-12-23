@@ -28,6 +28,22 @@
       v-model="page"
       :items="navItems"
     />
+    <p class="navigation-section__event">
+      Leiste einer Detailseite statt der Nav-Kapsel (im App-Rahmen steht links „Zurück“)
+    </p>
+    <ui-action-bar class="navigation-section__gap">
+      <ui-action-button
+        pill
+        label="Workout starten"
+        :icon="icons.action.play"
+      />
+      <template #action>
+        <ui-icon-button
+          label="Übung hinzufügen"
+          :icon="icons.action.add"
+        />
+      </template>
+    </ui-action-bar>
     <ui-action-button
       class="navigation-section__gap"
       label="Seitenmenü öffnen"
@@ -101,8 +117,8 @@
 <script>
 import { defineComponent, ref } from 'vue'
 import { icons } from '../../src/constants/icons.js'
-import { UiNavPill, UiSearchBar, UiSelectField, UiSideMenu, UiTabPill } from '../../src/components/navigation/index.js'
-import { UiActionButton } from '../../src/components/actions/index.js'
+import { UiActionBar, UiNavPill, UiSearchBar, UiSelectField, UiSideMenu, UiTabPill } from '../../src/components/navigation/index.js'
+import { UiActionButton, UiIconButton } from '../../src/components/actions/index.js'
 
 const tabs = [
   { value: 'all', label: 'Alle', count: 128 },
@@ -145,9 +161,10 @@ const equipmentOptions = [
 export default defineComponent({
   name: 'NavigationSection',
   title: 'Navigation & Auswahl',
-  components: { UiActionButton, UiNavPill, UiSearchBar, UiSelectField, UiSideMenu, UiTabPill },
+  components: { UiActionBar, UiActionButton, UiIconButton, UiNavPill, UiSearchBar, UiSelectField, UiSideMenu, UiTabPill },
   setup () {
     return {
+      icons,
       tabs,
       navItems,
       menuItems,

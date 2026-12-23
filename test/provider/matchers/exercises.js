@@ -1,4 +1,4 @@
-const { MUSCLE_GROUPS, EXERCISE_CATEGORIES, EQUIPMENT } = require('../../../srv/constants/exercise-options')
+const { MUSCLE_GROUPS, MUSCLES, EXERCISE_CATEGORIES, EQUIPMENT, EXERCISE_LATERALITIES } = require('../../../srv/constants/exercise-options')
 
 // Matcher functions for validating API response structure
 // Used by provider tests to ensure contract between client and server
@@ -28,9 +28,14 @@ const exerciseRecordMatcher = {
   id: isString,
   name: isString,
   description: isString,
+  summary: isString,
+  searchTerms: (v) => isArray(v) && v.every(isString),
   muscleGroups: (v) => isArray(v) && v.every(isOneOf(MUSCLE_GROUPS)),
+  primaryMuscles: (v) => isArray(v) && v.every(isOneOf(MUSCLES)),
+  secondaryMuscles: (v) => isArray(v) && v.every(isOneOf(MUSCLES)),
   category: isOneOf(EXERCISE_CATEGORIES),
   equipment: (v) => v === null || EQUIPMENT.includes(v),
+  laterality: isOneOf(EXERCISE_LATERALITIES),
   videoUrl: isOptionalString,
   recommendedRestSeconds: isOptionalNumber,
   isSystem: isBoolean,

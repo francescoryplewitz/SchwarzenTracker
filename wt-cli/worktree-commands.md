@@ -65,6 +65,7 @@ Das Präfix `st_` trennt die Schemas von denen anderer Projekte in derselben Dat
 | `wt db:prepare:test` | Setzt das Test-Schema des Worktrees zurück. |
 | `wt db:restore:dev <dump-file> <source-schema>` | Spielt einen Dump in das Dev-Schema des Worktrees ein. |
 | `wt db:plan` / `wt db:apply` / `wt db:reset` | Custom-Prisma-Handler gegen das Dev-Schema des Worktrees. |
+| `wt db:seed` | Spielt Systemübungen und -pläne in das Dev-Schema des Worktrees ein. |
 
 ## Tests
 

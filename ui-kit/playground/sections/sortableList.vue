@@ -1,16 +1,5 @@
 <template>
   <div class="sortable-list-section">
-    <!-- Header row of the sort mode: title in the middle, "Fertig" as pill on the right -->
-    <div class="sortable-list-section__head">
-      <span />
-      <span class="sortable-list-section__head-title">Reihenfolge</span>
-      <ui-action-button
-        pill
-        label="Fertig"
-        @click="lastEvent = 'Fertig'"
-      />
-    </div>
-
     <ui-sortable-list
       :items="exercises"
       :caption="`${exercises.length} Übungen`"
@@ -66,6 +55,24 @@
           :key="set"
           :label="`Satz ${set}`"
           :description="`${item.name} · 8–10 Wdh.`"
+          :clickable="false"
+        />
+      </template>
+    </ui-sortable-list>
+
+    <ui-sortable-list
+      class="sortable-list-section__rows"
+      :items="exercises.slice(0, 3)"
+      caption="Karten mit fester Reihenfolge"
+      handle-label="Ziehen zum Sortieren"
+      cards
+      locked
+      test-id="locked-order"
+    >
+      <template #default="{ item, index }">
+        <ui-list-row
+          :label="item.name"
+          :number="index + 1"
           :clickable="false"
         />
       </template>
@@ -144,22 +151,6 @@ export default defineComponent({
 </script>
 
 <style lang="scss">
-.sortable-list-section__head {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  margin-bottom: var(--ui-space-large);
-
-  > :last-child {
-    justify-self: end;
-  }
-}
-
-.sortable-list-section__head-title {
-  font-size: var(--ui-font-text);
-  font-weight: var(--ui-weight-medium);
-}
-
 .sortable-list-section__event {
   margin: var(--ui-space-small) var(--ui-space-small) 0;
   color: var(--ui-text-muted);

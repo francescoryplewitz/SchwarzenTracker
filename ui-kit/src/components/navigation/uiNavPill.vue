@@ -31,7 +31,8 @@
 </template>
 
 <script>
-import { defineComponent, inject, onBeforeUnmount, onMounted, ref } from 'vue'
+import { defineComponent } from 'vue'
+import { useNavStart } from './useNavStart.js'
 
 // Glass capsule with icon and label per section. Inside UiAppFrame it offers its start cell
 // to UiAppPage, so a page's back button sits at the left end of the capsule
@@ -47,13 +48,7 @@ export default defineComponent({
   emits: ['update:modelValue'],
 
   setup () {
-    const frame = inject('uiAppFrame', null)
-    const startCell = ref(null)
-    if (frame) {
-      onMounted(() => { frame.navStart = startCell.value })
-      onBeforeUnmount(() => { frame.navStart = null })
-    }
-    return { startCell }
+    return { startCell: useNavStart() }
   }
 })
 </script>

@@ -143,7 +143,7 @@ Only the following technologies may be used:
 
 ### Authentication in Tests
 
-Use `server.setAuth(preset)` to authenticate as a test user. Presets are loaded from `srv/data/structuredata/user.json` using the user's `firstName` (lowercase) as the key.
+Use `server.setAuth(preset)` to authenticate as a test user. Presets are loaded from `test/users.json` using the user's `firstName` (lowercase) as the key.
 
 **Available presets:**
 | Preset | Roles | Description |
@@ -166,7 +166,7 @@ await POST('/dev/config', { userId: 1, roles: ['admin'] })
 ```
 Routes declare their roles via `authorize([USER_ROLES.USER])` with constants from `srv/constants/user-roles.js`.
 
-**Adding new test users:** Add entries to `srv/data/structuredata/user.json`. The preset key will be the `firstName` in lowercase.
+**Adding new test users:** Add entries to `test/users.json`. The preset key will be the `firstName` in lowercase.
 
 ### Important Notes on ExpressJS and JavaScript Behavior
 

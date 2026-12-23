@@ -1,21 +1,10 @@
 <template>
   <section data-test="training-history">
-    <ui-inline-group
-      class="ui-mt-large ui-mb-large"
-      :caption="t('training.history.title')"
-    >
-      <ui-choice-chip
-        v-for="option in filterOptions"
-        :key="option.key"
-        :label="t(`training.history.${option.key}`)"
-        :selected="filter === option.key"
-        :data-test="`training-filter-${option.key}`"
-        @update:selected="filter = option.key"
-      />
-    </ui-inline-group>
     <ui-list-group
-      v-for="group in groups"
+      v-for="group in historyGroups(t, workouts, Date.now())"
       :key="group.key"
+      class="ui-mt-large"
+      cards
       :caption="group.caption"
       :test-id="`training-group-${group.key}`"
     >
@@ -23,13 +12,16 @@
         v-for="workout in group.workouts"
         :key="workout.id"
         :label="workout.planName"
-        :icon="completed(workout) ? icons.status.positive : icons.status.negative"
-        :icon-tone="completed(workout) ? 'positive' : 'negative'"
         :description="description(workout)"
         :to="`/training/workouts/${workout.id}`"
-        chevron
         :test-id="`training-row-${workout.id}`"
       >
+        <template #start>
+          <muscle-figure
+            :values="workout.muscleSets"
+            :test-id="`training-row-${workout.id}-muscles`"
+          />
+        </template>
         <template #badge>
           <ui-status-badge
             v-if="workout.dayType"
@@ -38,7 +30,7 @@
             :data-test="`training-row-${workout.id}-day`"
           />
           <ui-status-badge
-            v-if="!completed(workout)"
+            v-if="workout.status === WORKOUT_STATUSES.abandoned"
             tone="negative"
             :label="t('training.history.abandoned')"
             :data-test="`training-row-${workout.id}-abandoned`"
@@ -52,34 +44,23 @@
         </template>
       </ui-list-row>
     </ui-list-group>
-    <ui-empty-state
-      v-if="groups.length === 0"
-      :title="t('training.history.noResultsTitle')"
-      :description="t('training.history.noResultsDescription')"
-      :icon="icons.navigation.history"
-      data-test="training-no-results"
-    />
   </section>
 </template>
 
 <script>
-import { computed, defineComponent, ref } from 'vue'
+import { defineComponent } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { UiChoiceChip, UiEmptyState, UiInlineGroup, UiListGroup, UiListRow, UiStatusBadge, icons } from '@schwarzentracker/ui-kit'
+import { UiListGroup, UiListRow, UiStatusBadge } from '@schwarzentracker/ui-kit'
 import { workoutDurationMs } from '../../workouts/workoutMetrics.js'
 import { WORKOUT_STATUSES } from '../../workouts/workoutOptions.js'
+import MuscleFigure from '../display/muscleFigure.vue'
 import { dayText, historyGroups, shortDurationText } from './trainingFormat.js'
 
-const filterOptions = [
-  { key: 'all', status: null },
-  { key: 'completed', status: WORKOUT_STATUSES.completed },
-  { key: 'abandoned', status: WORKOUT_STATUSES.abandoned }
-]
-
+// One card per workout like in the plan list, grouped by week and month
 export default defineComponent({
   name: 'TrainingHistory',
 
-  components: { UiChoiceChip, UiEmptyState, UiInlineGroup, UiListGroup, UiListRow, UiStatusBadge },
+  components: { MuscleFigure, UiListGroup, UiListRow, UiStatusBadge },
 
   props: {
     // Completed and abandoned workouts of listWorkouts, newest first
@@ -88,17 +69,8 @@ export default defineComponent({
     failedIds: { type: Set, required: true }
   },
 
-  setup (props) {
+  setup () {
     const { t } = useI18n()
-    const filter = ref('all')
-
-    const groups = computed(() => {
-      const { status } = filterOptions.find(option => option.key === filter.value)
-      const shown = props.workouts.filter(workout => status == null || workout.status === status)
-      return historyGroups(t, shown, Date.now())
-    })
-
-    const completed = workout => workout.status === WORKOUT_STATUSES.completed
 
     // "Gestern · 1:04 h · 18/18 Sätze"
     const description = workout => [
@@ -107,7 +79,7 @@ export default defineComponent({
       t('training.history.sets', { done: workout.setsDone, total: workout.setsTotal })
     ].join(' · ')
 
-    return { t, icons, filterOptions, filter, groups, completed, description }
+    return { t, WORKOUT_STATUSES, historyGroups, description }
   }
 })
 </script>

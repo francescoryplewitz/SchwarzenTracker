@@ -1,7 +1,7 @@
 const axios = require('axios').default
 const env = require('../srv/server/enviroment')
-const dataGenerator = require('../srv/data/data-generator')
-const users = require('../srv/data/structuredata/user.json')
+const { resetTestData } = require('./data-generator')
+const users = require('./users.json')
 
 global.env = env
 
@@ -69,7 +69,7 @@ module.exports = new (class {
   }
 
   async reset () {
-    await dataGenerator.resetMockdata()
+    await resetTestData()
   }
 
   resetAuth () {

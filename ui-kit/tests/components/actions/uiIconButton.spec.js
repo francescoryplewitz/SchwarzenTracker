@@ -79,4 +79,13 @@ describe('UiIconButton', () => {
     expect(['positive', 'warning', 'negative'].map(validator)).toEqual([true, true, true])
     expect(validator('accent')).toBe(false)
   })
+
+  it('emits no click while disabled', async () => {
+    const wrapper = mountButton({ disable: true })
+
+    await wrapper.trigger('click')
+
+    expect(wrapper.attributes('disabled')).toBeDefined()
+    expect(wrapper.emitted('click')).toBeUndefined()
+  })
 })

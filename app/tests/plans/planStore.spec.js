@@ -49,8 +49,8 @@ async function syncWithoutPull () {
 }
 
 // Body fields of a plan exercise create (POST /plans/:id/exercises and the exercises of POST /plans)
-const createBody = ({ id, exerciseId, dayType, sortOrder, sets, minReps, maxReps, targetWeight, restSeconds, warmupRestSeconds, notes }) =>
-  ({ id, exerciseId, dayType, sortOrder, sets, minReps, maxReps, targetWeight, restSeconds, warmupRestSeconds, notes })
+const createBody = ({ id, exerciseId, dayType, sortOrder, sets, minReps, maxReps, targetWeight, restSeconds, warmupRestSeconds, notes, unilateral }) =>
+  ({ id, exerciseId, dayType, sortOrder, sets, minReps, maxReps, targetWeight, restSeconds, warmupRestSeconds, notes, unilateral })
 
 const outboxEntries = async () => (await listEntries()).map(({ kind, entityId, parentId, payload, state }) => ({ kind, entityId, parentId, payload, state }))
 // Plan exercise of the stored plan, undefined when it is not stored
@@ -157,6 +157,15 @@ describe('Plan store', () => {
       expect(requests[0].body.exercises.map(planExercise => planExercise.warmupRestSeconds)).toEqual([60, null, null])
       expect((await getPlan(copy.id)).exercises.map(planExercise => planExercise.warmupRestSeconds)).toEqual([60, null, null])
       expect((await getPlan(copy.id)).exercises.map(planExercise => planExercise.updatedAt)).toEqual([serverUpdatedAt, serverUpdatedAt, serverUpdatedAt])
+    })
+
+    it('copies the mode of the plan exercises', async () => {
+      const plan = await getPlan(ownPlan.id)
+      await patchPlanExercise(plan.exercises[1], { unilateral: true })
+      const copy = await copyPlan(plan, 'Oberkörper A/B (Kopie)')
+
+      expect((await getPlan(copy.id)).exercises.map(planExercise => planExercise.unilateral)).toEqual([false, true, false])
+      expect((await listEntries()).at(-1).payload.exercises.map(planExercise => planExercise.unilateral)).toEqual([false, true, false])
     })
   })
 
@@ -322,6 +331,7 @@ describe('Plan store', () => {
         restSeconds: null,
         warmupRestSeconds: null,
         notes: null,
+        unilateral: false,
         updatedAt: planExercise.updatedAt,
         exercise: curls
       })
@@ -386,6 +396,19 @@ describe('Plan store', () => {
       expect(await findPlanExercise(ownPlan.id, ownCurls.id)).toEqual({ ...ownCurls, updatedAt: serverUpdatedAt, exercise: curls })
     })
 
+    it('stores and sends the mode as true or false', async () => {
+      const requests = recordRequests('patch', '/plans/:id/exercises/:planExerciseId')
+      await patchPlanExercise(await findPlanExercise(ownPlan.id, ownCurls.id), { unilateral: true })
+
+      expect((await findPlanExercise(ownPlan.id, ownCurls.id)).unilateral).toBe(true)
+      expect((await outboxEntries())[0].payload).toEqual({ unilateral: true })
+
+      await syncWithoutPull()
+
+      expect(requests.map(request => request.body)).toEqual([{ unilateral: true }])
+      expect(await findPlanExercise(ownPlan.id, ownCurls.id)).toEqual({ ...ownCurls, unilateral: true, updatedAt: serverUpdatedAt, exercise: curls })
+    })
+
     it('marks the plan as failed when the server rejects a plan exercise write', async () => {
       failWith('patch', '/plans/:id/exercises/:planExerciseId', 422)
       await patchPlanExercise(await findPlanExercise(ownPlan.id, ownCurls.id), { minReps: 12 })
@@ -397,8 +420,10 @@ describe('Plan store', () => {
     })
 
     it('removes the plan exercise and enqueues the delete with the plan as parent and the exercise name', async () => {
-      await removePlanExercise(await findPlanExercise(ownPlan.id, ownCurls.id))
+      const plan = await getPlan(ownPlan.id)
+      await removePlanExercise(plan, plan.exercises[1])
 
+      expect(plan.exercises.map(({ id }) => id)).toEqual([firstBench.id, secondBench.id])
       expect(await findPlanExercise(ownPlan.id, ownCurls.id)).toBe(undefined)
       expect(await outboxEntries()).toEqual([
         { kind: 'planExerciseDelete', entityId: ownCurls.id, parentId: ownPlan.id, payload: { name: curls.name }, state: 'pending' }
@@ -410,7 +435,8 @@ describe('Plan store', () => {
       ['404, the plan exercise is gone already', () => HttpResponse.json(apiErrors.planExerciseNotFound, { status: 404 })]
     ])('treats %s of a removal as done', async (label, response) => {
       const requests = recordRequests('delete', '/plans/:id/exercises/:planExerciseId', response)
-      await removePlanExercise(await findPlanExercise(ownPlan.id, ownCurls.id))
+      const plan = await getPlan(ownPlan.id)
+      await removePlanExercise(plan, plan.exercises[1])
 
       await syncNow()
 
@@ -505,8 +531,7 @@ describe('Plan store', () => {
         return plan
       }],
       ['a pending removal of a plan exercise', 'delete', '/plans/:id/exercises/:planExerciseId', 503, async (plan) => {
-        await removePlanExercise(plan.exercises[1])
-        plan.exercises.splice(1, 1)
+        await removePlanExercise(plan, plan.exercises[1])
         return plan
       }],
       ['a pending delete of the plan', 'delete', '/plans/:id', 503, async (plan) => {
@@ -574,7 +599,7 @@ describe('Plan store', () => {
     it('labels the entries of deleted records with the name of their delete', async () => {
       const plan = await getPlan(ownPlan.id)
       await patchPlanExercise(plan.exercises[1], { sets: 4 })
-      await removePlanExercise(plan.exercises[1])
+      await removePlanExercise(plan, plan.exercises[1])
       const otherPlan = await getPlan(emptyPlan.id)
       await setPlanFavorite(otherPlan, false)
       await deletePlan(otherPlan)

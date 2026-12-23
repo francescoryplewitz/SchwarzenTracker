@@ -31,7 +31,7 @@ export default defineComponent({
   name: 'UiStepDots',
 
   props: {
-    // One entry per step: 'done' | 'current' | 'open'
+    // One entry per step: 'done' | 'half' | 'current' | 'open'
     items: { type: Array, required: true },
     // Accessible name of the whole row, e.g. "Satz 2 von 4"
     label: { type: String, required: true },
@@ -75,9 +75,23 @@ export default defineComponent({
 }
 
 // The current step is a longer open capsule
-.ui-step-dots__dot--current {
+.ui-step-dots__dot--current,
+.ui-step-dots__dot--half {
   width: 24px;
   border: 1.5px solid var(--ui-accent);
   background: transparent;
+}
+
+// A partly done step is the same capsule with its left half filled, border included
+.ui-step-dots__dot--half {
+  position: relative;
+}
+
+.ui-step-dots__dot--half::before {
+  content: '';
+  position: absolute;
+  inset: -1.5px 50% -1.5px -1.5px;
+  border-radius: var(--ui-radius-round) 0 0 var(--ui-radius-round);
+  background: var(--ui-accent);
 }
 </style>

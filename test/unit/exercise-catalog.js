@@ -1,5 +1,9 @@
 const fs = require('fs')
 const path = require('path')
+const { expect } = require('chai')
+const { MUSCLES, EQUIPMENT } = require('../../srv/constants/exercise-options')
+
+const CATALOG_DIR = path.join(__dirname, '../../srv/data/exercise-catalog')
 
 const GROUPS = {
   chest: ['CHEST'],
@@ -15,8 +19,6 @@ const GROUPS = {
   calves: ['CALVES'],
   neck: ['NECK']
 }
-const MUSCLES = Object.values(GROUPS).flat()
-const EQUIPMENT = ['BARBELL', 'EZ_BAR', 'TRAP_BAR', 'DUMBBELL', 'KETTLEBELL', 'CABLE', 'MACHINE', 'SMITH_MACHINE', 'LANDMINE', 'BODYWEIGHT', 'BAND', 'SUSPENSION', 'PLATE', 'STABILITY_BALL', 'OTHER']
 const CATEGORIES = ['COMPOUND', 'ISOLATION']
 const LATERALITY = ['BILATERAL', 'UNILATERAL', 'EITHER']
 const REST_SECONDS = { COMPOUND: [240, 120], ISOLATION: [120] }
@@ -61,18 +63,12 @@ function checkEntry (group, entry) {
   if (!Array.isArray(entry.sources?.wger) || !Array.isArray(entry.sources?.freeExerciseDb)) fail('sources.wger and sources.freeExerciseDb must be lists')
 }
 
-let total = 0
-for (const group of Object.keys(GROUPS)) {
-  const file = path.join(__dirname, `${group}.json`)
-  if (!fs.existsSync(file)) continue
-  const entries = JSON.parse(fs.readFileSync(file, 'utf8'))
-  entries.forEach(entry => checkEntry(group, entry))
-  total += entries.length
-  console.log(`${group}: ${entries.length}`)
-}
-
-console.log(`total: ${total}`)
-if (errors.length) {
-  console.error(errors.join('\n'))
-  process.exit(1)
-}
+describe('Exercise catalog', () => {
+  it('should follow the field rules of its README in every entry', () => {
+    for (const group of Object.keys(GROUPS)) {
+      const entries = JSON.parse(fs.readFileSync(path.join(CATALOG_DIR, `${group}.json`), 'utf8'))
+      entries.forEach(entry => checkEntry(group, entry))
+    }
+    expect(errors).to.deep.equal([])
+  })
+})

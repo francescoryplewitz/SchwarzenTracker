@@ -122,7 +122,9 @@ node scripts/set-private-secrets.js
 npm run start
 ```
 
-Dev users, system exercises and plans are only seeded on startup in `development` and `test`. In production seed the system exercises and plans (no dev users) with the idempotent script:
+### Seed data
+
+The server starts without loading any data, in every environment. The idempotent script loads the system exercises and plans and creates the standard user if the database has no user (in a worktree: `wt db:seed`):
 
 ```bash
 npm run db:seed

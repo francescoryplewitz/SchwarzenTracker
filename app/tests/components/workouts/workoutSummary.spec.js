@@ -1,6 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { flushPromises } from '@vue/test-utils'
 import { reactive } from 'vue'
+import { HttpResponse, http } from 'msw'
+import { server } from '../../setup/server.js'
+import { apiUrl } from '../../setup/handlers/session.js'
 import workoutSnapshot from '../../fixtures/workoutSnapshot.json'
 import exerciseSnapshot from '../../fixtures/exerciseSnapshot.json'
 import '../../../src/session/currentUser.js'
@@ -11,15 +14,12 @@ import WorkoutSummary from '../../../src/components/workouts/workoutSummary.vue'
 import { mountWithQuasar } from '../../setup/mountWithQuasar.js'
 
 const [abandonedPush, completedUpperA, completedWithoutPlan] = workoutSnapshot
-const [benchPress, curls, legExtension] = exerciseSnapshot
+const [benchPress, curls] = exerciseSnapshot
+const [, recordSet] = completedUpperA.sets
 
 const query = selector => document.querySelector(selector)
 const text = selector => query(selector).textContent.trim()
 const outboxEntries = async () => (await listEntries()).map(({ kind, entityId, payload }) => ({ kind, entityId, payload }))
-
-const startedText = workout => new Intl.DateTimeFormat('de', {
-  weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'
-}).format(new Date(workout.startedAt))
 
 // The page holds the workout in a ref, so it is reactive like here
 const mountSummary = async (workout, props = {}) => {
@@ -40,13 +40,12 @@ afterEach(async () => {
 
 describe('WorkoutSummary', () => {
   describe('Completed workout with a record', () => {
-    it('shows status, plan, day and start time in the head', async () => {
-      await mountSummary(await loadWorkout(completedUpperA.id))
+    it('shows the completed sets per muscle group on top', async () => {
+      const wrapper = await mountSummary(await loadWorkout(completedUpperA.id))
 
-      expect(text('[data-test="summary-head-title"]')).toBe('Oberkörper A/B')
-      expect(text('[data-test="summary-status"]')).toBe('Abgeschlossen')
-      expect(text('[data-test="summary-day"]')).toBe('Tag A')
-      expect(text('[data-test="summary-date"]')).toBe(startedText(completedUpperA))
+      expect(wrapper.element.parentElement.querySelector('[data-test]').dataset.test).toBe('summary-muscles')
+      expect(text('[data-test="summary-muscles-title"]')).toBe('3 Sätze')
+      expect(text('[data-test="summary-muscles-map-legend-CHEST"]')).toMatch(/^Brust\s*3/)
       expect(query('[data-test="summary-abandoned"]')).toBe(null)
     })
 
@@ -55,9 +54,9 @@ describe('WorkoutSummary', () => {
 
       expect(query('[data-test="summary-records"]')).not.toBe(null)
       expect(text('[data-test="summary-records-title"]')).toBe('Eine neue Bestleistung')
-      expect(text(`[data-test="summary-record-${benchPress.id}-label"]`)).toBe(benchPress.name)
-      expect(text(`[data-test="summary-record-${benchPress.id}-description"]`)).toBe('82,5 kg · bisher 77,5 kg')
-      expect(text(`[data-test="summary-record-${benchPress.id}-delta"]`)).toBe('+5 kg')
+      expect(text(`[data-test="summary-record-${recordSet.id}-label"]`)).toBe(benchPress.name)
+      expect(text(`[data-test="summary-record-${recordSet.id}-description"]`)).toBe('82,5 kg · bisher 77,5 kg')
+      expect(text(`[data-test="summary-record-${recordSet.id}-delta"]`)).toBe('+5 kg')
     })
 
     it('shows duration without pauses, sets, volume, exercises and records as tiles', async () => {
@@ -72,25 +71,6 @@ describe('WorkoutSummary', () => {
       expect(query('[data-test="summary-record-count"]').classList).toContain('stat-tile--accent')
     })
 
-    it('shows the sets of the exercise with the record set, the open set, feedback and the newest note', async () => {
-      const [firstSet, recordSet, , openSet] = completedUpperA.sets
-      await mountSummary(await loadWorkout(completedUpperA.id))
-      const card = `summary-exercise-${benchPress.id}`
-
-      expect(text('[data-test="summary-exercises-caption"]')).toBe('Übungen · 1')
-      expect(text(`[data-test="${card}-title"]`)).toBe(benchPress.name)
-      expect(text(`[data-test="${card}-progress"]`)).toBe('3/4')
-      expect(text(`[data-test="${card}-set-${firstSet.id}-main"]`)).toBe('80 kg × 8')
-      expect(query(`[data-test="${card}-set-${firstSet.id}-end"]`)).toBe(null)
-      expect(text(`[data-test="${card}-set-${recordSet.id}-end"]`)).toBe('Bestleistung')
-      expect(query(`[data-test="${card}-set-${recordSet.id}"]`).classList).toContain('workout-set-row--record')
-      expect(text(`[data-test="${card}-set-${openSet.id}-number"]`)).toBe('4.')
-      expect(text(`[data-test="${card}-set-${openSet.id}-end"]`)).toBe('nicht erledigt')
-      expect(query(`[data-test="${card}-set-${openSet.id}"]`).classList).toContain('workout-set-row--missed')
-      expect(query(`[data-test="${card}-feedback"]`).getAttribute('aria-label')).toBe('Feedback Sauber, auf Problematisch ändern')
-      expect(text(`[data-test="${card}-note"]`)).toBe(benchPress.notes[0].note)
-    })
-
     it('names a record by reps at the same weight', async () => {
       const workout = await loadWorkout(completedUpperA.id)
       // Best set 77.5 kg × 10 against the earlier 77.5 kg × 9
@@ -100,53 +80,70 @@ describe('WorkoutSummary', () => {
       workout.sets[2].weight = 70
       await mountSummary(workout)
 
-      expect(text(`[data-test="summary-record-${benchPress.id}-description"]`)).toBe('10 Wdh. bei 77,5 kg · bisher 9 Wdh.')
-      expect(text(`[data-test="summary-record-${benchPress.id}-delta"]`)).toBe('+1 Wdh.')
+      expect(text(`[data-test="summary-record-${recordSet.id}-description"]`)).toBe('10 Wdh. bei 77,5 kg · bisher 9 Wdh.')
+      expect(text(`[data-test="summary-record-${recordSet.id}-delta"]`)).toBe('+1 Wdh.')
+    })
+  })
+
+  describe('Completed workout with an exercise in both modes', () => {
+    it('lists one record per mode, the unilateral one by its weaker side', async () => {
+      // Earlier unilateral set of the bench press: weaker side 14 kg × 8
+      const earlierSet = {
+        ...completedWithoutPlan.sets[1], id: '4a9f2e1d-0c3b-4d5a-8e7f-8b9c0d1e2f3a', setNumber: 2, unilateral: true,
+        weight: 18, reps: 8, rightWeight: 14, rightReps: 8,
+        leftCompletedAt: completedWithoutPlan.sets[1].completedAt, rightCompletedAt: completedWithoutPlan.sets[1].completedAt
+      }
+      const earlier = { ...completedWithoutPlan, sets: [...completedWithoutPlan.sets, earlierSet] }
+      server.use(http.get(apiUrl('/workouts/snapshot'), () => HttpResponse.json([abandonedPush, completedUpperA, earlier])))
+      await syncNow()
+      const workout = await loadWorkout(completedUpperA.id)
+      const unilateralSet = workout.sets[2]
+      unilateralSet.unilateral = true
+      unilateralSet.weight = 18
+      unilateralSet.reps = 8
+      unilateralSet.rightWeight = 16
+      unilateralSet.rightReps = 6
+
+      await mountSummary(workout)
+
+      expect(text('[data-test="summary-records-title"]')).toBe('2 neue Bestleistungen')
+      expect(text(`[data-test="summary-record-${recordSet.id}-description"]`)).toBe('82,5 kg · bisher 77,5 kg')
+      expect(text(`[data-test="summary-record-${unilateralSet.id}-label"]`)).toBe(benchPress.name)
+      expect(text(`[data-test="summary-record-${unilateralSet.id}-description"]`)).toBe('16 kg · bisher 14 kg · schwächere Seite')
+      expect(text(`[data-test="summary-record-${unilateralSet.id}-delta"]`)).toBe('+2 kg')
+
+      query(`[data-test="summary-exercise-${benchPress.id}"]`).click()
+      await flushPromises()
+      expect(text(`[data-test="summary-exercise-${benchPress.id}-set-${recordSet.id}-end"]`)).toBe('Bestleistung')
+      expect(text(`[data-test="summary-exercise-${benchPress.id}-set-${unilateralSet.id}-end"]`)).toBe('Bestleistung')
     })
   })
 
   describe('Completed workout without a record', () => {
-    it('leaves out the record card and the day badge and shows one card per exercise', async () => {
+    it('leaves out the record card and shows one card per exercise', async () => {
       await mountSummary(await loadWorkout(completedWithoutPlan.id))
 
-      expect(text('[data-test="summary-head-title"]')).toBe('Arme alt')
-      expect(query('[data-test="summary-day"]')).toBe(null)
       expect(query('[data-test="summary-records"]')).toBe(null)
       expect(text('[data-test="summary-record-count-value"]')).toBe('0')
       expect(query('[data-test="summary-record-count"]').classList).not.toContain('stat-tile--accent')
       expect(text('[data-test="summary-sets-value"]')).toBe('2/2')
       expect(text('[data-test="summary-volume-value"]')).toBe('823kg')
       expect(text('[data-test="summary-duration-value"]')).toBe('30:00')
-      expect(text('[data-test="summary-exercises-caption"]')).toBe('Übungen · 2')
-      expect(text(`[data-test="summary-exercise-${curls.id}-title"]`)).toBe(curls.name)
-      expect(query(`[data-test="summary-exercise-${curls.id}-feedback"]`)).toBe(null)
-      expect(query(`[data-test="summary-exercise-${curls.id}-note"]`)).toBe(null)
+      expect(text('[data-test="summary-exercise-list-caption"]')).toBe('Übungen · 2')
+      expect(text(`[data-test="summary-exercise-${curls.id}-label"]`)).toBe(curls.name)
     })
   })
 
   describe('Abandoned workout', () => {
-    it('shows the abandoned status with its hint and no records', async () => {
-      const [doneSet, openSet] = abandonedPush.sets
+    it('shows the hint and no records', async () => {
       await mountSummary(await loadWorkout(abandonedPush.id))
 
-      expect(text('[data-test="summary-status"]')).toBe('Abgebrochen')
       expect(text('[data-test="summary-abandoned"]')).toBe('Erledigte Sätze bleiben gespeichert, offene zählen nicht.')
       // 90 kg beats every earlier bench press, but an abandoned workout sets no record
       expect(query('[data-test="summary-records"]')).toBe(null)
-      expect(text(`[data-test="summary-exercise-${benchPress.id}-set-${doneSet.id}-main"]`)).toBe('90 kg × 12')
-      expect(text(`[data-test="summary-exercise-${legExtension.id}-set-${openSet.id}-end"]`)).toBe('nicht erledigt')
       expect(text('[data-test="summary-sets-value"]')).toBe('1/2')
       expect(text('[data-test="summary-volume-value"]')).toBe('1.080kg')
     })
-  })
-
-  it('names a set without a stored exercise "Unbekannte Übung"', async () => {
-    const workout = await loadWorkout(abandonedPush.id)
-    workout.sets[1].exercise = null
-    await mountSummary(workout)
-
-    expect(text(`[data-test="summary-exercise-${legExtension.id}-title"]`)).toBe('Unbekannte Übung')
-    expect(query(`[data-test="summary-exercise-${legExtension.id}-feedback"]`)).toBe(null)
   })
 
   describe('Done', () => {

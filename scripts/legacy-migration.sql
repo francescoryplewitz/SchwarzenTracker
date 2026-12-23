@@ -2,7 +2,9 @@
 -- Run by scripts/migrate-legacy-data.js inside one transaction.
 -- Dropped without replacement (Owner decisions in docs/migration-roadmap.md):
 --   ExerciseVariant, ExerciseVariantTranslation, ExerciseImage, PlanExerciseSet, PlanExerciseProgressSet
---   and the old ExerciseNote, which only held a copy of the newest ExerciseNoteHistory entry.
+--   and the old ExerciseNote, which only held a copy of the newest ExerciseNoteHistory entry,
+--   and the unused test exercise "Rückenmaschine".
+-- Run npm run db:seed afterwards: it turns the old exercises into their catalog entries.
 
 SET search_path TO :"target";
 
@@ -18,7 +20,8 @@ SELECT setval(pg_get_serial_sequence('"User"', 'id'), max("id")) FROM "User";
 
 INSERT INTO "Exercise" ("id", "name", "description", "muscleGroups", "category", "equipment", "videoUrl", "recommendedRestSeconds", "isSystem", "forkedFromId", "createdById", "createdAt", "updatedAt")
 SELECT "id", "name", "description", "muscleGroups"::text[]::"MuscleGroup"[], "category"::text::"ExerciseCategory", "equipment"::text::"Equipment", "videoUrl", "recommendedRestSeconds", "isSystem", "forkedFromId", "createdById", "createdAt", "updatedAt"
-FROM legacy."Exercise";
+FROM legacy."Exercise"
+WHERE "id" <> 'cmmt1zji700kps01eg7eru1d1';
 
 INSERT INTO "ExerciseTranslation" ("exerciseId", "locale", "name", "description")
 SELECT "exerciseId", "locale", "name", "description"

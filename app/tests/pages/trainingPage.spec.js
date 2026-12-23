@@ -95,7 +95,7 @@ describe('TrainingPage', () => {
       expect(exists(wrapper, 'training-start')).toBe(false)
       expect(exists(wrapper, 'training-quick-start')).toBe(false)
       expect(rowIds(wrapper)).not.toContain(workout.id)
-      expect(text(wrapper, 'ui-app-page-header-subtitle')).toBe('3 Trainings')
+      expect(text(wrapper, 'ui-app-page-header-subtitle')).toBe('3 Workouts')
 
       await click(wrapper, 'training-active-action')
       expect(router.currentRoute.value.fullPath).toBe(`/training/workouts/${workout.id}`)
@@ -145,6 +145,8 @@ describe('TrainingPage', () => {
       expect(text(wrapper, 'training-quick-start-caption')).toBe('Schnellstart')
       expect(wrapper.findAll('[data-test^="training-quick-"][data-test$="-label"]').map(label => label.text()))
         .toEqual([systemPlan.name, ownPlan.name])
+      expect(wrapper.find('[data-test="ui-app-page-header-end"] [data-test="training-start"]').attributes('aria-label')).toBe('Workout starten')
+      expect(wrapper.find(`[data-test="training-quick-${ownPlan.id}-muscles-figures"]`).attributes('aria-label')).toBe('Brust, Schultern, Bizeps, Trizeps, Unterarme')
       expect(text(wrapper, `training-quick-${systemPlan.id}-description`)).toBe('Zuletzt am 9. Dez.')
       expect(text(wrapper, `training-quick-${ownPlan.id}-description`)).toBe('Zuletzt: Tag A am 8. Dez.')
     })
@@ -154,7 +156,7 @@ describe('TrainingPage', () => {
 
       await click(wrapper, 'training-start')
 
-      expect(query('[data-test="start-workout-sheet-title"]').textContent.trim()).toBe('Training starten')
+      expect(query('[data-test="start-workout-sheet-title"]').textContent.trim()).toBe('Workout starten')
       expect(query('[data-test="start-workout-plans"] [aria-current="true"]')).toBe(null)
     })
 
@@ -174,10 +176,10 @@ describe('TrainingPage', () => {
       await syncNow()
       const { wrapper } = await mountPage()
 
-      expect(text(wrapper, 'training-empty')).toContain('Noch keine Trainings')
+      expect(text(wrapper, 'training-empty')).toContain('Noch keine Workouts')
       expect(exists(wrapper, 'training-history')).toBe(false)
       expect(exists(wrapper, 'training-start')).toBe(false)
-      expect(text(wrapper, 'ui-app-page-header-subtitle')).toBe('0 Trainings')
+      expect(text(wrapper, 'ui-app-page-header-subtitle')).toBe('0 Workouts')
 
       await click(wrapper, 'training-empty-start')
       expect(query('[data-test="start-workout-sheet"]')).not.toBe(null)
@@ -190,48 +192,20 @@ describe('TrainingPage', () => {
       await syncNow()
       const { wrapper } = await mountPage()
 
-      expect(captions(wrapper)).toEqual(['Diese Woche', 'Letzte Woche', 'November · 1 Training'])
+      expect(captions(wrapper)).toEqual(['Diese Woche', 'Letzte Woche', 'November · 1 Workout'])
       expect(rowIds(wrapper)).toEqual([abandonedPush.id, completedUpperA.id, completedWithoutPlan.id, novemberWorkout.id])
 
       const pushRow = `training-row-${abandonedPush.id}`
       expect(text(wrapper, `${pushRow}-description`)).toBe('Gestern · 20 min · 1/2 Sätze')
       expect(text(wrapper, `${pushRow}-abandoned`)).toBe('Abgebrochen')
       expect(exists(wrapper, `${pushRow}-day`)).toBe(false)
-      expect(wrapper.find(`[data-test="${pushRow}-icon"]`).classes()).toContain('ui-list-row__icon--negative')
+      expect(wrapper.find(`[data-test="${pushRow}-muscles-figures"]`).attributes('aria-label')).toBe('Brust, Schultern, Trizeps')
 
       const upperRow = `training-row-${completedUpperA.id}`
       expect(text(wrapper, `${upperRow}-description`)).toBe('Di., 8. Dez. · 1:02 h · 3/4 Sätze')
       expect(text(wrapper, `${upperRow}-day`)).toBe('Tag A')
       expect(exists(wrapper, `${upperRow}-abandoned`)).toBe(false)
-      expect(wrapper.find(`[data-test="${upperRow}-icon"]`).classes()).toContain('ui-list-row__icon--positive')
       expect(text(wrapper, `training-row-${completedWithoutPlan.id}-description`)).toBe('Di., 1. Dez. · 30 min · 2/2 Sätze')
-    })
-
-    it('filters completed and abandoned workouts', async () => {
-      const { wrapper } = await mountPage()
-      expect(text(wrapper, 'training-filter-all')).toBe('Alle')
-
-      await click(wrapper, 'training-filter-completed')
-      expect(rowIds(wrapper)).toEqual([completedUpperA.id, completedWithoutPlan.id])
-      expect(wrapper.find('[data-test="training-filter-completed"]').attributes('aria-pressed')).toBe('true')
-
-      await click(wrapper, 'training-filter-abandoned')
-      expect(rowIds(wrapper)).toEqual([abandonedPush.id])
-      expect(captions(wrapper)).toEqual(['Diese Woche'])
-
-      await click(wrapper, 'training-filter-all')
-      expect(rowIds(wrapper)).toEqual([abandonedPush.id, completedUpperA.id, completedWithoutPlan.id])
-    })
-
-    it('shows a hint when no workout matches the filter', async () => {
-      server.use(http.get(apiUrl('/workouts/snapshot'), () => HttpResponse.json([completedUpperA])))
-      await syncNow()
-      const { wrapper } = await mountPage()
-
-      await click(wrapper, 'training-filter-abandoned')
-
-      expect(rowIds(wrapper)).toEqual([])
-      expect(text(wrapper, 'training-no-results')).toContain('Keine Trainings')
     })
 
     it('opens a workout of the history', async () => {

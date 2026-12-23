@@ -28,7 +28,6 @@ const mountPage = async () => {
 
 const query = selector => document.querySelector(selector)
 const rowLabels = wrapper => wrapper.findAll('[data-test^="plan-row-"][data-test$="-label"]').map(label => label.text())
-const subtitle = wrapper => wrapper.find('[data-test="ui-app-page-header-subtitle"]').text()
 
 const typeSearch = async (wrapper, text) => {
   await wrapper.find('[data-test="plans-search-input"]').setValue(text)
@@ -51,11 +50,11 @@ afterEach(async () => {
 
 describe('PlansPage', () => {
   describe('List', () => {
-    it('lists all stored plans sorted by name with the count', async () => {
+    it('lists all stored plans sorted by name', async () => {
       const { wrapper } = await mountPage()
 
       expect(rowLabels(wrapper)).toEqual([emptyPlan.name, ownPlan.name, systemPlan.name])
-      expect(subtitle(wrapper)).toBe('3 von 3 Plänen')
+      expect(wrapper.find('[data-test="ui-app-page-header-search"] [data-test="plans-search"]').exists()).toBe(true)
       expect(wrapper.find('[data-test="unsent-notice"]').exists()).toBe(false)
     })
 
@@ -66,7 +65,6 @@ describe('PlansPage', () => {
 
       expect(wrapper.find('[data-test="plans-empty"]').text()).toContain('Noch keine Pläne')
       expect(wrapper.find('[data-test="plan-list"]').exists()).toBe(false)
-      expect(subtitle(wrapper)).toBe('0 von 0 Plänen')
     })
 
     it('reloads the list after a sync brought new server data', async () => {
@@ -92,13 +90,12 @@ describe('PlansPage', () => {
   })
 
   describe('Search and filters', () => {
-    it('finds plans by a part of the name and counts the matches', async () => {
+    it('finds plans by a part of the name', async () => {
       const { wrapper } = await mountPage()
 
       await typeSearch(wrapper, 'ober')
 
       expect(rowLabels(wrapper)).toEqual([ownPlan.name])
-      expect(subtitle(wrapper)).toBe('1 von 3 Plänen')
     })
 
     it('shows no matches with a reset that brings back all plans', async () => {

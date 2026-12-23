@@ -29,7 +29,6 @@ const query = selector => document.querySelector(selector)
 const rowLabels = wrapper => wrapper.findAll('[data-test$="-label"]')
   .filter(label => label.attributes('data-test').startsWith('exercise-row-'))
   .map(label => label.text())
-const subtitle = wrapper => wrapper.find('[data-test="ui-app-page-header-subtitle"]').text()
 
 const typeSearch = async (wrapper, text) => {
   await wrapper.find('[data-test="exercises-search-input"]').setValue(text)
@@ -52,11 +51,13 @@ afterEach(async () => {
 
 describe('ExercisesPage', () => {
   describe('List', () => {
-    it('lists all stored exercises sorted by name with the count', async () => {
+    it('lists all stored exercises grouped by muscle group without a count', async () => {
       const { wrapper } = await mountPage()
 
-      expect(rowLabels(wrapper)).toEqual([otherSystemExercise.name, ownExercise.name, systemExercise.name])
-      expect(subtitle(wrapper)).toBe('3 von 3 Übungen')
+      expect(rowLabels(wrapper)).toEqual([systemExercise.name, ownExercise.name, otherSystemExercise.name])
+      expect(wrapper.find('[data-test="ui-app-page-header-subtitle"]').exists()).toBe(false)
+      expect(wrapper.find('[data-test="ui-app-page-header-search"] [data-test="exercises-search"]').exists()).toBe(true)
+      expect(wrapper.find('[data-test="exercises-active-filter"]').exists()).toBe(false)
       expect(wrapper.find('[data-test="unsent-notice"]').exists()).toBe(false)
     })
 
@@ -67,7 +68,6 @@ describe('ExercisesPage', () => {
 
       expect(wrapper.find('[data-test="exercises-empty"]').text()).toContain('Noch keine Übungen')
       expect(wrapper.find('[data-test="exercise-list"]').exists()).toBe(false)
-      expect(subtitle(wrapper)).toBe('0 von 0 Übungen')
     })
 
     it('reloads the list after a sync brought new server data', async () => {
@@ -93,13 +93,12 @@ describe('ExercisesPage', () => {
   })
 
   describe('Search and filters', () => {
-    it('finds exercises by a part of the name and counts the matches', async () => {
+    it('finds exercises by a part of the name', async () => {
       const { wrapper } = await mountPage()
 
       await typeSearch(wrapper, 'curl')
 
       expect(rowLabels(wrapper)).toEqual([ownExercise.name])
-      expect(subtitle(wrapper)).toBe('1 von 3 Übungen')
     })
 
     it('shows no matches with a reset that brings back all exercises', async () => {
@@ -115,40 +114,52 @@ describe('ExercisesPage', () => {
       expect(wrapper.find('[data-test="exercises-search-input"]').element.value).toBe('')
     })
 
-    it('combines the groups of the filter sheet and shows them as removable chips', async () => {
+    it('combines the groups of the filter sheet and names them in the filter line', async () => {
       const { wrapper } = await mountPage()
 
       await wrapper.find('[data-test="exercises-search-filter"]').trigger('click')
       await flushPromises()
       await clickInDocument('[data-test="exercise-filter-ISOLATION"]')
-      expect(rowLabels(wrapper)).toEqual([otherSystemExercise.name, ownExercise.name])
+      expect(rowLabels(wrapper)).toEqual([ownExercise.name, otherSystemExercise.name])
 
       await clickInDocument('[data-test="exercise-filter-MACHINE"]')
       expect(rowLabels(wrapper)).toEqual([otherSystemExercise.name])
       expect(wrapper.find('[data-test="exercises-search-filter"]').text()).toContain('2')
-
-      await wrapper.find('[data-test="exercises-chip-equipment-MACHINE"]').trigger('click')
-      await flushPromises()
-
-      expect(rowLabels(wrapper)).toEqual([otherSystemExercise.name, ownExercise.name])
-      expect(wrapper.find('[data-test="exercises-chips"] [data-test="exercises-chip-categories-ISOLATION"]').text()).toContain('Isolation')
+      expect(wrapper.find('[data-test="exercises-filter-row-label"]').text()).toBe('Maschine, Isolation')
+      expect(wrapper.find('[data-test="exercises-filter-row-muscles"]').exists()).toBe(false)
     })
 
-    it('keeps only favorites and own exercises with their chips', async () => {
+    it('shows the filtered muscles as figure and groups by them', async () => {
       const { wrapper } = await mountPage()
 
       await wrapper.find('[data-test="exercises-search-filter"]').trigger('click')
       await flushPromises()
+      await clickInDocument('[data-test="exercise-filter-TRICEPS"]')
+
+      expect(wrapper.find('[data-test="exercises-filter-row-muscles-figures"]').attributes('aria-label')).toBe('Trizeps')
+      expect(wrapper.find(`[data-test="exercise-group-TRICEPS"] [data-test="exercise-row-${systemExercise.id}"]`).exists()).toBe(true)
+    })
+
+    it('opens the filter from the filter line and clears it there without opening', async () => {
+      const { wrapper } = await mountPage()
+      await wrapper.find('[data-test="exercises-search-filter"]').trigger('click')
+      await flushPromises()
       await clickInDocument('[data-test="exercise-filter-favorites"]')
-
-      expect(rowLabels(wrapper)).toEqual([systemExercise.name])
-      expect(wrapper.find('[data-test="exercises-chip-favorites"]').text()).toContain('Favoriten')
-
-      await wrapper.find('[data-test="exercises-chip-favorites"]').trigger('click')
       await clickInDocument('[data-test="exercise-filter-own"]')
+      expect(wrapper.find('[data-test="exercises-filter-row-label"]').text()).toBe('Favoriten, Eigene')
+      const sheet = wrapper.findComponent({ name: 'ExerciseFilterSheet' })
+      sheet.vm.$emit('update:modelValue', false)
+      await flushPromises()
 
-      expect(rowLabels(wrapper)).toEqual([ownExercise.name])
-      expect(wrapper.find('[data-test="exercises-chip-own"]').text()).toContain('Eigene')
+      await wrapper.find('[data-test="exercises-filter-row"]').trigger('click')
+      expect(sheet.props('modelValue')).toBe(true)
+      sheet.vm.$emit('update:modelValue', false)
+      await flushPromises()
+
+      await wrapper.find('[data-test="exercises-filter-clear"]').trigger('click')
+      expect(sheet.props('modelValue')).toBe(false)
+      expect(wrapper.find('[data-test="exercises-active-filter"]').exists()).toBe(false)
+      expect(rowLabels(wrapper)).toHaveLength(3)
     })
   })
 

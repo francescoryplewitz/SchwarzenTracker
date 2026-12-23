@@ -47,7 +47,7 @@ describe('router', () => {
     const { wrapper, router } = await mountApp('/')
 
     expect(router.currentRoute.value.path).toBe('/training')
-    expect(pageTitle(wrapper)).toBe('Training')
+    expect(pageTitle(wrapper)).toBe('Workouts')
   })
 
   // No stored user before the first sync: the pages open from the local store
@@ -68,6 +68,6 @@ describe('router', () => {
     const { wrapper, router } = await mountApp('/training')
 
     expect(router.currentRoute.value.path).toBe('/training')
-    expect(pageTitle(wrapper)).toBe('Training')
+    expect(pageTitle(wrapper)).toBe('Workouts')
   })
 })

@@ -55,15 +55,33 @@ afterEach(async () => {
 
 describe('ExerciseFields', () => {
   describe('System exercise', () => {
-    it('shows category, equipment and rest as read-only values', async () => {
+    it('shows category, equipment, laterality and rest as read-only values', async () => {
       await mountFields(systemExercise.id)
 
       expect(text('[data-test="exercise-fields-caption"]')).toBe('Details')
       expect(text('[data-test="exercise-field-category-description"]')).toBe('Grundübung')
       expect(text('[data-test="exercise-field-equipment-description"]')).toBe('Langhantel')
       expect(text('[data-test="exercise-field-rest-description"]')).toBe('3:00 min')
+      expect(text('[data-test="exercise-field-laterality-label"]')).toBe('Seiten')
+      expect(text('[data-test="exercise-field-laterality-description"]')).toBe('Nur beidseitig')
       expect(query('[data-test="exercise-field-category-chevron"]')).toBe(null)
+      expect(query('[data-test="exercise-field-laterality-chevron"]')).toBe(null)
       expect(query('[data-test="exercise-field-name"]')).toBe(null)
+    })
+
+    it('shows the summary and the exact muscles of the catalog', async () => {
+      await mountFields(systemExercise.id)
+
+      expect(text('[data-test="exercise-field-summary-description"]')).toBe(systemExercise.summary)
+      expect(text('[data-test="exercise-field-primary-muscles-description"]')).toBe('Brust')
+      expect(text('[data-test="exercise-field-secondary-muscles-description"]')).toBe('Vordere Schulter, Trizeps')
+    })
+
+    it('hides the supporting muscles of an exercise without any', async () => {
+      await mountFields(exerciseSnapshot[2].id)
+
+      expect(text('[data-test="exercise-field-primary-muscles-description"]')).toBe('Quadrizeps')
+      expect(query('[data-test="exercise-field-secondary-muscles"]')).toBe(null)
     })
   })
 
@@ -140,6 +158,19 @@ describe('ExerciseFields', () => {
       expect(exercise.equipment).toBe(null)
       expect(text('[data-test="exercise-field-equipment-description"]')).toBe('Keine')
       expect(await patches()).toEqual([{ category: 'COMPOUND', equipment: null }])
+    })
+
+    it('saves the laterality at once and offers no empty choice', async () => {
+      const exercise = await mountFields(ownExercise.id)
+      expect(text('[data-test="exercise-field-laterality-description"]')).toBe('Beidseitig oder einseitig')
+
+      await click('[data-test="exercise-field-laterality"]')
+      expect(document.querySelectorAll('[role="option"]')).toHaveLength(3)
+      await click('[data-test="exercise-field-laterality-option-UNILATERAL"]')
+
+      expect(exercise.laterality).toBe('UNILATERAL')
+      expect(text('[data-test="exercise-field-laterality-description"]')).toBe('Nur einseitig')
+      expect(await patches()).toEqual([{ laterality: 'UNILATERAL' }])
     })
 
     it('saves the muscle groups once when their sheet closes', async () => {

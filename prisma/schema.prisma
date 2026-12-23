@@ -40,13 +40,22 @@ model User {
 
 model Exercise {
   id            String   @id @default(cuid())
+  // Schlüssel im Übungskatalog (srv/data/exercise-catalog), nur bei Systemübungen
+  catalogKey    String?  @unique
   name          String
   description   String   @default("") @db.Text
+  // Nur bei Systemübungen: ein Satz zur Übung und weitere Suchbegriffe
+  summary       String   @default("") @db.Text
+  searchTerms   String[]
 
   // Kategorisierung
   muscleGroups  MuscleGroup[]
+  // Genaue Muskeln, nur bei Systemübungen; muscleGroups ist dort daraus abgeleitet
+  primaryMuscles   Muscle[]
+  secondaryMuscles Muscle[]
   category      ExerciseCategory
   equipment     Equipment?
+  laterality    ExerciseLaterality @default(EITHER)
 
   // Medien
   videoUrl      String?
@@ -96,6 +105,8 @@ model ExerciseTranslation {
   locale      String
   name        String
   description String   @db.Text
+  summary     String   @default("") @db.Text
+  searchTerms String[]
 
   exercise    Exercise @relation(fields: [exerciseId], references: [id], onDelete: Cascade)
 
@@ -142,6 +153,31 @@ enum MuscleGroup {
   CALVES
 }
 
+enum Muscle {
+  CHEST
+  FRONT_DELTS
+  SIDE_DELTS
+  REAR_DELTS
+  ROTATOR_CUFF
+  LATS
+  UPPER_BACK
+  TRAPS
+  LOWER_BACK
+  BICEPS
+  TRICEPS
+  FOREARMS
+  ABS
+  OBLIQUES
+  HIP_FLEXORS
+  QUADS
+  HAMSTRINGS
+  GLUTES
+  ABDUCTORS
+  ADDUCTORS
+  CALVES
+  NECK
+}
+
 enum ExerciseCategory {
   COMPOUND
   ISOLATION
@@ -158,6 +194,19 @@ enum Equipment {
   KETTLEBELL
   BAND
   OTHER
+  EZ_BAR
+  TRAP_BAR
+  SMITH_MACHINE
+  LANDMINE
+  SUSPENSION
+  PLATE
+  STABILITY_BALL
+}
+
+enum ExerciseLaterality {
+  BILATERAL
+  UNILATERAL
+  EITHER
 }
 
 enum ExerciseExecutionFeedback {
@@ -214,6 +263,8 @@ model PlanExercise {
   restSeconds  Int?
   // Pause nach dem Aufwärmen (in Sekunden), null = die Satzpause gilt
   warmupRestSeconds Int?
+  // Gilt nur bei Übungen mit laterality EITHER
+  unilateral   Boolean  @default(false)
   notes        String?  @db.Text
 
   workoutSets  WorkoutSet[]
@@ -296,6 +347,13 @@ model WorkoutSet {
   // Vom Nutzer eingetragen
   weight          Float?
   reps            Int?
+
+  // Einseitig: weight und reps gelten für links, completedAt für den ganzen Satz
+  unilateral       Boolean     @default(false)
+  rightWeight      Float?
+  rightReps        Int?
+  leftCompletedAt  DateTime?
+  rightCompletedAt DateTime?
 
   // Zielwerte (Snapshot aus Plan)
   targetWeight    Float?

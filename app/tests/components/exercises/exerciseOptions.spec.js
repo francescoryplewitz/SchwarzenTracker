@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import de from '../../../src/i18n/de.js'
 import en from '../../../src/i18n/en.js'
-import { categories, equipments, muscleGroups } from '../../../src/components/exercises/exerciseOptions.js'
+import { categories, equipments, lateralities, muscleGroups } from '../../../src/components/exercises/exerciseOptions.js'
 import { mountWithQuasar } from '../../setup/mountWithQuasar.js'
 import MuscleMap from '../../../src/components/display/muscleMap.vue'
 
@@ -9,8 +9,9 @@ import MuscleMap from '../../../src/components/display/muscleMap.vue'
 describe('exerciseOptions', () => {
   it.each([
     ['muscleGroups', muscleGroups, 12],
-    ['equipment', equipments, 8],
-    ['categories', categories, 4]
+    ['equipment', equipments, 15],
+    ['categories', categories, 4],
+    ['laterality', lateralities, 3]
   ])('has a German and an English text for every value of %s', (section, values, count) => {
     expect(values).toHaveLength(count)
     expect(Object.keys(de[section])).toEqual(values)

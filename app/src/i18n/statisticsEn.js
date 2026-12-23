@@ -28,6 +28,7 @@ export default {
       topSet: 'Top set',
       e1rm: 'e1RM',
       description: 'e1RM estimates your one-rep max: weight × (1 + reps / 30).',
+      weakerSide: 'For unilateral sets your weaker side counts.',
       chartLabel: 'Top set and e1RM of {name}',
       empty: 'No completed sets in this period',
       emptyTitle: 'No history yet',

@@ -51,7 +51,7 @@ const outboxEntries = async () => (await listEntries()).map(({ kind, entityId, p
 const pick = (record, fields) => Object.fromEntries(fields.map(field => [field, record[field]]))
 // Body fields of a set and of a workout exercise in a create
 const setCreateFields = ['id', 'planExerciseId', 'exerciseId', 'setNumber', 'sortOrder', 'weight', 'reps', 'targetWeight', 'targetMinReps',
-  'targetMaxReps', 'restSeconds', 'completedAt']
+  'targetMaxReps', 'restSeconds', 'completedAt', 'unilateral', 'rightWeight', 'rightReps', 'leftCompletedAt', 'rightCompletedAt']
 const workoutExerciseCreateFields = ['id', 'exerciseId', 'warmupRestSeconds']
 // getWorkout returns the workout exercises in no particular order
 const exercisesById = workout => ({ ...workout, exercises: workout.exercises.toSorted((a, b) => a.id.localeCompare(b.id)) })
@@ -309,6 +309,11 @@ describe('Workout structure', () => {
         targetMaxReps: 12,
         restSeconds: 90,
         completedAt: null,
+        unilateral: false,
+        rightWeight: null,
+        rightReps: null,
+        leftCompletedAt: null,
+        rightCompletedAt: null,
         updatedAt: startTime,
         exercise
       })

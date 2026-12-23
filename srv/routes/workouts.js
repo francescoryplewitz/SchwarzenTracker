@@ -6,7 +6,7 @@ const { WORKOUT_SET_LIMITS, WORKOUT_EXERCISE_LIMITS, WORKOUT_LIMITS } = require(
 const service = require('../services/workouts')
 const structure = require('../services/workout-structure')
 
-const { setNumber, sortOrder, weight, reps, targetWeight, targetMinReps, targetMaxReps, restSeconds } = WORKOUT_SET_LIMITS
+const { setNumber, sortOrder, weight, reps, rightWeight, rightReps, targetWeight, targetMinReps, targetMaxReps, restSeconds } = WORKOUT_SET_LIMITS
 
 const workoutFields = {
   status: { type: 'STRING', notNull: true, values: WORKOUT_STATUSES },
@@ -18,7 +18,12 @@ const workoutFields = {
 const setFields = {
   weight: { type: 'NUMBER', ...weight },
   reps: { type: 'NUMBER', ...reps },
-  completedAt: { type: 'TIMESTAMP' }
+  completedAt: { type: 'TIMESTAMP' },
+  unilateral: { type: 'BOOLEAN', notNull: true },
+  rightWeight: { type: 'NUMBER', ...rightWeight },
+  rightReps: { type: 'NUMBER', ...rightReps },
+  leftCompletedAt: { type: 'TIMESTAMP' },
+  rightCompletedAt: { type: 'TIMESTAMP' }
 }
 
 const setCreateFields = {

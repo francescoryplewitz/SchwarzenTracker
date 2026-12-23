@@ -1,8 +1,12 @@
 // Exercise domain: reads the local tables, writes locally and through the outbox, sends the writes and pulls the snapshot.
 //
-// Record = { id, name, description, muscleGroups: string[], category, equipment, videoUrl, recommendedRestSeconds,
-//            isSystem, isFavorite, forkedFromId, createdById, executionFeedback, notes: Note[], updatedAt }
-//            (shape of the server ExerciseRecord; executionFeedback 'POSITIVE' | 'NEGATIVE' | null of the user)
+// Record = { id, name, description, summary, searchTerms: string[], muscleGroups: string[], primaryMuscles: string[],
+//            secondaryMuscles: string[], category, equipment, laterality, videoUrl, recommendedRestSeconds, isSystem,
+//            isFavorite, forkedFromId, createdById, executionFeedback, notes: Note[], updatedAt }
+//            (shape of the server ExerciseRecord; executionFeedback 'POSITIVE' | 'NEGATIVE' | null of the user;
+//            laterality 'BILATERAL' | 'UNILATERAL' | 'EITHER', a new exercise is 'EITHER';
+//            summary, searchTerms, primaryMuscles and secondaryMuscles come from the exercise catalog, own exercises
+//            and copies have none)
 // Note = { id, exerciseId, note, createdAt, updatedAt } (server ExerciseNoteRecord), notes newest first
 // listExercises()                  all records, sorted by name in the app language
 // getExercise(id)                  one record, null when it is not stored (e.g. deleted)
@@ -43,7 +47,8 @@ const kindIcons = {
 }
 const kinds = Object.keys(kindIcons)
 const noteColumns = ['id', 'exerciseId', 'note', 'createdAt', 'updatedAt']
-const createFields = ['id', 'name', 'description', 'muscleGroups', 'category', 'equipment', 'videoUrl', 'recommendedRestSeconds', 'forkedFromId']
+const createFields = ['id', 'name', 'description', 'muscleGroups', 'category', 'equipment', 'laterality', 'videoUrl',
+  'recommendedRestSeconds', 'forkedFromId']
 
 const newestFirst = 'ORDER BY createdAt DESC, id'
 
@@ -57,6 +62,9 @@ async function loadRecords (where, values) {
   const notes = await queryRows(`SELECT * FROM exerciseNotes WHERE exerciseId IN (${ids}) ${newestFirst}`, values)
   return rows.map(row => ({
     ...row,
+    searchTerms: JSON.parse(row.searchTerms),
+    primaryMuscles: JSON.parse(row.primaryMuscles),
+    secondaryMuscles: JSON.parse(row.secondaryMuscles),
     muscleGroups: ofExercise(groups, row.id).map(group => group.muscleGroup),
     isSystem: row.isSystem === 1,
     isFavorite: row.isFavorite === 1,
@@ -68,10 +76,12 @@ async function loadRecords (where, values) {
 function recordStatements (record) {
   return [
     {
-      statement: `INSERT OR REPLACE INTO exercises (id, name, description, category, equipment, videoUrl, recommendedRestSeconds,
-        isSystem, isFavorite, forkedFromId, createdById, executionFeedback, updatedAt) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-      values: [record.id, record.name, record.description, record.category, record.equipment, record.videoUrl, record.recommendedRestSeconds,
-        Number(record.isSystem), Number(record.isFavorite), record.forkedFromId, record.createdById, record.executionFeedback, record.updatedAt]
+      statement: `INSERT OR REPLACE INTO exercises (id, name, description, category, equipment, laterality, videoUrl, recommendedRestSeconds,
+        isSystem, isFavorite, forkedFromId, createdById, executionFeedback, updatedAt, summary, searchTerms, primaryMuscles, secondaryMuscles)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      values: [record.id, record.name, record.description, record.category, record.equipment, record.laterality, record.videoUrl, record.recommendedRestSeconds,
+        Number(record.isSystem), Number(record.isFavorite), record.forkedFromId, record.createdById, record.executionFeedback, record.updatedAt,
+        record.summary, JSON.stringify(record.searchTerms), JSON.stringify(record.primaryMuscles), JSON.stringify(record.secondaryMuscles)]
     },
     { statement: 'DELETE FROM exerciseMuscleGroups WHERE exerciseId = ?', values: [record.id] },
     ...record.muscleGroups.map(muscleGroup => ({
@@ -110,10 +120,15 @@ export async function createExercise (fields) {
     description: '',
     muscleGroups: [],
     equipment: null,
+    laterality: 'EITHER',
     videoUrl: null,
     recommendedRestSeconds: null,
     forkedFromId: null,
     ...fields,
+    summary: '',
+    searchTerms: [],
+    primaryMuscles: [],
+    secondaryMuscles: [],
     id: crypto.randomUUID(),
     isSystem: false,
     isFavorite: false,
@@ -127,7 +142,7 @@ export async function createExercise (fields) {
   return exercise
 }
 
-// createExercise replaces id, isSystem, isFavorite, createdById, executionFeedback, notes and updatedAt of the source
+// createExercise replaces the catalog fields, id, isSystem, isFavorite, createdById, executionFeedback, notes and updatedAt of the source
 export function copyExercise (exercise) {
   return createExercise({ ...exercise, forkedFromId: exercise.id })
 }

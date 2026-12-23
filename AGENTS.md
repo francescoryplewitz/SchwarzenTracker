@@ -68,7 +68,7 @@
 - Error responses always have the shape `{ code, message, fieldErrors? }`. Use the helpers in `srv/server/api-errors.js` and the codes in `srv/constants/api-error-codes.js`. Never hand-roll `{ error: ... }` or plain-text error bodies.
 - Input validation failures return `422 VALIDATION_FAILED` with `fieldErrors`.
 - Server messages and logs are English. The client maps error codes to German texts.
-- The seed runs on server start only in development and test (dev users from `srv/data/structuredata/user.json`, system exercises and plans). Production system exercises and plans are seeded manually with `npm run db:seed` (idempotent, no dev users).
+- The server never writes seed data on start, in no environment. `npm run db:seed` is the only way to load the system exercises and plans; it is idempotent and creates the standard user only if the database has no user. Tests load their own data (`test/data-generator.js`, users in `test/users.json`).
 - Backend lint gate: `.eslintrc.gate.js` (max-lines, max-lines-per-function, max-depth, max-statements, complexity, no-console, ...). The `max-lines` rule has a temporary exception for `srv/services/workouts.js` and `plans.js` until Etappe 4–5 split them. Do not add new exceptions.
 - Place reusable option arrays (e.g. statuses) and codes in `srv/constants`.
 - Database model tests follow `.ai/detail-instructions/db-model-guidance.md`.

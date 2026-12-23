@@ -104,7 +104,7 @@ describe('WorkoutPage guided view: menu of the step', () => {
     it('adds a set with the values of the last set of the exercise', async () => {
       const workout = await startDayB(1)
       await mountPage(workout.id)
-      expect(await menuKeys('workout-step-menu')).toEqual(['later', 'add-set', 'remove-set'])
+      expect(await menuKeys('workout-step-menu')).toEqual(['later', 'switch-mode', 'add-set', 'remove-set'])
 
       await selectMenu('workout-step-menu', 'add-set')
 
@@ -141,7 +141,7 @@ describe('WorkoutPage guided view: menu of the step', () => {
       await selectMenu('workout-step-menu', 'remove-set')
 
       expect(text('[data-test="workout-remove-dialog-title"]')).toBe('Satz 1 entfernen?')
-      expect(text('[data-test="workout-remove-dialog-message"]')).toBe('Der abgehakte Satz geht verloren. Dein Trainingsplan bleibt unverändert.')
+      expect(text('[data-test="workout-remove-dialog-message"]')).toBe('Der begonnene Satz geht verloren. Dein Trainingsplan bleibt unverändert.')
       await click('[data-test="workout-remove-dialog-cancel"]')
       expect(await storedStructure(workout)).toEqual([[curls.id, [1, 2, 3]], [benchPress.id, [1, 2, 3]]])
 
@@ -174,7 +174,7 @@ describe('WorkoutPage guided view: menu of the step', () => {
       await selectMenu('workout-step-menu', 'remove-set')
 
       expect(stepTitle()).toBe(`${curls.name} · Satz 1 von 1`)
-      expect(await menuKeys('workout-step-menu')).toEqual(['later', 'add-set'])
+      expect(await menuKeys('workout-step-menu')).toEqual(['later', 'switch-mode', 'add-set'])
     })
   })
 

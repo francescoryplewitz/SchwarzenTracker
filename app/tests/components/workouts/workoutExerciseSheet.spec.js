@@ -1,6 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { reactive } from 'vue'
 import { flushPromises } from '@vue/test-utils'
+import { HttpResponse, http } from 'msw'
+import { server } from '../../setup/server.js'
+import { apiUrl } from '../../setup/handlers/session.js'
 import exerciseSnapshot from '../../fixtures/exerciseSnapshot.json'
 import workoutSnapshot from '../../fixtures/workoutSnapshot.json'
 import WorkoutExerciseSheet from '../../../src/components/workouts/workoutExerciseSheet.vue'
@@ -64,6 +67,23 @@ describe('WorkoutExerciseSheet', () => {
     expect(lastUpperA.sets.filter(set => set.completedAt != null)).toHaveLength(3)
     expect(text('[data-test="workout-details-last-label"]')).toBe('Letztes Mal')
     expect(text('[data-test="workout-details-last-description"]')).toBe('80 kg × 8 / 82,5 kg × 6, 5 · vor 3 Tagen')
+  })
+
+  it.each([
+    ['with the same weight', [{ rightWeight: 16, rightReps: 6 }, { reps: 9, rightWeight: 16, rightReps: 7 }],
+      'L 16 kg × 8, 9 · R 16 kg × 6, 7 · vor 3 Tagen'],
+    ['with different weights', [{ rightWeight: 14, rightReps: 8 }, { weight: 17.5, rightWeight: 14, rightReps: 7 }],
+      'L 16 kg × 8 / 17,5 kg × 8 · R 14 kg × 8, 7 · vor 3 Tagen'],
+    ['after a bilateral set', [{ unilateral: false, weight: 80 }, { rightWeight: 16, rightReps: 6 }],
+      '80 kg × 8 · L 16 kg × 8 · R 16 kg × 6 · vor 3 Tagen']
+  ])('shows unilateral sets of the last workout per side %s', async (_, values, expected) => {
+    const sets = values.map((fields, index) => ({ ...lastUpperA.sets[index], unilateral: true, weight: 16, reps: 8, ...fields }))
+    server.use(http.get(apiUrl('/workouts/snapshot'), () => HttpResponse.json([{ ...lastUpperA, sets }])))
+    await syncNow()
+
+    await mountSheet(benchPress)
+
+    expect(text('[data-test="workout-details-last-description"]')).toBe(expected)
   })
 
   it('hides "Letztes Mal" for an exercise without history', async () => {

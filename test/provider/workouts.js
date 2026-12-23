@@ -48,7 +48,12 @@ describe('Workout API Contract Tests', () => {
           targetMinReps: 8,
           targetMaxReps: 12,
           restSeconds: 90,
-          completedAt: new Date().toISOString()
+          completedAt: new Date().toISOString(),
+          unilateral: true,
+          rightWeight: 47.5,
+          rightReps: 9,
+          leftCompletedAt: new Date().toISOString(),
+          rightCompletedAt: new Date().toISOString()
         }],
         exercises: [{ id: randomUUID(), exerciseId: planExercise.exerciseId, warmupRestSeconds: 120 }]
       })

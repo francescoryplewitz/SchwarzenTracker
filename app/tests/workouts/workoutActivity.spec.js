@@ -36,8 +36,8 @@ const runningPayload = {
   setsDone: 0,
   setsTotal: 3,
   setsText: '0/3 Sätze',
-  title: 'Training läuft',
-  elapsedTitle: 'Training',
+  title: 'Workout läuft',
+  elapsedTitle: 'Workout',
   nextTitle: 'Nächster Satz',
   nextText: 'Satz 1 · Bankdrücken',
   rest: null
@@ -144,7 +144,7 @@ describe('Workout activity', () => {
       workout.pausedAt = at(10)
       await pass(20)
 
-      expect(lastCall().payload).toEqual({ ...runningPayload, startedAt: null, pausedSeconds: 29 * 60 + 10, title: 'Training pausiert' })
+      expect(lastCall().payload).toEqual({ ...runningPayload, startedAt: null, pausedSeconds: 29 * 60 + 10, title: 'Workout pausiert' })
       expect(activityCalls()).toHaveLength(2)
 
       workout.status = 'IN_PROGRESS'

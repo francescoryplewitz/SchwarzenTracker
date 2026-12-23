@@ -33,7 +33,7 @@
           v-if="step.group.exercise"
           class="workout-step__muted"
           data-test="workout-step-muscles"
-        >{{ step.group.exercise.muscleGroups.map(key => t(`muscleGroups.${key}`)).join(' · ') }}</span>
+        >{{ step.group.exercise.muscleGroups.map(key => t(`muscleGroups.${key}`)).join(' · ') }}{{ unilateral ? ` · ${t('workout.unilateral')}` : '' }}</span>
         <span
           class="workout-step__muted"
           data-test="workout-step-meta"
@@ -63,7 +63,7 @@
       <ui-step-dots
         class="ui-mt-large"
         :items="stepDots(step)"
-        :label="title"
+        :label="dotsLabel(t, title, step.group.sets)"
         :icon="warmupStep && icons.tracker.rest"
         :icon-state="warmupState"
         test-id="workout-step-dots"
@@ -93,8 +93,18 @@
       >
         {{ target }}
       </div>
+      <workout-step-sides
+        v-if="step.set?.unilateral"
+        class="ui-mt-large ui-mb-large"
+        :set="step.set"
+        :side="side"
+        :entered="entered"
+        @edit="(field, side) => $emit('edit', step.set, field, side)"
+        @activate="$emit('activate', $event)"
+        @toggle="$emit('toggle-side', $event)"
+      />
       <div
-        v-if="step.kind === 'set'"
+        v-else-if="step.kind === 'set'"
         class="workout-step__values ui-mt-large ui-mb-large"
       >
         <span class="workout-step__muted workout-step__muted--center">{{ t('workout.weight') }}</span>
@@ -105,9 +115,9 @@
           :value="weightText(format, step.set)"
           :unit="t('workout.kg')"
           :label="t('workout.weight')"
-          :prefilled="isPrefilled(entered, step.set, 'weight')"
+          :prefilled="isPrefilled(entered, step.set, sidesOf(step.set)[0], 'weight')"
           test-id="workout-step-weight"
-          @click="$emit('edit', step.set, 'weight')"
+          @click="$emit('edit', step.set, 'weight', null)"
         />
         <span
           class="workout-step__muted"
@@ -119,9 +129,9 @@
           :value="repsText(step.set)"
           :unit="t('workout.repsUnit')"
           :label="t('workout.reps')"
-          :prefilled="isPrefilled(entered, step.set, 'reps')"
+          :prefilled="isPrefilled(entered, step.set, sidesOf(step.set)[0], 'reps')"
           test-id="workout-step-reps"
-          @click="$emit('edit', step.set, 'reps')"
+          @click="$emit('edit', step.set, 'reps', null)"
         />
       </div>
       <div
@@ -137,7 +147,7 @@
       <span
         class="workout-step__next-text"
         data-test="workout-step-next"
-      >{{ nextStepText(t, format, step, next) }}</span>
+      >{{ nextStepText(t, format, step, next, side) }}</span>
     </div>
     <button
       v-if="step.group.exercise"
@@ -160,13 +170,14 @@
 import { computed, defineComponent } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { UiActionMenu, UiIcon, UiStepDots, UiValueButton, icons, useUiFormat } from '@schwarzentracker/ui-kit'
-import { canAddSet, canStepBack, isStepDone, nextOpenStep } from '../../workouts/workoutMetrics.js'
+import { canAddSet, canStepBack, isStepDone, nextOpenStep, sidesOf } from '../../workouts/workoutMetrics.js'
 import MuscleMap from '../display/muscleMap.vue'
 import { noteDateText } from '../exercises/exerciseNoteDate.js'
 import { muscleLabels } from '../exercises/exerciseOptions.js'
 import {
-  feedbackIcons, groupName, isPrefilled, nextStepText, repsText, stepDots, targetLine, weightText
+  dotsLabel, feedbackIcons, groupName, isGroupUnilateral, isPrefilled, nextStepText, repsText, stepDots, switchActions, targetLine, weightText
 } from './workoutFormat.js'
+import WorkoutStepSides from './workoutStepSides.vue'
 
 // The one step of the guided view, flat on the page (UI-04 V1 "Übung als Kopf"): the exercise as head in title size
 // with a small muscle figure that opens the exercise details, its muscles, sets and rest, the execution feedback
@@ -177,32 +188,36 @@ import {
 // hairline, "Danach" with the step that follows the check, and below a third the latest note of the exercise (three
 // lines at most; a tap opens the notes sheet, also to add the first one). An exercise that is gone has no figure, no
 // muscles and no note.
-// Menu: "Später machen" (only while another exercise has open sets, #17), "Satz hinzufügen" (up to the highest set
+// A unilateral set shows its two sides instead (workoutStepSides.vue), the head then adds "einseitig".
+// Menu: "Später machen" (only while another exercise has open sets, #17), "Einseitig/Beidseitig trainieren" (switchTarget), "Satz hinzufügen" (up to the highest set
 // number) and "Satz N entfernen" (not on the warm-up and not for the only set of the exercise, #16). A workout that is
 // not editable (started before workout exercises were stored) has no menu.
 export default defineComponent({
   name: 'WorkoutStep',
 
-  components: { UiActionMenu, UiIcon, UiStepDots, UiValueButton, MuscleMap },
+  components: { UiActionMenu, UiIcon, UiStepDots, UiValueButton, MuscleMap, WorkoutStepSides },
 
   props: {
     // Step of workoutSteps: { key, kind: 'warmup' | 'set', group, set? }
     step: { type: Object, required: true },
     steps: { type: Array, required: true },
-    // Set of "<setId>-weight" / "<setId>-reps" saved in this page session
+    // Set of "<setId>-<field>" saved in this page session (isPrefilled)
     entered: { type: Set, required: true },
     // Sets can be added and removed (useWorkoutStructure)
     editable: { type: Boolean, required: true },
-    canLater: { type: Boolean, required: true }
+    canLater: { type: Boolean, required: true },
+    // Side the main action checks or unchecks, null without sides
+    side: { type: String, default: null }
   },
 
-  emits: ['edit', 'details', 'notes', 'later', 'add-set', 'remove-set'],
+  emits: ['edit', 'activate', 'toggle-side', 'switch-mode', 'details', 'notes', 'later', 'add-set', 'remove-set'],
 
   setup (props, { emit }) {
     const { t } = useI18n()
     const format = useUiFormat()
 
     const muscleValues = computed(() => Object.fromEntries(props.step.group.exercise.muscleGroups.map(key => [key, 1])))
+    const unilateral = computed(() => (props.step.set ? props.step.set.unilateral : isGroupUnilateral(props.step.group)))
     // Warm-up step of the exercise, undefined once it is no step (workoutSteps)
     const warmupStep = computed(() => props.steps.find(step => step.kind === 'warmup' && step.group === props.step.group))
     const warmupState = computed(() => {
@@ -225,6 +240,7 @@ export default defineComponent({
 
     const menuActions = computed(() => [
       ...(props.canLater ? [{ key: 'later', label: t('workout.actions.later'), icon: icons.action.skip }] : []),
+      ...(props.editable ? switchActions(t, props.step.group) : []),
       ...(props.editable && canAddSet(props.step.group) ? [{ key: 'add-set', label: t('workout.actions.addSet'), icon: icons.action.add }] : []),
       ...(props.editable && props.step.kind === 'set' && props.step.group.sets.length > 1
         ? [{ key: 'remove-set', label: t('workout.actions.removeSet', { number: props.step.set.setNumber }), icon: icons.action.delete, tone: 'negative' }]
@@ -237,8 +253,8 @@ export default defineComponent({
     const select = key => emit(key)
 
     return {
-      t, icons, format, muscleValues, warmupStep, warmupState, title, target, next, menuActions, latestNote, select,
-      canStepBack, feedbackIcons, groupName, isPrefilled, muscleLabels, nextStepText, noteDateText, repsText, stepDots, weightText
+      t, icons, format, muscleValues, unilateral, warmupStep, warmupState, title, target, next, menuActions, latestNote, select,
+      canStepBack, dotsLabel, feedbackIcons, groupName, isPrefilled, muscleLabels, nextStepText, noteDateText, repsText, sidesOf, stepDots, weightText
     }
   }
 })

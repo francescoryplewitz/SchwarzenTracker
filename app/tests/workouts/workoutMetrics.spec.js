@@ -1,18 +1,25 @@
 import { describe, expect, it } from 'vitest'
 import { i18n } from '../../src/i18n/index.js'
 import {
-  buildAddedExercise, buildAddedSet, buildWorkoutExercises, buildWorkoutSets, canAddSet, exerciseGroups, formatDuration, hasSplitDays, isStepDone, nextOpenSet, nextOpenStep,
-  openSets, personalRecords, renumberSets, reorderSets, setExerciseName, setProgress, suggestedDayType, workoutDurationMs, workoutSteps, workoutVolume
+  buildAddedExercise, buildAddedSet, buildWorkoutExercises, buildWorkoutSets, canAddSet, exerciseGroups, formatDuration, hasSplitDays, isSetStarted, isStepDone, lastSetOfMode,
+  leftWeightFields, nextOpenSet, nextOpenStep, openSets, personalRecords, renumberSets, reorderSets, setExerciseName, setProgress, sidesOf, suggestedDayType, topSet,
+  weakerSide, workoutDurationMs, workoutSteps, workoutVolume
 } from '../../src/workouts/workoutMetrics.js'
 
-const bench = { id: 'bench', recommendedRestSeconds: 180 }
-const curls = { id: 'curls', recommendedRestSeconds: null }
+const bench = { id: 'bench', laterality: 'BILATERAL', recommendedRestSeconds: 180 }
+const curls = { id: 'curls', laterality: 'EITHER', recommendedRestSeconds: null }
+
+const bilateral = { unilateral: false, rightWeight: null, rightReps: null, leftCompletedAt: null, rightCompletedAt: null }
 
 const planExercise = (id, exercise, fields) => ({
-  id, exerciseId: exercise.id, exercise, dayType: 'BOTH', sortOrder: 0, sets: 1, minReps: 8, maxReps: 12, targetWeight: 50, restSeconds: null, warmupRestSeconds: null, ...fields
+  id, exerciseId: exercise.id, exercise, dayType: 'BOTH', sortOrder: 0, sets: 1, minReps: 8, maxReps: 12, targetWeight: 50, restSeconds: null, warmupRestSeconds: null, unilateral: false, ...fields
 })
 
-const set = fields => ({ id: 'set', exerciseId: bench.id, planExerciseId: null, setNumber: 1, weight: 50, reps: 10, completedAt: '2026-12-10T10:00:00.000Z', ...fields })
+const set = fields => ({ id: 'set', exerciseId: bench.id, planExerciseId: null, setNumber: 1, weight: 50, reps: 10, completedAt: '2026-12-10T10:00:00.000Z', ...bilateral, ...fields })
+// Completed unilateral set of the curls: left weight × reps, right weight × reps
+const sidedSet = (weight, reps, rightWeight, rightReps, fields) => set({
+  exerciseId: curls.id, unilateral: true, weight, reps, rightWeight, rightReps, leftCompletedAt: '2026-12-10T09:59:00.000Z', rightCompletedAt: '2026-12-10T10:00:00.000Z', ...fields
+})
 
 describe('Workout metrics', () => {
   describe('Days', () => {
@@ -55,7 +62,8 @@ describe('Workout metrics', () => {
           targetMinReps: 6,
           targetMaxReps: 8,
           restSeconds: 150,
-          completedAt: null
+          completedAt: null,
+          ...bilateral
         },
         expect.objectContaining({ planExerciseId: 'both-bench', setNumber: 2, sortOrder: 1 }),
         expect.objectContaining({ planExerciseId: 'b-curls', setNumber: 1, sortOrder: 2, weight: null, reps: 12, targetWeight: null, restSeconds: 90 })
@@ -90,6 +98,98 @@ describe('Workout metrics', () => {
       const history = [set({ planExerciseId: 'pe', weight: 0, reps: 0 })]
 
       expect(buildWorkoutSets(planExercises, null, history).map(({ weight, reps }) => [weight, reps])).toEqual([[0, 0], [0, 12]])
+    })
+  })
+
+  describe('Unilateral sets of a new workout', () => {
+    const sides = ({ unilateral, weight, reps, rightWeight, rightReps }) => [unilateral, weight, reps, rightWeight, rightReps]
+    const unilateralCurls = planExercise('pe', curls, { sets: 2, unilateral: true })
+
+    it('starts both sides with the targets and without checks', () => {
+      const [first] = buildWorkoutSets([unilateralCurls], null, [])
+
+      expect(sides(first)).toEqual([true, 50, 12, 50, 12])
+      expect([first.completedAt, first.leftCompletedAt, first.rightCompletedAt]).toEqual([null, null, null])
+    })
+
+    it('prefills both sides from the last set of the same mode only', () => {
+      const history = [set({ exerciseId: curls.id, planExerciseId: 'pe', weight: 30, reps: 9 }), sidedSet(16, 8, 14, 6)]
+
+      expect(buildWorkoutSets([unilateralCurls], null, history).map(sides)).toEqual([[true, 16, 8, 14, 6], [true, 50, 12, 50, 12]])
+      expect(buildWorkoutSets([planExercise('pe', curls)], null, history.toReversed()).map(sides)).toEqual([[false, 30, 9, null, null]])
+    })
+
+    it('finds the last set of a mode in the latest workout that has one', () => {
+      const history = [
+        set({ id: 'newest', workoutId: 'w3', setNumber: 1 }),
+        { ...sidedSet(16, 8, 14, 6), id: 'second', workoutId: 'w2', setNumber: 2 },
+        { ...sidedSet(18, 8, 16, 6), id: 'first', workoutId: 'w2', setNumber: 1 },
+        { ...sidedSet(20, 8, 18, 6), id: 'older', workoutId: 'w1', setNumber: 3 }
+      ]
+
+      expect(lastSetOfMode(history, true).id).toBe('second')
+      expect(lastSetOfMode(history.slice(1), false)).toBeUndefined()
+    })
+
+    it('follows the laterality of the exercise before the plan', () => {
+      const onlyUnilateral = { ...curls, laterality: 'UNILATERAL' }
+
+      expect(buildWorkoutSets([planExercise('a', onlyUnilateral), planExercise('b', bench, { unilateral: true })], null, []).map(item => item.unilateral))
+        .toEqual([true, false])
+      expect(buildAddedExercise(onlyUnilateral, [], 0).sets.map(item => item.unilateral)).toEqual([true, true, true])
+      expect(buildAddedExercise(curls, [sidedSet(16, 8, 14, 6)], 0).sets.map(sides)[0]).toEqual([false, null, 12, null, null])
+    })
+  })
+
+  describe('Sides of a set', () => {
+    it('has one side for a bilateral and two for a unilateral set', () => {
+      expect(sidesOf(set())).toEqual([{ side: null, weight: 50, reps: 10, completedAt: '2026-12-10T10:00:00.000Z' }])
+      expect(sidesOf(sidedSet(16, 8, 14, 6))).toEqual([
+        { side: 'left', weight: 16, reps: 8, completedAt: '2026-12-10T09:59:00.000Z' },
+        { side: 'right', weight: 14, reps: 6, completedAt: '2026-12-10T10:00:00.000Z' }
+      ])
+    })
+
+    it.each([
+      ['the values of a bilateral set', set(), { weight: 50, reps: 10 }],
+      ['the lighter side', sidedSet(16, 6, 14, 12), { weight: 14, reps: 12 }],
+      ['the side with fewer reps at the same weight', sidedSet(16, 6, 16, 8), { weight: 16, reps: 6 }],
+      ['nothing when a side has no weight', sidedSet(16, 6, null, 8), null],
+      ['nothing when a side has no reps', sidedSet(16, 0, 16, 8), null]
+    ])('finds as weaker side %s', (label, item, expected) => {
+      expect(weakerSide(item)).toEqual(expected)
+    })
+
+    it('is started with the first check', () => {
+      const open = { completedAt: null, leftCompletedAt: null, rightCompletedAt: null }
+
+      expect(isSetStarted(sidedSet(16, 8, 16, 8, open))).toBe(false)
+      expect(isSetStarted(sidedSet(16, 8, 16, 8, { ...open, leftCompletedAt: '2026-12-10T09:59:00.000Z' }))).toBe(true)
+      expect(isSetStarted(sidedSet(16, 8, 16, 8, { ...open, rightCompletedAt: '2026-12-10T09:59:00.000Z' }))).toBe(true)
+      expect(isSetStarted(set())).toBe(true)
+    })
+
+    it('takes the right weight along while the right side is open and had the same weight', () => {
+      expect(leftWeightFields(sidedSet(16, 8, 16, 8, { rightCompletedAt: null }), 18)).toEqual({ weight: 18, rightWeight: 18 })
+      expect(leftWeightFields(sidedSet(16, 8, 14, 8, { rightCompletedAt: null }), 18)).toEqual({ weight: 18 })
+      expect(leftWeightFields(sidedSet(16, 8, 16, 8), 18)).toEqual({ weight: 18 })
+      expect(leftWeightFields(set({ weight: null }), 18)).toEqual({ weight: 18 })
+    })
+
+    it('sums both sides in the volume, only of completed sets', () => {
+      const halfDone = { completedAt: null, rightCompletedAt: null }
+
+      expect(workoutVolume([set(), sidedSet(16, 8, 14, 6), sidedSet(100, 8, 100, 6, halfDone)])).toBe(500 + 128 + 84)
+    })
+
+    it('finds the top set by the weaker side in the mode of the first completed set', () => {
+      const first = sidedSet(20, 8, 12, 8)
+      const best = sidedSet(16, 8, 16, 8)
+      const bilateralSet = set({ exerciseId: curls.id, weight: 40 })
+
+      expect(topSet([set({ exerciseId: curls.id, completedAt: null }), first, best, bilateralSet])).toBe(best)
+      expect(topSet([bilateralSet, first, best])).toBe(bilateralSet)
+      expect(topSet([set({ completedAt: null })])).toBe(undefined)
     })
   })
 
@@ -245,6 +345,8 @@ describe('Workout metrics', () => {
     it.each([
       ['has no warm-up step without a workout exercise', [open({ id: 'a' })], [], ['a']],
       ['drops a skipped warm-up once a set of the exercise is completed', [set({ id: 'a' }), open({ id: 'b', setNumber: 2 })], [workoutExercise(bench)], ['a', 'b']],
+      ['drops a skipped warm-up once one side of a set is done', [open({ id: 'a', unilateral: true, leftCompletedAt: '2026-12-10T10:00:00.000Z' })],
+        [workoutExercise(bench)], ['a']],
       ['keeps a done warm-up after completed sets', [set({ id: 'a' })], [workoutExercise(bench, { warmupCompletedAt: '2026-12-10T09:55:00.000Z' })],
         ['warmup-we-bench', 'a']]
     ])('%s', (label, sets, workoutExercises, expected) => {
@@ -308,7 +410,14 @@ describe('Workout metrics', () => {
         targetMinReps: 6,
         targetMaxReps: 8,
         restSeconds: 150,
-        completedAt: null
+        completedAt: null,
+        ...bilateral
+      })
+    })
+
+    it('copies the mode and the values of both sides without the checks', () => {
+      expect(buildAddedSet({ sets: [sidedSet(16, 8, 14, 6)] })).toMatchObject({
+        unilateral: true, weight: 16, reps: 8, rightWeight: 14, rightReps: 6, completedAt: null, leftCompletedAt: null, rightCompletedAt: null
       })
     })
 
@@ -321,7 +430,7 @@ describe('Workout metrics', () => {
         set({ setNumber: 3, weight: 0, reps: 0 })
       ]
       const expectedSet = fields => ({
-        planExerciseId: null, exerciseId: bench.id, targetWeight: null, targetMinReps: 8, targetMaxReps: 12, restSeconds: 180, completedAt: null, ...fields
+        planExerciseId: null, exerciseId: bench.id, targetWeight: null, targetMinReps: 8, targetMaxReps: 12, restSeconds: 180, completedAt: null, ...bilateral, ...fields
       })
 
       expect(buildAddedExercise(bench, history, 5)).toEqual({
@@ -399,6 +508,19 @@ describe('Workout metrics', () => {
       const sets = [set({ id: 's1', exerciseId: curls.id, weight: 12.5, reps: 12 }), set({ id: 's2', exerciseId: curls.id, weight: 10, reps: 15 })]
 
       expect(personalRecords(sets, history)).toEqual([{ exerciseId: curls.id, setId: 's1', type: 'REPS', weight: 12.5, reps: 12, delta: 2 }])
+    })
+
+    it('compares the weaker sides and only sets of the same mode', () => {
+      const unilateralHistory = [...history, sidedSet(16, 8, 14, 8)]
+
+      expect(personalRecords([sidedSet(20, 8, 14, 9, { id: 's1' })], unilateralHistory)).toEqual([
+        { exerciseId: curls.id, setId: 's1', type: 'REPS', weight: 14, reps: 9, delta: 1 }
+      ])
+      expect(personalRecords([sidedSet(20, 8, 16, 6, { id: 's1' })], unilateralHistory)).toEqual([
+        { exerciseId: curls.id, setId: 's1', type: 'WEIGHT', weight: 16, reps: 6, delta: 2 }
+      ])
+      // The history of the curls is bilateral
+      expect(personalRecords([sidedSet(20, 8, 20, 8)], history)).toEqual([])
     })
 
     it('finds no record for a worse or equal set, an exercise without history and sets without weight or reps', () => {

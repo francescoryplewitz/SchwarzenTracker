@@ -1,6 +1,7 @@
 <template>
-  <ui-card
-    :title="t('plans.detail.totalSets', setCount)"
+  <muscle-card
+    :set-count="totalSets(plan)"
+    :values="setsPerMuscleGroup(plan.exercises)"
     test-id="plan-muscles"
   >
     <template #badge>
@@ -11,45 +12,29 @@
         data-test="plan-kind"
       />
     </template>
-    <muscle-map
-      :labels="muscleLabels(t)"
-      :aria-label="t('plans.detail.muscleMap')"
-      :front-label="t('plans.detail.front')"
-      :back-label="t('plans.detail.backSide')"
-      :values="setsPerMuscleGroup(plan.exercises)"
-      show-legend
-      legend="bars"
-      :legend-title="t('plans.detail.setsPerMuscle')"
-      :legend-unit-label="t('plans.detail.setsUnit')"
-      :untrained-label="t('plans.detail.untrained')"
-      test-id="plan-muscle-map"
-    />
-  </ui-card>
+  </muscle-card>
 </template>
 
 <script>
-import { computed, defineComponent } from 'vue'
+import { defineComponent } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { UiCard, UiStatusBadge } from '@schwarzentracker/ui-kit'
+import { UiStatusBadge } from '@schwarzentracker/ui-kit'
 import { setsPerMuscleGroup } from '../../plans/planMetrics.js'
-import { muscleLabels } from '../exercises/exerciseOptions.js'
+import MuscleCard from '../display/muscleCard.vue'
 import { totalSets } from './planOptions.js'
-import MuscleMap from '../display/muscleMap.vue'
 
 export default defineComponent({
   name: 'PlanMuscleCard',
 
-  components: { UiCard, MuscleMap, UiStatusBadge },
+  components: { MuscleCard, UiStatusBadge },
 
   props: {
     plan: { type: Object, required: true }
   },
 
-  setup (props) {
+  setup () {
     const { t } = useI18n()
-    const setCount = computed(() => totalSets(props.plan))
-
-    return { t, setCount, muscleLabels, setsPerMuscleGroup }
+    return { t, setsPerMuscleGroup, totalSets }
   }
 })
 </script>

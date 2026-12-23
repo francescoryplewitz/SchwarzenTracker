@@ -18,7 +18,14 @@ describe('planOptions', () => {
     expect(targetsSummary(t, format, planExercise)).toBe('5 × 5 · 1:30 Pause')
   })
 
-  it('summarizes a plan with its muscle groups in list order', () => {
-    expect(planSummary(t, plan)).toBe('Eine Übung · ca. 10 min · Quadrizeps, Gesäß')
+  it('names an exercise trained one side at a time and leaves out the rest', () => {
+    const lunges = { sets: 3, minReps: 8, maxReps: 10, targetWeight: 16, restSeconds: null, unilateral: false, exercise: { ...exercise, laterality: 'UNILATERAL' } }
+
+    expect(targetsSummary(t, format, lunges)).toBe('Einseitig · 3 × 8–10 · 16 kg')
+    expect(targetsSummary(t, format, { ...lunges, unilateral: true, exercise: { ...exercise, laterality: 'BILATERAL' } })).toBe('3 × 8–10 · 16 kg · 1:30 Pause')
+  })
+
+  it('summarizes a plan with its exercises and sets', () => {
+    expect(planSummary(t, plan)).toBe('Eine Übung · 5 Sätze')
   })
 })

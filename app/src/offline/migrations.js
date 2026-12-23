@@ -143,5 +143,30 @@ export const migrations = [
         updatedAt TEXT NOT NULL
       )`
     ]
+  },
+  {
+    toVersion: 6,
+    statements: [
+      // How an exercise can be trained: BILATERAL, UNILATERAL or EITHER (then the plan exercise and the set decide)
+      "ALTER TABLE exercises ADD COLUMN laterality TEXT NOT NULL DEFAULT 'EITHER'",
+      'ALTER TABLE planExercises ADD COLUMN unilateral INTEGER NOT NULL DEFAULT 0',
+      // Unilateral set: weight and reps are the left side, completedAt is set once both sides are done;
+      // the side columns are null for a bilateral set
+      'ALTER TABLE workoutSets ADD COLUMN unilateral INTEGER NOT NULL DEFAULT 0',
+      'ALTER TABLE workoutSets ADD COLUMN rightWeight REAL',
+      'ALTER TABLE workoutSets ADD COLUMN rightReps INTEGER',
+      'ALTER TABLE workoutSets ADD COLUMN leftCompletedAt TEXT',
+      'ALTER TABLE workoutSets ADD COLUMN rightCompletedAt TEXT'
+    ]
+  },
+  {
+    toVersion: 7,
+    statements: [
+      // Texts and exact muscles of the system exercises (exercise catalog), empty for own exercises; the lists are JSON
+      "ALTER TABLE exercises ADD COLUMN summary TEXT NOT NULL DEFAULT ''",
+      "ALTER TABLE exercises ADD COLUMN searchTerms TEXT NOT NULL DEFAULT '[]'",
+      "ALTER TABLE exercises ADD COLUMN primaryMuscles TEXT NOT NULL DEFAULT '[]'",
+      "ALTER TABLE exercises ADD COLUMN secondaryMuscles TEXT NOT NULL DEFAULT '[]'"
+    ]
   }
 ]

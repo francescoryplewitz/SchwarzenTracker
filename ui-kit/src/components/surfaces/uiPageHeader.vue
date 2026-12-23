@@ -10,7 +10,7 @@
     >
       {{ eyebrow }}
     </div>
-    <!-- One row: start (e.g. back without nav capsule), large title, actions at the end -->
+    <!-- One row: start (e.g. back without nav capsule), large title, search, actions at the end -->
     <div class="ui-page-header__row">
       <div
         v-if="$slots.start"
@@ -25,6 +25,13 @@
       >
         {{ title }}
       </h1>
+      <div
+        v-if="$slots.search"
+        class="ui-page-header__search"
+        :data-test="`${testId}-search`"
+      >
+        <slot name="search" />
+      </div>
       <div
         v-if="$slots.end"
         class="ui-page-header__end"
@@ -88,6 +95,13 @@ export default defineComponent({
 
 .ui-page-header__end {
   margin-left: auto;
+}
+
+// Takes the room between title and actions
+.ui-page-header__search {
+  flex: 1;
+  min-width: 0;
+  margin-left: var(--ui-space-small);
 }
 
 .ui-page-header__eyebrow {

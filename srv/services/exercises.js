@@ -15,7 +15,7 @@ const visibleWhere = (userId) => ({ OR: [{ isSystem: true }, { createdById: user
 const recordInclude = (req) => ({
   translations: {
     where: { locale: getRequestLocale(req) },
-    select: { name: true, description: true }
+    select: { name: true, description: true, summary: true, searchTerms: true }
   },
   userFavorites: {
     where: { userId: req.user.id },
@@ -39,16 +39,21 @@ const toExerciseNoteRecord = (note) => ({
   updatedAt: note.updatedAt
 })
 
-// Only system exercises have translations, own exercises keep their stored name and description
+// Only system exercises have translations, own exercises keep their stored texts
 const toExerciseRecord = (exercise) => {
   const translation = exercise.translations[0] || exercise
   return {
     id: exercise.id,
     name: translation.name,
     description: translation.description,
+    summary: translation.summary,
+    searchTerms: translation.searchTerms,
     muscleGroups: exercise.muscleGroups,
+    primaryMuscles: exercise.primaryMuscles,
+    secondaryMuscles: exercise.secondaryMuscles,
     category: exercise.category,
     equipment: exercise.equipment,
+    laterality: exercise.laterality,
     videoUrl: exercise.videoUrl,
     recommendedRestSeconds: exercise.recommendedRestSeconds,
     isSystem: exercise.isSystem,

@@ -31,9 +31,9 @@ describe('PlanMuscleCard', () => {
 
     expect(text('[data-test="plan-muscles-title"]')).toBe('5 Sätze')
     expect(query('[data-test="plan-kind"]')).toBe(null)
-    expect(text('[data-test="plan-muscle-map-legend-title"]')).toBe('Sätze je Muskelgruppe')
-    expect(text('[data-test="plan-muscle-map-legend-QUADS"]')).toContain('Quadrizeps')
-    expect(text('[data-test="plan-muscle-map-legend-QUADS"]')).toContain('2')
+    expect(text('[data-test="plan-muscles-map-legend-title"]')).toBe('Sätze je Muskelgruppe')
+    expect(text('[data-test="plan-muscles-map-legend-QUADS"]')).toContain('Quadrizeps')
+    expect(text('[data-test="plan-muscles-map-legend-QUADS"]')).toContain('2')
   })
 
   it('marks an own plan', async () => {

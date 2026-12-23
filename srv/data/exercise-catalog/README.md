@@ -1,13 +1,13 @@
 # Übungskatalog
 
-Sammlung aller Kraftübungen für die System-Übungen der App. Der Katalog ist noch nicht an `prisma/schema.prisma` gekoppelt; er wird später über den Seed (`srv/data/seed/exercises.js`) eingespielt, sobald Schema und Unilateral-Feature nachgezogen sind.
+Sammlung aller Kraftübungen für die System-Übungen der App. `npm run db:seed` spielt ihn ein (`srv/data/seed/exercises.js`), der Serverstart nie. Ein geänderter Eintrag aktualisiert die Übung mit demselben `key`, ein neuer legt sie an. Ein entfernter Eintrag löscht nichts. `sources` bleibt nur hier.
 
 ## Entscheidungen (Owner 2026-12-13)
 
 - Umfang: nur Kraftübungen (Geräte, freie Gewichte, Kabel, Körpergewicht, Bänder). Kein Dehnen, keine Mobilität, kein Cardio, keine Plyometrie, kein Olympisches Gewichtheben, kein Strongman.
 - Unilateral ist eine Eigenschaft der Übung (`laterality`). Eine eigene Übung gibt es nur, wenn die einseitige Ausführung grundlegend anders ist (z. B. Bulgarian Split Squat, einarmiges Kurzhantelrudern auf der Bank).
 - Texte sind selbst geschrieben, auf Deutsch und Englisch. Nichts wird aus Quellen kopiert; die Quellen dienen nur als Bestandsliste und zur fachlichen Prüfung.
-- Feinere Muskel- und Equipment-Einteilung als das heutige Schema; das Schema zieht später nach.
+- Muskeln feiner als die Muskelgruppen der App: Die App zeigt die genauen Muskeln an der Übung, Figur, Filter und Statistik nutzen die daraus abgeleiteten Muskelgruppen (Haupt- und mitarbeitende Muskeln).
 
 ## Quellen
 
@@ -38,7 +38,7 @@ Eine JSON-Datei je Gruppe, die Gruppe ergibt sich aus dem ersten Eintrag in `pri
 | `calves.json` | CALVES |
 | `neck.json` | NECK |
 
-Prüfen: `node docs/exercise-catalog/check-catalog.js`
+Die Regeln prüft `test/unit/exercise-catalog.js` (`npm run test:ci`).
 
 ## Eintrag
 
@@ -61,7 +61,7 @@ Prüfen: `node docs/exercise-catalog/check-catalog.js`
 
 | Feld | Regel |
 | --- | --- |
-| `key` | kebab-case, eindeutig über alle Dateien, stabil (wird später zur Seed-Identität); besteht aus denselben Wörtern wie `name.en` |
+| `key` | kebab-case, eindeutig über alle Dateien, stabil (Seed-Identität, `Exercise.catalogKey`); besteht aus denselben Wörtern wie `name.en` |
 | `name` | Deutsch so, wie man es im Studio sagt, nach dem Muster `Übung Zusatz (Gerät)`: Gerät am Ende in Klammern, aber nur, wenn es dieselbe Übung auch mit anderem Gerät gibt (`Bizepscurl (Kurzhantel)`, aber `Zottman Curl`), Griff, Position oder Bank davor ohne Klammer. Gerätenamen wie in der Equipment-Tabelle (`Kabelzug`, `Band`, `Schlingentrainer`). Englisch in Satzschreibung |
 | `searchTerms` | weitere Begriffe je Sprache, unter denen die Übung gesucht wird: Synonyme, Studio-Jargon, Abkürzungen (`RDL`, `OHP`), im Deutschen auch die gängigen englischen Namen. Nur Begriffe, die genau diese Übung meinen; keine Muskel- oder Gerätenamen allein, nichts, was schon wörtlich im Namen steht. Darf leer sein, höchstens 6 je Sprache |
 | `summary` | genau ein Satz: Ziel der Übung und Hauptmuskeln |
@@ -93,13 +93,13 @@ Abwechselnde Ausführung (z. B. alternierende Curls) ist keine eigene Übung und
 
 ## Muskeln
 
-| Wert | Deutsch | heutiges Schema (`MuscleGroup`) |
+| Wert | Deutsch | Muskelgruppe (`MuscleGroup`) |
 | --- | --- | --- |
 | CHEST | Brust | CHEST |
 | FRONT_DELTS | vordere Schulter | SHOULDERS |
 | SIDE_DELTS | seitliche Schulter | SHOULDERS |
 | REAR_DELTS | hintere Schulter | SHOULDERS |
-| ROTATOR_CUFF | Rotatorenmanschette (Innen- und Außenrotation) | – (neu) |
+| ROTATOR_CUFF | Rotatorenmanschette (Innen- und Außenrotation) | SHOULDERS |
 | LATS | Latissimus | BACK |
 | UPPER_BACK | oberer Rücken (Rhomboiden, mittlerer Trapez) | BACK |
 | TRAPS | oberer Trapez (Nacken) | BACK |
@@ -109,31 +109,31 @@ Abwechselnde Ausführung (z. B. alternierende Curls) ist keine eigene Übung und
 | FOREARMS | Unterarme | FOREARMS |
 | ABS | gerader Bauch | ABS |
 | OBLIQUES | seitlicher Bauch | OBLIQUES |
-| HIP_FLEXORS | Hüftbeuger | – (neu) |
+| HIP_FLEXORS | Hüftbeuger | ABS |
 | QUADS | Oberschenkel vorne | QUADS |
 | HAMSTRINGS | Oberschenkel hinten | HAMSTRINGS |
 | GLUTES | Gesäß | GLUTES |
-| ABDUCTORS | Abduktoren (Hüftaußenseite) | – (neu) |
-| ADDUCTORS | Adduktoren (Oberschenkelinnenseite) | – (neu) |
+| ABDUCTORS | Abduktoren (Hüftaußenseite) | GLUTES |
+| ADDUCTORS | Adduktoren (Oberschenkelinnenseite) | GLUTES |
 | CALVES | Waden | CALVES |
-| NECK | Nacken (Halsmuskulatur) | – (neu) |
+| NECK | Nacken (Halsmuskulatur) | BACK |
 
 ## Equipment
 
-| Wert | Deutsch | heutiges Schema (`Equipment`) |
-| --- | --- | --- |
-| BARBELL | Langhantel | BARBELL |
-| EZ_BAR | SZ-Stange | – (neu) |
-| TRAP_BAR | Trap-Bar | – (neu) |
-| DUMBBELL | Kurzhantel | DUMBBELL |
-| KETTLEBELL | Kettlebell | KETTLEBELL |
-| CABLE | Kabelzug | CABLE |
-| MACHINE | Maschine (Steckgewicht oder Scheiben) | MACHINE |
-| SMITH_MACHINE | Multipresse | – (neu) |
-| LANDMINE | Landmine | – (neu) |
-| BODYWEIGHT | Körpergewicht (inkl. Klimmzugstange, Dipbarren, Bank) | BODYWEIGHT |
-| BAND | Widerstandsband | BAND |
-| SUSPENSION | Schlingentrainer | – (neu) |
-| PLATE | Hantelscheibe | – (neu) |
-| STABILITY_BALL | Gymnastikball | – (neu) |
-| OTHER | sonstiges Kleingerät (Bauchroller, Handtrainer, Unterarmroller, Nackengeschirr) | OTHER |
+| Wert | Deutsch |
+| --- | --- |
+| BARBELL | Langhantel |
+| EZ_BAR | SZ-Stange |
+| TRAP_BAR | Trap-Bar |
+| DUMBBELL | Kurzhantel |
+| KETTLEBELL | Kettlebell |
+| CABLE | Kabelzug |
+| MACHINE | Maschine (Steckgewicht oder Scheiben) |
+| SMITH_MACHINE | Multipresse |
+| LANDMINE | Landmine |
+| BODYWEIGHT | Körpergewicht (inkl. Klimmzugstange, Dipbarren, Bank) |
+| BAND | Widerstandsband |
+| SUSPENSION | Schlingentrainer |
+| PLATE | Hantelscheibe |
+| STABILITY_BALL | Gymnastikball |
+| OTHER | sonstiges Kleingerät (Bauchroller, Handtrainer, Unterarmroller, Nackengeschirr) |

@@ -5,6 +5,7 @@
     :close-label="t('exercises.close')"
     test-id="exercise-picker-sheet"
     @update:model-value="$emit('update:modelValue', $event)"
+    @hide="$emit('hide')"
   >
     <ui-search-bar
       v-model="search"
@@ -20,6 +21,7 @@
         :key="exercise.id"
         :label="exercise.name"
         :description="exercise.muscleGroups.map(key => t(`muscleGroups.${key}`)).join(', ')"
+        wrap
         :icon="icons.action.add"
         :test-id="`exercise-picker-row-${exercise.id}`"
         @click="pick(exercise)"
@@ -40,8 +42,9 @@ import { computed, defineComponent, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { UiEmptyState, UiListGroup, UiListRow, UiSearchBar, UiSheet, icons } from '@schwarzentracker/ui-kit'
 import { listExercises } from '../../exercises/exerciseStore.js'
+import { matchesSearch } from './exerciseFilters.js'
 
-// Choice of one exercise of the library (plan: add a plan exercise, workout: add an exercise): search by name,
+// Choice of one exercise of the library (plan: add a plan exercise, workout: add an exercise): search by name and search terms,
 // tapping a row closes the sheet and hands the exercise over with `pick`; the caller adds it
 export default defineComponent({
   name: 'ExercisePickerSheet',
@@ -55,7 +58,7 @@ export default defineComponent({
     excludedIds: { type: Array, default: () => [] }
   },
 
-  emits: ['update:modelValue', 'pick'],
+  emits: ['update:modelValue', 'pick', 'hide'],
 
   setup (props, { emit }) {
     const { t } = useI18n()
@@ -64,7 +67,7 @@ export default defineComponent({
     let picked = false
 
     const visibleExercises = computed(() => exercises.value.filter(exercise =>
-      !props.excludedIds.includes(exercise.id) && exercise.name.toLowerCase().includes(search.value.trim().toLowerCase())))
+      !props.excludedIds.includes(exercise.id) && matchesSearch(exercise, search.value)))
 
     // The library may have changed since the last opening (new own exercise)
     watch(() => props.modelValue, async (open) => {

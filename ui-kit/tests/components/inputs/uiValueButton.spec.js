@@ -36,6 +36,11 @@ describe('UiValueButton', () => {
     expect(mountButton({ plain: true }).classes()).toContain('ui-value-button--plain')
   })
 
+  it('drops minimum width and padding with compact', () => {
+    expect(mountButton().classes()).not.toContain('ui-value-button--compact')
+    expect(mountButton({ size: 'large', plain: true, compact: true }).classes()).toContain('ui-value-button--compact')
+  })
+
   it('emits click', async () => {
     const wrapper = mountButton({ testId: 'set-weight' })
 
@@ -58,5 +63,10 @@ describe('UiValueButton', () => {
     await sample.trigger('click')
 
     expect(wrapper.emitted('click')).toBeUndefined()
+  })
+
+  it('shows a static value without capsule', () => {
+    expect(mountButton({ static: true, plain: true }).classes()).toEqual(
+      expect.arrayContaining(['ui-value-button--static', 'ui-value-button--plain']))
   })
 })

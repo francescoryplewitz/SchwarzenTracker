@@ -5,6 +5,7 @@ const { WORKOUT_STATUSES, WORKOUT_DAY_TYPES } = require('../../../srv/constants/
 
 const isString = (v) => typeof v === 'string'
 const isNumber = (v) => typeof v === 'number'
+const isBoolean = (v) => typeof v === 'boolean'
 const isOptionalString = (v) => v === null || typeof v === 'string'
 const isOptionalNumber = (v) => v === null || typeof v === 'number'
 
@@ -23,6 +24,11 @@ const workoutSetRecordMatcher = {
   targetMaxReps: isNumber,
   restSeconds: isNumber,
   completedAt: isOptionalString,
+  unilateral: isBoolean,
+  rightWeight: isOptionalNumber,
+  rightReps: isOptionalNumber,
+  leftCompletedAt: isOptionalString,
+  rightCompletedAt: isOptionalString,
   updatedAt: isString
 }
 

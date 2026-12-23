@@ -16,6 +16,16 @@ async function openAtVersion (name, toVersion) {
   return connection
 }
 
+const insert = (table, record) => [
+  `INSERT INTO ${table} (${Object.keys(record).join(', ')}) VALUES (${Object.keys(record).map(() => '?').join(', ')})`, Object.values(record)
+]
+const planExercise = {
+  id: 'pe', planId: 'plan', exerciseId: 'bench', dayType: 'A', sortOrder: 0, sets: 3, minReps: 8, maxReps: 12, targetWeight: 80, restSeconds: 120, notes: null, updatedAt: 'now'
+}
+const set = {
+  id: 'set', workoutId: 'workout', planExerciseId: 'pe', exerciseId: 'bench', setNumber: 1, sortOrder: 0, weight: 80, reps: 8, targetWeight: 80, targetMinReps: 8, targetMaxReps: 12, restSeconds: 120, completedAt: null, updatedAt: 'now'
+}
+
 describe('Offline database', () => {
   // Runs first, before any other test of this file opened the connection
   it('opens the still registered connection again after a failed open', async () => {
@@ -30,43 +40,35 @@ describe('Offline database', () => {
     expect(await openDatabase()).toBe(await openDatabase())
   })
 
-  it('applies the migrations up to version 5', async () => {
+  it('applies the migrations up to version 7', async () => {
     const [{ user_version: version }] = await queryRows('PRAGMA user_version')
 
-    expect(version).toBe(5)
+    expect(version).toBe(7)
     expect(await columnsOf('outbox')).toEqual(['id', 'seq', 'kind', 'entityId', 'payload', 'state', 'errorStatus', 'createdAt', 'errorCode', 'parentId'])
     expect(await columnsOf('kv')).toEqual(['key', 'value', 'updatedAt'])
     expect(await columnsOf('exercises')).toEqual([
       'id', 'name', 'description', 'category', 'equipment', 'videoUrl', 'recommendedRestSeconds',
-      'isSystem', 'isFavorite', 'forkedFromId', 'createdById', 'updatedAt', 'executionFeedback'
+      'isSystem', 'isFavorite', 'forkedFromId', 'createdById', 'updatedAt', 'executionFeedback', 'laterality',
+      'summary', 'searchTerms', 'primaryMuscles', 'secondaryMuscles'
     ])
     expect(await columnsOf('exerciseMuscleGroups')).toEqual(['exerciseId', 'muscleGroup'])
     expect(await columnsOf('plans')).toEqual(['id', 'name', 'description', 'isSystem', 'isFavorite', 'createdById', 'updatedAt'])
     expect(await columnsOf('planExercises')).toEqual([
       'id', 'planId', 'exerciseId', 'dayType', 'sortOrder', 'sets', 'minReps', 'maxReps', 'targetWeight', 'restSeconds', 'notes', 'updatedAt',
-      'warmupRestSeconds'
+      'warmupRestSeconds', 'unilateral'
     ])
     expect(await columnsOf('workouts')).toEqual([
       'id', 'planId', 'planName', 'dayType', 'status', 'startedAt', 'completedAt', 'pausedAt', 'totalPausedMs', 'updatedAt'
     ])
     expect(await columnsOf('workoutSets')).toEqual([
       'id', 'workoutId', 'planExerciseId', 'exerciseId', 'setNumber', 'sortOrder', 'weight', 'reps', 'targetWeight', 'targetMinReps',
-      'targetMaxReps', 'restSeconds', 'completedAt', 'updatedAt'
+      'targetMaxReps', 'restSeconds', 'completedAt', 'updatedAt', 'unilateral', 'rightWeight', 'rightReps', 'leftCompletedAt', 'rightCompletedAt'
     ])
     expect(await columnsOf('exerciseNotes')).toEqual(['id', 'exerciseId', 'note', 'createdAt', 'updatedAt'])
     expect(await columnsOf('workoutExercises')).toEqual(['id', 'workoutId', 'exerciseId', 'warmupRestSeconds', 'warmupCompletedAt', 'updatedAt'])
   })
 
   it('keeps the data of version 4 when it migrates to version 5', async () => {
-    const planExercise = {
-      id: 'pe', planId: 'plan', exerciseId: 'bench', dayType: 'A', sortOrder: 0, sets: 3, minReps: 8, maxReps: 12, targetWeight: 80, restSeconds: 120, notes: null, updatedAt: 'now'
-    }
-    const set = {
-      id: 'set', workoutId: 'workout', planExerciseId: 'pe', exerciseId: 'bench', setNumber: 1, sortOrder: 0, weight: 80, reps: 8, targetWeight: 80, targetMinReps: 8, targetMaxReps: 12, restSeconds: 120, completedAt: null, updatedAt: 'now'
-    }
-    const insert = (table, record) => [
-      `INSERT INTO ${table} (${Object.keys(record).join(', ')}) VALUES (${Object.keys(record).map(() => '?').join(', ')})`, Object.values(record)
-    ]
     const old = await openAtVersion('migrationToVersion5', 4)
     await old.run(...insert('planExercises', planExercise))
     await old.run(...insert('workoutSets', set))
@@ -77,6 +79,41 @@ describe('Offline database', () => {
     expect((await migrated.query('SELECT * FROM planExercises')).values).toEqual([{ ...planExercise, warmupRestSeconds: null }])
     expect((await migrated.query('SELECT * FROM workoutSets')).values).toEqual([set])
     expect((await migrated.query('SELECT * FROM workoutExercises')).values).toEqual([])
+  })
+
+  it('keeps the data of version 5 as bilateral when it migrates to version 6', async () => {
+    const exercise = {
+      id: 'bench', name: 'Bankdrücken', description: '', category: 'COMPOUND', equipment: 'BARBELL', videoUrl: null, recommendedRestSeconds: 180, isSystem: 0, isFavorite: 1, forkedFromId: null, createdById: 1, updatedAt: 'now', executionFeedback: 'POSITIVE'
+    }
+    const storedPlanExercise = { ...planExercise, warmupRestSeconds: 60 }
+    const completedSet = { ...set, completedAt: '2026-12-10T10:00:00.000Z' }
+    const old = await openAtVersion('migrationToVersion6', 5)
+    await old.run(...insert('exercises', exercise))
+    await old.run(...insert('planExercises', storedPlanExercise))
+    await old.run(...insert('workoutSets', completedSet))
+
+    const migrated = await openAtVersion('migrationToVersion6', 6)
+
+    expect((await migrated.query('PRAGMA user_version')).values).toEqual([{ user_version: 6 }])
+    expect((await migrated.query('SELECT * FROM exercises')).values).toEqual([{ ...exercise, laterality: 'EITHER' }])
+    expect((await migrated.query('SELECT * FROM planExercises')).values).toEqual([{ ...storedPlanExercise, unilateral: 0 }])
+    expect((await migrated.query('SELECT * FROM workoutSets')).values).toEqual([
+      { ...completedSet, unilateral: 0, rightWeight: null, rightReps: null, leftCompletedAt: null, rightCompletedAt: null }
+    ])
+  })
+
+  it('keeps the exercises of version 6 without catalog data when it migrates to version 7', async () => {
+    const exercise = {
+      id: 'bench', name: 'Bankdrücken', description: '', category: 'COMPOUND', equipment: 'BARBELL', videoUrl: null, recommendedRestSeconds: 180, isSystem: 0, isFavorite: 1, forkedFromId: null, createdById: 1, updatedAt: 'now', executionFeedback: null, laterality: 'BILATERAL'
+    }
+    const old = await openAtVersion('migrationToVersion7', 6)
+    await old.run(...insert('exercises', exercise))
+
+    const migrated = await openAtVersion('migrationToVersion7', 7)
+
+    expect((await migrated.query('SELECT * FROM exercises')).values).toEqual([
+      { ...exercise, summary: '', searchTerms: '[]', primaryMuscles: '[]', secondaryMuscles: '[]' }
+    ])
   })
 
   it('reads the rows a statement wrote', async () => {

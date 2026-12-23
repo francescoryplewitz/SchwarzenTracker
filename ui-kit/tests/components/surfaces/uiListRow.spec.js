@@ -38,6 +38,12 @@ describe('UiListRow', () => {
     expect(wrapper.find('[data-test="bench-chevron"]').classes()).toContain(icons.navigation.chevronRight)
   })
 
+  it('renders the start slot before the text', () => {
+    const wrapper = mountRow({ label: 'Push Day' }, { slots: { start: '<i data-test="figure" />' } })
+
+    expect(wrapper.find('[data-test="figure"]').element.nextElementSibling.classList).toContain('ui-list-row__text')
+  })
+
   it('shows the number in the icon field instead of an icon', () => {
     const wrapper = mountRow({ number: 2, icon: icons.tracker.exercise, testId: 'plan-exercise' })
 
@@ -56,14 +62,14 @@ describe('UiListRow', () => {
     expect(wrapper.find('.ui-list-row__heading [data-test="own"]').exists()).toBe(true)
   })
 
-  it('cuts the description off by default and wraps it with wrap', () => {
+  it('cuts label and description off by default and wraps them with wrap', () => {
     const description = 'Zwei Oberkörper-Tage im Wechsel: A schwer, B mit mehr Wiederholungen.'
 
-    expect(mountRow({ description }).find('[data-test="ui-list-row-description"]').classes()).not.toContain('ui-list-row__description--wrap')
+    expect(mountRow({ description }).classes()).not.toContain('ui-list-row--wrap')
 
     const wrapper = mountRow({ label: 'Beschreibung', description, wrap: true })
 
-    expect(wrapper.find('[data-test="ui-list-row-description"]').classes()).toContain('ui-list-row__description--wrap')
+    expect(wrapper.classes()).toContain('ui-list-row--wrap')
     expect(wrapper.find('[data-test="ui-list-row-description"]').text()).toBe(description)
   })
 

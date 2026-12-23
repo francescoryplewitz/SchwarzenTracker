@@ -1,8 +1,15 @@
 <template>
-  <ui-app-page
-    :title="t('plans.title')"
-    :subtitle="t('plans.count', { shown: visiblePlans.length, total: plans.length })"
-  >
+  <ui-app-page :title="t('plans.title')">
+    <template #search>
+      <ui-search-bar
+        v-model="search"
+        :placeholder="t('plans.search')"
+        :filter-label="t('plans.filters.title')"
+        :filter-count="chips.length"
+        test-id="plans-search"
+        @filter="filterOpen = true"
+      />
+    </template>
     <template #actions>
       <ui-icon-button
         :label="t('plans.create.title')"
@@ -12,14 +19,6 @@
       />
     </template>
     <unsent-notice />
-    <ui-search-bar
-      v-model="search"
-      :placeholder="t('plans.search')"
-      :filter-label="t('plans.filters.title')"
-      :filter-count="chips.length"
-      test-id="plans-search"
-      @filter="filterOpen = true"
-    />
     <ui-inline-group
       v-if="chips.length > 0"
       test-id="plans-chips"
