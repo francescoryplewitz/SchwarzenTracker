@@ -17,6 +17,7 @@ import { deleteExercise, getExercise, patchExercise } from '../../src/exercises/
 import { failedCount, refreshFailedCount } from '../../src/outbox/unsentEntries.js'
 import { icons } from '@schwarzentracker/ui-kit'
 import { mountWithQuasar } from '../setup/mountWithQuasar.js'
+import '../setup/signedIn.js'
 
 const [systemExercise, ownExercise] = exerciseSnapshot
 

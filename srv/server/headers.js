@@ -57,7 +57,7 @@ const registerCors = (app) => {
         callback(null, false)
       }
     },
-    allowedHeaders: ['Origin', 'X-Requested-With', 'Content-Type', 'Accept', APP_CONTRACT.HEADER],
+    allowedHeaders: ['Origin', 'X-Requested-With', 'Content-Type', 'Accept', 'Authorization', APP_CONTRACT.HEADER],
     methods: ['GET', 'HEAD', 'PUT', 'PATCH', 'POST', 'DELETE'],
     preflightContinue: false,
     optionsSuccessStatus: 204

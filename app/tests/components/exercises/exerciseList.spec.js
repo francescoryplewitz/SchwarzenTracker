@@ -14,6 +14,7 @@ import { listEntries } from '../../../src/offline/outbox.js'
 import { stopSync, syncNow } from '../../../src/offline/sync.js'
 import { getExercise, listExercises } from '../../../src/exercises/exerciseStore.js'
 import { mountWithQuasar } from '../../setup/mountWithQuasar.js'
+import '../../setup/signedIn.js'
 
 const [systemExercise, ownExercise] = exerciseSnapshot
 

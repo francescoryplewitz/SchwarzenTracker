@@ -32,6 +32,35 @@ model User {
 
   // Workout relations
   workouts       Workout[]
+
+  // Authentication
+  logins         UserLogin[]
+  sessions       UserSession[]
+}
+
+// Account at Apple or Google that signs in as this user; subject is the "sub" of the provider
+model UserLogin {
+  id        String   @id @default(uuid())
+  userId    Int
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  provider  String
+  subject   String
+  createdAt DateTime @default(now())
+
+  @@unique([provider, subject])
+  @@index([userId])
+}
+
+// Signed-in device; only the SHA-256 of the session key is stored
+model UserSession {
+  id         String   @id @default(uuid())
+  userId     Int
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  keyHash    String   @unique
+  createdAt  DateTime @default(now())
+  lastUsedAt DateTime @default(now())
+
+  @@index([userId])
 }
 
 // ============================================

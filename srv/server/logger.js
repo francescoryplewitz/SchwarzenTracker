@@ -1,6 +1,13 @@
+// Login data and names must never reach the logs
+const SECRET_FIELDS = ['idToken', 'nonce', 'authorizationCode', 'sessionKey', 'firstName', 'lastName', 'email']
+
 function processTextObject (text) {
   const copy = {}
   for (const key in text) {
+    if (SECRET_FIELDS.includes(key)) {
+      copy[key] = '[redacted]'
+      continue
+    }
     const value = text[key]
     const type = typeof text[key]
 

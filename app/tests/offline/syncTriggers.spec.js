@@ -106,6 +106,20 @@ describe('Offline sync triggers', () => {
     expect(loadMe).not.toHaveBeenCalled()
   })
 
+  it('syncs once per trigger after the sync was stopped and started again', async () => {
+    await stopSync()
+    await startSync()
+    await expectBackgroundSync()
+    loadMe.mockClear()
+    lastSyncedAt.value = null
+
+    fireAppResume()
+
+    await expectBackgroundSync()
+    await settle()
+    expect(loadMe).toHaveBeenCalledOnce()
+  })
+
   it('logs a failed background sync instead of rejecting', async () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
     loadMe.mockRejectedValueOnce(new Error('Network Error'))

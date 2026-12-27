@@ -13,6 +13,7 @@ import { stopSync, syncNow } from '../../src/offline/sync.js'
 import { getExercise, patchExercise } from '../../src/exercises/exerciseStore.js'
 import { refreshFailedCount } from '../../src/outbox/unsentEntries.js'
 import { mountWithQuasar } from '../setup/mountWithQuasar.js'
+import '../setup/signedIn.js'
 
 const [systemExercise, ownExercise, otherSystemExercise] = exerciseSnapshot
 

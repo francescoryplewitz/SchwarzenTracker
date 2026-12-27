@@ -11,8 +11,8 @@
 //                                          the sender sends the request and stores the server response itself.
 //                                          Resolved → entry deleted; rejected → judged by error.request and error.response?.status
 // flushOutbox()                            sends pending entries in seq order (called by the sync only):
-//                                          request without response (network, timeout), 401, 426 or 429 → stops and rethrows,
-//                                          the entry stays pending;
+//                                          request without response (network, timeout), aborted request, 401, 426 or 429 →
+//                                          stops and rethrows, the entry stays pending;
 //                                          5xx or 408 → entry stays pending, later entries of the entity and of its children
 //                                          wait for the next sync; a held child holds its parent (and so all its siblings) too;
 //                                          other 4xx or an error without request (code, SQLite) → entry failed with errorStatus
@@ -98,7 +98,8 @@ export async function hasSendableEntries () {
 
 async function handleSendError (error, row, heldEntityIds) {
   const status = error.response?.status
-  if ((error.request != null && status == null) || stopStatuses.includes(status)) {
+  // A request aborted before it was sent (sign-out) carries no request
+  if ((error.request != null && status == null) || error.code === 'ERR_CANCELED' || stopStatuses.includes(status)) {
     throw error
   }
   // A held child holds its parent too, so no later write of the parent (e.g. an order) overtakes the child

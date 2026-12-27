@@ -12,6 +12,9 @@ const secrets = {
     port: process.env.DB_PORT,
     database: process.env.DB_DATABASE
   },
+  appleKeyId: process.env.APPLE_KEY_ID,
+  appleSignInKey: process.env.APPLE_SIGN_IN_KEY,
+  googleClientId: process.env.GOOGLE_CLIENT_ID,
   domain: process.env.DOMAIN,
   stage: process.env.STAGE
 }

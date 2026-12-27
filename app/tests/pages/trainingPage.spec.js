@@ -16,6 +16,7 @@ import { refreshFailedCount } from '../../src/outbox/unsentEntries.js'
 import { getPlan } from '../../src/plans/planStore.js'
 import { getWorkout, patchWorkoutSet, pauseWorkout, startWorkout } from '../../src/workouts/workoutStore.js'
 import { mountWithQuasar } from '../setup/mountWithQuasar.js'
+import '../setup/signedIn.js'
 
 const [abandonedPush, completedUpperA, completedWithoutPlan] = workoutSnapshot
 const [systemPlan, ownPlan] = planSnapshot

@@ -1,4 +1,4 @@
-// Session of the current user: "me" from the kv store and the profile language.
+// The current user: "me" from the kv store and the profile language.
 // The sync loads me through the loader below and stores it in kv 'me'; this module only reads it.
 import { ref, watch } from 'vue'
 import { api } from '../api/client.js'
@@ -25,7 +25,7 @@ export async function refreshCurrentUser () {
 
 watch(lastSyncedAt, refreshCurrentUser)
 
-// App start: show the stored user at once (offline too), then sync
+// App start with a session and after every sign-in: show the stored user at once (offline too), then sync
 export async function startSession () {
   await refreshCurrentUser()
   await startSync()

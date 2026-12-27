@@ -75,7 +75,8 @@ describe('resource related tests', () => {
 ### API Prefix
 
 - All JSON routes live under `/api`, so integration tests call `server.setService('/api')` once in `before`.
-- Only the OIDC routes (`/login`, `/callback`, `/logout`) and the test-only `/shutdown` route are at the root.
+- Only the test-only `/shutdown` route is at the root.
+- `test/identity-provider.js` stands in for Apple and Google (port of the backend + 1): it serves the signing keys and signs ID tokens, so the real token check runs without internet.
 
 ### Error Assertions
 

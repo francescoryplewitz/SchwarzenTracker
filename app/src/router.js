@@ -1,4 +1,6 @@
 import { createRouter, createWebHashHistory } from 'vue-router'
+import { session } from './session/session.js'
+import StartPage from './pages/startPage.vue'
 import ProfilePage from './pages/profilePage.vue'
 import ExercisesPage from './pages/exercisesPage.vue'
 import ExerciseDetailPage from './pages/exerciseDetailPage.vue'
@@ -11,6 +13,8 @@ import StatisticsPage from './pages/statisticsPage.vue'
 
 export const routes = [
   { path: '/', redirect: '/training' },
+  // Signed out, this is the only page; it fills the screen without the elements of the app frame
+  { path: '/start', name: 'start', component: StartPage, meta: { signedOut: true } },
   { path: '/training', name: 'training', component: TrainingPage },
   // Detail pages hide the nav pill and have their own bar
   { path: '/training/workouts/:id', name: 'workout', component: WorkoutPage, props: true, meta: { hideNav: true } },
@@ -47,8 +51,17 @@ export const scrollBehavior = async (to, from, savedPosition) => {
   return savedPosition
 }
 
+const guardSession = (to) => {
+  if (session.value == null) {
+    return to.meta.signedOut ? true : '/start'
+  }
+  return to.meta.signedOut ? '/training' : true
+}
+
 export function createAppRouter (history) {
-  return createRouter({ history, routes, scrollBehavior })
+  const router = createRouter({ history, routes, scrollBehavior })
+  router.beforeEach(guardSession)
+  return router
 }
 
 export const router = createAppRouter(createWebHashHistory())

@@ -31,6 +31,10 @@ const applyWorktreeOverrides = (env) => {
   env.port = Number(process.env.PORT)
   env.url = process.env.WT_APP_URL
   env.db.schema = process.env.WT_DB_SCHEMA
+  if (ENV !== 'test') return
+  // The tests run their own stand-in for Apple and Google next to the backend
+  env.appleUrl = `http://localhost:${env.port + 1}`
+  env.googleKeysUrl = `${env.appleUrl}/google/keys`
 }
 parsePrivateSecrets(config[ENV])
 applyWorktreeOverrides(config[ENV])

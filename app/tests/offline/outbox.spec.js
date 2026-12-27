@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { CanceledError } from 'axios'
 import { failStatementsStartingWith } from '../mocks/capacitor/sqlite.js'
 import { queryRows } from '../../src/offline/database.js'
 import { setValue } from '../../src/offline/kvStore.js'
@@ -38,6 +39,9 @@ async function testSender (entry) {
   const status = statuses[label]
   if (status === 'network') {
     throw networkError()
+  }
+  if (status === 'aborted') {
+    throw new CanceledError()
   }
   if (status != null) {
     throw httpError(status, codes[label])
@@ -163,6 +167,7 @@ describe('Offline outbox', () => {
 
     it.each([
       ['no response', 'network'],
+      ['an abort before it was sent', 'aborted'],
       ['401', 401],
       ['426', 426],
       ['429', 429]

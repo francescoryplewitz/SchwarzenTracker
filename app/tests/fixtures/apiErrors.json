@@ -1,5 +1,8 @@
 {
   "authenticationRequired": { "code": "AUTHENTICATION_REQUIRED", "message": "Authentication required" },
+  "loginFailed": { "code": "LOGIN_FAILED", "message": "Login failed" },
+  "loginUnavailable": { "code": "LOGIN_UNAVAILABLE", "message": "Login provider not reachable" },
+  "accountDeletionForbidden": { "code": "FORBIDDEN", "message": "Apple login required" },
   "appContractUnsupported": { "code": "APP_CONTRACT_UNSUPPORTED", "message": "App contract version not supported" },
   "localeValidationFailed": { "code": "VALIDATION_FAILED", "message": "Validation failed", "fieldErrors": { "locale": "INVALID_OPTION" } },
   "exerciseInUse": { "code": "EXERCISE_IN_USE", "message": "Exercise is in use" },

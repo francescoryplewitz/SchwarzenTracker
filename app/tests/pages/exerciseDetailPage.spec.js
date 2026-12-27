@@ -15,6 +15,7 @@ import { stopSync, syncNow } from '../../src/offline/sync.js'
 import { getExercise } from '../../src/exercises/exerciseStore.js'
 import { addPlanExercise, getPlan } from '../../src/plans/planStore.js'
 import { mountWithQuasar } from '../setup/mountWithQuasar.js'
+import '../setup/signedIn.js'
 
 const [systemExercise, ownExercise] = exerciseSnapshot
 const [systemPlan, , emptyPlan] = planSnapshot

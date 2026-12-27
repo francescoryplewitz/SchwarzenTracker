@@ -145,6 +145,15 @@ describe('Offline database', () => {
     expect(await queryRows('SELECT * FROM kv')).toEqual([])
     expect(await queryRows('SELECT * FROM outbox')).toEqual([])
   })
+
+  it('keeps on clearAll that this device already asked for exact alarms', async () => {
+    await setValue('me', { id: 1 })
+    await setValue('exactAlarmAsked', true)
+
+    await clearAll()
+
+    expect(await queryRows('SELECT key FROM kv')).toEqual([{ key: 'exactAlarmAsked' }])
+  })
 })
 
 describe('Key value store', () => {

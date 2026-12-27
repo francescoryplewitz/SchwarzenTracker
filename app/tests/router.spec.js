@@ -5,6 +5,8 @@ import AppRoot from '../src/appRoot.vue'
 import { createAppRouter, scrollBehavior } from '../src/router.js'
 import { syncBlocked } from '../src/offline/sync.js'
 import { mountWithQuasar } from './setup/mountWithQuasar.js'
+import './setup/signedIn.js'
+import { session } from '../src/session/session.js'
 
 const mountApp = async (path) => {
   const router = createAppRouter(createMemoryHistory())
@@ -62,12 +64,19 @@ describe('router', () => {
     expect(pageTitle(wrapper)).toBe(title)
   })
 
-  it('stays on the page when the server rejected the user', async () => {
-    syncBlocked.value = 'auth'
+  describe('Session guard', () => {
+    it.each(['/', '/training', '/profile', '/plans/1', '/unsent'])('opens the start page instead of %s without a session', async (path) => {
+      session.value = null
 
-    const { wrapper, router } = await mountApp('/training')
+      const { router } = await mountApp(path)
 
-    expect(router.currentRoute.value.path).toBe('/training')
-    expect(pageTitle(wrapper)).toBe('Workouts')
+      expect(router.currentRoute.value.path).toBe('/start')
+    })
+
+    it('opens the training instead of the start page with a session', async () => {
+      const { router } = await mountApp('/start')
+
+      expect(router.currentRoute.value.path).toBe('/training')
+    })
   })
 })

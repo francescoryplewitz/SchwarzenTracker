@@ -28,6 +28,10 @@ const createLimiter = (windowMs, max, message) => {
 // General API limiter: 100 requests per minute
 const apiLimiter = createLimiter(60 * 1000, 100, 'Too many requests. Please try again later.')
 
+// Sign-in: 10 attempts per minute, Apple and Google together
+const loginLimiter = createLimiter(60 * 1000, 10, 'Too many login attempts. Please try again later.')
+
 module.exports = {
-  apiLimiter
+  apiLimiter,
+  loginLimiter
 }

@@ -128,15 +128,12 @@ describe('Offline sync', () => {
   })
 
   describe('Errors', () => {
-    it.each([
-      ['auth', 401],
-      ['update', 426]
-    ])('blocks the sync with %s when the user load answers %s', async (reason, status) => {
-      loadMe.mockRejectedValue(httpError(status))
+    it('blocks the sync when the user load answers 426', async () => {
+      loadMe.mockRejectedValue(httpError(426))
 
       await expect(syncNow()).rejects.toThrow()
 
-      expect(syncBlocked.value).toBe(reason)
+      expect(syncBlocked.value).toBe('update')
       expect(lastSyncedAt.value).toBe(null)
     })
 
@@ -293,7 +290,7 @@ describe('Offline sync', () => {
 
     it('does not retry while the sync is blocked', async () => {
       await enqueue({ kind: 'itemPatch', entityId: 'a', payload: { name: 'A' } })
-      loadMe.mockRejectedValueOnce(httpError(401))
+      loadMe.mockRejectedValueOnce(httpError(426))
 
       await expect(syncNow()).rejects.toThrow()
       await vi.advanceTimersByTimeAsync(30000)

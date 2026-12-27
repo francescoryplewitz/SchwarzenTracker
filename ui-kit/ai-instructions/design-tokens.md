@@ -51,5 +51,5 @@ Helper classes: `.ui-eyebrow` (15px, weight 500, muted, no uppercase), `.ui-num`
 - Content in the page flow is calm, not glass: `.ui-group` (`UiCard`, `UiListGroup`, `UiNoticeBanner` tinted by its tone, `UiEmptyState`, `UiSortableList`) with radius 26, a hairline edge and hairline dividers. Never put a group inside glass or glass inside a group (no card in card).
 - Icons in rows stand free and muted, without a square behind them.
 - Highlighted containers get a mint (or warning) edge, never a coloured stripe.
-- The page background is the flat `--ui-bg`. No gradients anywhere in the kit: no colour gradients, no ambient light, no light top edges. Surfaces are one flat colour. Components and pages never paint their own page background.
+- The page background is the flat `--ui-bg`. No gradients anywhere in the kit: no colour gradients, no ambient light, no light top edges. Surfaces are one flat colour. Components and pages never paint their own page background. The only exception is the start page of the app (`startPage.vue`): its image glows and fades into the background (Owner 2026-12-23).
 - `prefers-reduced-transparency: reduce` replaces glass and groups with `--ui-surface`, no blur. Do not override this fallback.

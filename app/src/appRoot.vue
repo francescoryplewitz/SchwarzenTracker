@@ -1,5 +1,5 @@
 <template>
-  <ui-app-frame @edge-swipe="menuOpen = true">
+  <ui-app-frame @edge-swipe="menuOpen = isAppRoute">
     <template
       v-if="isAppRoute && (!isOnline || isSyncing)"
       #status
@@ -49,8 +49,8 @@
 </template>
 
 <script>
-import { computed, defineComponent, ref } from 'vue'
-import { useRoute } from 'vue-router'
+import { computed, defineComponent, ref, watch } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import {
   UiAppFrame, UiAppPage, UiEmptyState, UiNavPill, UiSideMenu, UiStatusBadge, UiToast, icons
@@ -58,6 +58,7 @@ import {
 import { isOnline } from './offline/connectivity.js'
 import { isSyncing, syncBlocked } from './offline/sync.js'
 import { failedCount } from './outbox/unsentEntries.js'
+import { session } from './session/session.js'
 
 export default defineComponent({
   name: 'AppRoot',
@@ -67,6 +68,7 @@ export default defineComponent({
   setup () {
     const { t } = useI18n()
     const route = useRoute()
+    const router = useRouter()
     const menuOpen = ref(false)
 
     const navItems = computed(() => [
@@ -76,8 +78,14 @@ export default defineComponent({
       { value: 'statistics', label: t('nav.statistics'), icon: icons.navigation.statistics, to: '/statistics' }
     ])
 
-    // Before the first navigation the frame shows no status and pill
-    const isAppRoute = computed(() => route.matched.length > 0)
+    // Before the first navigation and on the start page the frame shows no menu, status and pill
+    const isAppRoute = computed(() => route.matched.length > 0 && !route.meta.signedOut)
+
+    // Sign-in, sign-out and an expired session switch between the start page and the app
+    watch(session, () => {
+      menuOpen.value = false
+      router.replace(session.value == null ? '/start' : '/training')
+    })
 
     // "Nicht übertragen" only while the server rejected changes
     const unsentItem = computed(() => failedCount.value > 0
