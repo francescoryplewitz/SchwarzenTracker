@@ -12,6 +12,7 @@
     "license:check": "license-checker --production --onlyAllow 'MIT;MIT-0;ISC;BlueOak-1.0.0;BSD-3-Clause;Apache-2.0;Unlicense;UNLICENSED;http://github.com/substack/node-bufferlist;BSD-2-Clause;0BSD;LGPL-3.0-or-later;Python-2.0;EPL-2.0'"
   },
   "dependencies": {
+    "@aparajita/capacitor-secure-storage": "8.0.1",
     "@capacitor-community/sqlite": "8.1.1",
     "@capacitor/android": "8.6.2",
     "@capacitor/app": "8.1.2",
@@ -21,6 +22,8 @@
     "@capacitor/keyboard": "8.0.6",
     "@capacitor/local-notifications": "8.3.1",
     "@capacitor/network": "8.0.1",
+    "@capawesome/capacitor-apple-sign-in": "0.1.5",
+    "@capawesome/capacitor-google-sign-in": "0.1.4",
     "@quasar/extras": "^2.1.0",
     "@schwarzentracker/ui-kit": "file:../ui-kit",
     "axios": "^1.22.0",

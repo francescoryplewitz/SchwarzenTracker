@@ -35,14 +35,6 @@ describe('currentUser session', () => {
       await vi.waitFor(() => expect(currentUser.value).toEqual(currentUserFixture))
     })
 
-    it('blocks the sync with auth when the server rejects the user', async () => {
-      server.use(http.get(apiUrl('/user/current'), () => HttpResponse.json(apiErrors.authenticationRequired, { status: 401 })))
-
-      await expect(syncNow()).rejects.toThrow()
-
-      expect(syncBlocked.value).toBe('auth')
-    })
-
     it('has no user without stored me', async () => {
       await refreshCurrentUser()
 

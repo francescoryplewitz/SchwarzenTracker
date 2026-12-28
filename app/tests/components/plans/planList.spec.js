@@ -10,6 +10,7 @@ import { listEntries } from '../../../src/offline/outbox.js'
 import { stopSync, syncNow } from '../../../src/offline/sync.js'
 import { getPlan, listPlans } from '../../../src/plans/planStore.js'
 import { mountWithQuasar } from '../../setup/mountWithQuasar.js'
+import '../../setup/signedIn.js'
 
 const [systemPlan, ownPlan, emptyPlan] = planSnapshot
 

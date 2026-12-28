@@ -20,13 +20,20 @@ describe('registerAuthentication', () => {
     return middlewares
   }
 
-  it('should register no user in production, so every protected route answers 401', () => {
+  it('should register only the session keys in production, so there is no mock user', async () => {
     process.env.NODE_ENV = 'production'
-    expect(registeredMiddlewares()).to.have.length(0)
+    const middlewares = registeredMiddlewares()
+    expect(middlewares).to.have.length(1)
+
+    const req = { get: () => undefined }
+    let isPassedOn = false
+    await middlewares[0](req, {}, () => { isPassedOn = true })
+    expect(isPassedOn).to.equal(true)
+    expect(req.user).to.equal(undefined)
   })
 
-  it('should register the dev auth in test', () => {
+  it('should register the dev auth behind the session keys in test', () => {
     process.env.NODE_ENV = 'test'
-    expect(registeredMiddlewares()).to.have.length(1)
+    expect(registeredMiddlewares()).to.have.length(2)
   })
 })

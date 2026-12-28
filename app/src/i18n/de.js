@@ -1,3 +1,4 @@
+import sessionTexts from './sessionDe.js'
 import workoutTexts from './workoutDe.js'
 import statisticsTexts from './statisticsDe.js'
 
@@ -19,15 +20,7 @@ export default {
     title: 'Bitte aktualisiere die App',
     description: 'Diese Version wird nicht mehr unterstützt. Installiere die neue Version, um weiterzumachen.'
   },
-  profile: {
-    title: 'Profil',
-    language: 'Sprache',
-    languages: {
-      de: 'Deutsch',
-      en: 'English'
-    },
-    localeFailed: 'Die Sprache konnte nicht gespeichert werden.'
-  },
+  ...sessionTexts,
   unsent: {
     menu: 'Nicht übertragen',
     title: 'Nicht übertragen',
@@ -465,6 +458,8 @@ export default {
   },
   errors: {
     AUTHENTICATION_REQUIRED: 'Bitte melde Dich an.',
+    LOGIN_FAILED: 'Deine Anmeldung wurde nicht bestätigt. Bitte versuche es erneut.',
+    LOGIN_UNAVAILABLE: 'Der Anmeldedienst ist gerade nicht erreichbar. Bitte versuche es später noch einmal.',
     FORBIDDEN: 'Dafür fehlt Dir die Berechtigung.',
     NOT_FOUND: 'Der Eintrag wurde nicht gefunden.',
     INVALID_REQUEST: 'Die Anfrage ist ungültig.',

@@ -9,6 +9,7 @@ import { listEntries } from '../../src/offline/outbox.js'
 import { getPlan } from '../../src/plans/planStore.js'
 import { getWorkout, patchWorkoutSet, startWorkout } from '../../src/workouts/workoutStore.js'
 import { mountWithQuasar } from './mountWithQuasar.js'
+import './signedIn.js'
 
 const [, ownPlan] = planSnapshot
 

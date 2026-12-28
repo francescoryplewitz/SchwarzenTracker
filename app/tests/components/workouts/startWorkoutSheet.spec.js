@@ -13,6 +13,7 @@ import { stopSync, syncNow } from '../../../src/offline/sync.js'
 import { getPlan } from '../../../src/plans/planStore.js'
 import { startWorkout } from '../../../src/workouts/workoutStore.js'
 import { mountWithQuasar } from '../../setup/mountWithQuasar.js'
+import '../../setup/signedIn.js'
 
 const [systemPlan, ownPlan, emptyPlan] = planSnapshot
 

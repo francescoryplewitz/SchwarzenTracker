@@ -6,7 +6,8 @@
 //                                     replaces the stored snapshot of a domain; rows with open outbox entries must be kept (device wins)
 // syncNow()                           one run; calls during a run share one following run; rejects with the error of the run;
 //                                     allows runs again after stopSync
-// startSync()                         app start wires the triggers (reconnect, resume, outbox change) and allows runs
+// startSync()                         app start and sign-in: allows runs and syncs; the first call wires the triggers
+//                                     (reconnect, resume, outbox change)
 // await stopSync()                    no new run starts (triggers, retry, queued following run) until the next
 //                                     syncNow or startSync; resolves after the running run ended, its error ignored
 import { ref } from 'vue'
@@ -18,19 +19,19 @@ import { isOnline, onReconnect, onResume, startConnectivity } from './connectivi
 export const isSyncing = ref(false)
 // Set after every successful sync; pages watch it to reload their data
 export const lastSyncedAt = ref(null)
-// 'auth' after a 401, 'update' after a 426, null after a run that loaded the user
+// 'update' after a 426, null after a run that loaded the user
 export const syncBlocked = ref(null)
 
 // A run that failed without a block or leaves sendable entries runs once more after this delay while online,
 // unless another run comes first
 const retryDelay = 30000
-const blockReasons = { 401: 'auth', 426: 'update' }
 const pulls = new Map()
 let loadMe = null
 let runningSync = null
 let followingSync = null
 let retryTimer = null
 let stopped = false
+let triggersWired = false
 
 export function registerMeLoader (loader) {
   loadMe = loader
@@ -77,7 +78,9 @@ async function runSync () {
     lastSyncedAt.value = new Date().toISOString()
     failed = false
   } catch (error) {
-    syncBlocked.value = blockReasons[error.response?.status] ?? syncBlocked.value
+    if (error.response?.status === 426) {
+      syncBlocked.value = 'update'
+    }
     throw error
   } finally {
     isSyncing.value = false
@@ -120,13 +123,20 @@ function syncWhenOnline () {
   }
 }
 
-// Called once on app start
-export async function startSync () {
-  stopped = false
+async function wireTriggers () {
   await startConnectivity()
   onReconnect(syncInBackground)
   onResume(syncWhenOnline)
   onOutboxChange(syncWhenOnline)
+  triggersWired = true
+}
+
+// Called on app start with a session and after every sign-in; the triggers live as long as the app
+export async function startSync () {
+  stopped = false
+  if (!triggersWired) {
+    await wireTriggers()
+  }
   syncWhenOnline()
 }
 

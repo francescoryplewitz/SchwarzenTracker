@@ -63,8 +63,8 @@
 ## Backend Rules
 
 - All routes live under `/api`.
-- Every non-public route uses `authorize` with role constants from `srv/constants/user-roles.js`, e.g. `authorize([USER_ROLES.USER])`. Public routes: `/api/health`, `/api/version` and `/api/dev/*` (registered only in development/test).
-- Authentication is stateless: no session, no cookies, no CSRF. In development and test every request runs as the mock user `devUserId` (tests pick a user with the header `x-dev-user-id`, read only with `NODE_ENV=test`); production has no login until the identity provider is decided.
+- Every non-public route uses `authorize` with role constants from `srv/constants/user-roles.js`, e.g. `authorize([USER_ROLES.USER])`. Public routes: `/api/health`, `/api/version`, `/api/auth/login/*` and `/api/dev/*` (registered only in development/test).
+- Authentication: the app signs in with Apple or Google, `POST /api/auth/login/<provider>` verifies the ID token and returns a session key; every request carries it as `Authorization: Bearer`. The database stores only its hash (`UserSession`); no cookies, no CSRF, no provider tokens. In development and test a request without `Authorization` runs as the mock user `devUserId` (tests pick a user with the header `x-dev-user-id`, read only with `NODE_ENV=test`); an invalid key is always `401`.
 - Error responses always have the shape `{ code, message, fieldErrors? }`. Use the helpers in `srv/server/api-errors.js` and the codes in `srv/constants/api-error-codes.js`. Never hand-roll `{ error: ... }` or plain-text error bodies.
 - Input validation failures return `422 VALIDATION_FAILED` with `fieldErrors`.
 - Server messages and logs are English. The client maps error codes to German texts.

@@ -47,12 +47,26 @@ In `.secrets.json` under `db.*`:
 
 ### Authentication
 
-There is no login yet: no session cookie, no CSRF, no OIDC. The production identity provider is still to be decided (see `.ai/features/mobile-login.md`); until then production answers every protected request with `401 AUTHENTICATION_REQUIRED`.
+The app signs in with Apple or Google. The backend verifies the ID token and issues its own session key (`Authorization: Bearer`, valid until 90 days without use). A request without this header runs as the mock user in development and test and gets `401 AUTHENTICATION_REQUIRED` in production.
 
 | Variable | Description | Development / Test | Production |
 |----------|-------------|--------------------|------------|
 | `devUserId` | User id of the mock user that every request without credentials runs as. Override it locally in `.secrets-private.json`, e.g. `{ "devUserId": 3 }` to work with migrated production data. Tests (`NODE_ENV=test` only) pick another user per request with the header `x-dev-user-id` | Required (`1` in `.secrets.json`) | Not used |
 | `domain` | In development (`.secrets-private.json`): HTTPS tunnel URL of the local backend for `npm run mobile:ios:device`; the command aborts without an HTTPS URL | Optional, only for a real device | Application domain (see Server) |
+| `appleUrl` | Apple's sign-in server. The tests point it to their stand-in | Set in `.secrets.json` | Set in `.secrets.json` |
+| `appleBundleId` | Audience of Apple ID tokens from iOS | Set in `.secrets.json` | Set in `.secrets.json` |
+| `appleServiceId` | Audience of Apple ID tokens from Android (Services ID) | Set in `.secrets.json` | Set in `.secrets.json` |
+| `appleRedirectUrl` | HTTPS return URL registered at the Services ID, the same value as in `app/src/session/providerIds.js` | Only to revoke the Apple access of an Android login | Required for Android |
+| `appleTeamId` | Apple team of the sign-in key | Set in `.secrets.json` | Set in `.secrets.json` |
+| `appleKeyId` (`APPLE_KEY_ID`) | Id of the "Sign in with Apple" key | Only to revoke the Apple access when an account is deleted | Required |
+| `appleSignInKey` (`APPLE_SIGN_IN_KEY`) | **Secret.** Private key (`.p8`, PEM) with that id. Only in `.secrets-private.json`, never in Git | Same as `appleKeyId` | Required |
+| `googleKeysUrl` | Google's signing keys. The tests point it to their stand-in | Set in `.secrets.json` | Set in `.secrets.json` |
+| `googleClientId` (`GOOGLE_CLIENT_ID`) | Web client id, audience of all Google ID tokens; the same value as in `app/src/session/providerIds.js`. Empty: Google login is off | Required for Google login | Required |
+
+Setup at the providers:
+
+- Apple Developer: App ID `com.schwarzentracker.app` with "Sign in with Apple"; Services ID `com.schwarzentracker.app.signin` grouped with it, with an HTTPS return URL on the own domain (Android only, nothing has to answer there); a "Sign in with Apple" key.
+- Google Cloud: OAuth clients for Web, iOS (bundle id) and Android (package name and SHA-1 of every signing key, also the Play app signing key). The iOS client id goes into `app/ios/App/App/Info.plist` as `GIDClientID` plus the reversed id as URL scheme; without the scheme the Google SDK crashes the app, so add both together.
 
 ---
 
@@ -85,7 +99,7 @@ Build- and dev-time variables of the mobile app. They are read by `app/vite.conf
 - `npm run mobile:ios` / `npm run mobile:android` start the Vite dev server, build the bundle once, set `CAP_SERVER_URL` and run `npx cap run <platform>` in `app/`. Start the backend first (`npm run start:local`).
 - The iOS simulator shares the network of the Mac, so `localhost` reaches the dev server and the backend directly.
 - The Android emulator reaches the Mac through `adb reverse tcp:<port>` for the dev server port and the backend port; the script repeats it every 2 seconds while the emulator boots.
-- The app sends no credentials; the development backend runs every request as the mock user `devUserId`.
+- Dev builds offer "Als Testnutzer starten" on the start page; the development backend then runs every request as the mock user `devUserId`.
 - Real iPhone against the local backend: the tunnel URL gives anyone who knows it full access to the development database as the mock user, so stop the tunnel right after testing (and use an ngrok IP allowlist where possible). Open a tunnel to the backend port (`ngrok http 5001`; a paid ngrok account, because the free plan puts a warning page in front of browser requests and the web view would get HTML instead of JSON). Put the tunnel URL into `.secrets-private.json` as `"domain": "https://<name>.ngrok.app"` and run `npm run mobile:ios:device`: it builds the bundle against that URL, syncs it into the iOS project and opens Xcode. In Xcode pick the device and the signing team and press Run. The app loads the bundled `dist/`, so run the command again after code changes.
 
 ## Worktrees (`wt`)

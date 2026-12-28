@@ -17,6 +17,14 @@ const sendAuthenticationRequiredError = (res) => {
   return sendApiError(res, 401, API_ERROR_CODES.AUTHENTICATION_REQUIRED, 'Authentication required')
 }
 
+const sendLoginFailedError = (res) => {
+  return sendApiError(res, 401, API_ERROR_CODES.LOGIN_FAILED, 'Login failed')
+}
+
+const sendLoginUnavailableError = (res) => {
+  return sendApiError(res, 503, API_ERROR_CODES.LOGIN_UNAVAILABLE, 'Login provider not reachable')
+}
+
 const sendForbiddenError = (res, message) => {
   return sendApiError(res, 403, API_ERROR_CODES.FORBIDDEN, message)
 }
@@ -54,6 +62,8 @@ module.exports = {
   sendValidationError,
   sendInvalidRequestError,
   sendAuthenticationRequiredError,
+  sendLoginFailedError,
+  sendLoginUnavailableError,
   sendForbiddenError,
   sendNotFoundError,
   sendConflictError,

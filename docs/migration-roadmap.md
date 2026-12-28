@@ -47,7 +47,7 @@ Nicht übernehmen: BRALE-Schriften und -Farben, App-ID und Development-Team aus 
 | Kit-Reduktion | Datentabelle, Rich Text, Checkbox, Zahlen- und Datumsfeld und Fehlerliste sind aus dem Kit entfernt, weil die App sie nicht nutzt (Owner 2026-12-15). Tiptap und DOMPurify sind keine Abhängigkeiten mehr |
 | Kit und App | Das Kit enthält nur allgemeine Grundelemente. Anzeigen (Charts, Muskelkarte, Kennzahl-Kacheln) liegen in `app/src/components/display/`, fachliche Zusammensetzungen (Satzzeile, Legende, Karte des laufenden Workouts) bei ihrer Domäne in der App; sie dürfen eigenes CSS aus `--ui-*`-Tokens tragen. Tokens: drei Radien, zwei Abstände, zwei Schriftgrößen, ein Mint, keine Verläufe, kein Leuchten. Abstände in der App nur über die Kit-Klassen `.ui-mt-*`/`.ui-mb-*`, keine Quasar-Hilfsklassen (Owner 2026-12-17) |
 | Speichern | Kit-Eingaben senden Commit-Events, `useFieldPatch` patcht einzelne Felder über ein injiziertes `patch` und kennt weder API noch Store |
-| Login auf dem Gerät | Vorerst nur die bestehende Dev-Auth. Der echte Login mit neuem IDP (Ausgangspunkt PKCE, Tokens im sicheren Gerätespeicher, zentrale 401-Behandlung) kommt später (Owner 2026-12-05) |
+| Login auf dem Gerät | Anmeldung mit Apple oder Google, siehe Zeile „Anmeldung“ (löst die reine Dev-Auth vom 2026-12-05 ab) |
 | Offline-Konflikte | Das Gerät gewinnt: offline gemachte Änderungen überschreiben beim Sync den Serverstand (Owner 2026-12-05) |
 | App | Eigenes Paket `app/` (`com.schwarzentracker.app`, „SchwarzenTracker“), Capacitor 8 mit reinem Vite. Untere Pille: Workouts (bis 2026-12-22 „Training“), Pläne, Übungen, Statistik; Profil und Abmelden im Seitenmenü (Owner 2026-12-05) |
 | Offline-Daten | Vollständige Kopie der Nutzerdaten auf dem Gerät. Pro Domäne ein Snapshot-Endpunkt, die App ersetzt ihre Tabelle bis auf Datensätze mit offenen Outbox-Einträgen. Das Gerät vergibt UUIDs, Creates sind idempotent (Owner 2026-12-05, Regeln in `crud-operations.md` und `app-guidance.md`) |
@@ -73,13 +73,9 @@ Nicht übernehmen: BRALE-Schriften und -Farben, App-ID und Development-Team aus 
 | Aufwärmen | Je Übung eines Workouts ein Datensatz `WorkoutExercise` (Geräte-UUID, `warmupRestSeconds` als Kopie aus dem Plan, `warmupCompletedAt`), synchronisiert wie Sätze; `PlanExercise.warmupRestSeconds` optional, ohne Wert gilt die Satzpause. Sichtbar nur im laufenden Workout, nicht in Zusammenfassung und Statistik; kein Backfill für alte Workouts (Owner 2026-12-18, Pausentimer #2, #3, #11, #21) |
 | Live Activity | iOS zeigt das laufende Workout in Dynamic Island und auf dem Sperrbildschirm (nur Anzeige, keine Knöpfe): eigenes Capacitor-Plugin `WorkoutActivity` im App-Target und Widget-Target `WorkoutActivityWidget`; Deployment-Target iOS 16.2. Kein Android-Gegenstück (Owner 2026-12-18, Pausentimer #5, #8, #15, UI-03 V1) |
 | Workout-Führung | Das laufende Workout hat eine geführte Ansicht (ein Schritt = Aufwärmen oder ein Satz) und eine Übersicht aller Übungen (`?view=overview`). Es ist frei anpassbar (Sätze und Übungen hinzufügen und entfernen, Übungen sortieren, „Später machen“), ohne in den Trainingsplan zurückzuschreiben. Die Reihenfolge steht in `WorkoutSet.sortOrder`, es gibt keine Schemaänderung. Workouts ohne Workout-Übungen (vor dem Aufwärm-Modell gestartet) sind nicht anpassbar (Owner 2026-12-21, `.ai/features/workout-fuehrung.md`) |
-| Anmeldung | Zustandslos wie der Dev-Weg der Sanierung-App: kein Session-Cookie, kein CSRF, kein Web-OIDC, keine Dev-Login-Seite. In development/test läuft jede Anfrage als Mock-Nutzer `devUserId` (Tests: Header `x-dev-user-id`), Produktion antwortet `401` bis zur Entscheidung über den IdP (Hydra/Kratos oder Cognito). Danach folgt der Gerätelogin mit Bearer-Token nach Sanierung. Echte Geräte: gebündelter Build gegen einen Tunnel auf das Backend (Owner 2026-12-13, `.ai/features/mobile-login.md`) |
+| Anmeldung | Pflichtkonto über „Mit Apple anmelden“ oder „Mit Google anmelden“, iOS und Android. Das eigene Backend prüft das ID-Token und führt Sitzungen (Schlüssel als Bearer-Token, in der DB nur als Hash, 90 Tage ohne Nutzung); kein weiterer Dienst, keine Cookies, keine Anbieter-Tokens in der DB. In development/test bleibt der Mock-Nutzer `devUserId` für Anfragen ohne `Authorization`. Löst den reinen Dev-Weg vom 2026-12-13 ab (Owner 2026-12-23) |
 | Statistiken | Auf dem Gerät aus dem lokalen Verlauf gerechnet, die Endpunkte `/api/stats/*` sind entfernt. Bereiche Training (Ø pro Woche, Workouts, Volumen pro Woche), Übungen (Top-Satz und e1RM je Workout) und Muskelgruppen (abgeschlossene Sätze pro Woche; der frühere Muskelgruppen-Index ist entfernt); Einstieg „Fortschritt“ aus der Übungsdetailseite (Owner 2026-12-12, Etappe 6 #2–#4) |
 | Entwicklungs-DB Etappe 5 | Für das neue Schema (Notizen, ohne `PlanExerciseProgressSet`, `startedAt` ohne Default, Indizes) wird die Entwicklungs-DB zurückgesetzt statt befüllt (Owner 2026-12-11, Etappe 5 #21) |
-
-Offen:
-
-- Echter Login mit neuem IDP: Zeitpunkt und Anbieter folgen.
 
 ## Etappen
 
@@ -288,3 +284,20 @@ Ergebnis:
 Für den Owner:
 - Datenbank: `npm run db:plan` prüfen, dann `npm run db:apply` (nur neue Spalten und Enum-Werte). Danach `npm run db:seed`, in jeder Umgebung von Hand.
 - Server und Schema vor der App ausliefern: Die App erwartet die neuen Felder in `/exercises/snapshot`.
+
+### Anmeldung und Startseite
+
+Status (2026-12-23): umgesetzt im Branch `anmeldung`, Login mit echten Konten noch nicht geprüft.
+
+Ergebnis:
+- Backend: `UserLogin` und `UserSession`, `POST /api/auth/login/apple|google`, `DELETE /api/auth/session`, `DELETE /api/user/current`. Regeln in `AGENTS.md`, Konfiguration in `docs/ENV.md`.
+- App: Startseite, native Anmeldung, Sperre ohne Anmeldung, Abmelden und Konto löschen im Profil (`app-guidance.md`, Abschnitt 5).
+- Startbild und App-Icon aus dem alten Icon, Quellen und Skripte in `app/design/start/`.
+
+Für den Owner:
+- Datenbank: `npm run db:plan` prüfen, dann `npm run db:apply` (nur zwei neue Tabellen).
+- Zugänge bei Apple und Google nach `docs/ENV.md` anlegen und die Werte eintragen: `.secrets.json`, `app/src/session/providerIds.js` und `Info.plist`. Bis dahin geht nur Apple auf iOS.
+- Bestandsdaten: einmal anmelden, sofort danach (vor eigenen Einträgen) `node scripts/link-login.js <neue Nutzer-ID> <bestehende Nutzer-ID>`.
+- Adressen für Datenschutz und Impressum; die Links fehlen auf der Startseite.
+- Vor der Einreichung: Web-Seite zum Löschen des Kontos (Google Play), Login-Karten gegen die Button-Vorgaben von Apple und Google prüfen.
+- Mit Capacitor 9 die Login-Plugins von 0.1.x auf 9.x heben.

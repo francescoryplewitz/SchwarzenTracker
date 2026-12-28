@@ -1,3 +1,4 @@
+import sessionTexts from './sessionEn.js'
 import workoutTexts from './workoutEn.js'
 import statisticsTexts from './statisticsEn.js'
 
@@ -19,15 +20,7 @@ export default {
     title: 'Please update the app',
     description: 'This version is no longer supported. Install the new version to continue.'
   },
-  profile: {
-    title: 'Profile',
-    language: 'Language',
-    languages: {
-      de: 'Deutsch',
-      en: 'English'
-    },
-    localeFailed: 'The language could not be saved.'
-  },
+  ...sessionTexts,
   unsent: {
     menu: 'Not sent',
     title: 'Not sent',
@@ -465,6 +458,8 @@ export default {
   },
   errors: {
     AUTHENTICATION_REQUIRED: 'Please sign in.',
+    LOGIN_FAILED: 'Your sign-in was not confirmed. Please try again.',
+    LOGIN_UNAVAILABLE: 'The sign-in service cannot be reached right now. Please try again later.',
     FORBIDDEN: 'You do not have permission for this.',
     NOT_FOUND: 'The entry was not found.',
     INVALID_REQUEST: 'The request is invalid.',

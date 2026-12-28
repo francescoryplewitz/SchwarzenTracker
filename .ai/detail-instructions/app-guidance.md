@@ -20,7 +20,8 @@ app/
 │   ├── appRoot.vue       # app frame
 │   ├── router.js         # hash router
 │   ├── api/              # client.js, errorText.js
-│   ├── session/          # currentUser.js
+│   ├── assets/           # start image and provider logos; sources of image and app icon in app/design/start
+│   ├── session/          # session.js (section 5), providerLogin.js, providerIds.js, currentUser.js
 │   ├── offline/          # database, migrations, kvStore, outbox, sync, connectivity
 │   ├── outbox/           # entryLabels, unsentEntries (UI side of failed entries)
 │   ├── exercises/        # exerciseStore.js (domain module with child records: notes; feedback state, section 6)
@@ -32,7 +33,7 @@ app/
 │   ├── components/       # app components per domain (components/exercises/ with the shared exercisePickerSheet.vue, components/plans/,
 │   │                     # components/workouts/ with the running workout: workoutActive.vue, its two views and workoutStructure.js, section 6;
 │   │                     # components/statistics/), unsentNotice.vue
-│   ├── i18n/             # de.js, en.js, index.js, domain split files (workoutDe.js, statisticsDe.js and their En files, section 7)
+│   ├── i18n/             # de.js, en.js, index.js, domain split files (workoutDe.js, statisticsDe.js, sessionDe.js and their En files, section 7)
 │   └── pages/
 └── tests/                # specs, setup, mocks/capacitor, fixtures
 ```
@@ -43,7 +44,7 @@ app/
 
 ## 2. Boot
 
-`src/main.js` follows `ui-kit/ai-instructions/init.md`: Quasar with `Dark` (dark by default) and the `mdi-v7` icon set, Quasar CSS before the kit styles, `createUiKit({ locale: kitLocale })`, i18n, router. There are no boot files. Modules that register outbox senders and pulls are imported from `main.js`, never only from a lazily loaded page: the first sync runs before any page opens. The import order is the pull order (exercises, plans, workouts): a referencing domain is pulled after the referenced one. `main.js` also calls `restoreRest()` and `getActiveWorkout().then(restoreActivityWorkout)` (section 9) before `startSession()`, so a running rest continues after an app restart and the Live Activity of a running workout is refreshed (or a leftover one ended).
+`src/main.js` follows `ui-kit/ai-instructions/init.md`: Quasar with `Dark` (dark by default) and the `mdi-v7` icon set, Quasar CSS before the kit styles, `createUiKit({ locale: kitLocale })`, i18n, router. There are no boot files. Modules that register outbox senders and pulls are imported from `main.js`, never only from a lazily loaded page: the first sync runs before any page opens. The import order is the pull order (exercises, plans, workouts): a referencing domain is pulled after the referenced one. `main.js` also calls `restoreRest()` and `getActiveWorkout().then(restoreActivityWorkout)` (section 9), so a running rest continues after an app restart and the Live Activity of a running workout is refreshed (or a leftover one ended). It mounts the app only after `loadSession()` (section 5), because the router guard needs the session, and calls `startSession()` only with one.
 
 ## 3. Frame
 
@@ -53,20 +54,28 @@ app/
 - Detail pages (plan, exercise, running and finished workout) never show the main navigation (Owner 2026-12-22): their route sets `meta: { hideNav: true }`, `appRoot.vue` then hides the nav pill, and the page puts its own `UiActionBar` into the `floating` slot. The bar holds the back button (from `start`), the main action of the page in the default slot and adding in the `action` slot, e.g. back, "Workout starten" and plus on the plan page; a page without actions uses `<ui-action-bar />` with back only. The running workout has its own bar (`workoutTimerBar.vue`). Pages that need the full height (e.g. the unsent entries page) set `hideNav` too.
 - Toasts: `appRoot.vue` places one `UiToast` in the default slot of `UiAppFrame`; pages and components call `useUiToast().show({ message, actionLabel, onAction, ... })` (e.g. "Rückgängig" after reordering the exercises of a plan) and never render their own toast.
 - Fixed elements outside the frame respect `env(safe-area-inset-*)`.
+- Exception: `startPage.vue` fills the screen behind the frame without `UiAppPage` and handles its own safe areas.
 - Missing building blocks go into the kit first (kit candidate rule in `AGENTS.md`).
 
 ## 4. API client
 
-- `src/api/client.js` is the only HTTP access: axios with the base URL `__APP_API_URL__`, no credentials, and the header `X-App-Contract` with the contract version on every request. Header name and version exist once here and once in `srv/constants/app-contract.js`.
+- `src/api/client.js` is the only HTTP access: axios with the base URL `__APP_API_URL__` and the header `X-App-Contract` with the contract version on every request. `session.js` adds the session key as `Authorization: Bearer`. Header name and version exist once here and once in `srv/constants/app-contract.js`.
 - Only the offline core (senders, pulls, `syncNow`) and the session use the client. Pages and components never call it for domain data.
 - Status handling:
-  - `401` → the sync stops with `syncBlocked = 'auth'`; there is no login page yet, so the app keeps showing its stored data.
+  - `401` → the session has expired: the key is removed and the start page opens with a notice; the stored data stays (section 5).
   - `426 APP_CONTRACT_UNSUPPORTED` → update notice "Bitte aktualisiere die App"; the sync stops with `syncBlocked = 'update'`.
 - Error texts: `errorText(error)` in `src/api/errorText.js` maps the error `code` to `errors.<CODE>` in `src/i18n`. Never show the server `message`.
 
 ## 5. Session
 
-- There is no login yet (Owner 2026-12-13, `.ai/features/mobile-login.md`): the app sends no credentials and the development backend runs every request as its mock user (`devUserId`). The device login with Bearer token follows the Sanierung app once the production identity provider is decided; it will replace this section.
+- The app is usable only with an account (Owner 2026-12-23). `src/session/session.js` is the only place that decides whether someone is signed in; the router guard sends everyone else to `/start`. The session `{ provider, key }` lives in the Keychain / Keystore (`@aparajita/capacitor-secure-storage`), never in SQLite, and is loaded before the first page.
+- `src/session/providerLogin.js` runs the native sign-in. Apple gets the SHA-256 of a random nonce, the backend the nonce itself. Cancelling the system dialog is not an error.
+- Another user signs in on the device: the stored data is deleted before the new key is stored; unsent entries only after a confirmation. An expired session keeps the data, so the same user continues where they were.
+- A stored key without a stored user belongs to an earlier installation (iOS keeps the Keychain) and is removed at app start.
+- `clearAll()` keeps only the `kv` keys that belong to the device (`deviceKeys` in `database.js`).
+- Sign-out and account deletion stop the sync, end the rest and the Live Activity, clear the database and remove the key. Sign-out also works offline; deleting the account needs a connection. The backend answers 403 when the account has an Apple login; the app then asks for a new Apple sign-in, and the backend revokes the access with it. That sign-in may be at most 5 minutes old. When the answer to the deletion is lost, the app says that it is not confirmed; a `401` after it does not count as an expired session. The mock user cannot be deleted.
+- Specs that open a page of the app import `tests/setup/signedIn.js`; without a session the router shows only the start page.
+- Dev builds show "Als Testnutzer starten" on the start page: a session without key, so the development backend uses its mock user (`devUserId`). The production bundle does not contain it.
 - `GET /api/user/current` is "me". `src/session/currentUser.js` registers it with `registerMeLoader(fn)`; the loader only returns me, the sync stores it under the `kv` key `'me'` (`getValue`/`setValue` in `src/offline/kvStore.js`). The session reads me from there and sets the locale. Before the first sync there is no me: pages work from the local store, the profile shows name and e-mail once me is stored. `appRoot.vue` shows the update notice for `syncBlocked === 'update'`.
 
 ## 6. Offline core
@@ -105,10 +114,10 @@ The whole app works offline. The device holds a full copy of the user's data per
 
 ### Sync (`src/offline/sync.js`)
 
-- `syncNow()`: load me (when a different user was stored `clearAll()`), flush the outbox, run the registered pulls, set `lastSyncedAt`. State refs: `isSyncing`, `lastSyncedAt`, `syncBlocked` (`'auth' | 'update' | null`).
-- `startSync()` is called once at app start: it starts connectivity and wires the triggers (`onOutboxChange` for writes).
+- `syncNow()`: load me (when a different user was stored `clearAll()`), flush the outbox, run the registered pulls, set `lastSyncedAt`. State refs: `isSyncing`, `lastSyncedAt`, `syncBlocked` (`'update' | null`).
+- `startSync()` is called at app start with a session and after every sign-in: it allows runs and syncs. The first call starts connectivity and wires the triggers (`onOutboxChange` for writes).
 - `onOutboxChange(listener)` holds several listeners (called after `enqueue`, `retryEntries` and `discardEntries`, not awaited): the sync sends, `unsentEntries.js` refreshes `failedCount`.
-- `await stopSync()`: no new run starts (triggers, retry, queued following run), the retry timer is cleared, and it resolves after the running run ended (its error is ignored). The next `syncNow()` or `startSync()` allows runs again. Today only the specs use it to end the sync between tests; the logout of the device login will call it before `clearAll()`.
+- `await stopSync()`: no new run starts (triggers, retry, queued following run), the retry timer is cleared, and it resolves after the running run ended (its error is ignored). The next `syncNow()` or `startSync()` allows runs again. Sign-out and account deletion call it before `clearAll()`.
 - Triggers: app start, reconnect (`onReconnect`), resume (`onResume`), after every `enqueue` when `isOnline`. A run retries once after 30 seconds while online and not blocked when it failed for another reason than `401`/`426`, or when it leaves sendable entries (`hasSendableEntries()`: pending entries whose entity and parent have no `failed` entry). Entries waiting behind a `failed` entry never cause a retry.
 - Connectivity (`src/offline/connectivity.js`): `isOnline`, `onReconnect(fn)`, `onResume(fn)` over `@capacitor/network` and `@capacitor/app`.
 
@@ -220,7 +229,7 @@ Statistics are computed on the device from the local history; there is no server
 ## 8. Tests
 
 - Vitest with jsdom, specs in `app/tests/`, run `npm run test:frontend` (single spec: `npm run test:frontend -- <spec>`); with coverage thresholds `npm run test:frontend:coverage`. Details: `frontend-tests-guidance.md`.
-- Capacitor plugins are faked in `app/tests/mocks/capacitor/`: SQLite over `node:sqlite` (Node 22), Network (online/offline), App (resume), LocalNotifications (permission, exact alarm setting, scheduled notifications), Haptics, and `@capacitor/core` (`Capacitor.getPlatform()`, iOS unless a test calls `setPlatform`; `registerPlugin` hands out the fake of the app's own plugin `WorkoutActivity`, whose calls a test reads with `activityCalls()`). Never mock the offline core; seed and inspect it through its functions.
+- Capacitor plugins are faked in `app/tests/mocks/capacitor/`: SQLite over `node:sqlite` (Node 22), Network (online/offline), App (resume), LocalNotifications (permission, exact alarm setting, scheduled notifications), Haptics, the sign-in of Apple and Google (`answerAppleSignIn`, `cancelAppleSignIn`, `cancelGoogleSignIn`), SecureStorage (`failSecureStorage`), and `@capacitor/core` (`Capacitor.getPlatform()`, iOS unless a test calls `setPlatform`; `registerPlugin` hands out the fake of the app's own plugin `WorkoutActivity`, whose calls a test reads with `activityCalls()`). Never mock the offline core; seed and inspect it through its functions.
 - HTTP is mocked with MSW: handlers in `app/tests/setup/handlers/*.js`, answers from `app/tests/fixtures`. Unhandled requests fail.
 - Fixtures come from the local server; each mocked endpoint has a provider test with a matcher in `test/provider/matchers` (`npm run test:provider`).
 

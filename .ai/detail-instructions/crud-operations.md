@@ -4,7 +4,7 @@
 
 - Use a **meaningful path** for every new endpoint. Use **kebab-case** for the path (e.g. `/api/order-items`, `/api/project-settlement`).  
   If you are unsure, suggest a path and ask the user to confirm or adjust it.
-- All JSON routes live under the `/api` prefix. Only the OIDC routes `/login`, `/callback` and `/logout` stay at the root.
+- All JSON routes live under the `/api` prefix. There are no routes at the root.
 - Route modules in `srv/routes/` are registered automatically by `srv/routes/index.js`; the full path including `/api` is written in the route file.
 - Every non-public route uses `authorize` with role constants, e.g. `authorize([USER_ROLES.USER])` (`srv/constants/user-roles.js`).
 - Always create **meaningful integration tests** for every new endpoint.  

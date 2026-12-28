@@ -1,4 +1,4 @@
-import { afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import { flushPromises } from '@vue/test-utils'
 import { createMemoryHistory } from 'vue-router'
 import { HttpResponse, http } from 'msw'
@@ -16,6 +16,8 @@ import { stopSync, syncBlocked, syncNow } from '../src/offline/sync.js'
 import { deleteExercise, getExercise } from '../src/exercises/exerciseStore.js'
 import { refreshFailedCount } from '../src/outbox/unsentEntries.js'
 import { mountWithQuasar } from './setup/mountWithQuasar.js'
+import { testSession } from './setup/signedIn.js'
+import { session } from '../src/session/session.js'
 
 const mountApp = async (path) => {
   const router = createAppRouter(createMemoryHistory())
@@ -161,18 +163,18 @@ describe('AppRoot', () => {
       expect(wrapper.find('[data-test="app-syncing"]').exists()).toBe(false)
     })
 
-    it('keeps the page and blocks the sync when the server rejects the user', async () => {
+    it('leaves for the start page when the server rejects the session', async () => {
       failUserLoad(HttpResponse.json(apiErrors.authenticationRequired, { status: 401 }))
       const { wrapper, router } = await mountApp('/training')
+      await openMenu(wrapper)
 
       await expect(syncNow()).rejects.toThrow()
-      await flushPromises()
 
-      expect(syncBlocked.value).toBe('auth')
-      expect(router.currentRoute.value.path).toBe('/training')
-      expect(wrapper.find('[data-test="ui-app-page-header-title"]').text()).toBe('Workouts')
-      await openMenu(wrapper)
-      expect(find('ui-side-menu-profile')).not.toBe(null)
+      await vi.waitFor(() => expect(router.currentRoute.value.path).toBe('/start'))
+      await flushPromises()
+      expect(wrapper.find('[data-test="start-session-expired"]').text()).toContain('Deine Sitzung ist abgelaufen')
+      expect(wrapper.find('[data-test="ui-nav-pill"]').exists()).toBe(false)
+      await vi.waitFor(() => expect(find('ui-side-menu')).toBe(null))
     })
 
     it('asks for an app update instead of the page when the server no longer supports the app', async () => {
@@ -185,6 +187,48 @@ describe('AppRoot', () => {
       expect(wrapper.find('[data-test="app-update-required"]').text()).toContain('Bitte aktualisiere die App')
       expect(wrapper.find('[data-test="ui-app-page-header-title"]').text()).toBe('Neue Version')
       expect(wrapper.text()).not.toContain('Kommt bald')
+    })
+  })
+
+  describe('Start page', () => {
+    beforeEach(() => {
+      session.value = null
+    })
+
+    it('shows neither nav pill, status nor side menu', async () => {
+      setNetworkConnected(false)
+      const { wrapper } = await mountApp('/start')
+
+      await edgeSwipe(wrapper)
+
+      expect(wrapper.find('[data-test="login-card-apple"]').exists()).toBe(true)
+      expect(wrapper.find('[data-test="ui-nav-pill"]').exists()).toBe(false)
+      expect(wrapper.find('[data-test="app-offline"]').exists()).toBe(false)
+      expect(find('ui-side-menu')).toBe(null)
+    })
+
+    it('opens the app after the sign-in', async () => {
+      const { wrapper, router } = await mountApp('/start')
+
+      await wrapper.find('[data-test="login-card-apple"]').trigger('click')
+
+      await vi.waitFor(() => expect(router.currentRoute.value.path).toBe('/training'))
+      await flushPromises()
+      expect(wrapper.find('[data-test="ui-nav-pill"]').exists()).toBe(true)
+    })
+
+    it('shows the start page after the sign-out', async () => {
+      session.value = testSession
+      const { wrapper, router } = await mountApp('/profile')
+
+      await wrapper.find('[data-test="profile-sign-out"]').trigger('click')
+      await flushPromises()
+      await click('profile-sign-out-dialog-confirm')
+
+      await vi.waitFor(() => expect(router.currentRoute.value.path).toBe('/start'))
+      await flushPromises()
+      expect(wrapper.find('[data-test="login-card-apple"]').exists()).toBe(true)
+      expect(wrapper.find('[data-test="start-session-expired"]').exists()).toBe(false)
     })
   })
 

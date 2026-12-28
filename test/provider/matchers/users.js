@@ -24,6 +24,13 @@ const currentUserMatcher = {
   locale: isString
 }
 
+// Matcher for POST /api/auth/login/:provider; the user is checked with currentUserMatcher
+const loginMatcher = {
+  sessionKey: isString,
+  user: isObject
+}
+
 module.exports = {
-  currentUserMatcher
+  currentUserMatcher,
+  loginMatcher
 }

@@ -10,6 +10,7 @@ chai.use(chaiSubset)
 global.env = env
 global.Logger = require('../srv/server/logger')
 const server = require('./server')
+const identityProvider = require('./identity-provider')
 
 global.chai = chai
 global.expect = chai.expect
@@ -18,11 +19,13 @@ global.DateTime = DateTime
 
 before(async () => {
   await server.checkConnection()
+  await identityProvider.start()
   await server.reset()
 })
 after( async () => {
   await new Promise(resolve => setTimeout(resolve, 1000))
   await server.reset()
+  await identityProvider.stop()
   return server.shutdownServer()
 }
 )

@@ -23,7 +23,10 @@ export default defineConfig({
       '@capacitor/network': capacitorFake('network'),
       '@capacitor/app': capacitorFake('app'),
       '@capacitor/local-notifications': capacitorFake('localNotifications'),
-      '@capacitor/haptics': capacitorFake('haptics')
+      '@capacitor/haptics': capacitorFake('haptics'),
+      '@capawesome/capacitor-apple-sign-in': capacitorFake('appleSignIn'),
+      '@capawesome/capacitor-google-sign-in': capacitorFake('googleSignIn'),
+      '@aparajita/capacitor-secure-storage': capacitorFake('secureStorage')
     }
   },
   test: {
@@ -35,8 +38,6 @@ export default defineConfig({
       provider: 'v8',
       reporter: ['text', 'lcov'],
       include: ['src/**/*.{js,vue}'],
-      // Boot file only wires plugins into the real DOM
-      exclude: ['src/main.js'],
       thresholds: {
         statements: 80,
         lines: 80,

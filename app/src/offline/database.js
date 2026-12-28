@@ -44,8 +44,13 @@ export async function runStatements (list) {
   await (await openDatabase()).executeSet(list)
 }
 
+// kv keys that belong to the device and not to the user: Android opens the system screen for exact alarms only once
+const deviceKeys = ['exactAlarmAsked']
+
 // Every stored data of the user, unsent writes included; covers the tables of later migrations too
 export async function clearAll () {
   const tables = await queryRows("SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%'")
-  await runStatements(tables.map(({ name }) => ({ statement: `DELETE FROM ${name}`, values: [] })))
+  await runStatements(tables.map(({ name }) => name === 'kv'
+    ? { statement: `DELETE FROM kv WHERE key NOT IN (${placeholders(deviceKeys)})`, values: deviceKeys }
+    : { statement: `DELETE FROM ${name}`, values: [] }))
 }

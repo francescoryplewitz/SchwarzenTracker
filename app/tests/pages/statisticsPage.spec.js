@@ -11,6 +11,7 @@ import '../../src/session/currentUser.js'
 import { stopSync, syncNow } from '../../src/offline/sync.js'
 import { setLocale } from '../../src/i18n/index.js'
 import { mountWithQuasar } from '../setup/mountWithQuasar.js'
+import '../setup/signedIn.js'
 
 const [benchPress, curls] = exerciseSnapshot
 // Thursday of the week of the newest completed snapshot workout (local time)
