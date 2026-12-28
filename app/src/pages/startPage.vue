@@ -142,8 +142,8 @@ export default defineComponent({
   height: 100%;
   object-fit: cover;
   object-position: top;
-  -webkit-mask-image: linear-gradient(180deg, var(--ui-navy-900) 62%, transparent 92%);
-  mask-image: linear-gradient(180deg, var(--ui-navy-900) 62%, transparent 92%);
+  -webkit-mask-image: linear-gradient(180deg, var(--ui-navy-900) 70%, transparent 94%);
+  mask-image: linear-gradient(180deg, var(--ui-navy-900) 70%, transparent 94%);
 }
 
 .start-page__actions {
@@ -162,15 +162,15 @@ export default defineComponent({
     calc(env(safe-area-inset-left) + var(--ui-space-large));
 }
 
-// The sign ends at 46 % of the image height, that is about as far down as the image is wide. Tablets upright: the
-// image is only as wide as the height above the cards allows, its sides fade out
+// The people stand 1.5 image widths below the top edge. Tablets upright: the image is only as wide as the height
+// above the cards allows, its sides fade out
 @media (min-aspect-ratio: 3/5) {
   .start-page__image {
     --start-page-sides: linear-gradient(90deg, transparent, var(--ui-navy-900) 7%, var(--ui-navy-900) 93%, transparent);
     --start-page-floor: linear-gradient(180deg, var(--ui-navy-900) 76%, transparent 96%);
 
-    left: max(0px, calc(50% - (100vh - 280px) / 2));
-    width: min(100%, calc(100vh - 280px));
+    left: max(0px, calc(50% - (100vh - 280px) / 3));
+    width: min(100%, calc((100vh - 280px) / 1.5));
     -webkit-mask-image: var(--start-page-sides), var(--start-page-floor);
     mask-image: var(--start-page-sides), var(--start-page-floor);
     -webkit-mask-composite: source-in;
@@ -178,11 +178,11 @@ export default defineComponent({
   }
 }
 
-// Landscape: too low for sign and cards below each other, so the cards move beside the image
+// Landscape: too low for people and cards below each other, so the cards move beside the image
 @media (min-aspect-ratio: 4/5) {
   .start-page__image {
-    left: max(0px, calc(25% - 46vh));
-    width: min(50%, 92vh);
+    left: max(0px, calc(25% - 33vh));
+    width: min(50%, 66vh);
     -webkit-mask-image: var(--start-page-sides);
     mask-image: var(--start-page-sides);
   }

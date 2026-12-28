@@ -292,7 +292,7 @@ Status (2026-12-23): umgesetzt. Google-Login auf iOS mit echtem Konto geprüft (
 Ergebnis:
 - Backend: `UserLogin` und `UserSession`, `POST /api/auth/login/apple|google`, `DELETE /api/auth/session`, `DELETE /api/user/current`. Regeln in `AGENTS.md`, Konfiguration in `docs/ENV.md`.
 - App: Startseite, native Anmeldung, Sperre ohne Anmeldung, Abmelden und Konto löschen im Profil (`app-guidance.md`, Abschnitt 5).
-- Startbild und App-Icon aus dem alten Icon, Quellen und Skripte in `app/design/start/`.
+- Startbild mit zwei fotorealistischen Personen (KI-generiert, `people-full.webp`) in einer Blender-Szene, App-Icon als Hantel mit Neon-Pulslinie (2026-12-28, ersetzt die Zeichnung aus dem alten Icon), Quellen und Skripte in `app/design/start/`.
 
 Für den Owner:
 - Datenbank: `npm run db:plan` prüfen, dann `npm run db:apply` (nur zwei neue Tabellen).
