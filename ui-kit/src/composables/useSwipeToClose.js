@@ -4,26 +4,15 @@ import { computed, nextTick, ref } from 'vue'
 const DECIDE_DISTANCE = 10
 const CLOSE_DISTANCE = 80
 
-// Distance in the closing direction and across it
-const measures = {
-  down: (dx, dy) => ({ along: dy, across: Math.abs(dx) }),
-  left: (dx, dy) => ({ along: -dx, across: Math.abs(dy) })
-}
-
-const transforms = {
-  down: offset => `translateY(${offset}px)`,
-  left: offset => `translateX(${-offset}px)`
-}
-
-// Internal swipe-to-close gesture of UiSheet (down) and UiSideMenu (left).
+// Internal swipe-to-close gesture of UiSheet and UiConfirmDialog: the panel follows the finger down.
 // close may resolve after a veto; isOpen then decides whether the panel springs back.
-export const useSwipeToClose = ({ direction, close, isOpen, canStart = () => true }) => {
+export const useSwipeToClose = ({ close, isOpen, canStart = () => true }) => {
   let dragStart = null
   // null while undecided, then true (the panel follows the finger) or false (the content scrolls)
   const dragging = ref(null)
   const offset = ref(0)
 
-  const dragStyle = computed(() => (offset.value === 0 ? undefined : { transform: transforms[direction](offset.value) }))
+  const dragStyle = computed(() => (offset.value === 0 ? undefined : { transform: `translateY(${offset.value}px)` }))
 
   const startDrag = (event) => {
     const touch = event.touches[0]
@@ -31,9 +20,9 @@ export const useSwipeToClose = ({ direction, close, isOpen, canStart = () => tru
     dragging.value = null
   }
 
-  const decide = (along, across) => {
-    if (Math.max(Math.abs(along), across) >= DECIDE_DISTANCE) {
-      dragging.value = along > across
+  const decide = (dx, dy) => {
+    if (Math.max(Math.abs(dx), Math.abs(dy)) >= DECIDE_DISTANCE) {
+      dragging.value = dy > Math.abs(dx)
     }
   }
 
@@ -42,14 +31,14 @@ export const useSwipeToClose = ({ direction, close, isOpen, canStart = () => tru
       return
     }
     const touch = event.touches[0]
-    const { along, across } = measures[direction](touch.clientX - dragStart.x, touch.clientY - dragStart.y)
+    const dy = touch.clientY - dragStart.y
     if (dragging.value === null) {
-      decide(along, across)
+      decide(touch.clientX - dragStart.x, dy)
     }
     if (dragging.value) {
       // The panel takes the gesture, so the page behind does not scroll
       event.preventDefault()
-      offset.value = Math.max(0, along)
+      offset.value = Math.max(0, dy)
     }
   }
 

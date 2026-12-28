@@ -4,6 +4,7 @@ import { createMemoryHistory } from 'vue-router'
 import { HttpResponse, http } from 'msw'
 import { server } from './setup/server.js'
 import { apiUrl } from './setup/handlers/session.js'
+import { fireBackButton } from './mocks/capacitor/app.js'
 import { setNetworkConnected } from './mocks/capacitor/network.js'
 import apiErrors from './fixtures/apiErrors.json'
 import currentUser from './fixtures/currentUser.json'
@@ -18,6 +19,7 @@ import { refreshFailedCount } from '../src/outbox/unsentEntries.js'
 import { mountWithQuasar } from './setup/mountWithQuasar.js'
 import { testSession } from './setup/signedIn.js'
 import { session } from '../src/session/session.js'
+import { refreshCurrentUser } from '../src/session/currentUser.js'
 
 const mountApp = async (path) => {
   const router = createAppRouter(createMemoryHistory())
@@ -28,7 +30,7 @@ const mountApp = async (path) => {
   return { wrapper, router }
 }
 
-// The side menu is teleported to the body
+// Dialogs are teleported to the body
 const find = selector => document.querySelector(`[data-test="${selector}"]`)
 
 const click = async (selector) => {
@@ -40,11 +42,13 @@ const click = async (selector) => {
 const edgeSwipe = async (wrapper) => {
   const frame = wrapper.find('[data-test="ui-app-frame"]')
   await frame.trigger('touchstart', { touches: [{ clientX: 5, clientY: 300 }] })
+  await frame.trigger('touchmove', { touches: [{ clientX: 150, clientY: 300 }] })
   await frame.trigger('touchend', { changedTouches: [{ clientX: 150, clientY: 300 }] })
   await flushPromises()
 }
 
 const openMenu = edgeSwipe
+const isMenuOpen = wrapper => wrapper.find('[data-test="ui-app-frame-stage"]').attributes('inert') === 'true'
 
 const failUserLoad = response => server.use(http.get(apiUrl('/user/current'), () => response))
 
@@ -64,6 +68,7 @@ beforeAll(async () => {
 beforeEach(async () => {
   syncBlocked.value = null
   await setValue('me', currentUser)
+  await refreshCurrentUser()
   await refreshFailedCount()
 })
 
@@ -88,11 +93,12 @@ describe('AppRoot', () => {
 
     it('opens the side menu with a swipe from the left edge on a main page', async () => {
       const { wrapper } = await mountApp('/training')
-      expect(find('ui-side-menu')).toBe(null)
+      expect(isMenuOpen(wrapper)).toBe(false)
 
       await edgeSwipe(wrapper)
 
-      expect(find('ui-side-menu-profile').textContent).toContain('Profil')
+      expect(isMenuOpen(wrapper)).toBe(true)
+      expect(find('account-name').textContent).toContain('Standard User')
     })
 
     it('presses back with a swipe from the left edge on a sub page', async () => {
@@ -103,7 +109,7 @@ describe('AppRoot', () => {
       await edgeSwipe(wrapper)
 
       expect(router.currentRoute.value.path).toBe('/exercises')
-      expect(find('ui-side-menu')).toBe(null)
+      expect(isMenuOpen(wrapper)).toBe(false)
     })
 
     it('shows the page in the frame with the nav pill bound to the route', async () => {
@@ -174,7 +180,7 @@ describe('AppRoot', () => {
       await flushPromises()
       expect(wrapper.find('[data-test="start-session-expired"]').text()).toContain('Deine Sitzung ist abgelaufen')
       expect(wrapper.find('[data-test="ui-nav-pill"]').exists()).toBe(false)
-      await vi.waitFor(() => expect(find('ui-side-menu')).toBe(null))
+      expect(isMenuOpen(wrapper)).toBe(false)
     })
 
     it('asks for an app update instead of the page when the server no longer supports the app', async () => {
@@ -219,11 +225,11 @@ describe('AppRoot', () => {
 
     it('shows the start page after the sign-out', async () => {
       session.value = testSession
-      const { wrapper, router } = await mountApp('/profile')
+      const { wrapper, router } = await mountApp('/training')
+      await openMenu(wrapper)
 
-      await wrapper.find('[data-test="profile-sign-out"]').trigger('click')
-      await flushPromises()
-      await click('profile-sign-out-dialog-confirm')
+      await click('ui-side-menu-signOut')
+      await click('account-sign-out-dialog-confirm')
 
       await vi.waitFor(() => expect(router.currentRoute.value.path).toBe('/start'))
       await flushPromises()
@@ -232,24 +238,42 @@ describe('AppRoot', () => {
     })
   })
 
-  describe('Side menu', () => {
-    it('opens the profile', async () => {
+  describe('Android back gesture', () => {
+    it('closes the menu instead of leaving the page', async () => {
       const { wrapper, router } = await mountApp('/training')
-
+      await router.push('/exercises')
+      await flushPromises()
       await openMenu(wrapper)
-      await click('ui-side-menu-profile')
 
-      expect(router.currentRoute.value.path).toBe('/profile')
-      expect(wrapper.find('[data-test="ui-app-page-header-title"]').text()).toBe('Profil')
+      fireBackButton(true)
+      router.back()
+      await vi.waitFor(() => expect(isMenuOpen(wrapper)).toBe(false))
+      await flushPromises()
+      expect(router.currentRoute.value.path).toBe('/exercises')
+
+      router.back()
+      await vi.waitFor(() => expect(router.currentRoute.value.path).toBe('/training'))
     })
 
-    it('offers no logout', async () => {
+    it('closes only the dialog above the menu', async () => {
       const { wrapper } = await mountApp('/training')
+      await openMenu(wrapper)
+      await click('ui-side-menu-signOut')
 
+      fireBackButton(false)
+      await flushPromises()
+
+      expect(isMenuOpen(wrapper)).toBe(true)
+    })
+
+    it('closes the menu on the first page', async () => {
+      const { wrapper } = await mountApp('/training')
       await openMenu(wrapper)
 
-      expect(find('ui-side-menu-profile')).not.toBe(null)
-      expect(find('ui-side-menu-logout')).toBe(null)
+      fireBackButton(false)
+      await flushPromises()
+
+      expect(isMenuOpen(wrapper)).toBe(false)
     })
   })
 
@@ -278,6 +302,7 @@ describe('AppRoot', () => {
       await click('ui-side-menu-unsent')
 
       expect(router.currentRoute.value.path).toBe('/unsent')
+      expect(isMenuOpen(wrapper)).toBe(false)
       expect(wrapper.find('[data-test="ui-app-page-header-title"]').text()).toBe('Nicht übertragen')
       expect(wrapper.find('[data-test="ui-nav-pill"]').exists()).toBe(false)
     })

@@ -1,8 +1,8 @@
 const identityProvider = require('../identity-provider')
-const { currentUserMatcher, loginMatcher } = require('./matchers/users')
+const { currentUserMatcher, loginMatcher, userPhotoMatcher } = require('./matchers/users')
 const { apiErrorMatcher, validationErrorMatcher, validateAgainstMatcher } = require('./matchers/exercises')
 
-const { GET, POST, PATCH, DELETE } = server.httpOperations()
+const { GET, POST, PUT, PATCH, DELETE } = server.httpOperations()
 
 const expectMatch = (data, matcher) => {
   const errors = validateAgainstMatcher(data, matcher)
@@ -59,6 +59,36 @@ describe('User API Contract Tests', () => {
       const result = await PATCH('/user/locale', { locale: 'fr' })
       expect(result.status).to.equal(422)
       expectMatch(result.data, validationErrorMatcher)
+    })
+  })
+
+  describe('/user/photo', () => {
+    const data = Buffer.from([0xff, 0xd8, 0xff, 0xe0]).toString('base64')
+
+    it('should return the updated user after saving and deleting', async () => {
+      const saved = await PUT('/user/photo', { data })
+      expect(saved.status).to.equal(200)
+      expectMatch(saved.data, currentUserMatcher)
+      expect(saved.data.photoUpdatedAt).to.be.a('string')
+
+      const photo = await GET('/user/photo')
+      expect(photo.status).to.equal(200)
+      expectMatch(photo.data, userPhotoMatcher)
+
+      const deleted = await DELETE('/user/photo')
+      expect(deleted.status).to.equal(200)
+      expectMatch(deleted.data, currentUserMatcher)
+      expect(deleted.data.photoUpdatedAt).to.equal(null)
+    })
+
+    it('should return error bodies for a missing and an invalid photo', async () => {
+      const missing = await GET('/user/photo')
+      expect(missing.status).to.equal(404)
+      expectMatch(missing.data, apiErrorMatcher)
+
+      const invalid = await PUT('/user/photo', { data: 'abc' })
+      expect(invalid.status).to.equal(422)
+      expectMatch(invalid.data, validationErrorMatcher)
     })
   })
 

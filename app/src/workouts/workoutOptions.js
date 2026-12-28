@@ -16,3 +16,6 @@ export const WORKOUT_STATUSES = {
   completed: 'COMPLETED',
   abandoned: 'ABANDONED'
 }
+
+// Workouts of the history
+export const finishedStatuses = [WORKOUT_STATUSES.completed, WORKOUT_STATUSES.abandoned]

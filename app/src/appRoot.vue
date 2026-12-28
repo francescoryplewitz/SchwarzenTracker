@@ -1,5 +1,18 @@
 <template>
-  <ui-app-frame @edge-swipe="menuOpen = isAppRoute">
+  <ui-app-frame
+    v-model:menu-open="menuOpen"
+    :menu-close-label="t('frame.menuClose')"
+  >
+    <template
+      v-if="isAppRoute"
+      #menu
+    >
+      <account-menu
+        :open="menuOpen"
+        :items="menuItems"
+        @navigate="menuOpen = false"
+      />
+    </template>
     <template
       v-if="isAppRoute && (!isOnline || isSyncing)"
       #status
@@ -40,30 +53,26 @@
       />
     </template>
   </ui-app-frame>
-
-  <ui-side-menu
-    v-model="menuOpen"
-    :title="t('frame.menuTitle')"
-    :items="menuItems"
-  />
 </template>
 
 <script>
-import { computed, defineComponent, ref, watch } from 'vue'
+import { computed, defineComponent, onBeforeUnmount, ref, watch } from 'vue'
+import { App } from '@capacitor/app'
 import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import {
-  UiAppFrame, UiAppPage, UiEmptyState, UiNavPill, UiSideMenu, UiStatusBadge, UiToast, icons
+  UiAppFrame, UiAppPage, UiEmptyState, UiNavPill, UiStatusBadge, UiToast, icons
 } from '@schwarzentracker/ui-kit'
 import { isOnline } from './offline/connectivity.js'
 import { isSyncing, syncBlocked } from './offline/sync.js'
 import { failedCount } from './outbox/unsentEntries.js'
 import { session } from './session/session.js'
+import AccountMenu from './components/session/accountMenu.vue'
 
 export default defineComponent({
   name: 'AppRoot',
 
-  components: { UiAppFrame, UiAppPage, UiEmptyState, UiNavPill, UiSideMenu, UiStatusBadge, UiToast },
+  components: { AccountMenu, UiAppFrame, UiAppPage, UiEmptyState, UiNavPill, UiStatusBadge, UiToast },
 
   setup () {
     const { t } = useI18n()
@@ -88,14 +97,26 @@ export default defineComponent({
     })
 
     // "Nicht übertragen" only while the server rejected changes
-    const unsentItem = computed(() => failedCount.value > 0
+    const menuItems = computed(() => failedCount.value > 0
       ? [{ value: 'unsent', label: t('unsent.menu'), icon: icons.action.retry, to: '/unsent', count: failedCount.value }]
       : [])
 
-    const menuItems = computed(() => [
-      ...unsentItem.value,
-      { value: 'profile', label: t('nav.profile'), icon: icons.navigation.profile, to: '/profile' }
-    ])
+    // The Android back gesture closes the menu: with a page before this one it is a navigation, otherwise only an event
+    const stopGuard = router.beforeEach(() => {
+      const wasOpen = menuOpen.value
+      menuOpen.value = false
+      return !wasOpen
+    })
+    const backListener = App.addListener('backButton', ({ canGoBack }) => {
+      // A dialog above the menu takes the gesture and closes itself
+      if (!canGoBack && !document.querySelector('.q-dialog')) {
+        menuOpen.value = false
+      }
+    })
+    onBeforeUnmount(async () => {
+      stopGuard()
+      await (await backListener).remove()
+    })
 
     return {
       t, icons, route, isAppRoute, menuOpen, navItems, menuItems, isOnline, isSyncing, syncBlocked

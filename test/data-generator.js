@@ -18,6 +18,8 @@ const deleteEntities = () => prisma.$transaction([
   prisma.exerciseNote.deleteMany(),
   prisma.exerciseTranslation.deleteMany(),
   prisma.exercise.deleteMany(),
+  prisma.userPhoto.deleteMany(),
+  prisma.user.updateMany({ data: { photoUpdatedAt: null } }),
   // Users created by a login
   prisma.userSession.deleteMany(),
   prisma.userLogin.deleteMany(),

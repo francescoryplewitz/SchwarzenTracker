@@ -37,6 +37,8 @@
 	<string>238561867322-p3pakuftc08g262rbm3sc18h6oeju602.apps.googleusercontent.com</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSCameraUsageDescription</key>
+	<string>Mit der Kamera kannst Du ein Profilbild aufnehmen.</string>
 	<key>NSSupportsLiveActivities</key>
 	<true/>
 	<key>UIApplicationSceneManifest</key>

@@ -24,6 +24,7 @@
 //                                             workoutCompletedAt, oldest workout first, then in set order (statistics)
 // completedWorkoutsSince(since)               completed workouts without sets that ended at or after the ISO timestamp, oldest first
 // trainedExerciseIds()                        ids of the exercises with a completed set in a completed workout, latest trained first
+// finishedWorkoutCounts(since)                { total, recent } completed and abandoned workouts, recent: started at or after the ISO timestamp
 // failedWorkoutIds()                          Set of the workout ids with a failed entry of the workout or one of its sets or exercises
 // workoutIdsUsingExercise(exerciseId)         ids of the workouts with a set of the exercise (delete lock #19)
 // startWorkout(plan, dayType)                 new running workout with the sets and exercises of the day of the plan (getPlan record),
@@ -73,7 +74,7 @@ import {
   buildAddedExercise, buildAddedSet, buildWorkoutExercises, buildWorkoutSets, completedSetsPerMuscleGroup, isSetStarted, lastSetOfMode,
   prefillSet, renumberSets, reorderSets
 } from './workoutMetrics.js'
-import { WORKOUT_STATUSES } from './workoutOptions.js'
+import { WORKOUT_STATUSES, finishedStatuses } from './workoutOptions.js'
 
 // Outbox kinds with the icon of their entry in the "Nicht übertragen" list; entity of the workout kinds is the workout,
 // of the set kinds the set and of the workout exercise kinds the workout exercise, both with the workout as parentId
@@ -180,6 +181,12 @@ export function completedSetsSince (since) {
 
 export function completedWorkoutsSince (since) {
   return queryRows('SELECT * FROM workouts WHERE status = ? AND completedAt >= ? ORDER BY completedAt', [WORKOUT_STATUSES.completed, since])
+}
+
+export async function finishedWorkoutCounts (since) {
+  const [row] = await queryRows(`SELECT COUNT(*) AS total, COUNT(CASE WHEN startedAt >= ? THEN 1 END) AS recent
+    FROM workouts WHERE status IN (?, ?)`, [since, ...finishedStatuses])
+  return row
 }
 
 export async function trainedExerciseIds () {

@@ -1,7 +1,6 @@
 import { createRouter, createWebHashHistory } from 'vue-router'
 import { session } from './session/session.js'
 import StartPage from './pages/startPage.vue'
-import ProfilePage from './pages/profilePage.vue'
 import ExercisesPage from './pages/exercisesPage.vue'
 import ExerciseDetailPage from './pages/exerciseDetailPage.vue'
 import UnsentEntriesPage from './pages/unsentEntriesPage.vue'
@@ -18,7 +17,6 @@ export const routes = [
   { path: '/training', name: 'training', component: TrainingPage },
   // Detail pages hide the nav pill and have their own bar
   { path: '/training/workouts/:id', name: 'workout', component: WorkoutPage, props: true, meta: { hideNav: true } },
-  { path: '/profile', name: 'profile', component: ProfilePage },
   { path: '/exercises', name: 'exercises', component: ExercisesPage },
   { path: '/exercises/:id', name: 'exercise', component: ExerciseDetailPage, props: true, meta: { hideNav: true } },
   { path: '/plans', name: 'plans', component: PlansPage },

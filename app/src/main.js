@@ -17,6 +17,7 @@ import { getActiveWorkout } from './workouts/workoutStore.js'
 import './exercises/exerciseStore.js'
 import './plans/planStore.js'
 import './workouts/workoutStore.js'
+import './session/profilePhoto.js'
 
 function mountApp () {
   createApp(AppRoot)

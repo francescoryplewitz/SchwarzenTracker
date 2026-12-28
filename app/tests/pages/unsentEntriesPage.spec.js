@@ -21,12 +21,12 @@ import '../setup/signedIn.js'
 
 const [systemExercise, ownExercise] = exerciseSnapshot
 
-// The page is opened from the profile, so "back" returns there
+// The page is opened from the side menu of any page, so "back" returns there
 const mountPage = async () => {
   const router = createAppRouter(createMemoryHistory())
   router.push('/training')
   await router.isReady()
-  await router.push('/profile')
+  await router.push('/statistics')
   const { wrapper } = mountWithQuasar(UnsentEntriesPage, { router, attachTo: document.body })
   await flushPromises()
   return { wrapper, router }

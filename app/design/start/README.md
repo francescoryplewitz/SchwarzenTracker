@@ -7,7 +7,19 @@ mkdir -p app/design/start/build
 ```
 
 ```bash
-/Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup -P app/design/start/scene.py -- 1809 128
+/Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup -P app/design/start/scene.py -- start 1809 128
+```
+
+```bash
+/Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup -P app/design/start/compose.py -- start
+```
+
+```bash
+/Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup -P app/design/start/scene.py -- menu 792 128
+```
+
+```bash
+/Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup -P app/design/start/compose.py -- menu
 ```
 
 ```bash
@@ -22,9 +34,10 @@ mkdir -p app/design/start/build
 /Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup -P app/design/start/icons.py
 ```
 
-- `layout.py`: size and position of the people on the start image
-- `scene.py`: wall, name, barbell and floor, the people as a flat picture for shadow and reflection → `build/start.png` (not in git); shared parts in `gym.py`
+- `layout.py`: size and position of the people, part of the room that each image shows
+- `scene.py`: wall, name, barbell and floor, the people as a flat picture for shadow and reflection → `build/start.png` (not in git); `menu` is the image behind the side menu without the name, with more wall above → `build/menu.png`; shared parts in `gym.py`
 - `icon.py`: dumbbell with a neon heartbeat → `build/icon.png`, with more space around it `build/icon-round.png`
-- `icons.py`: puts the original photo over the rendered gym → `app/src/assets/start.webp`, and makes the app icons for iOS and Android
+- `compose.py`: puts the original photo over the rendered gym → `app/src/assets/start.webp` or `menu.webp`
+- `icons.py`: makes the app icons for iOS and Android
 
 Font: Barlow Condensed SemiBold, SIL Open Font License (`OFL.txt`).

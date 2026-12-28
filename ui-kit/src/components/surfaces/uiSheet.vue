@@ -100,7 +100,6 @@ export default defineComponent({
 
     // A scrolled body scrolls back first instead of closing the sheet
     const swipe = useSwipeToClose({
-      direction: 'down',
       close: requestClose,
       isOpen: () => props.modelValue,
       canStart: () => body.value.scrollTop === 0

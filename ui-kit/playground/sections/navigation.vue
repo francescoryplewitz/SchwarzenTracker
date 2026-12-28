@@ -44,30 +44,9 @@
         />
       </template>
     </ui-action-bar>
-    <ui-action-button
-      class="navigation-section__gap"
-      label="Seitenmenü öffnen"
-      tone="secondary"
-      block
-      @click="menuOpen = true"
-    />
     <p class="navigation-section__event">
-      Seite: {{ page }} · Menüauswahl: {{ menuSelection }}
+      Seite: {{ page }} · Das Seitenmenü liegt im App-Rahmen unter der Seite
     </p>
-    <ui-side-menu
-      v-model="menuOpen"
-      title="SchwarzenTracker"
-      close-label="Menü schließen"
-      :items="menuItems"
-      @select="menuSelection = $event"
-    >
-      <template #footer>
-        <p class="navigation-section__muted">
-          Version 0.1.0
-        </p>
-      </template>
-    </ui-side-menu>
-
     <div class="ui-eyebrow navigation-section__caption">
       Auswahl
     </div>
@@ -117,7 +96,7 @@
 <script>
 import { defineComponent, ref } from 'vue'
 import { icons } from '../../src/constants/icons.js'
-import { UiActionBar, UiNavPill, UiSearchBar, UiSelectField, UiSideMenu, UiTabPill } from '../../src/components/navigation/index.js'
+import { UiActionBar, UiNavPill, UiSearchBar, UiSelectField, UiTabPill } from '../../src/components/navigation/index.js'
 import { UiActionButton, UiIconButton } from '../../src/components/actions/index.js'
 
 const tabs = [
@@ -131,14 +110,6 @@ const navItems = [
   { value: 'plans', label: 'Pläne', icon: icons.navigation.plans },
   { value: 'exercises', label: 'Übungen', icon: icons.tracker.workout },
   { value: 'statistics', label: 'Statistik', icon: icons.navigation.statistics }
-]
-
-const menuItems = [
-  { value: 'training', label: 'Training', icon: icons.navigation.training },
-  { value: 'history', label: 'Verlauf', icon: icons.navigation.history },
-  { value: 'calendar', label: 'Kalender', icon: icons.navigation.calendar },
-  { value: 'unsent', label: 'Nicht übertragen', icon: icons.action.retry, count: 3 },
-  { value: 'profile', label: 'Profil', icon: icons.navigation.profileOutline }
 ]
 
 const muscles = [
@@ -161,21 +132,18 @@ const equipmentOptions = [
 export default defineComponent({
   name: 'NavigationSection',
   title: 'Navigation & Auswahl',
-  components: { UiActionBar, UiActionButton, UiIconButton, UiNavPill, UiSearchBar, UiSelectField, UiSideMenu, UiTabPill },
+  components: { UiActionBar, UiActionButton, UiIconButton, UiNavPill, UiSearchBar, UiSelectField, UiTabPill },
   setup () {
     return {
       icons,
       tabs,
       navItems,
-      menuItems,
       muscles,
       equipmentOptions,
       search: ref(''),
       filterCount: ref(2),
       tab: ref('all'),
       page: ref('exercises'),
-      menuOpen: ref(false),
-      menuSelection: ref('–'),
       muscle: ref('chest'),
       equipment: ref(['barbell', 'bench']),
       commits: ref(0)
@@ -200,12 +168,6 @@ export default defineComponent({
 
 .navigation-section__event {
   margin: var(--ui-space-small) var(--ui-space-small) 0;
-  font-size: var(--ui-font-text);
-}
-
-.navigation-section__muted {
-  margin: 0 var(--ui-space-small);
-  color: var(--ui-text-muted);
   font-size: var(--ui-font-text);
 }
 </style>

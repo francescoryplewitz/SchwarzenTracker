@@ -34,10 +34,13 @@ export async function startSession () {
 // First and last name are optional in the user data
 export const fullName = user => [user.firstName, user.lastName].filter(Boolean).join(' ')
 
-export async function changeLocale (locale) {
-  // Stored at once, so an offline start uses the new language
-  const user = (await api.patch('/user/locale', { locale })).data
+// Every change of the user answers with the user; stored at once, so an offline start shows it
+export async function storeCurrentUser (user) {
   await setValue('me', user)
   currentUser.value = user
-  setLocale(user.locale)
+}
+
+export async function changeLocale (locale) {
+  await storeCurrentUser((await api.patch('/user/locale', { locale })).data)
+  setLocale(currentUser.value.locale)
 }

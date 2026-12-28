@@ -21,7 +21,13 @@ const currentUserMatcher = {
   modifiedAt: isString,
   isActive: isBoolean,
   filterSettings: isObject,
-  locale: isString
+  locale: isString,
+  photoUpdatedAt: isOptionalString
+}
+
+// Matcher for GET /api/user/photo
+const userPhotoMatcher = {
+  data: isString
 }
 
 // Matcher for POST /api/auth/login/:provider; the user is checked with currentUserMatcher
@@ -32,5 +38,6 @@ const loginMatcher = {
 
 module.exports = {
   currentUserMatcher,
+  userPhotoMatcher,
   loginMatcher
 }

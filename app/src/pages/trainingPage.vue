@@ -86,7 +86,7 @@ import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { UiActionButton, UiAppPage, UiEmptyState, UiIconButton, UiListGroup, UiListRow, icons } from '@schwarzentracker/ui-kit'
 import { failedWorkoutIds, getActiveWorkout, listWorkouts } from '../workouts/workoutStore.js'
-import { WORKOUT_STATUSES } from '../workouts/workoutOptions.js'
+import { finishedStatuses } from '../workouts/workoutOptions.js'
 import { setsPerMuscleGroup } from '../plans/planMetrics.js'
 import { listPlans } from '../plans/planStore.js'
 import { lastSyncedAt } from '../offline/sync.js'
@@ -98,7 +98,6 @@ import TrainingHistory from '../components/workouts/trainingHistory.vue'
 import StartWorkoutSheet from '../components/workouts/startWorkoutSheet.vue'
 import { lastUsedText } from '../components/workouts/trainingFormat.js'
 
-const finishedStatuses = [WORKOUT_STATUSES.completed, WORKOUT_STATUSES.abandoned]
 const quickStartCount = 3
 
 export default defineComponent({

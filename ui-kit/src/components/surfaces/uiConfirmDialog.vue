@@ -108,7 +108,7 @@ export default defineComponent({
       emit('confirm')
       cancel()
     }
-    const swipe = useSwipeToClose({ direction: 'down', close: cancel, isOpen: () => props.modelValue })
+    const swipe = useSwipeToClose({ close: cancel, isOpen: () => props.modelValue })
 
     return { cancel, confirm, ...swipe }
   }
