@@ -20,9 +20,11 @@
 // completedSetsOfExercises(exerciseIds, before)
 //                                             completed sets of the exercises in completed workouts that ended before the ISO
 //                                             timestamp, newest workout first, then in set order (prefill #2, records #29)
-// completedSetsSince(since)                   completed sets of completed workouts that ended at or after the ISO timestamp, with
-//                                             workoutCompletedAt, oldest workout first, then in set order (statistics)
-// completedWorkoutsSince(since)               completed workouts without sets that ended at or after the ISO timestamp, oldest first
+// completedSetsBetween(since, before)         completed sets of completed workouts that ended from since until before (ISO timestamps,
+//                                             before excluded), with workoutCompletedAt, oldest workout first, then in set order
+//                                             (statistics)
+// completedWorkoutsBetween(since, before)     completed workouts without sets that ended in the same range, oldest first
+// completedWorkoutTimes()                     completedAt of all completed workouts, oldest first
 // trainedExerciseIds()                        ids of the exercises with a completed set in a completed workout, latest trained first
 // finishedWorkoutCounts(since)                { total, recent } completed and abandoned workouts, recent: started at or after the ISO timestamp
 // failedWorkoutIds()                          Set of the workout ids with a failed entry of the workout or one of its sets or exercises
@@ -172,15 +174,20 @@ export function completedSetsOfExercises (exerciseIds, before) {
     ORDER BY workouts.completedAt DESC, workoutSets.sortOrder, workoutSets.id`, [WORKOUT_STATUSES.completed, before, ...exerciseIds])
 }
 
-export function completedSetsSince (since) {
+export function completedSetsBetween (since, before) {
   return querySets(`SELECT workoutSets.*, workouts.completedAt AS workoutCompletedAt
     FROM workoutSets JOIN workouts ON workouts.id = workoutSets.workoutId
-    WHERE workouts.status = ? AND workouts.completedAt >= ? AND workoutSets.completedAt IS NOT NULL
-    ORDER BY workouts.completedAt, workoutSets.sortOrder, workoutSets.id`, [WORKOUT_STATUSES.completed, since])
+    WHERE workouts.status = ? AND workouts.completedAt >= ? AND workouts.completedAt < ? AND workoutSets.completedAt IS NOT NULL
+    ORDER BY workouts.completedAt, workoutSets.sortOrder, workoutSets.id`, [WORKOUT_STATUSES.completed, since, before])
 }
 
-export function completedWorkoutsSince (since) {
-  return queryRows('SELECT * FROM workouts WHERE status = ? AND completedAt >= ? ORDER BY completedAt', [WORKOUT_STATUSES.completed, since])
+export function completedWorkoutsBetween (since, before) {
+  return queryRows('SELECT * FROM workouts WHERE status = ? AND completedAt >= ? AND completedAt < ? ORDER BY completedAt', [WORKOUT_STATUSES.completed, since, before])
+}
+
+export async function completedWorkoutTimes () {
+  const rows = await queryRows('SELECT completedAt FROM workouts WHERE status = ? ORDER BY completedAt', [WORKOUT_STATUSES.completed])
+  return rows.map(row => row.completedAt)
 }
 
 export async function finishedWorkoutCounts (since) {

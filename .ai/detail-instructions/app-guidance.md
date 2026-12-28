@@ -29,7 +29,7 @@ app/
 │   ├── workouts/         # workoutStore.js (domain module with child records: sets, workout exercises), workoutMetrics.js (device logic),
 │   │                     # workoutOptions.js (limits, statuses), restTimer.js (rest timer, section 9),
 │   │                     # workoutActivity.js (iOS Live Activity, section 9)
-│   ├── statistics/       # statisticsMetrics.js (device logic of the statistics page, no own table)
+│   ├── statistics/       # statisticsPeriod.js, statisticsMetrics.js (device logic of the statistics page, no own table)
 │   ├── components/       # app components per domain (components/exercises/ with the shared exercisePickerSheet.vue, components/plans/,
 │   │                     # components/workouts/ with the running workout: workoutActive.vue, its two views and workoutStructure.js, section 6;
 │   │                     # components/statistics/), unsentNotice.vue
@@ -209,9 +209,11 @@ The plan is only the basis of a workout: while it runs, sets and exercises are a
 
 Statistics are computed on the device from the local history; there is no server endpoint and no own table.
 
-- Reads in `workoutStore.js`: `completedSetsSince(since)` (with `workoutCompletedAt`), `completedWorkoutsSince(since)`, `trainedExerciseIds()`; `since` is the ISO timestamp of local midnight of the first week. Only completed sets of `COMPLETED` workouts count.
-- Device logic as pure functions in `src/statistics/statisticsMetrics.js`: local weeks from Monday (`weekStarts`, `weekOf`, `isoWeekNumber`), workouts, volume and sets of a muscle group per week, sets per muscle group (a set counts for every muscle group of its exercise), top set and e1RM per workout (`exerciseTrend`, top set by `isBetter` of `workoutMetrics.js`).
-- `/statistics` (`statisticsPage.vue`) loads on mount, on range change and after every sync and passes the rows to `components/statistics/`; `?exercise=<id>` opens the trend of that exercise ("Fortschritt" on the exercise detail page). The choices on the page are not stored.
+- Reads in `workoutStore.js`: `completedSetsBetween(since, before)` (with `workoutCompletedAt`), `completedWorkoutsBetween(since, before)`, `completedWorkoutTimes()`, `trainedExerciseIds()` (search, exercise detail page). Only completed sets of `COMPLETED` workouts count.
+- Period as pure functions in `src/statistics/statisticsPeriod.js`: `{ from, to }` as local days `YYYY-MM-DD`, both included. Presets roll up to today (`presetPeriod`), `timeRange` gives the ISO bounds of the reads, `buckets` splits a period into weeks from Monday, above half a year into calendar months, cut at the ends of the period.
+- Metrics as pure functions in `src/statistics/statisticsMetrics.js`: workouts, volume and sets of a muscle group per bucket, sets per muscle group (a set counts for every muscle group of its exercise), exercises ranked by workouts or volume (`rankedExercises`), top set and e1RM per workout (`exerciseTrend`, top set by `isBetter` of `workoutMetrics.js`).
+- `/statistics` (`statisticsPage.vue`) loads on mount, on period change and after every sync and passes the rows to `components/statistics/`. The period menu sits in the title row, a free period comes from `UiDateRangeSheet`. The choices on the page are not stored. `?exercise=<id>` opens the trend of that exercise ("Fortschritt" on the exercise detail page), with the whole history when it was not trained in the last three months. The search (title row, only in the exercises tab, `exercisePickerSheet.vue`) offers every exercise ever trained and switches to the whole history the same way. The row below the trend opens the exercise detail page; before that the page writes exercise, order and period into its query, so back returns to the same view.
+- Charts (`components/display/`): `barChart.vue` and `lineChart.vue` draw their marks into `chartFrame.vue`, which owns y axis, x labels, the values of the selected point above the chart and the selection: touch or drag sideways jumps to the nearest point, vertical moves scroll the page (`touch-action: pan-y`). Geometry in `chartMath.js`.
 
 ### Unsent entries ("Nicht übertragen")
 

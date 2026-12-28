@@ -2,106 +2,69 @@ import { describe, expect, it } from 'vitest'
 import LineChart from '../../../src/components/display/lineChart.vue'
 import { mountWithQuasar } from '../../setup/mountWithQuasar.js'
 
-const xLabels = ['10.09.', '17.09.', '24.09.', '01.10.', '08.10.', '15.10.', '22.10.', '29.10.', '05.11.', '12.11.']
-const topSet = [72.5, 75, 75, 77.5, 77.5, 80, 77.5, 80, 82.5, 85]
-const e1rm = [88, 91, 92, 94, 95, 97, 96, 99, 101, 102]
-
-const toPoints = values => values.map((y, x) => ({ x, y }))
-
+const dates = ['10.09.', '17.09.', '24.09.']
+const points = dates.map(label => ({ label, when: [`${label}2026`] }))
 const series = [
-  { key: 'top', label: 'Top-Satz', points: toPoints(topSet), style: 'solid' },
-  // e1RM has no value in the last week
-  { key: 'e1rm', label: 'e1RM', points: toPoints(e1rm.slice(0, 9)), style: 'dashed' }
+  { key: 'topSet', label: 'Top-Satz', values: [72.5, 75, 77.5], units: ['kg × 9', 'kg × 8', 'kg × 6'] },
+  { key: 'e1rm', label: 'e1RM', muted: true, values: [94.3, 95, 93], units: ['kg', 'kg', 'kg'] }
 ]
 
-const mountChart = props => mountWithQuasar(LineChart, {
-  props: {
-    series,
-    xLabels,
-    yUnit: 'kg',
-    valueFormatter: value => value.toLocaleString('de-DE'),
-    emptyText: 'Noch keine Daten',
-    ariaLabel: 'Bankdrücken, Gewicht von 80 auf 85 kg gestiegen',
-    ...props
-  }
-}).wrapper
+const mountChart = props => mountWithQuasar(LineChart, { props: { points, series, ariaLabel: 'Verlauf von Bankdrücken', ...props } }).wrapper
+const texts = (wrapper, name) => wrapper.findAll(`[data-test="${name}"]`).map(item => item.text())
 
 describe('LineChart', () => {
-  it('renders one path per series with the first in accent and dashed style', () => {
+  it('draws one line per series on a common y axis', () => {
     const wrapper = mountChart()
     const lines = wrapper.findAll('[data-test="line-chart-line"]')
 
+    expect(texts(wrapper, 'chart-tick')).toEqual(['70', '80', '90', '100'])
     expect(lines).toHaveLength(2)
-    expect(lines[0].attributes('d')).toMatch(/^M30,\S+( L\S+){9}$/)
-    expect(lines[0].classes()).toEqual(expect.arrayContaining(['line-chart--accent', 'line-chart--solid']))
-    expect(lines[1].attributes('d')).toMatch(/^M30,\S+( L\S+){8}$/)
-    expect(lines[1].classes()).toEqual(expect.arrayContaining(['line-chart--muted', 'line-chart--dashed']))
+    lines.forEach(line => expect(line.attributes('d')).toMatch(/^M\S+( L\S+){2}$/))
+    expect(wrapper.findAll('.line-chart__series')[1].classes()).toContain('line-chart__series--muted')
   })
 
-  it('exposes the chart as image with the summary as accessible name', () => {
-    const svg = mountChart().find('[data-test="line-chart-svg"]')
-
-    expect(svg.attributes('role')).toBe('img')
-    expect(svg.attributes('aria-label')).toBe('Bankdrücken, Gewicht von 80 auf 85 kg gestiegen')
-  })
-
-  it('shows a legend entry per series', () => {
+  it('shows legend, values and date of the latest point and marks it on both lines', () => {
     const wrapper = mountChart()
 
-    expect(wrapper.findAll('[data-test="line-chart-legend-item"]').map(item => item.text())).toEqual(['Top-Satz', 'e1RM'])
-  })
-
-  it('draws nice y ticks with the value formatter and thinned x labels', () => {
-    const wrapper = mountChart()
-
-    expect(wrapper.findAll('[data-test="line-chart-tick"]').map(tick => tick.text())).toEqual(['70', '80', '90', '100', '110'])
-    expect(wrapper.findAll('[data-test="line-chart-x-label"]').map(label => label.text()))
-      .toEqual(['10.09.', '24.09.', '08.10.', '22.10.', '05.11.'])
-  })
-
-  it('emits update:selectedIndex when an x slot is tapped', async () => {
-    const wrapper = mountChart()
-
-    expect(wrapper.find('[data-test="line-chart-tooltip"]').exists()).toBe(false)
-
-    await wrapper.find('[data-test="line-chart-slot-4"]').trigger('click')
-
-    expect(wrapper.emitted('update:selectedIndex')).toEqual([[4]])
-  })
-
-  it('shows guide line, selected dots and a centred tooltip for the selected index', async () => {
-    const wrapper = mountChart({ selectedIndex: 4 })
-    const tooltip = wrapper.find('[data-test="line-chart-tooltip"]')
-
-    expect(wrapper.find('[data-test="line-chart-guide"]').exists()).toBe(true)
+    expect(texts(wrapper, 'chart-legend')).toEqual(['Top-Satz', 'e1RM'])
+    expect(texts(wrapper, 'chart-value')).toEqual(['77,5kg × 6', '93kg'])
+    expect(texts(wrapper, 'chart-when')).toEqual(['24.09.2026'])
     expect(wrapper.findAll('[data-test="line-chart-selected-dot"]')).toHaveLength(2)
-    expect(tooltip.text()).toContain('08.10.')
-    expect(tooltip.text()).toContain('77,5 kg')
-    expect(tooltip.text()).toContain('95 kg')
-    expect(tooltip.classes()).toContain('line-chart__tooltip--center')
   })
 
-  it('only lists series with a value at the selected index and anchors the tooltip at the end', () => {
-    const wrapper = mountChart({ selectedIndex: 9 })
-    const tooltip = wrapper.find('[data-test="line-chart-tooltip"]')
+  it('moves the values with the selection', async () => {
+    const wrapper = mountChart()
 
-    expect(tooltip.text()).toContain('12.11.')
-    expect(tooltip.text()).toContain('85 kg')
-    expect(tooltip.text()).not.toContain('102')
-    expect(wrapper.findAll('[data-test="line-chart-selected-dot"]')).toHaveLength(1)
-    expect(tooltip.classes()).toContain('line-chart__tooltip--end')
+    await wrapper.find('[data-test="chart"]').trigger('keydown', { key: 'ArrowLeft' })
+
+    expect(texts(wrapper, 'chart-value')).toEqual(['75kg × 8', '95kg'])
+    expect(texts(wrapper, 'chart-when')).toEqual(['17.09.2026'])
   })
 
-  it('anchors the tooltip at the start for the first index', () => {
-    const wrapper = mountChart({ selectedIndex: 0 })
+  it('starts at the latest point again when the points change', async () => {
+    const wrapper = mountChart()
 
-    expect(wrapper.find('[data-test="line-chart-tooltip"]').classes()).toContain('line-chart__tooltip--start')
+    await wrapper.setProps({ points: points.slice(0, 2), series: series.map(item => ({ ...item, values: item.values.slice(0, 2), units: item.units.slice(0, 2) })) })
+
+    expect(texts(wrapper, 'chart-when')).toEqual(['17.09.2026'])
   })
 
-  it('shows the empty text when no series has points', () => {
-    const wrapper = mountChart({ series: [{ key: 'top', label: 'Top-Satz', points: [], style: 'solid' }], selectedIndex: 2 })
+  it('puts a single point into the middle of the plot', () => {
+    const wrapper = mountChart({ points: points.slice(0, 1), series: [{ ...series[0], values: [72.5], units: ['kg × 9'] }] })
+    const x = Number(wrapper.find('[data-test="line-chart-selected-dot"]').attributes('cx'))
 
-    expect(wrapper.find('[data-test="line-chart-empty"]').text()).toBe('Noch keine Daten')
-    expect(wrapper.find('svg').exists()).toBe(false)
+    expect(x).toBeGreaterThan(150)
+    expect(x).toBeLessThan(200)
+  })
+
+  it('leaves the small dots out with many points', () => {
+    const many = Array.from({ length: 31 }, (_, index) => index)
+    const wrapper = mountChart({
+      points: many.map(index => ({ label: `${index}`, when: [`${index}`] })),
+      series: [{ ...series[0], values: many, units: many.map(() => 'kg') }]
+    })
+
+    expect(mountChart().findAll('.line-chart__dot')).toHaveLength(5)
+    expect(wrapper.findAll('.line-chart__dot')).toHaveLength(1)
   })
 })
