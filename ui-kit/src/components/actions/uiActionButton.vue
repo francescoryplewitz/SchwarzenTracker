@@ -18,6 +18,7 @@
       <q-spinner class="ui-action-button__spinner" />
       <span>{{ label }}</span>
     </template>
+    <slot />
   </q-btn>
 </template>
 

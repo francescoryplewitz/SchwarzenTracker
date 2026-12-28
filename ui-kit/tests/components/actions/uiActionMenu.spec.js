@@ -70,4 +70,25 @@ describe('UiActionMenu', () => {
     await vi.waitFor(() => expect(document.body.querySelector('.ui-action-menu__panel')).toBe(null))
     wrapper.unmount()
   })
+
+  it('shows the current choice as text capsule and marks it with a check', async () => {
+    const choices = [{ key: 'month', label: 'Letzter Monat' }, { key: 'custom', label: 'Eigener Zeitraum', icon: icons.form.date }]
+    const wrapper = mountMenu({ label: 'Zeitraum', actions: choices, triggerLabel: '1 Monat', selected: 'month' })
+    const trigger = wrapper.find('[data-test="ui-action-menu-trigger"]')
+
+    expect(trigger.text()).toBe('1 Monat')
+    expect(trigger.attributes('aria-label')).toBe('Zeitraum: 1 Monat')
+
+    await openMenu(wrapper)
+    const item = key => document.body.querySelector(`[data-test="ui-action-menu-item-${key}"]`)
+
+    expect(item('month').getAttribute('aria-current')).toBe('true')
+    expect(item('month').querySelector('.q-icon').classList).toContain(icons.form.check)
+    expect(item('custom').getAttribute('aria-current')).toBe(null)
+    expect(item('custom').querySelector('.q-icon').classList).toContain(icons.form.date)
+
+    await wrapper.setProps({ selected: 'custom' })
+
+    expect(item('month').querySelector('.q-icon')).toBe(null)
+  })
 })

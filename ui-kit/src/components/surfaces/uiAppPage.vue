@@ -149,6 +149,7 @@ export default defineComponent({
   z-index: 2000;
   display: grid;
   grid-template-columns: 1fr auto 1fr;
+  column-gap: var(--ui-space-small);
   align-items: center;
   box-sizing: border-box;
   min-height: calc(env(safe-area-inset-top) + var(--ui-space-small) + var(--ui-touch-min) + var(--ui-space-small));

@@ -11,7 +11,7 @@ import { stopSync, syncNow } from '../../src/offline/sync.js'
 import { getPlan, patchPlanExercise } from '../../src/plans/planStore.js'
 import { exerciseGroups } from '../../src/workouts/workoutMetrics.js'
 import {
-  addWorkoutSet, completedSetsOfExercises, completedSetsSince, finishWorkout, getWorkout, patchWorkoutSet, setExerciseUnilateral, startWorkout, toggleSetSide
+  addWorkoutSet, completedSetsBetween, completedSetsOfExercises, finishWorkout, getWorkout, patchWorkoutSet, setExerciseUnilateral, startWorkout, toggleSetSide
 } from '../../src/workouts/workoutStore.js'
 
 // Unilateral sets in the workout store: start, checks per side and the switch of the mode during the workout
@@ -81,7 +81,7 @@ describe('Unilateral sets', () => {
       const inHistory = sets => sets.filter(set => set.exerciseId === curls.id).map(values)
 
       expect(inHistory(await completedSetsOfExercises([curls.id], new Date().toISOString()))).toEqual([[true, 16, 8, 14, 6], [false, 12.5, 10, null, null]])
-      expect(inHistory(await completedSetsSince(trained.startedAt))).toEqual([[true, 16, 8, 14, 6]])
+      expect(inHistory(await completedSetsBetween(trained.startedAt, '2027-01-01T00:00:00.000Z'))).toEqual([[true, 16, 8, 14, 6]])
       expect(values((await startDayB(true)).sets[0])).toEqual([true, 16, 8, 14, 6])
       expect(values((await startDayB(false)).sets[0])).toEqual([false, 12.5, 10, null, null])
     })

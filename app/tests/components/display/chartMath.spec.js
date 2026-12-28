@@ -1,11 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import {
-  labelStep,
-  linePath,
-  niceTicks,
-  scaleLinear,
-  tooltipAnchor
-} from '../../../src/components/display/chartMath.js'
+import { labelIndexes, linePath, nearestIndex, niceTicks, plotLeft, scaleLinear, yOf } from '../../../src/components/display/chartMath.js'
 
 describe('chartMath', () => {
   it.each([
@@ -18,25 +12,40 @@ describe('chartMath', () => {
     expect(niceTicks(min, max)).toEqual(ticks)
   })
 
+  it.each([
+    [0, [0, 1]],
+    [3, [0, 1, 2, 3]],
+    [9, [0, 5, 10]],
+    [24350, [0, 10000, 20000, 30000]]
+  ])('builds whole ticks for counts up to %s', (max, ticks) => {
+    expect(niceTicks(0, max, { integer: true })).toEqual(ticks)
+  })
+
   it('scales a value linearly between domain and range', () => {
     expect(scaleLinear(90, [70, 110], [176, 36])).toBe(106)
+    expect(yOf(5, [0, 5, 10])).toBe(91)
+  })
+
+  it('makes room for the longest tick text', () => {
+    expect(plotLeft(['0', '10.000'])).toBe(58)
   })
 
   it('joins points to an svg path', () => {
     expect(linePath([{ x: 0, y: 10 }, { x: 5.5, y: 0.1 + 0.2 }])).toBe('M0,10 L5.5,0.3')
   })
 
-  it('limits the number of x labels', () => {
-    expect(labelStep(6)).toBe(1)
-    expect(labelStep(10)).toBe(2)
-    expect(labelStep(13)).toBe(3)
+  it('thins the labels from the last point and keeps the neighbours of the selected one free', () => {
+    const every20 = Array.from({ length: 13 }, (_, index) => 30 + 20 * index)
+
+    expect(labelIndexes([40, 110, 180], 1)).toEqual([0, 1, 2])
+    expect(labelIndexes(every20, 12)).toEqual([0, 4, 8, 12])
+    expect(labelIndexes(every20, 5)).toEqual([0, 5, 12])
+    expect(labelIndexes([170], 0)).toEqual([0])
   })
 
-  it.each([
-    [0.1, 'start'],
-    [0.5, 'center'],
-    [0.9, 'end']
-  ])('anchors a tooltip at ratio %s to %s', (ratio, anchor) => {
-    expect(tooltipAnchor(ratio)).toBe(anchor)
+  it('finds the nearest point', () => {
+    expect(nearestIndex([10, 20, 30], -5)).toBe(0)
+    expect(nearestIndex([10, 20, 30], 24)).toBe(1)
+    expect(nearestIndex([10, 20, 30], 99)).toBe(2)
   })
 })

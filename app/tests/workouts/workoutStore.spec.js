@@ -17,7 +17,7 @@ import { labelEntry } from '../../src/outbox/entryLabels.js'
 import { getPlan } from '../../src/plans/planStore.js'
 import { suggestedDayType } from '../../src/workouts/workoutMetrics.js'
 import {
-  completedSetsOfExercises, completedSetsSince, completedWorkoutsSince, deleteWorkout, failedWorkoutIds, finishWorkout, getActiveWorkout, getWorkout, lastCompletedWorkoutOfPlan,
+  completedSetsBetween, completedSetsOfExercises, completedWorkoutTimes, completedWorkoutsBetween, deleteWorkout, failedWorkoutIds, finishWorkout, getActiveWorkout, getWorkout, lastCompletedWorkoutOfPlan,
   listWorkouts, patchWorkoutExercise, patchWorkoutSet, pauseWorkout, resumeWorkout, startWorkout, trainedExerciseIds, workoutIdsUsingExercise
 } from '../../src/workouts/workoutStore.js'
 
@@ -27,6 +27,8 @@ const [systemPlan, ownPlan] = planSnapshot
 const [benchPress, curls, legExtension] = exerciseSnapshot
 const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/
 const startTime = '2026-12-11T09:00:00.000Z'
+// After every workout of the snapshot
+const later = '2027-01-01T00:00:00.000Z'
 const minutesAfterStart = minutes => new Date(new Date(startTime).getTime() + minutes * 60000)
 
 // Snapshot record as the store returns it: every set with its local exercise
@@ -140,17 +142,24 @@ describe('Workout store', () => {
       const oneMsLater = timestamp => new Date(new Date(timestamp).getTime() + 1).toISOString()
 
       // The open set of the completed workout and the sets of the abandoned one do not count
-      expect(await completedSetsSince('2026-11-01T00:00:00.000Z')).toEqual([
+      expect(await completedSetsBetween('2026-11-01T00:00:00.000Z', later)).toEqual([
         ...[oldCurls, oldBench].map(withCompletion(completedWithoutPlan)),
         ...[upperOne, upperTwo, upperThree].map(withCompletion(completedUpperA))
       ])
-      expect((await completedSetsSince(completedUpperA.completedAt)).map(set => set.id)).toEqual([upperOne.id, upperTwo.id, upperThree.id])
-      expect(await completedSetsSince(oneMsLater(completedUpperA.completedAt))).toEqual([])
+      expect((await completedSetsBetween(completedUpperA.completedAt, later)).map(set => set.id)).toEqual([upperOne.id, upperTwo.id, upperThree.id])
+      expect(await completedSetsBetween(oneMsLater(completedUpperA.completedAt), later)).toEqual([])
+      // The end is excluded
+      expect((await completedSetsBetween('2026-11-01T00:00:00.000Z', completedUpperA.completedAt)).map(set => set.id)).toEqual([oldCurls.id, oldBench.id])
     })
 
-    it('reads the completed workouts that ended since a time, oldest first', async () => {
-      expect(await completedWorkoutsSince('2026-11-01T00:00:00.000Z')).toEqual([withoutSets(completedWithoutPlan), withoutSets(completedUpperA)])
-      expect(await completedWorkoutsSince(completedUpperA.completedAt)).toEqual([withoutSets(completedUpperA)])
+    it('reads the completed workouts that ended in a time range, oldest first', async () => {
+      expect(await completedWorkoutsBetween('2026-11-01T00:00:00.000Z', later)).toEqual([withoutSets(completedWithoutPlan), withoutSets(completedUpperA)])
+      expect(await completedWorkoutsBetween(completedUpperA.completedAt, later)).toEqual([withoutSets(completedUpperA)])
+      expect(await completedWorkoutsBetween('2026-11-01T00:00:00.000Z', completedUpperA.completedAt)).toEqual([withoutSets(completedWithoutPlan)])
+    })
+
+    it('lists the times of the completed workouts, oldest first', async () => {
+      expect(await completedWorkoutTimes()).toEqual([completedWithoutPlan.completedAt, completedUpperA.completedAt])
     })
 
     it('lists the exercises with a completed set in a completed workout, latest trained first', async () => {
@@ -162,8 +171,8 @@ describe('Workout store', () => {
       const workout = await startOwnPlan('A')
       await patchWorkoutSet(workout.sets[0], { completedAt: minutesAfterStart(5).toISOString() })
 
-      expect((await completedSetsSince(completedUpperA.completedAt)).map(set => set.workoutId)).not.toContain(workout.id)
-      expect(await completedWorkoutsSince(completedUpperA.completedAt)).toEqual([withoutSets(completedUpperA)])
+      expect((await completedSetsBetween(completedUpperA.completedAt, later)).map(set => set.workoutId)).not.toContain(workout.id)
+      expect(await completedWorkoutsBetween(completedUpperA.completedAt, later)).toEqual([withoutSets(completedUpperA)])
     })
 
     it('has no active workout without a running one', async () => {
