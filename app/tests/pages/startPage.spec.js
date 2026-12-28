@@ -15,6 +15,9 @@ import { stopSync } from '../../src/offline/sync.js'
 import { session, sessionExpired } from '../../src/session/session.js'
 import { mountWithQuasar } from '../setup/mountWithQuasar.js'
 
+// No provider ids, so the test of the missing Google client id does not depend on the real ones
+vi.mock('../../src/session/providerIds.js', () => ({ appleServiceId: '', appleRedirectUrl: '', googleWebClientId: '' }))
+
 const mountPage = () => mountWithQuasar(StartPage).wrapper
 
 const card = (wrapper, provider) => wrapper.find(`[data-test="login-card-${provider}"]`)

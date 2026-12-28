@@ -287,7 +287,7 @@ Für den Owner:
 
 ### Anmeldung und Startseite
 
-Status (2026-12-23): umgesetzt im Branch `anmeldung`, Login mit echten Konten noch nicht geprüft.
+Status (2026-12-23): umgesetzt. Google-Login auf iOS mit echtem Konto geprüft (2026-12-28), Apple-Login noch nicht.
 
 Ergebnis:
 - Backend: `UserLogin` und `UserSession`, `POST /api/auth/login/apple|google`, `DELETE /api/auth/session`, `DELETE /api/user/current`. Regeln in `AGENTS.md`, Konfiguration in `docs/ENV.md`.
@@ -296,7 +296,7 @@ Ergebnis:
 
 Für den Owner:
 - Datenbank: `npm run db:plan` prüfen, dann `npm run db:apply` (nur zwei neue Tabellen).
-- Zugänge bei Apple und Google nach `docs/ENV.md` anlegen und die Werte eintragen: `.secrets.json`, `app/src/session/providerIds.js` und `Info.plist`. Bis dahin geht nur Apple auf iOS.
+- Zugänge bei Apple und Google nach `docs/ENV.md` anlegen und die Werte eintragen: `.secrets.json`, `app/src/session/providerIds.js` und `Info.plist`. Google für iOS ist eingetragen (2026-12-28). Offen: Android-Client bei Google, Rückgabe-Adresse und Schlüssel bei Apple.
 - Bestandsdaten: einmal anmelden, sofort danach (vor eigenen Einträgen) `node scripts/link-login.js <neue Nutzer-ID> <bestehende Nutzer-ID>`.
 - Adressen für Datenschutz und Impressum; die Links fehlen auf der Startseite.
 - Vor der Einreichung: Web-Seite zum Löschen des Kontos (Google Play), Login-Karten gegen die Button-Vorgaben von Apple und Google prüfen.
