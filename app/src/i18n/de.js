@@ -7,11 +7,11 @@ export default {
     training: 'Workouts',
     plans: 'Pläne',
     exercises: 'Übungen',
-    statistics: 'Statistik',
-    profile: 'Profil'
+    statistics: 'Statistik'
   },
   frame: {
     menuTitle: 'Menü',
+    menuClose: 'Menü schließen',
     offline: 'Offline',
     syncing: 'Wird aktualisiert …'
   },

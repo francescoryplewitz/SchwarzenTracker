@@ -20,7 +20,7 @@ Component styles use only these tokens for radius, spacing and colour: no litera
 | Roles | `--ui-bg`, `--ui-surface`, `--ui-text`, `--ui-text-muted`, `--ui-line`, `--ui-line-strong`, `--ui-accent` (graphics), `--ui-accent-text`, `--ui-accent-soft`, `--ui-primary-bg`, `--ui-primary-on` |
 | Status (app colors, not brand) | `--ui-positive`, `--ui-warning`, `--ui-negative`, `--ui-info`, each with `-soft`; light tones reach at least 4.5:1 on `-soft` and white |
 | Scrim | `--ui-scrim` behind sheets, dialogs and the side menu: Navy 900 at 62 % (dark) / 32 % (light) |
-| Glass | `--ui-glass-fill` (one flat colour), `--ui-glass-blur`, `--ui-glass-edge` (hairline), `--ui-glass-shadow`; `--ui-lens` marks the selected item on glass (active tab, current menu entry) |
+| Glass | `--ui-glass-fill` (one flat colour), `--ui-glass-blur`, `--ui-glass-edge` (hairline), `--ui-glass-shadow`; `--ui-lens` marks the selected item on glass (active tab) |
 | Group | `--ui-group` (calm surface of cards, groups, tiles), `--ui-group-edge` (hairline edge), `--ui-divider` (hairline between rows) |
 | Radius | `--ui-radius` 10 for fields and small controls, `--ui-radius-large` 26 for cards, groups and panels (also sheets, the confirm dialog and the action menu), `--ui-radius-round` for capsules and circles (buttons, chips, nav capsule, toast, counters) |
 | Space | `--ui-space-small` 8 between neighbouring elements, `--ui-space-large` 16 for visual distance (page edges, card padding, between blocks) |
@@ -47,7 +47,7 @@ Helper classes: `.ui-eyebrow` (15px, weight 500, muted, no uppercase), `.ui-num`
 
 ## Glass and Groups
 
-- Floating elements use the one liquid glass recipe `.ui-glass` (one flat fill, blur behind, hairline edge, soft shadow): nav capsule, tab pill, search bar, side menu, rest timer, timer pill. Sheets, menus, the toast and the confirm dialog use a solid raised surface instead (no fake glass). Nothing glows: `UiActionButton` is a tinted fill with a colored edge (primary solid mint), `UiIconButton` is a thin rim (`outline`) or flat mint (`tint`), chips and the switch are flat mint. Do not build other glass variants.
+- Floating elements use the one liquid glass recipe `.ui-glass` (one flat fill, blur behind, hairline edge, soft shadow): nav capsule, tab pill, search bar, rest timer, timer pill. Sheets, menus, the side menu, the toast and the confirm dialog use a solid raised surface instead (no fake glass). Nothing glows: `UiActionButton` is a tinted fill with a colored edge (primary solid mint), `UiIconButton` is a thin rim (`outline`) or flat mint (`tint`), chips and the switch are flat mint. Do not build other glass variants.
 - Content in the page flow is calm, not glass: `.ui-group` (`UiCard`, `UiListGroup`, `UiNoticeBanner` tinted by its tone, `UiEmptyState`, `UiSortableList`) with radius 26, a hairline edge and hairline dividers. Never put a group inside glass or glass inside a group (no card in card).
 - Icons in rows stand free and muted, without a square behind them.
 - Highlighted containers get a mint (or warning) edge, never a coloured stripe.

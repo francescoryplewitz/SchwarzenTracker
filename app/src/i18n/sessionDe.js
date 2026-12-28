@@ -1,4 +1,4 @@
-// Start page and profile
+// Start page and account menu
 export default {
   start: {
     apple: 'Mit Apple anmelden',
@@ -14,7 +14,16 @@ export default {
     cancel: 'Abbrechen'
   },
   profile: {
-    title: 'Profil',
+    photoAdd: 'Profilbild hinzufügen',
+    photoChange: 'Profilbild ändern',
+    photoTitle: 'Profilbild',
+    photoChoose: 'Neues Bild wählen',
+    photoRemove: 'Bild entfernen',
+    photoFailed: 'Das Profilbild wurde nicht gespeichert',
+    photoUnreadable: 'Dieses Bild kann nicht gelesen werden. Wähle bitte ein anderes.',
+    close: 'Schließen',
+    workoutsTotal: 'Workouts',
+    workoutsMonth: 'im Monat',
     language: 'Sprache',
     languages: {
       de: 'Deutsch',

@@ -1,202 +1,67 @@
-import { describe, expect, it, vi } from 'vitest'
-import { defineComponent, ref } from 'vue'
-import { flushPromises } from '@vue/test-utils'
+import { describe, expect, it } from 'vitest'
 import { UiSideMenu } from '../../../src/components/navigation/index.js'
 import { icons } from '../../../src/constants/icons.js'
 import { mountWithQuasar } from '../../setup/mountWithQuasar.js'
 
-const query = selector => document.body.querySelector(selector)
-
 const items = [
-  { value: 'training', label: 'Training', icon: icons.navigation.training },
   { value: 'history', label: 'Verlauf', icon: icons.navigation.history },
   { value: 'unsent', label: 'Nicht übertragen', icon: icons.action.retry, count: 3 }
 ]
+const actions = [
+  { value: 'logout', label: 'Abmelden', icon: icons.navigation.logout },
+  { value: 'delete', label: 'Konto löschen', disable: true }
+]
 
-// Host page with a real v-model, so the menu opens and closes like in the app
-const Host = defineComponent({
-  name: 'SideMenuHost',
-  components: { UiSideMenu },
-  props: {
-    withSlots: { type: Boolean, default: false }
-  },
-  setup () {
-    return { open: ref(false), items, selected: ref('') }
-  },
-  template: `
-    <button data-test="host-open" @click="open = true">Menü</button>
-    <span data-test="host-state">{{ open }}</span>
-    <span data-test="host-selected">{{ selected }}</span>
-    <ui-side-menu v-model="open" title="SchwarzenTracker" :items="items" @select="selected = $event">
-      <template v-if="withSlots" #header><p data-test="host-header">Hallo Alex</p></template>
-      <template v-if="withSlots" #footer><p data-test="host-footer">Version 1.0</p></template>
-    </ui-side-menu>
-  `
-})
-
-const openMenu = async (props = {}) => {
-  const { wrapper } = mountWithQuasar(Host, { attachTo: document.body, props })
-  await wrapper.find('[data-test="host-open"]').trigger('click')
-  await vi.waitFor(() => expect(query('[data-test="ui-side-menu"]')).not.toBe(null))
-  return wrapper
-}
-
-const isOpen = wrapper => wrapper.find('[data-test="host-state"]').text() === 'true'
-
-// jsdom has no Touch constructor, so plain events carry the touch points
-const touch = (target, type, x, y) => {
-  const event = new Event(type, { bubbles: true, cancelable: true })
-  event.touches = [{ clientX: x, clientY: y }]
-  target.dispatchEvent(event)
-  return event
-}
-
-const drag = (target, distanceX, distanceY, endEvent = 'touchend') => {
-  touch(target, 'touchstart', 250, 300)
-  const move = touch(target, 'touchmove', 250 + distanceX, 300 + distanceY)
-  target.dispatchEvent(new Event(endEvent, { bubbles: true }))
-  return move
-}
+const mountMenu = (props, slots) => mountWithQuasar(UiSideMenu, { props: { title: 'Menü', ...props }, slots }).wrapper
 
 describe('UiSideMenu', () => {
-  describe('Rendering', () => {
-    it('opens as a glass panel from the left with title and items, without a close button', async () => {
-      await openMenu()
+  it('shows the items in a named navigation with icon and count', () => {
+    const wrapper = mountMenu({ items })
 
-      expect(query('.ui-side-menu-dialog .q-dialog__inner--left')).not.toBe(null)
-      expect(query('[data-test="ui-side-menu"]').classList).toContain('ui-glass')
-      expect(query('[data-test="ui-side-menu-title"]').textContent.trim()).toBe('SchwarzenTracker')
-      expect(query('[data-test="ui-side-menu-close"]')).toBe(null)
-      expect(query('nav[aria-label="SchwarzenTracker"]')).not.toBe(null)
-      expect(query('[data-test="ui-side-menu-training-label"]').textContent).toBe('Training')
-      expect(query(`[data-test="ui-side-menu-history"] .${icons.navigation.history}`)).not.toBe(null)
-      expect(query('[data-test="ui-side-menu-footer"]')).toBe(null)
-    })
-
-    it('shows the count of an item and none without a count', async () => {
-      await openMenu()
-
-      expect(query('[data-test="ui-side-menu-unsent-count"]').textContent.trim()).toBe('3')
-      expect(query('[data-test="ui-side-menu-training-count"]')).toBe(null)
-    })
-
-    it('renders the header and footer slots', async () => {
-      await openMenu({ withSlots: true })
-
-      expect(query('[data-test="host-header"]')).not.toBe(null)
-      expect(query('[data-test="ui-side-menu-footer"] [data-test="host-footer"]')).not.toBe(null)
-    })
+    expect(wrapper.find('nav[aria-label="Menü"]').exists()).toBe(true)
+    expect(wrapper.find('[data-test="ui-side-menu-history-label"]').text()).toBe('Verlauf')
+    expect(wrapper.find(`[data-test="ui-side-menu-history"] .${icons.navigation.history}`).exists()).toBe(true)
+    expect(wrapper.find('[data-test="ui-side-menu-unsent-count"]').text()).toBe('3')
+    expect(wrapper.find('[data-test="ui-side-menu-history-count"]').exists()).toBe(false)
   })
 
-  describe('Selecting and closing', () => {
-    it('emits the selected value and closes', async () => {
-      const wrapper = await openMenu()
-
-      query('[data-test="ui-side-menu-history"]').click()
-
-      await vi.waitFor(() => expect(isOpen(wrapper)).toBe(false))
-      expect(wrapper.find('[data-test="host-selected"]').text()).toBe('history')
-    })
-
-    it('closes with the escape key', async () => {
-      const wrapper = await openMenu()
-
-      window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', keyCode: 27 }))
-      window.dispatchEvent(new KeyboardEvent('keyup', { key: 'Escape', keyCode: 27 }))
-
-      await vi.waitFor(() => expect(isOpen(wrapper)).toBe(false))
-    })
+  it('shows no navigation without items', () => {
+    expect(mountMenu().find('nav').exists()).toBe(false)
   })
 
-  describe('Swipe to close', () => {
-    it('closes after a leftward swipe beyond the threshold and opens again at its place', async () => {
-      const wrapper = await openMenu()
-      const panel = query('[data-test="ui-side-menu"]')
-      const row = query('[data-test="ui-side-menu-training"]')
+  it('mutes an action without icon and locks a disabled one', () => {
+    const wrapper = mountMenu({ actions })
 
-      touch(row, 'touchstart', 250, 300)
-      const move = touch(row, 'touchmove', 130, 310)
-      await flushPromises()
-      expect(move.defaultPrevented).toBe(true)
-      expect(panel.style.transform).toBe('translateX(-120px)')
-      row.dispatchEvent(new Event('touchend', { bubbles: true }))
+    expect(wrapper.find('[data-test="ui-side-menu-logout"]').classes()).not.toContain('ui-side-menu-row--muted')
+    expect(wrapper.find('[data-test="ui-side-menu-delete"]').classes()).toContain('ui-side-menu-row--muted')
+    expect(wrapper.find('[data-test="ui-side-menu-delete"]').attributes('disabled')).toBeDefined()
+  })
 
-      await vi.waitFor(() => expect(isOpen(wrapper)).toBe(false))
-      await vi.waitFor(() => expect(query('[data-test="ui-side-menu"]')).toBe(null))
+  it('renders the header above and the footer slot before the actions', () => {
+    const wrapper = mountMenu({ actions }, { header: '<p>Hallo Alex</p>', footer: '<p>Version 1.0</p>' })
 
-      await wrapper.find('[data-test="host-open"]').trigger('click')
-      await vi.waitFor(() => expect(query('[data-test="ui-side-menu"]')).not.toBe(null))
-      expect(query('[data-test="ui-side-menu"]').style.transform).toBe('')
-    })
+    expect(wrapper.text()).toMatch(/^Hallo Alex.*Version 1\.0.*Abmelden/)
+  })
 
-    it.each([
-      ['a short leftward swipe', -50, 0],
-      ['a rightward swipe', 150, 0],
-      ['a vertical swipe', -20, 150],
-      ['a tiny movement', -3, 5]
-    ])('springs back after %s', async (_, distanceX, distanceY) => {
-      const wrapper = await openMenu()
-      const panel = query('[data-test="ui-side-menu"]')
+  it('puts the setting slot into the group of the actions', () => {
+    const wrapper = mountMenu({ actions }, { setting: '<p>Sprache</p>' })
 
-      drag(panel, distanceX, distanceY)
-      await flushPromises()
+    expect(wrapper.find('[data-test="ui-side-menu-footer"] .ui-group').text()).toMatch(/^Sprache.*Abmelden/)
+  })
 
-      expect(isOpen(wrapper)).toBe(true)
-      expect(panel.style.transform).toBe('')
-    })
+  it('hides the backdrop from screen readers and leaves it out without slot', () => {
+    const wrapper = mountMenu({ actions }, { backdrop: '<img src="people.webp" alt="">' })
 
-    it('follows the finger while dragging and ignores moves after a vertical decision', async () => {
-      await openMenu()
-      const panel = query('[data-test="ui-side-menu"]')
+    expect(wrapper.find('[data-test="ui-side-menu-backdrop"][aria-hidden="true"] img').exists()).toBe(true)
+    expect(mountMenu({ actions }).find('[data-test="ui-side-menu-backdrop"]').exists()).toBe(false)
+  })
 
-      touch(panel, 'touchstart', 250, 300)
-      touch(panel, 'touchmove', 210, 300)
-      await flushPromises()
-      expect(panel.style.transform).toBe('translateX(-40px)')
-      expect(panel.classList).toContain('ui-side-menu--dragging')
-      panel.dispatchEvent(new Event('touchend', { bubbles: true }))
+  it('emits the value of the chosen item or action', async () => {
+    const wrapper = mountMenu({ items, actions })
 
-      touch(panel, 'touchstart', 250, 300)
-      touch(panel, 'touchmove', 245, 360)
-      const late = touch(panel, 'touchmove', 100, 360)
-      await flushPromises()
-      expect(late.defaultPrevented).toBe(false)
-      expect(panel.style.transform).toBe('')
-    })
+    await wrapper.find('[data-test="ui-side-menu-history"]').trigger('click')
+    await wrapper.find('[data-test="ui-side-menu-logout"]').trigger('click')
 
-    it('ignores moves without a touch start', async () => {
-      await openMenu()
-      const panel = query('[data-test="ui-side-menu"]')
-
-      const move = touch(panel, 'touchmove', 100, 300)
-
-      expect(move.defaultPrevented).toBe(false)
-    })
-
-    it('springs back when the system cancels a long swipe', async () => {
-      const wrapper = await openMenu()
-      const panel = query('[data-test="ui-side-menu"]')
-
-      drag(panel, -150, 0, 'touchcancel')
-      await flushPromises()
-
-      expect(isOpen(wrapper)).toBe(true)
-      expect(panel.style.transform).toBe('')
-    })
-
-    it('springs back when the parent keeps the menu open', async () => {
-      const { wrapper } = mountWithQuasar(UiSideMenu, {
-        attachTo: document.body,
-        props: { modelValue: true, title: 'Menü', items }
-      })
-      await vi.waitFor(() => expect(query('[data-test="ui-side-menu"]')).not.toBe(null))
-      const panel = query('[data-test="ui-side-menu"]')
-
-      drag(panel, -150, 0)
-      await flushPromises()
-
-      expect(wrapper.emitted('update:modelValue')).toEqual([[false]])
-      expect(panel.style.transform).toBe('')
-    })
+    expect(wrapper.emitted('select')).toEqual([['history'], ['logout']])
   })
 })

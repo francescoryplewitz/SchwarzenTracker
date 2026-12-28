@@ -23,6 +23,10 @@ describe('useSwipe', () => {
     expect(swipe({ x: 300, y: 400 }, { x: 241, y: 400 })).toEqual({ left: 0, right: 0 })
   })
 
+  it('leaves a touch at the left edge to the edge swipe of the frame', () => {
+    expect(swipe({ x: 32, y: 400 }, { x: 200, y: 400 })).toEqual({ left: 0, right: 0 })
+  })
+
   it('ignores a movement that is not clearly sideways, like scrolling', () => {
     expect(swipe({ x: 300, y: 400 }, { x: 220, y: 460 })).toEqual({ left: 0, right: 0 })
   })

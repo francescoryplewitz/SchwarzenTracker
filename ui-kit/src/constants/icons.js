@@ -19,7 +19,8 @@ export const icons = {
     tap: 'mdi-gesture-tap',
     reorder: 'mdi-drag-horizontal-variant',
     undo: 'mdi-undo-variant',
-    view: 'mdi-eye-outline'
+    view: 'mdi-eye-outline',
+    camera: 'mdi-camera'
   },
   navigation: {
     back: 'mdi-arrow-left',
@@ -28,6 +29,7 @@ export const icons = {
     chevronUp: 'mdi-chevron-up',
     menu: 'mdi-menu',
     logout: 'mdi-logout',
+    language: 'mdi-translate',
     training: 'mdi-play-circle-outline',
     plans: 'mdi-clipboard-text-outline',
     history: 'mdi-history',

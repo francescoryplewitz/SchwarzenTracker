@@ -1,4 +1,4 @@
-// Start page and profile
+// Start page and account menu
 export default {
   start: {
     apple: 'Sign in with Apple',
@@ -14,7 +14,16 @@ export default {
     cancel: 'Cancel'
   },
   profile: {
-    title: 'Profile',
+    photoAdd: 'Add profile picture',
+    photoChange: 'Change profile picture',
+    photoTitle: 'Profile picture',
+    photoChoose: 'Choose a new picture',
+    photoRemove: 'Remove picture',
+    photoFailed: 'The profile picture was not saved',
+    photoUnreadable: 'This picture cannot be read. Please choose another one.',
+    close: 'Close',
+    workoutsTotal: 'workouts',
+    workoutsMonth: 'this month',
     language: 'Language',
     languages: {
       de: 'Deutsch',

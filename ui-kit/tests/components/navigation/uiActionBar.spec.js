@@ -52,7 +52,7 @@ describe('UiActionBar', () => {
 
     const frame = wrapper.find('[data-test="ui-app-frame"]')
     await frame.trigger('touchstart', { touches: [{ clientX: 5, clientY: 300 }] })
-    await frame.trigger('touchend', { changedTouches: [{ clientX: 150, clientY: 300 }] })
+    await frame.trigger('touchmove', { touches: [{ clientX: 150, clientY: 300 }] })
 
     expect(back).toHaveBeenCalledTimes(1)
   })

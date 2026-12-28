@@ -56,8 +56,7 @@ describe('router', () => {
   it.each([
     ['/plans', 'Pläne'],
     ['/exercises', 'Übungen'],
-    ['/statistics', 'Statistik'],
-    ['/profile', 'Profil']
+    ['/statistics', 'Statistik']
   ])('renders the page for %s', async (path, title) => {
     const { wrapper } = await mountApp(path)
 
@@ -65,7 +64,7 @@ describe('router', () => {
   })
 
   describe('Session guard', () => {
-    it.each(['/', '/training', '/profile', '/plans/1', '/unsent'])('opens the start page instead of %s without a session', async (path) => {
+    it.each(['/', '/training', '/plans/1', '/unsent'])('opens the start page instead of %s without a session', async (path) => {
       session.value = null
 
       const { router } = await mountApp(path)

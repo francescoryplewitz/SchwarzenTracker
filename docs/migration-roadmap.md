@@ -49,7 +49,7 @@ Nicht übernehmen: BRALE-Schriften und -Farben, App-ID und Development-Team aus 
 | Speichern | Kit-Eingaben senden Commit-Events, `useFieldPatch` patcht einzelne Felder über ein injiziertes `patch` und kennt weder API noch Store |
 | Login auf dem Gerät | Anmeldung mit Apple oder Google, siehe Zeile „Anmeldung“ (löst die reine Dev-Auth vom 2026-12-05 ab) |
 | Offline-Konflikte | Das Gerät gewinnt: offline gemachte Änderungen überschreiben beim Sync den Serverstand (Owner 2026-12-05) |
-| App | Eigenes Paket `app/` (`com.schwarzentracker.app`, „SchwarzenTracker“), Capacitor 8 mit reinem Vite. Untere Pille: Workouts (bis 2026-12-22 „Training“), Pläne, Übungen, Statistik; Profil und Abmelden im Seitenmenü (Owner 2026-12-05) |
+| App | Eigenes Paket `app/` (`com.schwarzentracker.app`, „SchwarzenTracker“), Capacitor 8 mit reinem Vite. Untere Pille: Workouts (bis 2026-12-22 „Training“), Pläne, Übungen, Statistik; Profilbild, Sprache, Abmelden und Konto löschen im Seitenmenü (Owner 2026-12-05) |
 | Offline-Daten | Vollständige Kopie der Nutzerdaten auf dem Gerät. Pro Domäne ein Snapshot-Endpunkt, die App ersetzt ihre Tabelle bis auf Datensätze mit offenen Outbox-Einträgen. Das Gerät vergibt UUIDs, Creates sind idempotent (Owner 2026-12-05, Regeln in `crud-operations.md` und `app-guidance.md`) |
 | Vertrags-Header | Jede `/api`-Anfrage außer den öffentlichen und `/api/dev/*` sendet `X-App-Contract: 1`; fehlend 400, veraltet 426. |
 | Sichtbarkeit Übungen | Ein Nutzer sieht nur System-Übungen und seine eigenen; der Snapshot liefert genau diese (Owner 2026-12-07) |
@@ -303,3 +303,18 @@ Für den Owner:
 - Adressen für Datenschutz und Impressum; die Links fehlen auf der Startseite.
 - Vor der Einreichung: Web-Seite zum Löschen des Kontos (Google Play), Login-Karten gegen die Button-Vorgaben von Apple und Google prüfen.
 - Mit Capacitor 9 die Login-Plugins von 0.1.x auf 9.x heben.
+
+### Profilbild und Seitenmenü
+
+Status (2026-12-28): umgesetzt, Menü und Profilbild im iOS-Simulator geprüft; Kamera und Android nicht.
+
+Ergebnis:
+- Seitenmenü (Owner 2026-12-28): schwebendes, rundes Panel über der komplett unscharfen, abgedunkelten Seite, Inhalt in Gruppen; Vorbild ist das Menü der Svenja-App; dahinter blass eine eigene Version des Startbilds ohne Schriftzug mit durchgehender Ziegelwand (`app/design/start`). Die zuerst gebaute Version 4 (Seite rückt als Karte zur Seite) ist verworfen. Darin Profilbild, Name, Zahl der Workouts (gesamt und im Monat), Sprache, Abmelden und Konto löschen. Die Profilseite entfällt.
+- Wisch vom linken Rand: Startzone 32 px statt 20, Auslösung ab 48 px statt 80, auch schräg; die Seite scrollt dabei nicht mehr mit. Solange eine Liste noch ausrollt, stoppt iOS mit der ersten Berührung nur das Scrollen.
+- Backend: `UserPhoto`, `User.photoUpdatedAt`, `GET|PUT|DELETE /api/user/photo` (JPEG bis 300 KB, nur das eigene Bild).
+
+Für den Owner:
+- Datenbank: `npm run db:plan` prüfen, dann `npm run db:apply` (eine neue Tabelle, eine neue Spalte). Server und Schema vor der App ausliefern.
+
+Offen:
+- Profilbilder der Mitglieder in Teams, sobald `team` und `awards` zusammengeführt sind. Die Zeile „Team-Profil“ aus `team` wird dabei ein Eintrag in `menuItems`.

@@ -17,7 +17,7 @@ import { labelEntry } from '../../src/outbox/entryLabels.js'
 import { getPlan } from '../../src/plans/planStore.js'
 import { suggestedDayType } from '../../src/workouts/workoutMetrics.js'
 import {
-  completedSetsBetween, completedSetsOfExercises, completedWorkoutTimes, completedWorkoutsBetween, deleteWorkout, failedWorkoutIds, finishWorkout, getActiveWorkout, getWorkout, lastCompletedWorkoutOfPlan,
+  completedSetsBetween, completedSetsOfExercises, completedWorkoutTimes, completedWorkoutsBetween, deleteWorkout, failedWorkoutIds, finishWorkout, finishedWorkoutCounts, getActiveWorkout, getWorkout, lastCompletedWorkoutOfPlan,
   listWorkouts, patchWorkoutExercise, patchWorkoutSet, pauseWorkout, resumeWorkout, startWorkout, trainedExerciseIds, workoutIdsUsingExercise
 } from '../../src/workouts/workoutStore.js'
 
@@ -160,6 +160,16 @@ describe('Workout store', () => {
 
     it('lists the times of the completed workouts, oldest first', async () => {
       expect(await completedWorkoutTimes()).toEqual([completedWithoutPlan.completedAt, completedUpperA.completedAt])
+    })
+
+    it('counts the completed and abandoned workouts, in total and since a time', async () => {
+      await startOwnPlan('A')
+
+      expect(await finishedWorkoutCounts(completedUpperA.startedAt)).toEqual({
+        total: 3,
+        recent: workoutSnapshot.filter(workout => workout.startedAt >= completedUpperA.startedAt).length
+      })
+      expect(await finishedWorkoutCounts('2100-01-01T00:00:00.000Z')).toEqual({ total: 3, recent: 0 })
     })
 
     it('lists the exercises with a completed set in a completed workout, latest trained first', async () => {

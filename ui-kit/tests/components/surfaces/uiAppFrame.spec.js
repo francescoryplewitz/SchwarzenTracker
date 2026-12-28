@@ -1,5 +1,5 @@
-import { describe, expect, it, vi } from 'vitest'
-import { h, nextTick } from 'vue'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { defineComponent, h, nextTick, ref } from 'vue'
 import { UiAppFrame, UiAppPage } from '../../../src/components/surfaces/index.js'
 import { mountWithQuasar } from '../../setup/mountWithQuasar.js'
 import frameSource from '../../../src/components/surfaces/uiAppFrame.vue?raw'
@@ -12,11 +12,42 @@ const mountFrame = (props, slots) => mountWithQuasar(UiAppFrame, {
   slots: { default: '<p data-test="page">Inhalt</p>', ...slots }
 }).wrapper
 
-const swipe = async (wrapper, from, to) => {
-  const frame = wrapper.find('[data-test="ui-app-frame"]')
-  await frame.trigger('touchstart', { touches: [{ clientX: from.x, clientY: from.y }] })
-  await frame.trigger('touchend', { changedTouches: [{ clientX: to.x, clientY: to.y }] })
+const point = ({ x, y }) => ({ clientX: x, clientY: y })
+const frameOf = wrapper => wrapper.find('[data-test="ui-app-frame"]')
+
+const drag = async (wrapper, from, to) => {
+  await frameOf(wrapper).trigger('touchstart', { touches: [point(from)] })
+  const move = new Event('touchmove', { bubbles: true, cancelable: true })
+  move.touches = [point(to)]
+  frameOf(wrapper).element.dispatchEvent(move)
+  await nextTick()
+  return move
 }
+
+const swipe = async (wrapper, from, to) => {
+  const move = await drag(wrapper, from, to)
+  await frameOf(wrapper).trigger('touchend', { changedTouches: [point(to)] })
+  await nextTick()
+  return move
+}
+
+// Host with a real v-model, so the menu opens and closes like in the app
+const MenuHost = defineComponent({
+  components: { UiAppFrame },
+  props: { locked: { type: Boolean, default: false } },
+  setup: () => ({ open: ref(false) }),
+  template: `
+    <ui-app-frame :menu-open="open" menu-close-label="Menü schließen" @update:menu-open="open = !locked && $event">
+      <template #menu><button data-test="menu-entry">Eintrag</button></template>
+      <button data-test="open" @click="open = true">Menü</button>
+    </ui-app-frame>
+  `
+})
+
+const mountMenu = props => mountWithQuasar(MenuHost, { attachTo: document.body, props }).wrapper
+const isOpen = wrapper => wrapper.find('[data-test="ui-app-frame-stage"]').attributes('inert') === 'true'
+const progressOf = wrapper => frameOf(wrapper).element.style.getPropertyValue('--ui-app-frame-progress')
+const isMenuVisible = wrapper => wrapper.find('[data-test="ui-app-frame-menu"]').isVisible()
 
 describe('UiAppFrame', () => {
   it('renders the page without status or bottom slot by default', () => {
@@ -41,25 +72,159 @@ describe('UiAppFrame', () => {
     expect(wrapper.find('[data-test="ui-app-frame-bottom"] [data-test="pill"]').exists()).toBe(true)
   })
 
-  it('emits edge-swipe for a swipe from the left edge on a page without start control', async () => {
+  it('takes no touch without menu and start control', async () => {
     const wrapper = mountFrame()
 
-    await swipe(wrapper, { x: 10, y: 300 }, { x: 120, y: 310 })
+    const move = await swipe(wrapper, { x: 10, y: 300 }, { x: 120, y: 310 })
 
-    expect(wrapper.emitted('edge-swipe')).toHaveLength(1)
+    expect(move.defaultPrevented).toBe(false)
   })
 
-  it('ignores swipes that start away from the edge, are too short or mostly vertical', async () => {
-    const wrapper = mountFrame()
+  describe('Menu', () => {
+    afterEach(() => {
+      vi.useRealTimers()
+    })
 
-    await swipe(wrapper, { x: 40, y: 300 }, { x: 200, y: 300 })
-    await swipe(wrapper, { x: 10, y: 300 }, { x: 60, y: 300 })
-    await swipe(wrapper, { x: 10, y: 300 }, { x: 110, y: 420 })
+    it.each([
+      ['at the edge', { x: 2, y: 300 }, { x: 60, y: 300 }],
+      ['up to 32px beside it', { x: 32, y: 300 }, { x: 82, y: 300 }],
+      ['slanted', { x: 10, y: 300 }, { x: 100, y: 370 }]
+    ])('opens with a swipe that starts %s and stops the page from scrolling', async (_, from, to) => {
+      const wrapper = mountMenu()
 
-    expect(wrapper.emitted('edge-swipe')).toBeUndefined()
+      const move = await swipe(wrapper, from, to)
+
+      expect(move.defaultPrevented).toBe(true)
+      expect(isOpen(wrapper)).toBe(true)
+      expect(progressOf(wrapper)).toBe('1')
+    })
+
+    it.each([
+      ['start away from the edge', { x: 40, y: 300 }, { x: 200, y: 300 }],
+      ['are mostly vertical', { x: 10, y: 300 }, { x: 110, y: 420 }],
+      ['go to the left', { x: 30, y: 300 }, { x: 0, y: 300 }]
+    ])('ignores swipes that %s', async (_, from, to) => {
+      const wrapper = mountMenu()
+
+      const move = await swipe(wrapper, from, to)
+
+      expect(move.defaultPrevented).toBe(false)
+      expect(isMenuVisible(wrapper)).toBe(false)
+    })
+
+    it('stops the page from scrolling with the first sideways movement, before the swipe is certain', async () => {
+      const wrapper = mountMenu()
+
+      const move = await drag(wrapper, { x: 10, y: 300 }, { x: 13, y: 301 })
+
+      expect(move.defaultPrevented).toBe(true)
+      expect(isMenuVisible(wrapper)).toBe(false)
+    })
+
+    it('follows the finger and slides back after a short swipe', async () => {
+      vi.useFakeTimers()
+      const wrapper = mountMenu()
+
+      await drag(wrapper, { x: 0, y: 300 }, { x: 34, y: 300 })
+      expect(progressOf(wrapper)).toBe('0.125')
+      expect(frameOf(wrapper).classes()).toContain('ui-app-frame--dragging')
+      expect(isMenuVisible(wrapper)).toBe(true)
+      await frameOf(wrapper).trigger('touchend', { changedTouches: [point({ x: 34, y: 300 })] })
+      await nextTick()
+
+      expect(progressOf(wrapper)).toBe('0')
+      expect(isOpen(wrapper)).toBe(false)
+      vi.runAllTimers()
+      await nextTick()
+      expect(isMenuVisible(wrapper)).toBe(false)
+      expect(wrapper.find('[data-test="ui-app-frame-close"]').exists()).toBe(false)
+    })
+
+    it('slides back when the system takes over the touch', async () => {
+      const wrapper = mountMenu()
+
+      await drag(wrapper, { x: 0, y: 300 }, { x: 200, y: 300 })
+      await frameOf(wrapper).trigger('touchcancel')
+
+      expect(progressOf(wrapper)).toBe('0')
+      expect(isOpen(wrapper)).toBe(false)
+    })
+
+    it('goes on with the first finger when a second one touches', async () => {
+      const wrapper = mountMenu()
+
+      await drag(wrapper, { x: 0, y: 300 }, { x: 100, y: 300 })
+      await frameOf(wrapper).trigger('touchstart', { touches: [point({ x: 100, y: 300 }), point({ x: 200, y: 500 })] })
+      await frameOf(wrapper).trigger('touchend', { changedTouches: [point({ x: 100, y: 300 })] })
+      await nextTick()
+
+      expect(isOpen(wrapper)).toBe(true)
+      expect(progressOf(wrapper)).toBe('1')
+    })
+
+    it('slides back with the next touch when the end of a swipe is missing', async () => {
+      const wrapper = mountMenu()
+
+      await drag(wrapper, { x: 0, y: 300 }, { x: 100, y: 300 })
+      await frameOf(wrapper).trigger('touchstart', { touches: [point({ x: 200, y: 300 })] })
+
+      expect(progressOf(wrapper)).toBe('0')
+    })
+
+    it('slides back when the parent keeps the menu closed', async () => {
+      const wrapper = mountMenu({ locked: true })
+
+      await swipe(wrapper, { x: 0, y: 300 }, { x: 200, y: 300 })
+      await nextTick()
+
+      expect(progressOf(wrapper)).toBe('0')
+    })
+
+    it('ignores a cancelled touch that was no swipe', async () => {
+      const wrapper = mountMenu()
+
+      await frameOf(wrapper).trigger('touchcancel')
+
+      expect(isMenuVisible(wrapper)).toBe(false)
+    })
+
+    it('moves the focus into the menu and makes the page inert', async () => {
+      const wrapper = mountMenu()
+
+      await wrapper.find('[data-test="open"]').trigger('click')
+      await nextTick()
+
+      expect(document.activeElement).toBe(wrapper.find('[data-test="ui-app-frame-menu"]').element)
+      expect(wrapper.find('[data-test="ui-app-frame-stage"]').attributes('inert')).toBe('true')
+      expect(wrapper.find('[data-test="ui-app-frame-close"]').attributes('aria-label')).toBe('Menü schließen')
+    })
+
+    it.each([
+      ['a tap on the page', wrapper => wrapper.find('[data-test="ui-app-frame-close"]').trigger('click')],
+      ['Escape', wrapper => wrapper.find('[data-test="menu-entry"]').trigger('keydown', { key: 'Escape' })],
+      ['a swipe to the left', wrapper => swipe(wrapper, { x: 250, y: 300 }, { x: 200, y: 310 })]
+    ])('closes with %s', async (_, close) => {
+      const wrapper = mountMenu()
+      await wrapper.find('[data-test="open"]').trigger('click')
+
+      await close(wrapper)
+      await nextTick()
+
+      expect(isOpen(wrapper)).toBe(false)
+    })
+
+    it('stays open after a short swipe to the left', async () => {
+      const wrapper = mountMenu()
+      await wrapper.find('[data-test="open"]').trigger('click')
+
+      await swipe(wrapper, { x: 250, y: 300 }, { x: 210, y: 300 })
+
+      expect(isOpen(wrapper)).toBe(true)
+      expect(progressOf(wrapper)).toBe('1')
+    })
   })
 
-  it('presses the start control of the page instead of emitting edge-swipe', async () => {
+  it('presses the start control of the page during the swipe', async () => {
     const back = vi.fn()
     const { wrapper } = mountWithQuasar({
       render: () => h(UiAppFrame, null, {
@@ -70,13 +235,14 @@ describe('UiAppFrame', () => {
     })
     await nextTick()
 
-    await swipe(wrapper, { x: 5, y: 300 }, { x: 150, y: 300 })
+    await swipe(wrapper, { x: 5, y: 300 }, { x: 40, y: 300 })
+    expect(back).not.toHaveBeenCalled()
+    await drag(wrapper, { x: 5, y: 300 }, { x: 60, y: 300 })
 
     expect(back).toHaveBeenCalledTimes(1)
-    expect(wrapper.findComponent(UiAppFrame).emitted('edge-swipe')).toBeUndefined()
   })
 
-  it('does nothing on a page with an empty start slot', async () => {
+  it('opens no menu on a page with an empty start slot', async () => {
     const { wrapper } = mountWithQuasar({
       render: () => h(UiAppFrame, null, {
         default: () => h(UiAppPage, { title: 'Reihenfolge' }, { start: () => [] })
@@ -84,9 +250,9 @@ describe('UiAppFrame', () => {
     })
     await nextTick()
 
-    await swipe(wrapper, { x: 5, y: 300 }, { x: 150, y: 300 })
+    const move = await swipe(wrapper, { x: 5, y: 300 }, { x: 150, y: 300 })
 
-    expect(wrapper.findComponent(UiAppFrame).emitted('edge-swipe')).toBeUndefined()
+    expect(move.defaultPrevented).toBe(true)
   })
 
   it('pads the page with the top and bottom safe areas', () => {
