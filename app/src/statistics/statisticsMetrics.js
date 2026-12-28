@@ -1,65 +1,40 @@
-// Statistics computed on the device over the local history (Etappe 6). Weeks are local weeks of the device starting on
-// Monday as 'YYYY-MM-DD' (#7). Sets are workoutStore rows of completedSetsSince with workoutCompletedAt, only completed sets
-// of completed workouts (#15); exercises is a Map id → exerciseStore record.
+// Statistics computed on the device over the local history (Etappe 6). Sets are workoutStore rows of completedSetsBetween with
+// workoutCompletedAt, only completed sets of completed workouts (#15); exercises is a Map id → exerciseStore record; buckets
+// are the weeks or months of statisticsPeriod.js.
 //
-// weekStarts(weeks, now)                                         local Mondays of the last weeks, oldest first, last = current week
-// weekOf(timestamp)                                              local Monday of the ISO timestamp
-// isoWeekNumber(weekStart)                                       ISO calendar week of the Monday
-// workoutsPerWeek(workouts, weeks)                               [{ weekStart, value }] completed workouts by completedAt
-// volumePerWeek(sets, weeks)                                     [{ weekStart, value }] Σ weight × reps of all sides, without weight 0 (#12)
-// setsPerWeekOfMuscleGroup(sets, exercises, muscleGroup, weeks)  [{ weekStart, value }] sets of exercises with the muscle group (#11)
-// setsPerMuscleGroup(sets, exercises)                            { CHEST: 12, … } only groups with sets; a set counts for every
-//                                                                muscle group of its exercise, sets of unknown exercises nowhere (#11)
-// trainedModes(sets, exerciseId)                                 unilateral values (true, false) of the sets of the exercise, latest
-//                                                                trained first (sets oldest first like from completedSetsSince)
-// exerciseTrend(sets, exerciseId, unilateral)                    [{ workoutId, date, topSetWeight, topSetReps, e1rm }] per workout,
-//                                                                oldest first, of the weaker sides of the sets of one mode; sets without weight or
-//                                                                reps do not count (#9)
-// e1rm(weight, reps)                                             Epley: weight × (1 + reps / 30)
+// workoutsPerBucket(workouts, buckets)                             [{ ...bucket, value }] completed workouts by completedAt
+// volumePerBucket(sets, buckets)                                   [{ ...bucket, value }] Σ weight × reps of all sides, without weight 0 (#12)
+// setsPerBucketOfMuscleGroup(sets, exercises, muscleGroup, buckets) [{ ...bucket, value }] sets of exercises with the muscle group (#11)
+// setsPerMuscleGroup(sets, exercises)            { CHEST: 12, … } only groups with sets; a set counts for every
+//                                                muscle group of its exercise, sets of unknown exercises nowhere (#11)
+// rankedExercises(sets, exercises, sort)         [{ exercise, workouts, sets, volume }] stored exercises with a set, sorted by
+//                                                'workouts' (then volume) or 'volume' (then workouts), most first
+// trainedModes(sets, exerciseId)                 unilateral values (true, false) of the sets of the exercise, latest
+//                                                trained first (sets oldest first like from completedSetsBetween)
+// exerciseTrend(sets, exerciseId, unilateral)    [{ workoutId, date, topSetWeight, topSetReps, e1rm }] per workout,
+//                                                oldest first, of the weaker sides of the sets of one mode; sets without weight or
+//                                                reps do not count (#9)
+// e1rm(weight, reps)                             Epley: weight × (1 + reps / 30)
 import { isBetter, setVolume, weakerSide } from '../workouts/workoutMetrics.js'
+import { dayOf } from './statisticsPeriod.js'
 
-const pad = value => String(value).padStart(2, '0')
-
-const formatDate = date => `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`
-
-// Day arithmetic through the date parts keeps local midnight across a DST change
-const mondayOf = date => new Date(date.getFullYear(), date.getMonth(), date.getDate() - (date.getDay() + 6) % 7)
-
-export const weekOf = timestamp => formatDate(mondayOf(new Date(timestamp)))
-
-export function weekStarts (weeks, now = new Date()) {
-  const monday = mondayOf(now)
-  return Array.from({ length: weeks }, (_, index) =>
-    formatDate(new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() - 7 * (weeks - 1 - index))))
-}
-
-// The ISO week of a Monday is the week of its Thursday in the year of that Thursday
-export function isoWeekNumber (weekStart) {
-  const thursday = new Date(`${weekStart}T00:00:00Z`)
-  thursday.setUTCDate(thursday.getUTCDate() + 3)
-  const firstOfYear = Date.UTC(thursday.getUTCFullYear(), 0, 1)
-  return Math.floor((thursday - firstOfYear) / 86400000 / 7) + 1
-}
-
-function perWeek (items, weeks, timestampOf, valueOf) {
-  const totals = new Map(weeks.map(weekStart => [weekStart, 0]))
+function perBucket (items, buckets, timestampOf, valueOf) {
+  const points = buckets.map(bucket => ({ ...bucket, value: 0 }))
   for (const item of items) {
-    const week = weekOf(timestampOf(item))
-    if (totals.has(week)) {
-      totals.set(week, totals.get(week) + valueOf(item))
-    }
+    const day = dayOf(timestampOf(item))
+    points.find(point => day >= point.from && day <= point.to).value += valueOf(item)
   }
-  return weeks.map(weekStart => ({ weekStart, value: totals.get(weekStart) }))
+  return points
 }
 
-export const workoutsPerWeek = (workouts, weeks) => perWeek(workouts, weeks, workout => workout.completedAt, () => 1)
+export const workoutsPerBucket = (workouts, buckets) => perBucket(workouts, buckets, workout => workout.completedAt, () => 1)
 
-export const volumePerWeek = (sets, weeks) => perWeek(sets, weeks, set => set.workoutCompletedAt, setVolume)
+export const volumePerBucket = (sets, buckets) => perBucket(sets, buckets, set => set.workoutCompletedAt, setVolume)
 
 const muscleGroupsOf = (set, exercises) => exercises.get(set.exerciseId)?.muscleGroups ?? []
 
-export const setsPerWeekOfMuscleGroup = (sets, exercises, muscleGroup, weeks) =>
-  perWeek(sets.filter(set => muscleGroupsOf(set, exercises).includes(muscleGroup)), weeks, set => set.workoutCompletedAt, () => 1)
+export const setsPerBucketOfMuscleGroup = (sets, exercises, muscleGroup, buckets) =>
+  perBucket(sets.filter(set => muscleGroupsOf(set, exercises).includes(muscleGroup)), buckets, set => set.workoutCompletedAt, () => 1)
 
 export function setsPerMuscleGroup (sets, exercises) {
   const counts = {}
@@ -67,6 +42,25 @@ export function setsPerMuscleGroup (sets, exercises) {
     counts[muscleGroup] = (counts[muscleGroup] ?? 0) + 1
   }
   return counts
+}
+
+export function rankedExercises (sets, exercises, sort) {
+  const other = sort === 'volume' ? 'workouts' : 'volume'
+  const setsOf = new Map()
+  for (const set of sets.filter(set => exercises.has(set.exerciseId))) {
+    if (!setsOf.has(set.exerciseId)) {
+      setsOf.set(set.exerciseId, [])
+    }
+    setsOf.get(set.exerciseId).push(set)
+  }
+  return [...setsOf]
+    .map(([exerciseId, own]) => ({
+      exercise: exercises.get(exerciseId),
+      workouts: new Set(own.map(set => set.workoutId)).size,
+      sets: own.length,
+      volume: own.reduce((sum, set) => sum + setVolume(set), 0)
+    }))
+    .sort((a, b) => b[sort] - a[sort] || b[other] - a[other])
 }
 
 export const e1rm = (weight, reps) => weight * (1 + reps / 30)

@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import {
-  e1rm, exerciseTrend, isoWeekNumber, setsPerMuscleGroup, setsPerWeekOfMuscleGroup, trainedModes, volumePerWeek, weekOf, weekStarts, workoutsPerWeek
+  e1rm, exerciseTrend, rankedExercises, setsPerBucketOfMuscleGroup, setsPerMuscleGroup, trainedModes, volumePerBucket, workoutsPerBucket
 } from '../../src/statistics/statisticsMetrics.js'
 
-// Weeks are local to the device: a zone with a DST change makes the local/UTC difference visible (vitest isolates the file)
+// Days are local to the device: a zone with a DST change makes the local/UTC difference visible (vitest isolates the file)
 process.env.TZ = 'Europe/Berlin'
 
 const exercises = new Map([
@@ -17,43 +17,8 @@ const set = fields => ({
 })
 
 describe('Statistics metrics', () => {
-  describe('Weeks', () => {
-    it('lists the local Mondays oldest first across a year change, the last one is the current week', () => {
-      expect(weekStarts(3, new Date(2027, 0, 6, 12))).toEqual(['2026-12-21', '2026-12-28', '2027-01-04'])
-    })
-
-    it('starts the week on Monday at local midnight', () => {
-      expect(weekStarts(1, new Date(2026, 11, 13, 23, 59))).toEqual(['2026-12-07'])
-      expect(weekStarts(1, new Date(2026, 11, 14, 0, 0))).toEqual(['2026-12-14'])
-    })
-
-    it('keeps whole weeks across the DST change', () => {
-      expect(weekStarts(3, new Date(2026, 9, 26, 0, 30))).toEqual(['2026-10-12', '2026-10-19', '2026-10-26'])
-      expect(weekStarts(2, new Date(2026, 2, 30, 0, 30))).toEqual(['2026-03-23', '2026-03-30'])
-    })
-
-    it.each([
-      ['Sunday late evening after the DST change', '2026-10-25T22:30:00.000Z', '2026-10-19'],
-      ['Monday shortly after midnight after the DST change', '2026-10-25T23:30:00.000Z', '2026-10-26'],
-      ['Monday shortly after local midnight, still Sunday in UTC', '2026-12-06T23:30:00.000Z', '2026-12-07'],
-      ['Wednesday', '2026-12-09T12:00:00.000Z', '2026-12-07']
-    ])('finds the local Monday of a timestamp on %s', (_, timestamp, monday) => {
-      expect(weekOf(timestamp)).toBe(monday)
-    })
-
-    it.each([
-      ['2026-12-07', 50],
-      ['2026-12-28', 53],
-      ['2027-01-04', 1],
-      ['2025-12-29', 1],
-      ['2026-10-26', 44]
-    ])('numbers the week of %s as ISO week %i', (weekStart, number) => {
-      expect(isoWeekNumber(weekStart)).toBe(number)
-    })
-  })
-
-  describe('Per week', () => {
-    const weeks = ['2026-11-30', '2026-12-07']
+  describe('Per week or month', () => {
+    const weeks = [{ key: '2026-11-30', from: '2026-12-01', to: '2026-12-06' }, { key: '2026-12-07', from: '2026-12-07', to: '2026-12-10' }]
 
     it('counts the workouts by their completion in local time and fills empty weeks with 0', () => {
       const workouts = [
@@ -62,11 +27,7 @@ describe('Statistics metrics', () => {
         { completedAt: '2026-12-09T18:00:00.000Z' }
       ]
 
-      expect(workoutsPerWeek(workouts, weeks)).toEqual([{ weekStart: '2026-11-30', value: 0 }, { weekStart: '2026-12-07', value: 3 }])
-    })
-
-    it('ignores items outside the weeks', () => {
-      expect(workoutsPerWeek([{ completedAt: '2026-11-20T10:00:00.000Z' }], weeks).map(week => week.value)).toEqual([0, 0])
+      expect(workoutsPerBucket(workouts, weeks)).toEqual([{ ...weeks[0], value: 0 }, { ...weeks[1], value: 3 }])
     })
 
     it('sums weight × reps by the workout completion, a set without weight counts 0', () => {
@@ -76,11 +37,11 @@ describe('Statistics metrics', () => {
         set({ weight: null, reps: 20, workoutCompletedAt: '2026-12-01T18:00:00.000Z' })
       ]
 
-      expect(volumePerWeek(sets, weeks)).toEqual([{ weekStart: '2026-11-30', value: 1135 }, { weekStart: '2026-12-07', value: 0 }])
+      expect(volumePerBucket(sets, weeks).map(week => week.value)).toEqual([1135, 0])
     })
 
     it('sums both sides of a unilateral set', () => {
-      expect(volumePerWeek([set({ unilateral: true, weight: 16, reps: 8, rightWeight: 14, rightReps: 6 })], weeks)[1].value).toBe(212)
+      expect(volumePerBucket([set({ unilateral: true, weight: 16, reps: 8, rightWeight: 14, rightReps: 6 })], weeks)[1].value).toBe(212)
     })
 
     it('counts a set for every muscle group of its exercise and sets of unknown exercises nowhere', () => {
@@ -91,14 +52,41 @@ describe('Statistics metrics', () => {
         set({ exerciseId: 'unknown' })
       ]
 
-      expect(setsPerWeekOfMuscleGroup(sets, exercises, 'TRICEPS', weeks).map(week => week.value)).toEqual([1, 1])
-      expect(setsPerWeekOfMuscleGroup(sets, exercises, 'BICEPS', weeks).map(week => week.value)).toEqual([0, 1])
-      expect(setsPerWeekOfMuscleGroup(sets, exercises, 'LEGS', weeks).map(week => week.value)).toEqual([0, 0])
+      expect(setsPerBucketOfMuscleGroup(sets, exercises, 'TRICEPS', weeks).map(week => week.value)).toEqual([1, 1])
+      expect(setsPerBucketOfMuscleGroup(sets, exercises, 'BICEPS', weeks).map(week => week.value)).toEqual([0, 1])
+      expect(setsPerBucketOfMuscleGroup(sets, exercises, 'LEGS', weeks).map(week => week.value)).toEqual([0, 0])
       expect(setsPerMuscleGroup(sets, exercises)).toEqual({ CHEST: 2, TRICEPS: 2, SHOULDERS: 2, BICEPS: 1 })
     })
 
     it('has no muscle groups without sets', () => {
       expect(setsPerMuscleGroup([], exercises)).toEqual({})
+    })
+  })
+
+  describe('Ranked exercises', () => {
+    const sets = [
+      set({ exerciseId: 'curls', workoutId: 'w1', weight: 10, reps: 10 }),
+      set({ exerciseId: 'curls', workoutId: 'w2', weight: 10, reps: 10 }),
+      set({ exerciseId: 'bench', workoutId: 'w2', weight: 100, reps: 5 }),
+      set({ exerciseId: 'bench', workoutId: 'w2', weight: null, reps: 5 }),
+      set({ exerciseId: 'unknown' })
+    ]
+    const ranked = (own, sort) => rankedExercises(own, exercises, sort).map(({ exercise, ...stats }) => [exercise.id, stats])
+
+    it('counts workouts, sets and volume and leaves unknown exercises out', () => {
+      expect(ranked(sets, 'workouts')).toEqual([
+        ['curls', { workouts: 2, sets: 2, volume: 200 }],
+        ['bench', { workouts: 1, sets: 2, volume: 500 }]
+      ])
+    })
+
+    it('sorts by volume', () => {
+      expect(ranked(sets, 'volume').map(([id]) => id)).toEqual(['bench', 'curls'])
+    })
+
+    it('decides a tie by the other number', () => {
+      expect(ranked(sets.slice(1), 'workouts').map(([id]) => id)).toEqual(['bench', 'curls'])
+      expect(ranked([set({ exerciseId: 'curls', weight: 0 }), set({ weight: 0 }), set({ weight: 0, workoutId: 'w2' })], 'volume').map(([id]) => id)).toEqual(['bench', 'curls'])
     })
   })
 

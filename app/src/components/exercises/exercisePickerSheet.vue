@@ -22,7 +22,7 @@
         :label="exercise.name"
         :description="exercise.muscleGroups.map(key => t(`muscleGroups.${key}`)).join(', ')"
         wrap
-        :icon="icons.action.add"
+        :icon="icon"
         :test-id="`exercise-picker-row-${exercise.id}`"
         @click="pick(exercise)"
       />
@@ -44,8 +44,8 @@ import { UiEmptyState, UiListGroup, UiListRow, UiSearchBar, UiSheet, icons } fro
 import { listExercises } from '../../exercises/exerciseStore.js'
 import { matchesSearch } from './exerciseFilters.js'
 
-// Choice of one exercise of the library (plan: add a plan exercise, workout: add an exercise): search by name and search terms,
-// tapping a row closes the sheet and hands the exercise over with `pick`; the caller adds it
+// Choice of one exercise of the library by name and search terms (plan: add a plan exercise, workout: add an exercise,
+// statistics: show an exercise): tapping a row closes the sheet and hands the exercise over with `pick`
 export default defineComponent({
   name: 'ExercisePickerSheet',
 
@@ -54,6 +54,8 @@ export default defineComponent({
   props: {
     modelValue: { type: Boolean, default: false },
     title: { type: String, required: true },
+    // Icon of the rows, it says what a tap does
+    icon: { type: String, default: icons.action.add },
     // Ids of exercises that are not offered, e.g. those already in the workout
     excludedIds: { type: Array, default: () => [] }
   },

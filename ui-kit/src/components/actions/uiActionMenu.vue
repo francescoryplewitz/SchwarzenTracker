@@ -1,8 +1,7 @@
 <template>
-  <ui-icon-button
-    :label="label"
-    :icon="icons.action.more"
-    :variant="variant"
+  <component
+    :is="trigger.component"
+    v-bind="trigger.props"
     :data-test="`${testId}-trigger`"
   >
     <q-menu
@@ -23,43 +22,65 @@
           :key="action.key"
           type="button"
           class="ui-action-menu__item"
-          :class="`ui-action-menu__item--${action.tone ?? 'default'}`"
+          :class="[`ui-action-menu__item--${action.tone ?? 'default'}`, { 'ui-action-menu__item--selected': action.key === selected }]"
+          :aria-current="action.key === selected ? 'true' : undefined"
           :data-test="`${testId}-item-${action.key}`"
           @click="$emit('select', action.key)"
         >
           <span>{{ action.label }}</span>
           <q-icon
-            :name="action.icon"
+            v-if="action.key === selected || action.icon"
+            :name="action.key === selected ? icons.form.check : action.icon"
             class="ui-action-menu__icon"
           />
         </button>
       </div>
     </q-menu>
-  </ui-icon-button>
+  </component>
 </template>
 
 <script>
-import { defineComponent } from 'vue'
+import { computed, defineComponent } from 'vue'
 import { icons } from '../../constants/icons.js'
+import UiActionButton from './uiActionButton.vue'
 import UiIconButton from './uiIconButton.vue'
 
 export default defineComponent({
   name: 'UiActionMenu',
 
-  components: { UiIconButton },
+  components: { UiActionButton, UiIconButton },
 
   props: {
     label: { type: String, required: true },
     actions: { type: Array, required: true },
     // Variant of the trigger (UiIconButton), e.g. 'plain' inside a card that is busy enough
     variant: { type: String, default: 'outline' },
+    // Text capsule instead of the icon button, e.g. the current choice "3 Monate"
+    triggerLabel: { type: String, default: undefined },
+    // Key of the current choice, it carries a check instead of its icon
+    selected: { type: String, default: undefined },
     testId: { type: String, default: 'ui-action-menu' }
   },
 
   emits: ['select'],
 
-  setup () {
-    return { icons }
+  setup (props) {
+    const trigger = computed(() => (props.triggerLabel === undefined
+      ? { component: UiIconButton, props: { label: props.label, icon: icons.action.more, variant: props.variant } }
+      : {
+          component: UiActionButton,
+          props: {
+            label: props.triggerLabel,
+            iconRight: icons.form.dropdown,
+            tone: 'secondary',
+            pill: true,
+            // On one line the capsule keeps its width in the collapsed title bar
+            noWrap: true,
+            'aria-label': `${props.label}: ${props.triggerLabel}`
+          }
+        }))
+
+    return { icons, trigger }
   }
 })
 </script>
@@ -116,6 +137,14 @@ export default defineComponent({
 .ui-action-menu__icon {
   font-size: 20px;
   color: var(--ui-text-muted);
+}
+
+.ui-action-menu__item--selected {
+  font-weight: var(--ui-weight-medium);
+
+  .ui-action-menu__icon {
+    color: var(--ui-accent);
+  }
 }
 
 .ui-action-menu__item--negative,
